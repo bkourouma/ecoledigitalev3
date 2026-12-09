@@ -6,6 +6,8 @@ import "../styles/antd.css";
 import "../styles/print.css";
 import { Providers } from "./providers";
 import ChunkErrorBoundary from "../components/ChunkErrorBoundary";
+import { LOCALE_HTML_LANG, getDirection } from "../platform/i18n/config";
+import { getRequestLocale } from "../platform/i18n/server";
 
 /**
  * Inter est servie depuis le dépôt plutôt que depuis `next/font/google` : ce
@@ -25,7 +27,7 @@ const inter = localFont({
   variable: "--font-inter",
   // Repli aligné sur celui que générait next/font/google, pour limiter le
   // décalage de mise en page pendant le chargement.
-  fallback: ["system-ui", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+  fallback: ["system-ui", "Segoe UI", "Tahoma", "Noto Sans Arabic", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -48,16 +50,18 @@ export const viewport: Viewport = {
   themeColor: "#2563eb",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Langue : cookie de langue, sinon Accept-Language, sinon français. L'arabe s'écrit de droite à gauche.
+  const locale = await getRequestLocale();
   return (
-    <html lang="fr" suppressHydrationWarning className="h-full overflow-hidden">
+    <html lang={LOCALE_HTML_LANG[locale]} dir={getDirection(locale)} suppressHydrationWarning className="h-full overflow-hidden">
       <body className={`${inter.className} bg-background text-foreground antialiased overflow-x-hidden h-full overflow-y-hidden`} suppressHydrationWarning>
         <ChunkErrorBoundary>
-          <Providers>{children}</Providers>
+          <Providers locale={locale}>{children}</Providers>
         </ChunkErrorBoundary>
       </body>
     </html>

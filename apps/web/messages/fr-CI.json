@@ -1,4 +1,8 @@
 {
+  "locale": {
+    "label": "Langue",
+    "switchTo": "Changer de langue"
+  },
   "common": {
     "appName": "EcoleDigitale",
     "loading": "Chargement…",

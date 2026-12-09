@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { getSession, signIn } from "next-auth/react";
+import { LocaleSwitcher } from "@/platform/i18n/LocaleSwitcher";
 import { isAuthV2 } from "@/platform/auth/iam-config";
 import { LoginWithTechnicalAccounts } from "@/platform/auth/ui/LoginWithTechnicalAccounts";
 import { TechnicalAccountsPanel } from "@/platform/auth/ui/TechnicalAccountsPanel";
@@ -196,6 +197,9 @@ function LegacyLoginPage() {
   return (
     <div className="min-h-screen flex items-start justify-center bg-background pt-12 pb-16 px-4 sm:px-6 lg:px-8">
       <div className={`${panelEnabled ? "max-w-4xl" : "max-w-md"} w-full space-y-8`}>
+        <div className="flex justify-end">
+          <LocaleSwitcher />
+        </div>
         <div className="text-center">
           <div className="flex justify-center mb-6">
             <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-emerald-600 rounded-2xl flex items-center justify-center shadow-xl">

@@ -59,7 +59,7 @@ function SessionAuthSync() {
   return null;
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, locale }: { children: React.ReactNode; locale?: string }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
@@ -77,8 +77,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <IamSessionKeeper />
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
-            <AntdConfigProvider>
-              <IntlProvider>
+            <AntdConfigProvider locale={locale}>
+              <IntlProvider locale={locale}>
                 <AppLayout>
                   {children}
                 </AppLayout>

@@ -7,7 +7,7 @@ import { getMessages } from "./messages";
 
 /**
  * Fournit les traductions aux composants clients (`useTranslations`). Branché dans `app/providers.tsx` ;
- * aucune page existante n'est modifiée : tant qu'une page n'appelle pas `useTranslations`, rien ne change.
+ * la locale est résolue côté serveur (cookie / `Accept-Language`) par le layout racine et passée en prop.
  */
 export function IntlProvider({ children, locale: requested }: { children: ReactNode; locale?: string }) {
   const locale = resolveLocale(requested);

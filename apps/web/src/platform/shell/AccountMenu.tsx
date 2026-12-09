@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Building2, LogOut, User, UserCog } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isAuthV2 } from "@/platform/auth/iam-config";
+import { LocaleSwitcher } from "@/platform/i18n/LocaleSwitcher";
 import { HeaderPopover } from "./HeaderPopover";
 import { roleLabel } from "./labels";
 import { signOutEverywhere, useSessionSwitch, useShellSession } from "./session";
@@ -37,6 +38,10 @@ export function AccountMenu() {
                 {t("activeRole")} : <span className="font-medium text-foreground">{roleLabel(tRoles, session.activeRole)}</span>
               </p>
             ) : null}
+          </div>
+
+          <div className="border-t pt-2">
+            <LocaleSwitcher />
           </div>
 
           {sw.available && otherRoles.length > 0 ? (

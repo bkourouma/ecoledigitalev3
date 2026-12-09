@@ -1,6 +1,10 @@
 import React from 'react';
 import { ConfigProvider, theme as antdTheme, type ThemeConfig } from 'antd';
 import frFR from 'antd/locale/fr_FR';
+import enUS from 'antd/locale/en_US';
+import esES from 'antd/locale/es_ES';
+import arEG from 'antd/locale/ar_EG';
+import { getDirection, resolveLocale } from '@/platform/i18n/config';
 
 /**
  * Thème Ant Design de l'application. Ant Design ne sert qu'aux CONTRÔLES DE FORMULAIRE (champs, listes, cases : voir
@@ -49,6 +53,13 @@ export const antdConfig = {
   theme: antdTokens,
 };
 
-export const AntdConfigProvider = ({ children }: { children: React.ReactNode }) => {
-  return React.createElement(ConfigProvider, antdConfig, children);
+const ANTD_LOCALES = { 'fr-CI': frFR, en: enUS, es: esES, ar: arEG } as const;
+
+export const AntdConfigProvider = ({ children, locale }: { children: React.ReactNode; locale?: string }) => {
+  const resolved = resolveLocale(locale);
+  return React.createElement(
+    ConfigProvider,
+    { ...antdConfig, locale: ANTD_LOCALES[resolved], direction: getDirection(resolved) },
+    children,
+  );
 };

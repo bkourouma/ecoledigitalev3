@@ -2,9 +2,13 @@
 import { render, screen } from "@testing-library/react";
 import { useTranslations } from "next-intl";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LOCALE, LOCALES, isLocale, resolveLocale } from "./config";
+import { DEFAULT_LOCALE, LOCALES, getDirection, isLocale, negotiateLocale, resolveLocale } from "./config";
 import { IntlProvider } from "./IntlProvider";
-import { getMessages } from "./messages";
+import { getMessages, getRawMessages } from "./messages";
+
+function valueAt(obj: Record<string, unknown>, key: string): string {
+  return String(key.split(".").reduce<unknown>((acc, part) => (acc as Record<string, unknown>)[part], obj));
+}
 
 function flatten(obj: Record<string, unknown>, prefix = ""): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -13,30 +17,62 @@ function flatten(obj: Record<string, unknown>, prefix = ""): string[] {
 }
 
 describe("config", () => {
-  it("locale fixe fr-CI, sans préfixe d'URL", () => {
+  it("quatre langues, français par défaut, sans préfixe d'URL", () => {
+    expect(LOCALES).toEqual(["fr-CI", "en", "es", "ar"]);
     expect(DEFAULT_LOCALE).toBe("fr-CI");
     expect(resolveLocale()).toBe("fr-CI");
-    expect(resolveLocale("en")).toBe("fr-CI");
-    expect(isLocale("fr-CI")).toBe(true);
-    expect(isLocale("en")).toBe(false);
+    expect(resolveLocale("en")).toBe("en");
+    expect(resolveLocale("ar-MA")).toBe("ar");
+    expect(resolveLocale("fr")).toBe("fr-CI");
+    expect(resolveLocale("de")).toBe("fr-CI");
+    expect(isLocale("es")).toBe(true);
+    expect(isLocale("de")).toBe(false);
+  });
+
+  it("l'arabe est de droite à gauche, les autres de gauche à droite", () => {
+    expect(getDirection("ar")).toBe("rtl");
+    for (const l of ["fr-CI", "en", "es"] as const) expect(getDirection(l)).toBe("ltr");
+  });
+
+  it("négocie la langue depuis Accept-Language", () => {
+    expect(negotiateLocale("es-MX,es;q=0.9,en;q=0.8")).toBe("es");
+    expect(negotiateLocale("de;q=0.9, ar;q=0.5, en;q=0.4")).toBe("ar");
+    expect(negotiateLocale("de-DE")).toBe("fr-CI");
+    expect(negotiateLocale(null)).toBe("fr-CI");
   });
 });
 
 describe("catalogues", () => {
-  it("chaque locale déclarée a un catalogue avec les mêmes clés que la locale par défaut", () => {
-    const reference = flatten(getMessages(DEFAULT_LOCALE) as unknown as Record<string, unknown>).sort();
+  it("aucune clé hors du catalogue de référence, mêmes variables {…}, valeurs non vides", () => {
+    const reference = getRawMessages("fr-CI") as unknown as Record<string, unknown>;
+    const refFlat = new Map(flatten(reference).map((k) => [k, valueAt(reference, k)]));
     for (const locale of LOCALES) {
-      expect(flatten(getMessages(locale) as unknown as Record<string, unknown>).sort()).toEqual(reference);
+      const raw = getRawMessages(locale) as unknown as Record<string, unknown>;
+      for (const key of flatten(raw)) {
+        expect(refFlat.has(key), `${locale}: clé inconnue ${key}`).toBe(true);
+        const value = valueAt(raw, key);
+        expect(value.trim().length, `${locale}: ${key} vide`).toBeGreaterThan(0);
+        const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+        expect(vars(value), `${locale}: variables de ${key}`).toBe(vars(refFlat.get(key)!));
+      }
     }
   });
 
-  it("contient les clés communes attendues et aucune valeur vide", () => {
-    const m = getMessages(DEFAULT_LOCALE) as unknown as Record<string, Record<string, string>>;
-    for (const ns of ["common", "actions", "errors", "emptyStates", "navigation", "pwa"]) expect(m[ns]).toBeTruthy();
-    for (const key of flatten(m)) {
-      const value = key.split(".").reduce<unknown>((acc, part) => (acc as Record<string, unknown>)[part], m);
-      expect(String(value).trim().length).toBeGreaterThan(0);
+  it("les espaces de noms du socle commun sont intégralement traduits dans chaque langue", () => {
+    const reference = getRawMessages("fr-CI") as unknown as Record<string, unknown>;
+    for (const locale of ["en", "es", "ar"] as const) {
+      const raw = getRawMessages(locale) as unknown as Record<string, unknown>;
+      for (const ns of ["locale", "common", "actions", "errors", "emptyStates", "navigation", "ui", "apiErrors", "pwa", "v2Shell", "v2PrimaryNav"]) {
+        const expected = flatten({ [ns]: reference[ns] }).sort();
+        expect(flatten({ [ns]: raw[ns] }).sort(), `${locale}/${ns}`).toEqual(expected);
+      }
     }
+  });
+
+  it("une clé non traduite retombe sur le français", () => {
+    const m = getMessages("en") as unknown as Record<string, Record<string, unknown>>;
+    expect(m.v2Finance).toBeTruthy();
+    expect((m.actions as Record<string, string>).save).toBe("Save");
   });
 });
 
