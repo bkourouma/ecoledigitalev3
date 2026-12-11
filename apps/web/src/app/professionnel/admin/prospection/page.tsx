@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Button, Card, CardContent, CardHeader, CardTitle, Input } from "@ecoledigitale/ui";
@@ -34,7 +35,7 @@ function moisLabel(mois: string): string {
   const date = new Date(Number(annee), Number(m) - 1, 1);
   return isNaN(date.getTime())
     ? mois
-    : date.toLocaleDateString("fr-FR", { month: "short", year: "2-digit" });
+    : date.toLocaleDateString(formatLocale(), { month: "short", year: "2-digit" });
 }
 
 export default function ProspectionDashboardPage() {

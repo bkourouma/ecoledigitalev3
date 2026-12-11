@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -67,7 +68,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       weekday: 'long',
       day: 'numeric',
       month: 'long',

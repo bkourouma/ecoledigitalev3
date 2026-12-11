@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -37,7 +38,7 @@ import { useTeacherEcue, type TeacherEcue } from "@/lib/hooks/use-teacher-profes
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 export default function TeacherEcuePage() {

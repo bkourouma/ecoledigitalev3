@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Bulletin d'un étudiant pour un semestre donné.
  *
@@ -454,7 +455,7 @@ export default function BulletinEtudiantPage() {
       <p className="text-xs text-muted-foreground">
         Cette vue restitue le bulletin tel qu'il a été calculé et enregistré
         {bulletin?.generated_at
-          ? ` le ${new Date(bulletin.generated_at).toLocaleDateString("fr-FR")}`
+          ? ` le ${new Date(bulletin.generated_at).toLocaleDateString(formatLocale())}`
           : ""}
         . Le document officiel reste le PDF généré ci-dessus.
       </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -221,7 +222,7 @@ export default function SubmissionReviewModal({
                 <Alert>
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
-                    Cette soumission est en retard. La date limite était le {new Date(reviewData.deadline).toLocaleDateString('fr-FR')}.
+                    Cette soumission est en retard. La date limite était le {new Date(reviewData.deadline).toLocaleDateString(formatLocale())}.
                   </AlertDescription>
                 </Alert>
               )}

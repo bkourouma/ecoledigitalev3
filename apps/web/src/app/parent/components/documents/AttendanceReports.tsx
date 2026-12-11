@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -98,7 +99,7 @@ export function AttendanceReports({
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

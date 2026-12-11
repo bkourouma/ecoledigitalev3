@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -416,7 +417,7 @@ export default function NotesPage() {
           <Lock className="h-4 w-4 mt-0.5 shrink-0" />
           <span>
             <strong>Semestre clôturé</strong> le{" "}
-            {new Date(semestreClotureLe).toLocaleDateString("fr-FR")}. Les bulletins sont
+            {new Date(semestreClotureLe).toLocaleDateString(formatLocale())}. Les bulletins sont
             arrêtés : les notes ne sont plus modifiables et le calcul ne peut plus être relancé.
             La saisie reste visible en lecture.
           </span>

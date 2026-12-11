@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -39,11 +40,11 @@ const LIST_URL = "/professionnel/admin/inscrits";
 function fmtDate(v?: string | null): string {
   if (!v) return "—";
   const d = new Date(v);
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(formatLocale());
 }
 function fmtPrice(v?: number | null): string {
   if (v == null) return "—";
-  return `${Math.round(v).toLocaleString("fr-FR")} FCFA`;
+  return `${Math.round(v).toLocaleString(formatLocale())} FCFA`;
 }
 function genderLabel(g?: string | null): string {
   if (g === "feminin") return "Féminin";

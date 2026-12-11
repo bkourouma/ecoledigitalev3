@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -124,7 +125,7 @@ export default function PaymentDetailsPage() {
 
   const formatCurrency = (amount: string, currency: string = 'XOF') => {
     const numAmount = parseFloat(amount) || 0;
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'decimal',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
@@ -132,7 +133,7 @@ export default function PaymentDetailsPage() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+    return new Date(dateString).toLocaleDateString(formatLocale(), {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -358,7 +359,7 @@ export default function PaymentDetailsPage() {
                       <tr key={d.id} className={d.isOvertime ? 'bg-amber-50/50' : undefined}>
                         <td className="px-3 py-2 whitespace-nowrap">
                           {d.sessionDate
-                            ? new Date(d.sessionDate).toLocaleDateString('fr-FR')
+                            ? new Date(d.sessionDate).toLocaleDateString(formatLocale())
                             : '—'}
                         </td>
                         <td className="px-3 py-2">

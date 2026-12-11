@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { Button, Input } from "@ecoledigitale/ui";
 import {
@@ -169,7 +170,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
             <p className="text-xs text-muted-foreground">
               {submission.titre} · soumise le{" "}
               {submission.submitted_at
-                ? new Date(submission.submitted_at).toLocaleString("fr-FR")
+                ? new Date(submission.submitted_at).toLocaleString(formatLocale())
                 : "—"}
             </p>
           </div>

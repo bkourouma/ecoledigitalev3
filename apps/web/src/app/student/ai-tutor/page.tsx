@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -247,7 +248,7 @@ export default function AITutorPage() {
                               <p className={`text-xs mt-2 ${
                                 message.role === 'user' ? 'text-emerald-100' : 'text-gray-500'
                               }`}>
-                                {message.timestamp.toLocaleTimeString('fr-FR', {
+                                {message.timestamp.toLocaleTimeString(formatLocale(), {
                                   hour: '2-digit',
                                   minute: '2-digit'
                                 })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -202,11 +203,11 @@ export default function TeacherAssignmentsPage() {
                       <div className="flex items-center space-x-4 text-sm text-gray-600">
                         <div className="flex items-center space-x-1">
                           <Calendar className="w-3 h-3" />
-                          <span>Du {new Date(assignment.datebut).toLocaleDateString('fr-FR')}</span>
+                          <span>Du {new Date(assignment.datebut).toLocaleDateString(formatLocale())}</span>
                         </div>
                         <div className="flex items-center space-x-1">
                           <Calendar className="w-3 h-3" />
-                          <span>Au {new Date(assignment.datefin).toLocaleDateString('fr-FR')}</span>
+                          <span>Au {new Date(assignment.datefin).toLocaleDateString(formatLocale())}</span>
                         </div>
                         {assignment.courseAmount && (
                           <div className="flex items-center space-x-1">

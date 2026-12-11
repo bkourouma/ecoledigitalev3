@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -38,7 +39,7 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
       return 'Demain';
     }
 
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       weekday: 'long',
       day: 'numeric',
       month: 'long',

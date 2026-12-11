@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF d'une ouverture de classe — une fiche par semestre de la classe,
  * jamais un bloc pour plusieurs : c'est semestre par semestre que l'information
@@ -27,7 +28,7 @@ import { fmtMontant } from "@/lib/utils/ue-report";
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 /**

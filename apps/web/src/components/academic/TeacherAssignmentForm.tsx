@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -162,14 +163,14 @@ export function TeacherAssignmentForm({
         if (data.datebut < lo || data.datebut > hi) {
           form.setError("datebut", {
             type: "manual",
-            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString("fr-FR")} et ${new Date(hi + "T12:00:00").toLocaleDateString("fr-FR")}.`,
+            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString(formatLocale())} et ${new Date(hi + "T12:00:00").toLocaleDateString(formatLocale())}.`,
           });
           return;
         }
         if (data.datefin < lo || data.datefin > hi) {
           form.setError("datefin", {
             type: "manual",
-            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString("fr-FR")} et ${new Date(hi + "T12:00:00").toLocaleDateString("fr-FR")} (fin d'année académique).`,
+            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString(formatLocale())} et ${new Date(hi + "T12:00:00").toLocaleDateString(formatLocale())} (fin d'année académique).`,
           });
           return;
         }
@@ -320,8 +321,8 @@ export function TeacherAssignmentForm({
           {ayBounds.min && ayBounds.max && (
             <FormDescription className="text-sm">
               Période autorisée pour cette classe (année académique) :{" "}
-              {new Date(ayBounds.min + "T12:00:00").toLocaleDateString("fr-FR")} —{" "}
-              {new Date(ayBounds.max + "T12:00:00").toLocaleDateString("fr-FR")}
+              {new Date(ayBounds.min + "T12:00:00").toLocaleDateString(formatLocale())} —{" "}
+              {new Date(ayBounds.max + "T12:00:00").toLocaleDateString(formatLocale())}
             </FormDescription>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

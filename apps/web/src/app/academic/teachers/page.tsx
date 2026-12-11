@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { SessionProvider } from "next-auth/react";
@@ -374,7 +375,7 @@ function TeachersPageContent() {
                   {teacher.hireDate && (
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      Embauché le {new Date(teacher.hireDate).toLocaleDateString('fr-FR')}
+                      Embauché le {new Date(teacher.hireDate).toLocaleDateString(formatLocale())}
                     </p>
               )}
                   {teacher.specialties && teacher.specialties.length > 0 && (

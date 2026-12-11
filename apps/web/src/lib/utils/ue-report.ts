@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF du catalogue des UE — Module Professionnel.
  *
@@ -31,7 +32,7 @@ export interface UeExportOptions {
 /**
  * Prix en FCFA, comme sur l'écran. 0 → « Gratuit ».
  *
- * `nombreFr` et non `toLocaleString("fr-FR")` : ce dernier sépare les milliers
+ * `nombreFr` et non `toLocaleString(formatLocale())` : ce dernier sépare les milliers
  * par une espace insécable étroite, que jsPDF n'encode pas et qui empêche le
  * retour à la ligne — le montant sortait de sa colonne (voir `texteImprimable`).
  */

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { Programme, ProgrammeStatus } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge } from "@ecoledigitale/ui";
 import { Calendar, BookOpen, Award, CheckCircle, Clock, AlertCircle } from "lucide-react";
@@ -114,7 +115,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(programme.createdAt).toLocaleDateString('fr-FR')}
+            Créé le {new Date(programme.createdAt).toLocaleDateString(formatLocale())}
           </span>
           
           <div className="flex gap-2">
@@ -145,7 +146,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
         
         {programme.approvedBy && programme.approvedAt && (
           <div className="text-xs text-muted-foreground bg-green-50 p-2 rounded">
-            Approuvé le {new Date(programme.approvedAt).toLocaleDateString('fr-FR')}
+            Approuvé le {new Date(programme.approvedAt).toLocaleDateString(formatLocale())}
           </div>
         )}
       </CardContent>

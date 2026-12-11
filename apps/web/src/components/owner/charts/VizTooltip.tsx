@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import type { TooltipProps } from "recharts";
 
 type VizTooltipProps = TooltipProps<number, string> & {
@@ -23,7 +24,7 @@ export function VizTooltip({
 }: VizTooltipProps) {
   if (!active || !payload || payload.length === 0) return null;
 
-  const fmt = valueFormatter ?? ((v: number) => new Intl.NumberFormat("fr-FR").format(v));
+  const fmt = valueFormatter ?? ((v: number) => new Intl.NumberFormat(formatLocale()).format(v));
 
   /**
    * En-tête : la catégorie survolée. Elle n'existe QUE sur les graphiques à

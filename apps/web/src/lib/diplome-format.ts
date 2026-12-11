@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Helpers de mise en forme — Diplômes & Attestations de réussite (Module
  * Professionnel, feature 030). Partagé entre `diplome-pdf.ts` et
@@ -221,7 +222,7 @@ export function fmtDateVisaFr(value?: string | Date | null): string {
   if (!value) return "____________________";
   const d = typeof value === "string" ? new Date(value) : value;
   if (isNaN(d.getTime())) return "____________________";
-  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  return d.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 /**
@@ -236,7 +237,7 @@ export function fmtDateAttestation(
   if (!value) return "—";
   const d = typeof value === "string" ? new Date(value) : value;
   if (isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString("fr-FR", {
+  return d.toLocaleDateString(formatLocale(), {
     day: opts.pad2 ? "2-digit" : "numeric",
     month: "long",
     year: "numeric",

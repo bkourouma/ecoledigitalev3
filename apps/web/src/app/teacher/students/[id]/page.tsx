@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import {
   Card,
@@ -137,7 +138,7 @@ export default function TeacherStudentDetailPage() {
                       Date de naissance
                     </label>
                     <p className="text-sm text-foreground">
-                      {new Date(student.dateOfBirth).toLocaleDateString('fr-FR')}
+                      {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}
                     </p>
                   </div>
                 )}

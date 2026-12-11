@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
@@ -426,7 +427,7 @@ export default function HistoriqueBulletinsPage() {
                           sm.bulletins_clotures_at
                             ? `Bulletins clôturés le ${new Date(
                                 sm.bulletins_clotures_at
-                              ).toLocaleDateString("fr-FR")} — lecture seule.`
+                              ).toLocaleDateString(formatLocale())} — lecture seule.`
                             : undefined
                         }
                       >
@@ -513,7 +514,7 @@ export default function HistoriqueBulletinsPage() {
                                   {b.statut === "definitif" ? "Définitif" : "Provisoire"}
                                 </span>
                                 <span className="text-[10px] text-muted-foreground">
-                                  généré le {new Date(b.generated_at).toLocaleDateString("fr-FR")}
+                                  généré le {new Date(b.generated_at).toLocaleDateString(formatLocale())}
                                 </span>
                                 <Link
                                   href={`/professionnel/admin/bulletins/${st.student_id}?semestre=${sm.id}`}

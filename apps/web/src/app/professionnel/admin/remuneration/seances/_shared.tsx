@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
 import { ChevronDown, HelpCircle } from "lucide-react";
@@ -58,7 +59,7 @@ export function fmtDate(d: string): string {
   const parsed = new Date(`${d}T00:00:00`);
   return isNaN(parsed.getTime())
     ? d
-    : parsed.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    : parsed.toLocaleDateString(formatLocale(), { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 /** Une séance déjà payée ne peut plus être dévalidée : sa case est verrouillée. */

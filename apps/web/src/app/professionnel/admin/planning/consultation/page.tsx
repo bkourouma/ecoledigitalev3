@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -29,7 +30,7 @@ import { ouvrirOngletPdf, POPUP_BLOQUEE } from "@/lib/utils/report-pdf";
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 export default function ConsultationEmploiTempsPage() {

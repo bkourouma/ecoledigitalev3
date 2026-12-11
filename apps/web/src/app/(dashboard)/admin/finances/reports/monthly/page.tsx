@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -119,7 +120,7 @@ export default function MonthlyReportPage() {
   });
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("fr-FR", {
+    return new Intl.NumberFormat(formatLocale(), {
       style: "currency",
       currency: "XOF",
       minimumFractionDigits: 0,

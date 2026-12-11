@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import {
   Card,
@@ -273,7 +274,7 @@ export default function PaymentManagePage() {
       const { exportPaymentsToExcel } = await import("@/lib/utils/payment-export");
       const exportData: PaymentExportData = {
         payments: filteredPayments,
-        exportDate: new Date().toLocaleDateString('fr-FR'),
+        exportDate: new Date().toLocaleDateString(formatLocale()),
         totalCount: filteredPayments.length
       };
       exportPaymentsToExcel(exportData);
@@ -299,7 +300,7 @@ export default function PaymentManagePage() {
       const { exportPaymentsToWord } = await import("@/lib/utils/payment-export");
       const exportData: PaymentExportData = {
         payments: filteredPayments,
-        exportDate: new Date().toLocaleDateString('fr-FR'),
+        exportDate: new Date().toLocaleDateString(formatLocale()),
         totalCount: filteredPayments.length
       };
       exportPaymentsToWord(exportData);
@@ -351,7 +352,7 @@ export default function PaymentManagePage() {
 
   const formatCurrency = (amount: string, currency: string = 'XOF') => {
     const numAmount = parseFloat(amount) || 0;
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'decimal',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
@@ -359,7 +360,7 @@ export default function PaymentManagePage() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('fr-FR');
+    return new Date(dateString).toLocaleDateString(formatLocale());
   };
 
   if (loading) {

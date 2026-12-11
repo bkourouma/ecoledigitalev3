@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Badge } from "@ecoledigitale/ui";
@@ -362,7 +363,7 @@ export default function InscriptionPage() {
                       </p>
                     )}
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Date:</span> {new Date(enrollment.enrollmentDate).toLocaleDateString('fr-FR')}
+                      <span className="font-medium">Date:</span> {new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale())}
                     </p>
                   </div>
 

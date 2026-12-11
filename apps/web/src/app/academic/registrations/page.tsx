@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
 import {
@@ -51,7 +52,7 @@ const TEXTAREA_CLASS =
 function formatDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("fr-FR");
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString(formatLocale());
 }
 
 interface FamilyChild {

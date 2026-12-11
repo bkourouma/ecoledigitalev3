@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -140,7 +141,7 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                           isEnded ? "line-through text-muted-foreground" : ""
                         }`}
                       >
-                        Séance du {new Date(s.created_at).toLocaleString("fr-FR")}
+                        Séance du {new Date(s.created_at).toLocaleString(formatLocale())}
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-2">
                         <span

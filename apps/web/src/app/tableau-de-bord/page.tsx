@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import Link from "next/link";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -50,7 +51,7 @@ import { useAllAdminEnrollments } from "@/lib/hooks/use-professional-suivi";
 
 /* --------------------------------- Outils --------------------------------- */
 
-const nf = new Intl.NumberFormat("fr-FR");
+const nf = new Intl.NumberFormat(formatLocale());
 
 function fmtMontant(v: number): string {
   return `${nf.format(Math.round(v))} FCFA`;

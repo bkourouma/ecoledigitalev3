@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import * as React from "react";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -103,7 +104,7 @@ export default function RecordingsPage() {
           >
             <div className="min-w-0">
               <p className="text-sm font-medium text-neutral-900">
-                {new Date(r.startedAt).toLocaleString("fr-FR", {
+                {new Date(r.startedAt).toLocaleString(formatLocale(), {
                   dateStyle: "medium",
                   timeStyle: "short",
                 })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
@@ -53,7 +54,7 @@ function isConduiteSession(s: any): boolean {
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 function StatCard({

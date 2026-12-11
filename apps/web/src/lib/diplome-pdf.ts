@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF — Diplôme officiel (Module Professionnel, feature 030).
  *
@@ -74,7 +75,7 @@ function fmtDateJourFr(value?: string | null): string {
   if (!value) return "____________________";
   const d = new Date(value);
   if (isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString("fr-FR", {
+  return d.toLocaleDateString(formatLocale(), {
     weekday: "long",
     day: "2-digit",
     month: "long",
@@ -87,7 +88,7 @@ function fmtDatePvFr(value?: string | null): string {
   if (!value) return "____________________";
   const d = new Date(value);
   if (isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  return d.toLocaleDateString(formatLocale(), { day: "2-digit", month: "long", year: "numeric" });
 }
 
 /** « 09/12/1997 » — date de naissance (format numérique du modèle). */
@@ -95,7 +96,7 @@ function fmtDateNaissanceFr(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString("fr-FR");
+  return d.toLocaleDateString(formatLocale());
 }
 
 /* --------------------------- Primitives de tracé ------------------------ */

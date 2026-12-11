@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -397,8 +398,8 @@ export default function DemarrerAnneeAcademiquePage() {
                       <div>
                         <p className="font-medium text-foreground">{p.name}</p>
                         <p className="text-sm text-muted-foreground">
-                          Du {new Date(p.startDate).toLocaleDateString("fr-FR")} au{" "}
-                          {new Date(p.endDate).toLocaleDateString("fr-FR")}
+                          Du {new Date(p.startDate).toLocaleDateString(formatLocale())} au{" "}
+                          {new Date(p.endDate).toLocaleDateString(formatLocale())}
                         </p>
                       </div>
                       <div className="flex gap-2 shrink-0">

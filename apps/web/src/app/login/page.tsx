@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState } from "react";
 import { getSession, signIn } from "next-auth/react";
 import { LocaleSwitcher } from "@/platform/i18n/LocaleSwitcher";
@@ -46,6 +47,7 @@ export default function LoginPage() {
 }
 
 function LegacyLoginPage() {
+  const t = useTranslations("legacyLogin");
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -150,7 +152,7 @@ function LegacyLoginPage() {
       });
 
       if (result?.error) {
-        setError("Identifiants invalides. Verifiez votre email et votre mot de passe.");
+        setError(t("errorInvalid"));
         return;
       }
 
@@ -169,7 +171,7 @@ function LegacyLoginPage() {
       }
       router.refresh();
     } catch {
-      setError("Erreur de connexion");
+      setError(t("errorGeneric"));
     } finally {
       setIsLoading(false);
     }
@@ -207,19 +209,19 @@ function LegacyLoginPage() {
             </div>
           </div>
           <h1 className="text-4xl font-bold gradient-text">EcoleDigitale</h1>
-          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Connexion a votre espace educatif</p>
+          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{t("subtitle")}</p>
         </div>
 
         <div className={panelEnabled ? "grid md:grid-cols-2 gap-8" : "grid gap-8"}>
           <Card variant="glass" className="hover-lift">
             <CardHeader>
-              <CardTitle gradient>Connexion</CardTitle>
-              <CardDescription>Le tenant est deduit automatiquement de votre compte.</CardDescription>
+              <CardTitle gradient>{t("title")}</CardTitle>
+              <CardDescription>{t("description")}</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t("email")}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -229,7 +231,7 @@ function LegacyLoginPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="password">Mot de passe</Label>
+                  <Label htmlFor="password">{t("password")}</Label>
                   <Input
                     id="password"
                     type="password"
@@ -240,12 +242,12 @@ function LegacyLoginPage() {
                 </div>
                 {error && <div className="text-red-600 text-sm">{error}</div>}
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Connexion..." : "Se connecter"}
+                  {isLoading ? t("submitting") : t("submit")}
                 </Button>
                 <p className="text-center text-sm text-muted-foreground">
-                  Pas encore de compte ?{" "}
+                  {t("noAccount")}{" "}
                   <Link href="/register" className="text-blue-400 hover:underline">
-                    S&apos;inscrire en ligne
+                    {t("register")}
                   </Link>
                 </p>
               </form>
@@ -258,15 +260,15 @@ function LegacyLoginPage() {
               onPick={fillForm}
               description={
                 selectedSlug
-                  ? `Tenant : ${selectedTenant?.name || selectedSlug} — cliquez un compte pour remplir le formulaire.`
-                  : "Choisissez un tenant pour voir ses comptes."
+                  ? t("tenantAccounts", { name: selectedTenant?.name || selectedSlug })
+                  : t("tenantPick")
               }
               header={
                 <div className="space-y-1">
-                  <Label>Tenant</Label>
+                  <Label>{t("tenant")}</Label>
                   <Select value={selectedSlug || undefined} onValueChange={handleSelectTenant}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Choisir un tenant" />
+                      <SelectValue placeholder={t("tenantPlaceholder")} />
                     </SelectTrigger>
                     <SelectContent>
                       {tenantOptions.map((opt) => (

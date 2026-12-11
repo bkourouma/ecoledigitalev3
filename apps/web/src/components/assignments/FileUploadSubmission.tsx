@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -421,7 +422,7 @@ export default function FileUploadSubmission({
                   </p>
                   <p className="text-sm text-green-600">
                     {submission.submitted_file_size_mb?.toFixed(2)} MB
-                    {submission.submitted_at && ` • Téléchargé le ${new Date(submission.submitted_at).toLocaleDateString('fr-FR')}`}
+                    {submission.submitted_at && ` • Téléchargé le ${new Date(submission.submitted_at).toLocaleDateString(formatLocale())}`}
                   </p>
                 </div>
               </div>

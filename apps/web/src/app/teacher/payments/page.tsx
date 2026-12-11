@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -237,7 +238,7 @@ export default function TeacherPaymentsPage() {
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'Non défini';
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric'

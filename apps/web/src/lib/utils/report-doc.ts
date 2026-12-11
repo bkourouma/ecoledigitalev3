@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Modèle de rapport commun aux exports PDF et Word de l'application.
  *
@@ -95,7 +96,7 @@ export function resolveWidths(columns: ReportColumn[], usable: number): number[]
 
 /** Date du jour en toutes lettres : « 20 août 2026 ». */
 export function dateEdition(d: Date = new Date()): string {
-  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  return d.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 /** Suffixe de nom de fichier : « 2026-08-20 ». */
@@ -106,7 +107,7 @@ export function stampFichier(d: Date = new Date()): string {
 /**
  * Texte prêt à être dessiné dans un PDF.
  *
- * `toLocaleString("fr-FR")` sépare les milliers par une espace insécable
+ * `toLocaleString(formatLocale())` sépare les milliers par une espace insécable
  * ÉTROITE (U+202F) que les polices standard de jsPDF ne savent pas encoder : le
  * glyphe sort faux (« 75/000 ») et, comme ce n'est pas une espace ordinaire, le
  * texte ne peut plus être coupé — il déborde de sa cellule au lieu de passer à

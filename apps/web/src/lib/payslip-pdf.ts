@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF du bulletin de paie enseignant — composé DANS LE NAVIGATEUR.
  *
@@ -78,7 +79,7 @@ export interface PayslipData {
 /* ------------------------------ Formatage ------------------------------- */
 
 /**
- * `Intl.NumberFormat("fr-FR")` sépare les milliers par une espace insécable
+ * `Intl.NumberFormat(formatLocale())` sépare les milliers par une espace insécable
  * étroite (U+202F), que les polices standard de jsPDF n'encodent pas : le
  * glyphe sort faux et le montant ne peut plus être coupé en fin de ligne.
  * `texteImprimable` la ramène à une espace ordinaire — même correctif que
@@ -86,7 +87,7 @@ export interface PayslipData {
  */
 const nombre = (v: number, decimales = 0): string =>
   texteImprimable(
-    new Intl.NumberFormat("fr-FR", {
+    new Intl.NumberFormat(formatLocale(), {
       minimumFractionDigits: decimales,
       maximumFractionDigits: decimales,
     }).format(v || 0)
@@ -103,7 +104,7 @@ const heures = (v: number): string => {
 const jour = (v: string | null): string => {
   if (!v) return "—";
   const d = new Date(v.length <= 10 ? `${v}T00:00:00` : v);
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(formatLocale());
 };
 
 /* --------------------- Montant en toutes lettres ------------------------ */
@@ -328,7 +329,7 @@ function montantEnLettres(doc: jsPDF, d: PayslipData, y: number): number {
 }
 
 function signature(doc: jsPDF, d: PayslipData, y: number): number {
-  const dateSig = jour(d.genereLe) === "—" ? new Date().toLocaleDateString("fr-FR") : jour(d.genereLe);
+  const dateSig = jour(d.genereLe) === "—" ? new Date().toLocaleDateString(formatLocale()) : jour(d.genereLe);
   doc.setFont("times", "normal");
   doc.setFontSize(10);
   doc.text(`Fait à ${d.villeSignature || "ABIDJAN"}, le ${dateSig}`, RIGHT, y, { align: "right" });

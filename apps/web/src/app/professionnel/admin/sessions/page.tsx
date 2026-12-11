@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -58,7 +59,7 @@ const STATUT_LABEL: Record<string, string> = {
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 /**

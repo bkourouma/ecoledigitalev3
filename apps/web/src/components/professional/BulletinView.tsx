@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { type ReactNode } from "react";
 import {
   MINISTERE,
@@ -60,7 +61,7 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
   // Date officielle : date de génération PERMANENTE du bulletin si généré,
   // sinon date du jour (consultation d'un bulletin non encore généré).
   const officialDate = bulletin.generated_at ? new Date(bulletin.generated_at) : new Date();
-  const today = officialDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const today = officialDate.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
   const isProvisoire = bulletin.bulletin_statut === "provisoire" || bulletin.decision !== "admis";
   // Catégories (fallback : une pseudo-catégorie regroupant toutes les UE).
   const categories: any[] =

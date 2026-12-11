@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF du relevé de notes — Module Professionnel (feature 030).
  * PDF vectoriel A4 : identité IPAM (vert), filigrane, tableau UE→ECUE groupé
@@ -117,7 +118,7 @@ async function drawBulletin(doc: jsPDF, bulletin: any, imgs: HeaderImages): Prom
     .toUpperCase();
   // Date officielle : date de génération permanente si le bulletin est généré.
   const officialDate = bulletin.generated_at ? new Date(bulletin.generated_at) : new Date();
-  const today = officialDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const today = officialDate.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
   const totalObtenus = bulletin.credits_valides ?? 0;
   const totalUe = bulletin.credits_total ?? 0;
 

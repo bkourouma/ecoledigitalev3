@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import { 
   Card, 
@@ -289,7 +290,7 @@ export default function TeacherDetailPage() {
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">Date d'embauche</p>
                     <p className="text-sm">
-                      {new Date(teacher.hireDate).toLocaleDateString('fr-FR')}
+                      {new Date(teacher.hireDate).toLocaleDateString(formatLocale())}
                     </p>
                   </div>
                 </div>
@@ -310,14 +311,14 @@ export default function TeacherDetailPage() {
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Créé le</p>
                 <p className="text-sm">
-                  {new Date(teacher.createdAt).toLocaleDateString('fr-FR')}
+                  {new Date(teacher.createdAt).toLocaleDateString(formatLocale())}
                 </p>
               </div>
               
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Dernière modification</p>
                 <p className="text-sm">
-                  {new Date(teacher.updatedAt).toLocaleDateString('fr-FR')}
+                  {new Date(teacher.updatedAt).toLocaleDateString(formatLocale())}
                 </p>
               </div>
             </CardContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -492,7 +493,7 @@ export default function BulletinsPage() {
                       </td>
                       <td className="px-4 py-2.5 whitespace-nowrap text-center text-xs text-muted-foreground">
                         {s.generated_at
-                          ? new Date(s.generated_at).toLocaleDateString("fr-FR")
+                          ? new Date(s.generated_at).toLocaleDateString(formatLocale())
                           : "—"}
                       </td>
                       <td className="px-4 py-2.5 whitespace-nowrap text-right">

@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF de l'historique des bulletins de paie — feature 031.
  *
@@ -50,7 +51,7 @@ const fmtMontant = (v: number | null | undefined, devise = "XOF"): string =>
 const fmtDate = (d: string | null | undefined): string => {
   if (!d) return "—";
   const parsed = new Date(String(d).length <= 10 ? `${d}T00:00:00` : String(d));
-  return isNaN(parsed.getTime()) ? String(d) : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? String(d) : parsed.toLocaleDateString(formatLocale());
 };
 
 /** 596 → « 596 h » ; 2,5 → « 2h30 ». */

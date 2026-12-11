@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -238,7 +239,7 @@ export default function ScheduleStatsPage() {
 
   const formatDate = (dateString: string): string => {
     if (!dateString) return "Non défini";
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+    return new Date(dateString).toLocaleDateString(formatLocale(), {
       year: 'numeric',
       month: 'long',
       day: 'numeric'

@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Palette des graphiques de l'espace owner.
  *
@@ -75,7 +76,7 @@ export function recoveryColor(rate: number): string {
 
 /** Formatage monétaire homogène. En base la devise est XOF, l'affichage est FCFA. */
 export function formatFcfa(n: number): string {
-  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(n) + " FCFA";
+  return new Intl.NumberFormat(formatLocale(), { maximumFractionDigits: 0 }).format(n) + " FCFA";
 }
 
 /** Formatage monétaire compact, pour les axes où la place manque. */

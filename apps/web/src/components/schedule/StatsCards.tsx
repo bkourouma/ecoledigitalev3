@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -51,7 +52,7 @@ export function StatsCards({ stats }: StatsCardsProps) {
 
   const formatDate = (dateString: string): string => {
     if (!dateString) return "Non défini";
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+    return new Date(dateString).toLocaleDateString(formatLocale(), {
       year: 'numeric',
       month: 'long',
       day: 'numeric'

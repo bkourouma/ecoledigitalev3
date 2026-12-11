@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
@@ -264,7 +265,7 @@ export default function StudentsPage() {
                   {student.dateOfBirth && (
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      Né(e) le {new Date(student.dateOfBirth).toLocaleDateString('fr-FR')}
+                      Né(e) le {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}
                     </p>
                   )}
                   {student.placeOfBirth && (

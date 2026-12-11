@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -104,7 +105,7 @@ export function ParentTeacherMessages({
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -698,7 +699,7 @@ export function ParentTeacherMessages({
                               {isParentMessage ? 'Vous' : message.senderName}
                             </span>
                             <span className="text-xs opacity-70">
-                              {new Date(message.sentAt).toLocaleDateString('fr-FR', {
+                              {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
                                 day: 'numeric',
                                 month: 'short',
                                 hour: '2-digit',

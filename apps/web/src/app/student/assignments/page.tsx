@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -330,7 +331,7 @@ export default function StudentAssignmentsPage() {
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="h-4 w-4 shrink-0 opacity-80" />
-                        {new Date(assignment.due_date).toLocaleDateString('fr-FR', {
+                        {new Date(assignment.due_date).toLocaleDateString(formatLocale(), {
                           weekday: 'short',
                           day: 'numeric',
                           month: 'short',
@@ -338,7 +339,7 @@ export default function StudentAssignmentsPage() {
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Clock className="h-4 w-4 shrink-0 opacity-80" />
-                        {new Date(assignment.due_date).toLocaleTimeString('fr-FR', {
+                        {new Date(assignment.due_date).toLocaleTimeString(formatLocale(), {
                           hour: '2-digit',
                           minute: '2-digit',
                         })}

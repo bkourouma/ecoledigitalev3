@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -72,7 +73,7 @@ function toNumber(value: string): number {
 }
 
 function formatMontant(montant: number, currency: string): string {
-  return `${new Intl.NumberFormat("fr-FR").format(montant)} ${currency}`;
+  return `${new Intl.NumberFormat(formatLocale()).format(montant)} ${currency}`;
 }
 
 /**

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -883,7 +884,7 @@ export function ImpayesProfessionnel() {
       */}
       {treso.data && (
         <p className="text-xs text-muted-foreground">
-          Trésorerie au {new Date(treso.data.computedAt).toLocaleString("fr-FR")}
+          Trésorerie au {new Date(treso.data.computedAt).toLocaleString(formatLocale())}
           {treso.isFetching ? " · actualisation en cours" : ""}. Le journal de caisse est
           désormais sur l&apos;écran « Paiements ».
         </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Card, CardContent, Button, Input, Label } from "@ecoledigitale/ui";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -149,7 +150,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
   };
 
   const formatDate = (date: Date) => {
-    return new Date(date).toLocaleDateString('fr-FR');
+    return new Date(date).toLocaleDateString(formatLocale());
   };
 
   if (loading) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -243,7 +244,7 @@ export default function TeacherHoursPage() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       weekday: 'long',
       day: '2-digit',
       month: '2-digit',
@@ -253,7 +254,7 @@ export default function TeacherHoursPage() {
 
   const formatDateShort = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric'
@@ -261,7 +262,7 @@ export default function TeacherHoursPage() {
   };
 
   const formatAmount = (amount: number) => {
-    return amount.toLocaleString('fr-FR') + ' FCFA';
+    return amount.toLocaleString(formatLocale()) + ' FCFA';
   };
 
   const { totalHours, validatedHours, pendingHours, draftHours, validatedAmount } = stats;

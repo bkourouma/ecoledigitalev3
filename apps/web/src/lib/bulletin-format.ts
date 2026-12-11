@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Helpers de mise en forme du relevé de notes (bulletin) — partagés entre
  * l'affichage HTML (BulletinView) et l'export Word (bulletin-docx).
@@ -16,7 +17,7 @@ export const VISA_DIRECTEUR = "Visa le Directeur des Études";
  */
 export function juryIntro(date: Date = new Date()): string {
   const d = date
-    .toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
+    .toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" })
     .replace(/ ([a-zà-ú])/i, (m) => m.toUpperCase());
   return `Le Jury d'examen, vu le procès-verbal de délibération en date du ${d}, déclare que l'étudiant(e) :`;
 }
@@ -233,6 +234,6 @@ export function fmtDateLongFr(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (isNaN(d.getTime())) return String(value);
-  const s = d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const s = d.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
   return s.replace(/ ([a-zà-ú])/i, (m) => m.toUpperCase());
 }

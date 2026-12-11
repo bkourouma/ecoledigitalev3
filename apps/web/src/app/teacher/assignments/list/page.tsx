@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -53,7 +54,7 @@ const STATUT_META: Record<string, { label: string; className: string }> = {
 
 function formatDate(value?: string | null): string {
   if (!value) return "—";
-  return new Date(value).toLocaleDateString("fr-FR", {
+  return new Date(value).toLocaleDateString(formatLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

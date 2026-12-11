@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
@@ -113,7 +114,7 @@ const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fmtDate = (d: string | null): string => {
   if (!d) return "—";
   const parsed = new Date(d.length <= 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 };
 
 /**
@@ -325,7 +326,7 @@ export function MasseSalariale() {
         d.pending.map((p) => [
           p.teacherName,
           p.periodName ?? "—",
-          p.calculatedAt ? new Date(p.calculatedAt).toLocaleDateString("fr-FR") : "—",
+          p.calculatedAt ? new Date(p.calculatedAt).toLocaleDateString(formatLocale()) : "—",
           formatFcfa(p.amount),
         ]),
         "Aucune paie en attente de validation.",
@@ -720,7 +721,7 @@ export function MasseSalariale() {
                     <TableCell>{p.periodName ?? "—"}</TableCell>
                     <TableCell className="text-right text-muted-foreground">
                       {p.calculatedAt
-                        ? new Date(p.calculatedAt).toLocaleDateString("fr-FR")
+                        ? new Date(p.calculatedAt).toLocaleDateString(formatLocale())
                         : "—"}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">

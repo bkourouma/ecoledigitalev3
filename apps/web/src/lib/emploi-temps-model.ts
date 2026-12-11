@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Modèle de l'emploi du temps — logique partagée par les exports Word
  * (`emploi-temps-docx.ts`) et PDF (`emploi-temps-pdf.ts`).
@@ -72,7 +73,7 @@ export function fmtDateFr(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
   if (isNaN(d.getTime())) return String(value);
-  const s = d.toLocaleDateString("fr-FR", {
+  const s = d.toLocaleDateString(formatLocale(), {
     weekday: "long",
     day: "numeric",
     month: "long",

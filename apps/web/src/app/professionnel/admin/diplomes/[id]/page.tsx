@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, Button, Progress, Badge } from "@ecoledigitale/ui";
@@ -587,7 +588,7 @@ export default function DiplomaDetailPage() {
                           )}
                         </td>
                         <td className="px-4 py-2.5 text-center text-xs text-muted-foreground">
-                          {a.date_obtention ? new Date(a.date_obtention).toLocaleDateString("fr-FR") : "—"}
+                          {a.date_obtention ? new Date(a.date_obtention).toLocaleDateString(formatLocale()) : "—"}
                         </td>
                         <td className="px-4 py-2.5 text-right">
                           {a.statut === "obtenu" && (

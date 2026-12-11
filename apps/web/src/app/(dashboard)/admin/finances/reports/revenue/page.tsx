@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -125,7 +126,7 @@ export default function RevenueReportPage() {
   });
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("fr-FR", {
+    return new Intl.NumberFormat(formatLocale(), {
       style: "currency",
       currency: "XOF",
       minimumFractionDigits: 0,
@@ -212,7 +213,7 @@ export default function RevenueReportPage() {
       
       // Header section
       csvContent += "RAPPORT DE REVENUS\n";
-      csvContent += `Date d'export: ${new Date().toLocaleDateString("fr-FR")}\n`;
+      csvContent += `Date d'export: ${new Date().toLocaleDateString(formatLocale())}\n`;
       csvContent += "\n";
       
       // Key Metrics

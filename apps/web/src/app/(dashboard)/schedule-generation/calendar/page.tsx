@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -294,7 +295,7 @@ export default function ScheduleCalendarPage() {
               </Button>
               <h2 className="text-xl font-semibold text-foreground">
                 {viewMode === "month" 
-                  ? currentDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+                  ? currentDate.toLocaleDateString(formatLocale(), { month: 'long', year: 'numeric' })
                   : `Semaine du ${getViewStartDate(currentDate, "week")}`
                 }
               </h2>
@@ -370,7 +371,7 @@ export default function ScheduleCalendarPage() {
         open={showDeleteConfirm}
         onOpenChange={setShowDeleteConfirm}
         title="Supprimer la session"
-        description={sessionToDelete ? `Êtes-vous sûr de vouloir supprimer la session "${sessionToDelete.course_name}" du ${new Date(sessionToDelete.session_date).toLocaleDateString('fr-FR')} ? Cette action est irréversible.` : ''}
+        description={sessionToDelete ? `Êtes-vous sûr de vouloir supprimer la session "${sessionToDelete.course_name}" du ${new Date(sessionToDelete.session_date).toLocaleDateString(formatLocale())} ? Cette action est irréversible.` : ''}
         confirmText="Supprimer"
         cancelText="Annuler"
         onConfirm={handleConfirmDelete}

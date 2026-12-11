@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF des paiements — Module Professionnel (admin).
  *
@@ -24,7 +25,7 @@ const ETAT_LABEL: Record<string, string> = {
 };
 
 /**
- * Montant en FCFA. `nombreFr` et non `toLocaleString("fr-FR")` : ce dernier
+ * Montant en FCFA. `nombreFr` et non `toLocaleString(formatLocale())` : ce dernier
  * sépare les milliers par une espace insécable étroite que jsPDF n'encode pas
  * (voir `texteImprimable`).
  */

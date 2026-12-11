@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import {
   Button,
@@ -441,7 +442,7 @@ function MaterialStatsModal({
                     </td>
                     <td className="py-2 text-right font-mono">{r.nb_views}</td>
                     <td className="py-2 text-xs">
-                      {new Date(r.last_opened_at).toLocaleString("fr-FR")}
+                      {new Date(r.last_opened_at).toLocaleString(formatLocale())}
                     </td>
                   </tr>
                 ))}

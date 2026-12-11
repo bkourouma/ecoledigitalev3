@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -171,7 +172,7 @@ const AttendancePage = () => {
           className: session.className,
           courseName: session.courseName || 'Cours non défini',
           teacherName: session.teacherName || 'Enseignant non défini',
-          sessionDate: new Date(session.sessionDate).toLocaleDateString('fr-FR'),
+          sessionDate: new Date(session.sessionDate).toLocaleDateString(formatLocale()),
           sessionTime: session.sessionTime || 'Heure non définie',
           location: session.classroom || '',
           notes: session.notes || '',
@@ -435,7 +436,7 @@ const AttendancePage = () => {
                     </p>
                     <p className="text-white/90 text-sm flex items-center flex-wrap">
                       <Calendar className="w-4 h-4 mr-1 flex-shrink-0" />
-                      <span className="break-words">{new Date(session.sessionDate).toLocaleDateString('fr-FR')}</span>
+                      <span className="break-words">{new Date(session.sessionDate).toLocaleDateString(formatLocale())}</span>
                     </p>
                     <p className="text-white/90 text-sm flex items-center flex-wrap">
                       <Clock className="w-4 h-4 mr-1 flex-shrink-0" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
@@ -439,7 +440,7 @@ export default function AttendanceSessionPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-muted-foreground">Date</p>
                 <p className="font-medium break-words">
-                  {new Date(session.sessionDate).toLocaleDateString('fr-FR')}
+                  {new Date(session.sessionDate).toLocaleDateString(formatLocale())}
                 </p>
               </div>
             </div>

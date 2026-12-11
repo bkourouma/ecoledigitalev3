@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -390,7 +391,7 @@ export function ParentProfileComponent() {
                   <div>
                     <p className="text-sm font-medium text-gray-500">Date de naissance</p>
                     <p className="text-base font-semibold text-gray-900">
-                      {new Date(profile.dateOfBirth).toLocaleDateString('fr-FR', {
+                      {new Date(profile.dateOfBirth).toLocaleDateString(formatLocale(), {
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',

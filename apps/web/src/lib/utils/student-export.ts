@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { StudentWithUser, StudentStatus } from '@ecoledigitale/contracts';
@@ -40,12 +41,12 @@ const formatStudentForExport = (s: StudentWithUser) => ({
             s.status === 'suspended' ? 'Suspendu' :
             s.status === 'dropped' ? 'Abandonné' : 'Transféré',
   "Année actuelle": s.currentYear ?? '',
-  'Date de naissance': s.dateOfBirth ? new Date(s.dateOfBirth as any).toLocaleDateString('fr-FR') : '',
+  'Date de naissance': s.dateOfBirth ? new Date(s.dateOfBirth as any).toLocaleDateString(formatLocale()) : '',
   'Lieu de naissance': s.placeOfBirth || '',
   'Nationalité': s.nationality || '',
   'Téléphone d\'urgence': s.emergencyPhone || '',
   'Adresse': s.address || '',
-  'Créé le': s.createdAt ? new Date(s.createdAt as any).toLocaleDateString('fr-FR') : '',
+  'Créé le': s.createdAt ? new Date(s.createdAt as any).toLocaleDateString(formatLocale()) : '',
 });
 
 export const exportStudentsToExcel = (data: StudentExportData) => {
@@ -172,12 +173,12 @@ const generateWordHTML = (data: StudentExportData): string => {
           <td>${s.status}</td>
           <td>${s.currentYear ?? ''}</td>
           <td>${s.phone ?? ''}</td>
-          <td>${s.dateOfBirth ? new Date(s.dateOfBirth as any).toLocaleDateString('fr-FR') : ''}</td>
+          <td>${s.dateOfBirth ? new Date(s.dateOfBirth as any).toLocaleDateString(formatLocale()) : ''}</td>
           <td>${s.placeOfBirth ?? ''}</td>
           <td>${s.nationality ?? ''}</td>
           <td>${s.emergencyPhone ?? ''}</td>
           <td>${s.address ?? ''}</td>
-          <td>${s.createdAt ? new Date(s.createdAt as any).toLocaleDateString('fr-FR') : ''}</td>
+          <td>${s.createdAt ? new Date(s.createdAt as any).toLocaleDateString(formatLocale()) : ''}</td>
         </tr>`).join('')}
       </tbody>
     </table>

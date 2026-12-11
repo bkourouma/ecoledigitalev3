@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent } from "@ecoledigitale/ui";
 import {
@@ -45,13 +46,13 @@ function Champ({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function fmtMontant(v: number, devise = "XOF") {
-  return `${Math.round(v).toLocaleString("fr-FR")} ${devise}`;
+  return `${Math.round(v).toLocaleString(formatLocale())} ${devise}`;
 }
 
 function fmtHorodatage(v: string | null) {
   if (!v) return "—";
   const d = new Date(v);
-  return isNaN(d.getTime()) ? v : d.toLocaleString("fr-FR");
+  return isNaN(d.getTime()) ? v : d.toLocaleString(formatLocale());
 }
 
 export default function SeanceDetailPage() {

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { FileText, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -221,7 +222,7 @@ export function Bulletins() {
                         style={bloque ? { color: VIZ_STATUS.critical } : undefined}
                       >
                         {s.clotureLe
-                          ? new Date(s.clotureLe).toLocaleDateString("fr-FR")
+                          ? new Date(s.clotureLe).toLocaleDateString(formatLocale())
                           : "—"}
                         {bloque && (
                           <div className="text-xs">clôturé sans bulletin</div>

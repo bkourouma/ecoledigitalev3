@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { 
@@ -232,7 +233,7 @@ export default function ClassDetailsPage() {
                 <div>
                   <label className="text-sm font-medium text-gray-300">Date de création</label>
                   <p className="text-white">
-                    {new Date(classDetails.createdAt).toLocaleDateString('fr-FR')}
+                    {new Date(classDetails.createdAt).toLocaleDateString(formatLocale())}
                   </p>
                 </div>
               </CardContent>
@@ -446,7 +447,7 @@ export default function ClassDetailsPage() {
                                   {enrollment.status === 'active' ? 'Actif' : enrollment.status}
                                 </Badge>
                                 <span className="text-xs text-gray-400">
-                                  Inscrit le {new Date(enrollment.enrollmentDate).toLocaleDateString('fr-FR')}
+                                  Inscrit le {new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale())}
                                 </span>
                               </div>
                             </div>

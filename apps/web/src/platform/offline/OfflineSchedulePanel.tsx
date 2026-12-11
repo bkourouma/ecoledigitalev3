@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Copie hors ligne de l'emploi du temps, affichée sur la page `/offline` (celle que le service worker montre quand une navigation
  * échoue faute de réseau). Lecture SEULE de la copie enregistrée sur cet appareil pour l'identité du jeton courant : aucune requête
@@ -48,9 +49,9 @@ export function OfflineSchedulePanel({ labels }: { labels: OfflineScheduleLabels
   const snapshot = list.find((s) => s.key === selected) ?? null;
   if (!snapshot) return null;
 
-  const dateFmt = new Intl.DateTimeFormat("fr-CI", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const timeFmt = new Intl.DateTimeFormat("fr-CI", { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIME_ZONE });
-  const stamp = new Intl.DateTimeFormat("fr-CI", { dateStyle: "medium", timeStyle: "short", timeZone: DEFAULT_TIME_ZONE }).format(new Date(snapshot.savedAt));
+  const dateFmt = new Intl.DateTimeFormat(formatLocale(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const timeFmt = new Intl.DateTimeFormat(formatLocale(), { hour: "2-digit", minute: "2-digit", timeZone: DEFAULT_TIME_ZONE });
+  const stamp = new Intl.DateTimeFormat(formatLocale(), { dateStyle: "medium", timeStyle: "short", timeZone: DEFAULT_TIME_ZONE }).format(new Date(snapshot.savedAt));
   const { stale } = freshnessOf(snapshot.savedAt, new Date());
   const days = groupByDay(snapshot.items);
   const range = (s: ScheduleSnapshot) => `${s.from} → ${s.to}`;

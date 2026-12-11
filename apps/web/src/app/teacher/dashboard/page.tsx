@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -74,7 +75,7 @@ function toNumber(value: unknown): number {
 }
 
 function formatMoney(value: number): string {
-  return `${new Intl.NumberFormat("fr-FR", {
+  return `${new Intl.NumberFormat(formatLocale(), {
     maximumFractionDigits: 0,
   }).format(Math.round(value))} FCFA`;
 }
@@ -87,7 +88,7 @@ function formatShortDate(value?: string | null): string {
     return "Date inconnue";
   }
 
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(formatLocale(), {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",

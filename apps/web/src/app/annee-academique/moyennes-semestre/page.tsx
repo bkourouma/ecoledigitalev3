@@ -1,9 +1,10 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 function formatFrFixed(n: number, digits: number) {
-  return n.toLocaleString("fr-FR", {
+  return n.toLocaleString(formatLocale(), {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });

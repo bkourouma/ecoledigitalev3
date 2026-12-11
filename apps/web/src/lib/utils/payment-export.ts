@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import {
@@ -50,17 +51,17 @@ const formatPaymentForExport = (payment: Payment) => ({
   'Email': payment.teacher_email,
   'Période': payment.period_name,
   'Type de paiement': payment.payment_type,
-  'Montant de base (FCFA)': parseFloat(payment.base_amount).toLocaleString('fr-FR'),
-  'Heures supplémentaires (FCFA)': parseFloat(payment.overtime_amount).toLocaleString('fr-FR'),
-  'Bonus (FCFA)': parseFloat(payment.bonus_amount).toLocaleString('fr-FR'),
-  'Déductions (FCFA)': parseFloat(payment.deductions).toLocaleString('fr-FR'),
-  'Montant total (FCFA)': parseFloat(payment.total_amount).toLocaleString('fr-FR'),
+  'Montant de base (FCFA)': parseFloat(payment.base_amount).toLocaleString(formatLocale()),
+  'Heures supplémentaires (FCFA)': parseFloat(payment.overtime_amount).toLocaleString(formatLocale()),
+  'Bonus (FCFA)': parseFloat(payment.bonus_amount).toLocaleString(formatLocale()),
+  'Déductions (FCFA)': parseFloat(payment.deductions).toLocaleString(formatLocale()),
+  'Montant total (FCFA)': parseFloat(payment.total_amount).toLocaleString(formatLocale()),
   'Statut': payment.status === 'calculated' ? 'Calculé' :
            payment.status === 'approved' ? 'Approuvé' :
            payment.status === 'paid' ? 'Payé' : 'Annulé',
-  'Date de calcul': new Date(payment.calculated_at).toLocaleDateString('fr-FR'),
-  'Date d\'approbation': payment.approved_at ? new Date(payment.approved_at).toLocaleDateString('fr-FR') : '',
-  'Date de paiement': payment.paid_at ? new Date(payment.paid_at).toLocaleDateString('fr-FR') : ''
+  'Date de calcul': new Date(payment.calculated_at).toLocaleDateString(formatLocale()),
+  'Date d\'approbation': payment.approved_at ? new Date(payment.approved_at).toLocaleDateString(formatLocale()) : '',
+  'Date de paiement': payment.paid_at ? new Date(payment.paid_at).toLocaleDateString(formatLocale()) : ''
 });
 
 // Export to Excel
@@ -106,7 +107,7 @@ export const exportPaymentsToExcel = (data: PaymentExportData) => {
     ['Rapport d\'export des paiements', ''],
     ['Date d\'export', data.exportDate],
     ['Nombre total de paiements', data.totalCount],
-    ['Montant total (FCFA)', totalAmount.toLocaleString('fr-FR')],
+    ['Montant total (FCFA)', totalAmount.toLocaleString(formatLocale())],
     ['', ''],
     ['Répartition par statut', ''],
     ['Calculés', calculatedCount],
@@ -166,11 +167,11 @@ export const exportPaymentsToWord = (data: PaymentExportData) => {
           textCell(p.teacher_name || ''),
           textCell(p.period_name || ''),
           textCell(p.payment_type || ''),
-          textCell(parseFloat(p.base_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.overtime_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.bonus_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.deductions || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.total_amount || '0').toLocaleString('fr-FR')),
+          textCell(parseFloat(p.base_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.overtime_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.bonus_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.deductions || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.total_amount || '0').toLocaleString(formatLocale())),
           textCell(p.status === 'calculated' ? 'Calculé' : p.status === 'approved' ? 'Approuvé' : p.status === 'paid' ? 'Payé' : 'Annulé'),
         ],
       })
@@ -187,7 +188,7 @@ export const exportPaymentsToWord = (data: PaymentExportData) => {
           }),
           new Paragraph({ text: `Date d'export: ${data.exportDate}` }),
           new Paragraph({ text: `Nombre total de paiements: ${data.totalCount}` }),
-          new Paragraph({ text: `Montant total: ${totalAmount.toLocaleString('fr-FR')} FCFA` }),
+          new Paragraph({ text: `Montant total: ${totalAmount.toLocaleString(formatLocale())} FCFA` }),
           new Paragraph({ text: '' }),
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
@@ -234,7 +235,7 @@ const generateWordHTML = (data: PaymentExportData): string => {
         <h1>Rapport des Paiements</h1>
         <p>Date d'export: ${data.exportDate}</p>
         <p>Nombre total de paiements: ${data.totalCount}</p>
-        <p>Montant total: ${totalAmount.toLocaleString('fr-FR')} FCFA</p>
+        <p>Montant total: ${totalAmount.toLocaleString(formatLocale())} FCFA</p>
     </div>
 
     <div class="summary">
@@ -271,15 +272,15 @@ const generateWordHTML = (data: PaymentExportData): string => {
                         <td>${payment.teacher_name}</td>
                         <td>${payment.period_name}</td>
                         <td>${payment.payment_type}</td>
-                        <td class="amount">${parseFloat(payment.base_amount).toLocaleString('fr-FR')}</td>
-                        <td class="amount">${parseFloat(payment.overtime_amount).toLocaleString('fr-FR')}</td>
-                        <td class="amount">${parseFloat(payment.bonus_amount).toLocaleString('fr-FR')}</td>
-                        <td class="amount">${parseFloat(payment.deductions).toLocaleString('fr-FR')}</td>
-                        <td class="amount"><strong>${parseFloat(payment.total_amount).toLocaleString('fr-FR')}</strong></td>
+                        <td class="amount">${parseFloat(payment.base_amount).toLocaleString(formatLocale())}</td>
+                        <td class="amount">${parseFloat(payment.overtime_amount).toLocaleString(formatLocale())}</td>
+                        <td class="amount">${parseFloat(payment.bonus_amount).toLocaleString(formatLocale())}</td>
+                        <td class="amount">${parseFloat(payment.deductions).toLocaleString(formatLocale())}</td>
+                        <td class="amount"><strong>${parseFloat(payment.total_amount).toLocaleString(formatLocale())}</strong></td>
                         <td>${payment.status === 'calculated' ? 'Calculé' :
                              payment.status === 'approved' ? 'Approuvé' :
                              payment.status === 'paid' ? 'Payé' : 'Annulé'}</td>
-                        <td>${new Date(payment.calculated_at).toLocaleDateString('fr-FR')}</td>
+                        <td>${new Date(payment.calculated_at).toLocaleDateString(formatLocale())}</td>
                     </tr>
                 `).join('')}
             </tbody>
@@ -298,7 +299,7 @@ export const exportTeacherPayslipToWord = (opts: {
   organisationName?: string;
 }) => {
   const { teacherName, teacherEmail, payments } = opts;
-  const exportDate = opts.exportDate || new Date().toLocaleDateString('fr-FR');
+  const exportDate = opts.exportDate || new Date().toLocaleDateString(formatLocale());
   const organisationName = opts.organisationName || 'Bulletin de paie - Enseignant';
 
   const sum = (selector: (p: Payment) => number) =>
@@ -331,13 +332,13 @@ export const exportTeacherPayslipToWord = (opts: {
         children: [
           textCell(p.period_name || ''),
           textCell(p.payment_type || ''),
-          textCell(parseFloat(p.base_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.overtime_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.bonus_amount || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.deductions || '0').toLocaleString('fr-FR')),
-          textCell(parseFloat(p.total_amount || '0').toLocaleString('fr-FR')),
+          textCell(parseFloat(p.base_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.overtime_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.bonus_amount || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.deductions || '0').toLocaleString(formatLocale())),
+          textCell(parseFloat(p.total_amount || '0').toLocaleString(formatLocale())),
           textCell(p.status === 'calculated' ? 'Calculé' : p.status === 'approved' ? 'Approuvé' : p.status === 'paid' ? 'Payé' : 'Annulé'),
-          textCell(p.calculated_at ? new Date(p.calculated_at).toLocaleDateString('fr-FR') : ''),
+          textCell(p.calculated_at ? new Date(p.calculated_at).toLocaleDateString(formatLocale()) : ''),
         ],
       })
     ),
@@ -357,11 +358,11 @@ export const exportTeacherPayslipToWord = (opts: {
           new Paragraph({ children: [new TextRun({ text: 'Email: ', bold: true }), new TextRun(teacherEmail)] }),
           new Paragraph({ children: [new TextRun({ text: 'Périodes concernées: ', bold: true }), new TextRun(periods.join(', '))] }),
           new Paragraph({ text: '' }),
-          new Paragraph({ children: [new TextRun({ text: `Montant de base: ${totalBase.toLocaleString('fr-FR')} FCFA`, bold: true })] }),
-          new Paragraph({ text: `Heures supplémentaires: ${totalOvertime.toLocaleString('fr-FR')} FCFA` }),
-          new Paragraph({ text: `Bonus: ${totalBonus.toLocaleString('fr-FR')} FCFA` }),
-          new Paragraph({ text: `Déductions: -${totalDeductions.toLocaleString('fr-FR')} FCFA` }),
-          new Paragraph({ children: [new TextRun({ text: `Total net à payer: ${totalNet.toLocaleString('fr-FR')} FCFA`, bold: true })] }),
+          new Paragraph({ children: [new TextRun({ text: `Montant de base: ${totalBase.toLocaleString(formatLocale())} FCFA`, bold: true })] }),
+          new Paragraph({ text: `Heures supplémentaires: ${totalOvertime.toLocaleString(formatLocale())} FCFA` }),
+          new Paragraph({ text: `Bonus: ${totalBonus.toLocaleString(formatLocale())} FCFA` }),
+          new Paragraph({ text: `Déductions: -${totalDeductions.toLocaleString(formatLocale())} FCFA` }),
+          new Paragraph({ children: [new TextRun({ text: `Total net à payer: ${totalNet.toLocaleString(formatLocale())} FCFA`, bold: true })] }),
           new Paragraph({ text: '' }),
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },

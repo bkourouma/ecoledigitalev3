@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -221,7 +222,7 @@ export default function TeachingHoursValidationPage() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+    return new Date(dateString).toLocaleDateString(formatLocale(), {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric'
@@ -229,7 +230,7 @@ export default function TeachingHoursValidationPage() {
   };
 
   const formatAmount = (amount: number) => {
-    return amount.toLocaleString('fr-FR') + ' FCFA';
+    return amount.toLocaleString(formatLocale()) + ' FCFA';
   };
 
   // Filter sessions based on status

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -155,7 +156,7 @@ export function RelationshipManagementComponent() {
                       <span className="text-sm text-gray-600">
                         Créé le:{' '}
                         <span className="font-medium">
-                          {new Date(relationship.createdAt).toLocaleDateString('fr-FR', {
+                          {new Date(relationship.createdAt).toLocaleDateString(formatLocale(), {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric',

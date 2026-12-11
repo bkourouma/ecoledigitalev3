@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import {
   Button,
@@ -205,7 +206,7 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
                     <td className="py-2 pr-2 text-right font-mono">{a.note_max}</td>
                     <td className="py-2 pr-2 text-right font-mono">{a.coefficient}</td>
                     <td className="py-2 pr-2 text-xs whitespace-nowrap">
-                      {a.due_at ? new Date(a.due_at).toLocaleString("fr-FR") : "—"}
+                      {a.due_at ? new Date(a.due_at).toLocaleString(formatLocale()) : "—"}
                     </td>
                     <td className="py-2 pr-2">
                       <span

@@ -3,6 +3,23 @@
     "label": "Langue",
     "switchTo": "Changer de langue"
   },
+  "legacyLogin": {
+      "subtitle": "Connexion à votre espace éducatif",
+      "title": "Connexion",
+      "description": "L'établissement est déduit automatiquement de votre compte.",
+      "email": "Email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "noAccount": "Pas encore de compte ?",
+      "register": "S'inscrire en ligne",
+      "errorInvalid": "Identifiants invalides. Vérifiez votre email et votre mot de passe.",
+      "errorGeneric": "Erreur de connexion",
+      "tenant": "Établissement",
+      "tenantPlaceholder": "Choisir un établissement",
+      "tenantAccounts": "Établissement : {name} — cliquez sur un compte pour remplir le formulaire.",
+      "tenantPick": "Choisissez un établissement pour voir ses comptes."
+  },
   "common": {
     "appName": "EcoleDigitale",
     "loading": "Chargement…",

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -452,7 +453,7 @@ const AdminAttendancePage = () => {
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col items-center">
                       <span className="text-sm font-medium">
-                        {new Date(session.date).toLocaleDateString('fr-FR', { day: '2-digit' })}
+                        {new Date(session.date).toLocaleDateString(formatLocale(), { day: '2-digit' })}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {session.time}

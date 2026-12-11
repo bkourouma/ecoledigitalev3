@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { StudentWithUser, StudentStatus } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
 import { Mail, Phone, Calendar, MapPin, User, GraduationCap, UserCheck, UserX, Users, Edit, Eye, Trash2, Loader2 } from "lucide-react";
@@ -100,7 +101,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
         {student.dateOfBirth && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4 text-amber-600" />
-            <span>Né(e) le {new Date(student.dateOfBirth).toLocaleDateString('fr-FR')}</span>
+            <span>Né(e) le {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}</span>
           </div>
         )}
 
@@ -134,7 +135,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
         <div className="flex items-center justify-between pt-2 border-t">
           {student.createdAt && !isNaN(new Date(student.createdAt as any).getTime()) ? (
             <span className="text-xs text-muted-foreground">
-              Créé le {new Date(student.createdAt as any).toLocaleDateString('fr-FR')}
+              Créé le {new Date(student.createdAt as any).toLocaleDateString(formatLocale())}
             </span>
           ) : null}
 

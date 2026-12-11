@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
   Button,
@@ -79,7 +80,7 @@ const STATUT_LABEL: Record<string, string> = {
 function fmtDateTime(s?: string | null): string {
   if (!s) return "—";
   const d = new Date(s);
-  return isNaN(d.getTime()) ? String(s) : d.toLocaleString("fr-FR");
+  return isNaN(d.getTime()) ? String(s) : d.toLocaleString(formatLocale());
 }
 
 export function StudentAssignmentsPanel({ subjectId }: Props) {

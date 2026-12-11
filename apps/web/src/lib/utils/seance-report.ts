@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF de la validation des séances — Module Professionnel (feature 031).
  *
@@ -48,7 +49,7 @@ function fmtHeures(h: number | null | undefined): string {
 function fmtDate(v?: string | null): string {
   if (!v) return "—";
   const d = new Date(v.length <= 10 ? `${v}T00:00:00` : v);
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(formatLocale());
 }
 
 /** « 08:00 → 11:00 », ou « — » si un horaire manque. */

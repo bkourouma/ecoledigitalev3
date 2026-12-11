@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -111,12 +112,12 @@ const ETATS: Record<
 /* ============================ Formats ================================= */
 
 const fmtMontant = (v: number | null | undefined): string =>
-  v == null ? "—" : `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(v)} XOF`;
+  v == null ? "—" : `${new Intl.NumberFormat(formatLocale(), { maximumFractionDigits: 0 }).format(v)} XOF`;
 
 const fmtDate = (d: string | null): string => {
   if (!d) return "—";
   const parsed = new Date(`${d}T00:00:00`);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 };
 
 /** 596 → « 596 h » ; 2,5 → « 2h30 ». */

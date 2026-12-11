@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -266,7 +267,7 @@ export default function TextResponseSubmission({
                 <div className="flex items-center gap-1 text-green-600">
                   <CheckCircle className="h-3 w-3" />
                   <span className="text-xs">
-                    Sauvegardé à {lastSaved.toLocaleTimeString('fr-FR', { 
+                    Sauvegardé à {lastSaved.toLocaleTimeString(formatLocale(), { 
                       hour: '2-digit', 
                       minute: '2-digit' 
                     })}

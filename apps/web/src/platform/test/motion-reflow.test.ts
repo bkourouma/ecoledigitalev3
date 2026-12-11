@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * Contrôles statiques (jsdom n'a ni CSS ni mise en page) :
  *  - WCAG 2.3.3 / bonne pratique : `prefers-reduced-motion: reduce` neutralise animations et transitions globalement ;
  *  - WCAG 1.4.10 (reflow 320 px) : aucun composant partagé ne force une largeur fixe/minimale > 320 px hors zone défilante ;
- *  - viewport non verrouillé (1.4.4 : zoom autorisé) et `lang="fr"` sur `<html>` (3.1.1).
+ *  - viewport non verrouillé (1.4.4 : zoom autorisé) et `lang="fr"` sur `<html>` (3.1.1) : l'attribut suit la langue choisie (fr par défaut, en, es, ar).
  */
 const src = path.resolve(__dirname, "../..");
 const read = (rel: string) => readFileSync(path.join(src, rel), "utf8");
@@ -39,9 +39,9 @@ describe("reflow à 320 px et zoom", () => {
     expect(read("platform/ui/DataTable.tsx")).toMatch(/role="region" aria-label=\{caption\} tabIndex=\{0\} className="overflow-x-auto/);
   });
 
-  it("layout racine : lang=fr, zoom non bloqué", () => {
+  it("layout racine : lang dynamique (fr par défaut), zoom non bloqué", () => {
     const layout = read("app/layout.tsx");
-    expect(layout).toMatch(/<html lang="fr"/);
+    expect(layout).toMatch(/<html lang=\{LOCALE_HTML_LANG\[locale\]\} dir=\{getDirection\(locale\)\}/);
     expect(layout).not.toMatch(/user-scalable\s*[:=]\s*(no|0|false)/i);
     expect(layout).not.toMatch(/maximumScale\s*:\s*1\b/);
   });

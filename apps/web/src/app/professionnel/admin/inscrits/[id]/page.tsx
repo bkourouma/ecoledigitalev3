@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, Button } from "@ecoledigitale/ui";
@@ -43,11 +44,11 @@ const STATUT_OPTIONS = ["en_attente_paiement", "confirmee", "terminee", "annulee
 function fmtDate(v?: string | null): string {
   if (!v) return "—";
   const d = new Date(v);
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(formatLocale());
 }
 function fmtPrice(v?: number | null, devise = "FCFA"): string {
   if (v == null) return "—";
-  return `${Math.round(v).toLocaleString("fr-FR")} ${devise === "XOF" ? "FCFA" : devise}`;
+  return `${Math.round(v).toLocaleString(formatLocale())} ${devise === "XOF" ? "FCFA" : devise}`;
 }
 
 type Tab = "etudiant" | "inscription" | "session";

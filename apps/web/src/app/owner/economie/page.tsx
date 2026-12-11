@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { AlertTriangle, Info, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -663,12 +664,12 @@ function Rentabilite() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString("fr-FR")}.
+          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
           {cov?.historiqueStatutsDepuis && (
             <>
               {" "}
               Historique des statuts élève constitué depuis le{" "}
-              {new Date(cov.historiqueStatutsDepuis).toLocaleDateString("fr-FR")} : les départs
+              {new Date(cov.historiqueStatutsDepuis).toLocaleDateString(formatLocale())} : les départs
               antérieurs à cette date ne sont pas datables.
             </>
           )}

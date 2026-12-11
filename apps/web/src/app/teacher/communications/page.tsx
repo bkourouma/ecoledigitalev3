@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -209,7 +210,7 @@ export default function TeacherCommunicationsPage() {
                               <span>Étudiant: {message.studentName}</span>
                               <span>•</span>
                               <span>
-                                {new Date(message.sentAt).toLocaleDateString('fr-FR', {
+                                {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
                                   day: 'numeric',
                                   month: 'short',
                                   year: 'numeric',
@@ -339,7 +340,7 @@ export default function TeacherCommunicationsPage() {
                               <span>De: {message.adminName}</span>
                               <span>•</span>
                               <span>
-                                {new Date(message.sentAt).toLocaleDateString('fr-FR', {
+                                {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
                                   day: 'numeric',
                                   month: 'short',
                                   year: 'numeric',
@@ -455,7 +456,7 @@ export default function TeacherCommunicationsPage() {
                               <span>Par: {announcement.authorName}</span>
                               <span>•</span>
                               <span>
-                                {new Date(announcement.postedAt).toLocaleDateString('fr-FR', {
+                                {new Date(announcement.postedAt).toLocaleDateString(formatLocale(), {
                                   day: 'numeric',
                                   month: 'short',
                                   year: 'numeric',

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Badge } from "@ecoledigitale/ui";
@@ -359,7 +360,7 @@ export default function ClassroomDetailPage() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-muted-foreground">Créé le</p>
                   <p className="text-sm sm:text-base break-words">
-                    {classroom.createdAt ? new Date(classroom.createdAt).toLocaleDateString('fr-FR') : 'N/A'}
+                    {classroom.createdAt ? new Date(classroom.createdAt).toLocaleDateString(formatLocale()) : 'N/A'}
                   </p>
                 </div>
               </div>

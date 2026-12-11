@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useCallback, useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { useIamSession } from "./useIamSession";
 
 type SessionRow = Awaited<ReturnType<typeof iamApi.listSessions>>["sessions"][number];
 
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" });
+const dateFormat = new Intl.DateTimeFormat(formatLocale(), { dateStyle: "medium", timeStyle: "short" });
 const when = (iso: string): string => {
   const t = Date.parse(iso);
   return Number.isFinite(t) ? dateFormat.format(t) : "—";

@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF du bulletin de notes de style BTS — Licence 1 et 2 uniquement
  * (feature ad hoc, hors spec 030). Même moteur (jsPDF + jspdf-autotable) et
@@ -363,7 +364,7 @@ async function drawBulletinBts(doc: jsPDF, data: any, imgs: HeaderImages): Promi
     y = 20;
   }
   const officialDate = data.generated_at ? new Date(data.generated_at) : new Date();
-  const dateLabel = officialDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const dateLabel = officialDate.toLocaleDateString(formatLocale(), { day: "numeric", month: "long", year: "numeric" });
   doc.setFont("times", "normal");
   doc.setFontSize(10.5);
   doc.setTextColor(0, 0, 0);

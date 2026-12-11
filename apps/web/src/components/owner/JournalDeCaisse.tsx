@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { Receipt, Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -150,7 +151,7 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
                 journal.data.rows.map((r) => (
                   <TableRow key={r.paymentId}>
                     <TableCell className="whitespace-nowrap">
-                      {new Date(r.paidAt).toLocaleDateString("fr-FR")}
+                      {new Date(r.paidAt).toLocaleDateString(formatLocale())}
                     </TableCell>
                     <TableCell className="font-mono text-xs">
                       {r.receiptNumber ?? (

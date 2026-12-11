@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -185,7 +186,7 @@ export default function StudentProfilePage() {
   const formatDate = (dateString: string | undefined) => {
     if (!dateString) return 'Non spécifié';
     try {
-      return new Date(dateString).toLocaleDateString('fr-FR', {
+      return new Date(dateString).toLocaleDateString(formatLocale(), {
         day: 'numeric',
         month: 'long',
         year: 'numeric'

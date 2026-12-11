@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
 import {
@@ -73,11 +74,11 @@ function fmtHeures(h: number | null | undefined): string {
 function fmtDate(d: string | null): string {
   if (!d) return "—";
   const parsed = new Date(d.length === 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 }
 
 function fmtMontant(v: number, devise = "XOF"): string {
-  return `${Math.round(v).toLocaleString("fr-FR")} ${devise}`;
+  return `${Math.round(v).toLocaleString(formatLocale())} ${devise}`;
 }
 
 export default function TeacherProfessionalSeancesPage() {

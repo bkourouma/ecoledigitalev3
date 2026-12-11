@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Phone, TrendingDown } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -402,7 +403,7 @@ export function QualiteRisque() {
                     <TableCell className="text-right tabular-nums">
                       {s.resteDu > 0 ? (
                         <>
-                          {new Intl.NumberFormat("fr-FR").format(s.resteDu)}
+                          {new Intl.NumberFormat(formatLocale()).format(s.resteDu)}
                           {s.joursRetardPaiement !== null && (
                             <div className="text-xs text-muted-foreground">
                               {s.joursRetardPaiement} j de retard
@@ -544,7 +545,7 @@ export function QualiteRisque() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString("fr-FR")}.
+          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
         </p>
       )}
     </div>

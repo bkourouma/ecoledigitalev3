@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -32,11 +33,11 @@ import {
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 function fmtFCFA(value?: number | null): string {
   const n = Number(value ?? 0);
-  return `${n.toLocaleString("fr-FR")} FCFA`;
+  return `${n.toLocaleString(formatLocale())} FCFA`;
 }
 
 export default function ProfessionalStudentPage() {

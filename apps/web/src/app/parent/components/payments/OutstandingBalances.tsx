@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -30,7 +31,7 @@ export function OutstandingBalances({
 }: OutstandingBalancesProps) {
   // Format currency
   const formatCurrency = (amount: number, currency: string = 'XOF') => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'currency',
       currency: currency,
       minimumFractionDigits: 0,

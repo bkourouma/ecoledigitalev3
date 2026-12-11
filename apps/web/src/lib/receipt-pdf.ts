@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Reçu de paiement PDF — Module Professionnel.
  * Document A4 vectoriel aux couleurs IPAM, au design propre de reçu (distinct
@@ -63,7 +64,7 @@ async function loadImg(url: string): Promise<Img | null> {
 }
 
 /**
- * Montant « 1 250 000 FCFA » avec espaces SIMPLES : `toLocaleString("fr-FR")`
+ * Montant « 1 250 000 FCFA » avec espaces SIMPLES : `toLocaleString(formatLocale())`
  * insère des espaces insécables étroites (U+202F) que les polices de jsPDF ne
  * savent pas encoder (glyphes « &…& » illisibles).
  */
@@ -74,7 +75,7 @@ function fmtFCFA(v?: number | null): string {
 
 function fmtDateLong(value?: string | null): string {
   const d = value ? new Date(value) : new Date();
-  const base = (isNaN(d.getTime()) ? new Date() : d).toLocaleDateString("fr-FR", {
+  const base = (isNaN(d.getTime()) ? new Date() : d).toLocaleDateString(formatLocale(), {
     day: "numeric",
     month: "long",
     year: "numeric",

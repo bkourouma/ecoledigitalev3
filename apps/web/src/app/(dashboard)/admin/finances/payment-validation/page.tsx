@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@ecoledigitale/ui';
 import { Button } from '@ecoledigitale/ui';
@@ -92,7 +93,7 @@ export default function PaymentValidationPage() {
   };
 
   const formatAmount = (amount: number, currency: string) => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'currency',
       currency: currency,
       minimumFractionDigits: 0
@@ -182,7 +183,7 @@ export default function PaymentValidationPage() {
                   </div>
                   <div>
                     <p className="text-sm text-gray-600">Date de création</p>
-                    <p className="text-sm">{new Date(transaction.createdAt).toLocaleString('fr-FR')}</p>
+                    <p className="text-sm">{new Date(transaction.createdAt).toLocaleString(formatLocale())}</p>
                   </div>
                   <div>
                     <p className="text-sm text-gray-600">Méthode</p>
@@ -195,7 +196,7 @@ export default function PaymentValidationPage() {
                     <div className="flex items-center text-green-800">
                       <CheckCircle className="w-4 h-4 mr-2" />
                       <p className="text-sm font-medium">
-                        Paiement enregistré le: {new Date(transaction.processedAt).toLocaleString('fr-FR')}
+                        Paiement enregistré le: {new Date(transaction.processedAt).toLocaleString(formatLocale())}
                       </p>
                     </div>
                   </div>

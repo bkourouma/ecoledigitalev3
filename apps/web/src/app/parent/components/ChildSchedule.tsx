@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -22,8 +23,8 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
   const formatWeekRange = (start: string, end: string) => {
     const startDate = new Date(start);
     const endDate = new Date(end);
-    const startFormatted = startDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-    const endFormatted = endDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const startFormatted = startDate.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'long' });
+    const endFormatted = endDate.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
     return `${startFormatted} - ${endFormatted}`;
   };
 
@@ -93,7 +94,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
   // Get month name from date
   const getMonthName = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', { month: 'long' });
+    return date.toLocaleDateString(formatLocale(), { month: 'long' });
   };
 
   // Format time (HH:MM)
@@ -246,7 +247,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
                         <div>
                           <h3 className="text-lg font-semibold text-gray-900">{dayName}</h3>
                           <p className="text-sm text-gray-600">
-                            {new Date(dateKey).toLocaleDateString('fr-FR', {
+                            {new Date(dateKey).toLocaleDateString(formatLocale(), {
                               day: 'numeric',
                               month: 'long',
                               year: 'numeric',

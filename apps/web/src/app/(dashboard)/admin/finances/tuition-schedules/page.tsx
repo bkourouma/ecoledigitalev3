@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -94,7 +95,7 @@ export default function TuitionSchedulesPage() {
   } = useTuitionSchedules();
 
   const formatDate = (dateString: string) => {
-    return new Intl.DateTimeFormat("fr-FR", {
+    return new Intl.DateTimeFormat(formatLocale(), {
       day: "numeric",
       month: "long",
       year: "numeric",

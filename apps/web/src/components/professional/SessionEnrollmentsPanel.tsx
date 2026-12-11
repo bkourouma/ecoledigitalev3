@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
   Card,
@@ -148,7 +149,7 @@ export function SessionEnrollmentsPanel({ sessionId }: { sessionId: string }) {
                     </td>
                     <td className="py-2 pr-2 font-mono text-xs">{e.order_reference}</td>
                     <td className="py-2 pr-2 text-xs">
-                      {new Date(e.created_at).toLocaleDateString("fr-FR")}
+                      {new Date(e.created_at).toLocaleDateString(formatLocale())}
                     </td>
                   </tr>
                 ))}

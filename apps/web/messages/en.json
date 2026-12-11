@@ -18065,5 +18065,22 @@
       "MANUAL": "manual confirmation",
       "OVERRIDE": "administration exemption (without payment)"
     }
+  },
+  "legacyLogin": {
+    "subtitle": "Sign in to your learning space",
+    "title": "Sign in",
+    "description": "Your school is detected automatically from your account.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "No account yet?",
+    "register": "Register online",
+    "errorInvalid": "Invalid credentials. Check your email and password.",
+    "errorGeneric": "Sign-in error",
+    "tenant": "School",
+    "tenantPlaceholder": "Choose a school",
+    "tenantAccounts": "School: {name} — click an account to fill in the form.",
+    "tenantPick": "Choose a school to see its accounts."
   }
 }

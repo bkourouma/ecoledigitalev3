@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
 
@@ -22,7 +23,7 @@ export function formatCurrencyInThousands(amount: number, currency: string = 'XO
  * @returns Formatted string with amount in FCFA (e.g., "250 000 FCFA")
  */
 export function formatAmountFCFA(amount: number): string {
-  return new Intl.NumberFormat('fr-FR').format(amount) + ' FCFA';
+  return new Intl.NumberFormat(formatLocale()).format(amount) + ' FCFA';
 }
 
 /**

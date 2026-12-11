@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { Cycle, CycleStatus, CycleType } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge } from "@ecoledigitale/ui";
 import { Calendar, Clock, GraduationCap, Settings } from "lucide-react";
@@ -66,7 +67,7 @@ export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(cycle.createdAt).toLocaleDateString('fr-FR')}
+            Créé le {new Date(cycle.createdAt).toLocaleDateString(formatLocale())}
           </span>
           
           {onEdit && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, type ReactNode } from "react";
 import { Card, CardContent, Badge } from "@ecoledigitale/ui";
 import {
@@ -53,7 +54,7 @@ function fmtDate(value?: string | null): string {
   const d = new Date(value);
   return isNaN(d.getTime())
     ? String(value)
-    : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+    : d.toLocaleDateString(formatLocale(), { day: "2-digit", month: "long", year: "numeric" });
 }
 
 export function PresencesView({

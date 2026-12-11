@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -80,7 +81,7 @@ function fmtDateLongueFr(d: string | null | undefined): string {
   const x = new Date(d);
   return isNaN(x.getTime())
     ? String(d)
-    : x.toLocaleDateString("fr-FR", {
+    : x.toLocaleDateString(formatLocale(), {
         weekday: "long",
         day: "2-digit",
         month: "long",
@@ -92,7 +93,7 @@ function fmtDateHeureFr(d: string | null | undefined): string {
   if (!d) return "—";
   const x = new Date(d);
   if (isNaN(x.getTime())) return String(d);
-  return `${x.toLocaleDateString("fr-FR")} à ${x.toLocaleTimeString("fr-FR", {
+  return `${x.toLocaleDateString(formatLocale())} à ${x.toLocaleTimeString(formatLocale(), {
     hour: "2-digit",
     minute: "2-digit",
   })}`;

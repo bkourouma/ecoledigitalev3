@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -76,7 +77,7 @@ export function PaymentHistory({
   const formatDate = useCallback((dateString: string | null) => {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -84,7 +85,7 @@ export function PaymentHistory({
   }, []);
 
   const formatCurrency = useCallback((amount: number, currency: string = 'XOF') => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'currency',
       currency: currency,
       minimumFractionDigits: 0,

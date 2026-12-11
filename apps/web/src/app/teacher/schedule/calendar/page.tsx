@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import { motion } from "framer-motion";
@@ -292,7 +293,7 @@ export default function TeacherScheduleCalendarPage() {
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <span className="text-sm font-medium min-w-[200px]">
-            {currentDate.toLocaleDateString('fr-FR', {
+            {currentDate.toLocaleDateString(formatLocale(), {
               month: 'long',
               year: 'numeric',
               ...(viewMode === 'week' && { day: 'numeric' })
@@ -363,7 +364,7 @@ export default function TeacherScheduleCalendarPage() {
                           <div className="flex items-center space-x-2">
                             <Clock className="h-4 w-4" />
                             <span>
-                              {new Date(session.session_date).toLocaleDateString('fr-FR')} - {session.start_datetime.split(' ')[1]} à {session.end_datetime.split(' ')[1]}
+                              {new Date(session.session_date).toLocaleDateString(formatLocale())} - {session.start_datetime.split(' ')[1]} à {session.end_datetime.split(' ')[1]}
                             </span>
                           </div>
                         </div>

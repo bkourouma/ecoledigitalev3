@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Info, Loader2, RefreshCw } from "lucide-react";
@@ -35,7 +36,7 @@ function formatValue(kpi: OwnerPulseKpi): string {
   if (!kpi.measured) return "—";
   if (kpi.unit === "fcfa") return formatFcfa(kpi.value);
   if (kpi.unit === "percent") return formatPct(kpi.value);
-  return new Intl.NumberFormat("fr-FR").format(kpi.value);
+  return new Intl.NumberFormat(formatLocale()).format(kpi.value);
 }
 
 /**
@@ -250,8 +251,8 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
 
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
         <span>
-          Données au {computed.toLocaleDateString("fr-FR")} à{" "}
-          {computed.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
+          Données au {computed.toLocaleDateString(formatLocale())} à{" "}
+          {computed.toLocaleTimeString(formatLocale(), { hour: "2-digit", minute: "2-digit" })}
           {data.academicYearLabel ? ` · année ${data.academicYearLabel}` : ""}
         </span>
         <button

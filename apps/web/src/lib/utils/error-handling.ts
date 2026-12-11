@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Comprehensive error handling utilities for the assignment submission system
  */
@@ -400,7 +401,7 @@ export function checkAssignmentDeadline(
     return new AssignmentError(
       ERROR_CODES.LATE_SUBMISSION_NOT_ALLOWED.code,
       `Assignment deadline ${dueDate} has passed`,
-      `La date limite de soumission est dépassée (${deadline.toLocaleDateString('fr-FR')}). Les soumissions en retard ne sont pas autorisées.`,
+      `La date limite de soumission est dépassée (${deadline.toLocaleDateString(formatLocale())}). Les soumissions en retard ne sont pas autorisées.`,
       false,
       { deadline: dueDate, currentTime: now.toISOString() }
     );

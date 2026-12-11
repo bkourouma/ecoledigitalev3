@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
@@ -370,7 +371,7 @@ export default function AssignmentsPage() {
                     </p>
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      {new Date(assignment.datebut).toLocaleDateString('fr-FR')} - {new Date(assignment.datefin).toLocaleDateString('fr-FR')}
+                      {new Date(assignment.datebut).toLocaleDateString(formatLocale())} - {new Date(assignment.datefin).toLocaleDateString(formatLocale())}
                     </p>
                     {assignment.courseAmount && (
                       <p className="text-white/90 text-sm">

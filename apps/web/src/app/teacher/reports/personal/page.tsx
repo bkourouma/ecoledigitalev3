@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -117,7 +118,7 @@ export default function PersonalStatsPage() {
     // Group hours by month
     const monthlyHours = hours.reduce((acc: any, h: any) => {
       if (!h.date) return acc;
-      const month = new Date(h.date).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+      const month = new Date(h.date).toLocaleDateString(formatLocale(), { month: 'short', year: 'numeric' });
       if (!acc[month]) {
         acc[month] = { month, total: 0, validated: 0 };
       }
@@ -191,7 +192,7 @@ export default function PersonalStatsPage() {
   }
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat(formatLocale(), {
       style: 'currency',
       currency: 'XOF',
       minimumFractionDigits: 0
@@ -537,7 +538,7 @@ export default function PersonalStatsPage() {
                     <div>
                       <div className="font-medium text-gray-900">{payment.periodName || 'Période'}</div>
                       <div className="text-sm text-gray-500">
-                        {payment.paymentDate ? new Date(payment.paymentDate).toLocaleDateString('fr-FR') : 'En attente'}
+                        {payment.paymentDate ? new Date(payment.paymentDate).toLocaleDateString(formatLocale()) : 'En attente'}
                       </div>
                     </div>
                     <div className="text-right">

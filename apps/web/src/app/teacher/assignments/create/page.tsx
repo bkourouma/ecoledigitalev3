@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -68,7 +69,7 @@ const STATUT_FILTERS = [
 function fmtDateTime(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? "—" : d.toLocaleString("fr-FR");
+  return isNaN(d.getTime()) ? "—" : d.toLocaleString(formatLocale());
 }
 
 function TypeBadge({ type }: { type: string }) {

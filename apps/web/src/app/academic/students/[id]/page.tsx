@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useParams, useRouter } from "next/navigation";
 import {
   Button,
@@ -39,7 +40,7 @@ export default function StudentDetailPage() {
     if (!value) return "—";
     const parsed = new Date(value);
     if (Number.isNaN(parsed.getTime())) return String(value);
-    return parsed.toLocaleDateString("fr-FR");
+    return parsed.toLocaleDateString(formatLocale());
   };
 
   const genderLabel = (value?: string | null) => {

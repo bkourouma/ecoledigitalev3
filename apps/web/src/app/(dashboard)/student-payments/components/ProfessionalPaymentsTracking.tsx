@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
   Card,
@@ -89,12 +90,12 @@ function etatDe(du: number, verse: number): keyof typeof ETATS {
 }
 
 const fmtMontant = (v: number | null | undefined): string =>
-  `${Math.round(Number(v ?? 0)).toLocaleString("fr-FR")} FCFA`;
+  `${Math.round(Number(v ?? 0)).toLocaleString(formatLocale())} FCFA`;
 
 const fmtDate = (v: string | null | undefined): string => {
   if (!v) return "—";
   const d = new Date(v);
-  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(formatLocale());
 };
 
 /**

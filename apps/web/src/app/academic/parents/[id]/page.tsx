@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from "react";
 import { useRouter, useParams } from "next/navigation";
 import {
@@ -223,7 +224,7 @@ export default function ParentDetailPage() {
                     <p className="text-sm font-medium text-gray-400 mb-1">Date de création</p>
                     <p className="text-base sm:text-lg text-white flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-rose-400" />
-                      {new Date(parent.createdAt).toLocaleDateString('fr-FR', {
+                      {new Date(parent.createdAt).toLocaleDateString(formatLocale(), {
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric'

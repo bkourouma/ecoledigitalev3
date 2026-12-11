@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -784,7 +785,7 @@ export default function TranscriptsPage() {
                             </div>
                             <div className="flex items-center gap-1">
                               <FileText className="h-4 w-4" />
-                              {new Date(transcript.transcriptDate).toLocaleDateString('fr-FR', {
+                              {new Date(transcript.transcriptDate).toLocaleDateString(formatLocale(), {
                                 day: 'numeric',
                                 month: 'long',
                                 year: 'numeric'

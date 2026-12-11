@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -55,7 +56,7 @@ function isConduiteEcue(e: any): boolean {
 function fmtDate(value?: string | null): string {
   if (!value) return "—";
   const d = new Date(value);
-  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString("fr-FR");
+  return isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(formatLocale());
 }
 
 export default function StudentCourseDetailPage() {
@@ -224,7 +225,7 @@ export default function StudentCourseDetailPage() {
               Référence&nbsp;: <span className="font-mono">{enrollment.order_reference}</span>
             </div>
             <div className="text-muted-foreground">
-              Inscrit le {new Date(enrollment.created_at).toLocaleString("fr-FR")}
+              Inscrit le {new Date(enrollment.created_at).toLocaleString(formatLocale())}
             </div>
           </CardContent>
         </Card>

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
@@ -94,7 +95,7 @@ function fmtDate(value?: string | null): string {
   const d = new Date(value);
   return isNaN(d.getTime())
     ? String(value)
-    : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    : d.toLocaleDateString(formatLocale(), { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 function childName(c: any): string {

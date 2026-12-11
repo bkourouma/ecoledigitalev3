@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF de la configuration des rémunérations — une ligne par
  * configuration, dans le périmètre affiché à l'écran (filtre enseignant).
@@ -33,7 +34,7 @@ const fmtMontant = (v?: number | null): string =>
 const fmtDate = (d?: string | null): string => {
   if (!d) return "—";
   const parsed = new Date(d.length <= 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? String(d) : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? String(d) : parsed.toLocaleDateString(formatLocale());
 };
 
 /** Une configuration court encore si elle n'a pas de fin, ou une fin à venir. */

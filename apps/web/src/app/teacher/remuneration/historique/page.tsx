@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
   Card,
@@ -68,18 +69,18 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 const fmtMontant = (v: number, devise: string): string =>
-  `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(v || 0))} ${devise}`;
+  `${new Intl.NumberFormat(formatLocale(), { maximumFractionDigits: 0 }).format(Math.round(v || 0))} ${devise}`;
 
 const fmtDate = (d: string | null): string => {
   if (!d) return "—";
   const parsed = new Date(d.length <= 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 };
 
 const fmtHorodatage = (d: string | null): string | undefined => {
   if (!d) return undefined;
   const parsed = new Date(d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleString(formatLocale());
 };
 
 const fmtHeures = (v: number | null): string => {

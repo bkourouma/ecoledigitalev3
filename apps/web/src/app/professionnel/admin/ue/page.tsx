@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -32,7 +33,7 @@ function fmtPrice(prix: any, devise?: string): string {
   const n = Number(prix ?? 0);
   if (!Number.isFinite(n) || n === 0) return "Gratuit";
   const unit = !devise || devise === "XOF" ? "FCFA" : devise;
-  return `${n.toLocaleString("fr-FR")} ${unit}`;
+  return `${n.toLocaleString(formatLocale())} ${unit}`;
 }
 
 /**

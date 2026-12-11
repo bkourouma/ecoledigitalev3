@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth-options';
@@ -112,9 +113,9 @@ function renderStatementHourDetails(payment: any): string {
   const details: any[] = Array.isArray(payment.hourDetails) ? payment.hourDetails : [];
   if (details.length === 0) return '';
 
-  const fmt = (n: number) => Number(n || 0).toLocaleString('fr-FR');
+  const fmt = (n: number) => Number(n || 0).toLocaleString(formatLocale());
   const fmtDate = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString('fr-FR') : '—';
+    d ? new Date(d).toLocaleDateString(formatLocale()) : '—';
 
   const rows = details
     .map(
@@ -153,13 +154,13 @@ function renderStatementHourDetails(payment: any): string {
 
 function generateStatementHTML(payment: any): string {
   const formatAmount = (amount: number) => {
-    return amount.toLocaleString('fr-FR') + ' FCFA';
+    return amount.toLocaleString(formatLocale()) + ' FCFA';
   };
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return 'Non défini';
     const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR', {
+    return date.toLocaleDateString(formatLocale(), {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric'

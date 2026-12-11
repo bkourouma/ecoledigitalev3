@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -192,7 +193,7 @@ export default function RSOFormateurActivitiesPage() {
   </div>
   ${activity.description ? `<div class="description"><strong>Description:</strong><br>${activity.description.replace(/\n/g, "<br>")}</div>` : ""}
   <div class="meta">
-    <div class="meta-item"><span class="meta-label">Généré le:</span> ${new Date().toLocaleString("fr-FR")}</div>
+    <div class="meta-item"><span class="meta-label">Généré le:</span> ${new Date().toLocaleString(formatLocale())}</div>
   </div>
 </body>
 </html>

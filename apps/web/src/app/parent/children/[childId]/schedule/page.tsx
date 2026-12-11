@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect, useParams } from 'next/navigation';
@@ -101,8 +102,8 @@ export default function ChildSchedulePage() {
     if (!start || !end) return '';
     const startDate = new Date(start);
     const endDate = new Date(end);
-    const startFormatted = startDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-    const endFormatted = endDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const startFormatted = startDate.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'long' });
+    const endFormatted = endDate.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
     return `${startFormatted} - ${endFormatted}`;
   };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -45,7 +46,7 @@ interface CalendarViewProps {
 
 export function CalendarView({ sessions, viewMode, onSessionClick, onSessionDelete }: CalendarViewProps) {
   const formatDate = (dateString: string): string => {
-    return new Date(dateString).toLocaleDateString('fr-FR', {
+    return new Date(dateString).toLocaleDateString(formatLocale(), {
       weekday: 'long',
       year: 'numeric',
       month: 'long',
@@ -54,7 +55,7 @@ export function CalendarView({ sessions, viewMode, onSessionClick, onSessionDele
   };
 
   const formatTime = (datetimeString: string): string => {
-    return new Date(datetimeString).toLocaleTimeString('fr-FR', {
+    return new Date(datetimeString).toLocaleTimeString(formatLocale(), {
       hour: '2-digit',
       minute: '2-digit'
     });
@@ -157,7 +158,7 @@ interface SessionCardProps {
 
 function SessionCard({ session, onClick, onDelete }: SessionCardProps) {
   const formatTime = (datetimeString: string): string => {
-    return new Date(datetimeString).toLocaleTimeString('fr-FR', {
+    return new Date(datetimeString).toLocaleTimeString(formatLocale(), {
       hour: '2-digit',
       minute: '2-digit'
     });

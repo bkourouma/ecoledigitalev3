@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { AlertTriangle, CalendarClock, DoorOpen, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -501,7 +502,7 @@ export default function OwnerRemplissagePage() {
                       <div className="text-xs text-muted-foreground">{c.libelle}</div>
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-sm">
-                      {c.dateDebut ? new Date(c.dateDebut).toLocaleDateString("fr-FR") : "—"}
+                      {c.dateDebut ? new Date(c.dateDebut).toLocaleDateString(formatLocale()) : "—"}
                       {c.joursAvantDebut !== null && c.joursAvantDebut >= 0 && (
                         <div className="text-xs text-muted-foreground">
                           dans {c.joursAvantDebut} j
@@ -602,7 +603,7 @@ export default function OwnerRemplissagePage() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString("fr-FR")}.
+          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -36,7 +37,7 @@ const FILTERS: Array<{ value: 'all' | RecipientType; label: string }> = [
 ];
 
 function formatDate(value: string): string {
-  return new Date(value).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+  return new Date(value).toLocaleString(formatLocale(), { dateStyle: 'long', timeStyle: 'short' });
 }
 
 interface Props {

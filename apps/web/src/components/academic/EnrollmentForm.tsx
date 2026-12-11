@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -258,7 +259,7 @@ export function EnrollmentForm({
     }
   };
 
-  const formatNumberWithSpaces = (value: number) => value.toLocaleString("fr-FR");
+  const formatNumberWithSpaces = (value: number) => value.toLocaleString(formatLocale());
 
   const calculateTotal = () =>
     (watchedFees?.inscription || 0) +
@@ -678,7 +679,7 @@ export function EnrollmentForm({
               <div className="flex justify-between items-center">
                 <span className="font-medium">Total:</span>
                 <span className="text-lg font-bold text-blue-600">
-                  {calculateTotal().toLocaleString("fr-FR")} FCFA
+                  {calculateTotal().toLocaleString(formatLocale())} FCFA
                 </span>
               </div>
             </div>

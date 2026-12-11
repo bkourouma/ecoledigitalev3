@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { Teacher, TeacherStatus, ContractType } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
 import { Mail, Phone, Calendar, Euro, User, Award, Edit, Eye, Trash2 } from "lucide-react";
@@ -85,7 +86,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
         {teacher.hireDate && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4 text-amber-600" />
-            <span>Embauché le {new Date(teacher.hireDate).toLocaleDateString('fr-FR')}</span>
+            <span>Embauché le {new Date(teacher.hireDate).toLocaleDateString(formatLocale())}</span>
           </div>
         )}
         
@@ -151,7 +152,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(teacher.createdAt).toLocaleDateString('fr-FR')}
+            Créé le {new Date(teacher.createdAt).toLocaleDateString(formatLocale())}
           </span>
 
           <div className="flex gap-1">

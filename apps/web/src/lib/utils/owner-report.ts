@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Assemblage des rapports PDF de l'espace propriétaire.
  *
@@ -118,8 +119,8 @@ export function ownerScopeLine(items: Array<[string, string]>): string {
 
 /** « Édité le 26/08/2026 à 14:32 » — repère de fraîcheur du document imprimé. */
 export function editionStamp(now: Date = new Date()): string {
-  const d = new Intl.DateTimeFormat("fr-FR", { dateStyle: "short" }).format(now);
-  const h = new Intl.DateTimeFormat("fr-FR", { timeStyle: "short" }).format(now);
+  const d = new Intl.DateTimeFormat(formatLocale(), { dateStyle: "short" }).format(now);
+  const h = new Intl.DateTimeFormat(formatLocale(), { timeStyle: "short" }).format(now);
   return `Édité le ${d} à ${h}`;
 }
 

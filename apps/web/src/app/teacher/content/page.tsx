@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -377,7 +378,7 @@ export default function TeacherContentPage() {
                     </div>
                     <div className="flex items-center text-xs text-gray-500">
                       <Calendar className="w-3 h-3 mr-1" />
-                      {new Date(material.createdAt).toLocaleDateString('fr-FR')}
+                      {new Date(material.createdAt).toLocaleDateString(formatLocale())}
                     </div>
                   </div>
 
@@ -471,7 +472,7 @@ export default function TeacherContentPage() {
                         <div className="text-sm text-gray-500">{material.className}</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        {new Date(material.createdAt).toLocaleDateString('fr-FR')}
+                        {new Date(material.createdAt).toLocaleDateString(formatLocale())}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {formatFileSize(material.fileSize)}

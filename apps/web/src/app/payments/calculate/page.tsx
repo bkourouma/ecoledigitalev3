@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -166,7 +167,7 @@ const statusColors: Record<PaymentPeriod["status"], string> = {
 
 // Helper function to format FCFA amounts
 const formatFCFA = (amount: number) => {
-  return new Intl.NumberFormat('fr-FR', {
+  return new Intl.NumberFormat(formatLocale(), {
     style: 'decimal',
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
@@ -1349,7 +1350,7 @@ export default function CalculatePaymentsPage() {
                               </div>
                             </td>
                             <td className="py-2 pr-3 text-muted-foreground">
-                              {hour.date ? new Date(hour.date).toLocaleDateString('fr-FR') : '-'}
+                              {hour.date ? new Date(hour.date).toLocaleDateString(formatLocale()) : '-'}
                             </td>
                             <td className="py-2 pr-3 text-foreground font-medium">{hour.hoursValidated}h</td>
                             <td className="py-2 pr-3">
@@ -1574,7 +1575,7 @@ export default function CalculatePaymentsPage() {
                           </Badge>
                         </td>
                         <td className="py-3 px-4 text-gray-600">
-                          {new Date().toLocaleDateString('fr-FR')}
+                          {new Date().toLocaleDateString(formatLocale())}
                         </td>
                       </tr>
                     </tbody>
@@ -1613,7 +1614,7 @@ export default function CalculatePaymentsPage() {
                 <div className="mt-4 bg-white border border-gray-300 rounded-lg p-6">
                   <div className="text-center mb-4">
                     <h3 className="text-xl font-bold text-gray-900">Imhotep Academy - Bulletin de paie</h3>
-                    <p className="text-sm text-gray-600">Généré le {new Date().toLocaleDateString('fr-FR')}</p>
+                    <p className="text-sm text-gray-600">Généré le {new Date().toLocaleDateString(formatLocale())}</p>
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">

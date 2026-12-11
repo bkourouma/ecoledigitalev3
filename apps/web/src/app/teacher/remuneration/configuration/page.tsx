@@ -1,5 +1,6 @@
 "use client";
 
+import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
 import { AlertCircle, CalendarRange, Loader2, Settings } from "lucide-react";
@@ -33,12 +34,12 @@ const TYPE_STYLES: Record<string, string> = {
 };
 
 const fmtMontant = (v: number): string =>
-  `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(v))} FCFA`;
+  `${new Intl.NumberFormat(formatLocale(), { maximumFractionDigits: 0 }).format(Math.round(v))} FCFA`;
 
 const fmtDate = (d: string | null | undefined): string => {
   if (!d) return "—";
   const parsed = new Date(d.length <= 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 };
 
 /** Une configuration court encore si elle n'a pas de fin, ou une fin à venir. */

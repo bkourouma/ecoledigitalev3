@@ -1,3 +1,4 @@
+import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Export PDF des paiements de commissions.
  *
@@ -31,7 +32,7 @@ const fcfa = (n: number) => `${nombreFr(Math.round(n))} FCFA`;
 const fmtDate = (d: string | null): string => {
   if (!d) return "—";
   const parsed = new Date(d.length <= 10 ? `${d}T00:00:00` : d);
-  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString("fr-FR");
+  return isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString(formatLocale());
 };
 
 export function buildCommissionsHistoriqueReportSpec(

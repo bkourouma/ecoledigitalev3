@@ -18065,5 +18065,22 @@
       "MANUAL": "confirmación manual",
       "OVERRIDE": "excepción de la dirección (sin pago)"
     }
+  },
+  "legacyLogin": {
+    "subtitle": "Acceda a su espacio educativo",
+    "title": "Iniciar sesión",
+    "description": "Su centro se detecta automáticamente a partir de su cuenta.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "submitting": "Conectando…",
+    "noAccount": "¿Aún no tiene cuenta?",
+    "register": "Registrarse en línea",
+    "errorInvalid": "Credenciales no válidas. Compruebe su correo y su contraseña.",
+    "errorGeneric": "Error de inicio de sesión",
+    "tenant": "Centro",
+    "tenantPlaceholder": "Elegir un centro",
+    "tenantAccounts": "Centro: {name} — haga clic en una cuenta para rellenar el formulario.",
+    "tenantPick": "Elija un centro para ver sus cuentas."
   }
 }
