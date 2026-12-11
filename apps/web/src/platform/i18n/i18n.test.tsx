@@ -52,17 +52,19 @@ describe("catalogues", () => {
         expect(refFlat.has(key), `${locale}: clé inconnue ${key}`).toBe(true);
         const value = valueAt(raw, key);
         expect(value.trim().length, `${locale}: ${key} vide`).toBeGreaterThan(0);
-        const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+        // Noms de variables ICU seulement : on écarte l'en-tête des branches plural (`=0 {…}`, `one {…}`) dont le texte est traduit.
+        const vars = (s: string) =>
+          [...new Set([...s.replace(/(=\d+|\b(?:zero|one|two|few|many|other))\s*\{/g, "[").matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]))].sort().join();
         expect(vars(value), `${locale}: variables de ${key}`).toBe(vars(refFlat.get(key)!));
       }
     }
   });
 
-  it("les espaces de noms du socle commun sont intégralement traduits dans chaque langue", () => {
+  it("tous les espaces de noms sont intégralement traduits dans chaque langue", () => {
     const reference = getRawMessages("fr-CI") as unknown as Record<string, unknown>;
     for (const locale of ["en", "es", "ar"] as const) {
       const raw = getRawMessages(locale) as unknown as Record<string, unknown>;
-      for (const ns of ["locale", "common", "actions", "errors", "emptyStates", "navigation", "ui", "apiErrors", "pwa", "v2Shell", "v2PrimaryNav"]) {
+      for (const ns of Object.keys(reference)) {
         const expected = flatten({ [ns]: reference[ns] }).sort();
         expect(flatten({ [ns]: raw[ns] }).sort(), `${locale}/${ns}`).toEqual(expected);
       }
