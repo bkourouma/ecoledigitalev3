@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Button,
@@ -126,7 +127,7 @@ export function ExportOptionsDialog({
 
         <div className="flex flex-col sm:flex-row justify-end gap-2 pt-2">
           <Button variant="outline" onClick={onClose} disabled={busy !== null}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           {formats.includes("pdf") && (
             <Button
@@ -155,7 +156,7 @@ export function ExportOptionsDialog({
               ) : (
                 <FileType className="h-4 w-4 mr-2" />
               )}
-              Word
+              {tx("screens.common.word")}
             </Button>
           )}
         </div>

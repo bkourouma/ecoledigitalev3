@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -32,16 +33,16 @@ import { useStudentPresences } from "@/lib/hooks/use-professional-bulletins";
  */
 
 const STATUT_PRESENCE: Record<string, { label: string; className: string }> = {
-  present: { label: "Présent", className: "bg-green-100 text-green-700" },
-  absent: { label: "Absent", className: "bg-red-100 text-red-700" },
-  retard: { label: "Retard", className: "bg-amber-100 text-amber-700" },
-  excuse: { label: "Excusé", className: "bg-blue-100 text-blue-700" },
+  present: { get label() { return tx("screens.common.present"); }, className: "bg-green-100 text-green-700" },
+  absent: { get label() { return tx("screens.common.absent"); }, className: "bg-red-100 text-red-700" },
+  retard: { get label() { return tx("screens.common.retard"); }, className: "bg-amber-100 text-amber-700" },
+  excuse: { get label() { return tx("screens.common.excuse"); }, className: "bg-blue-100 text-blue-700" },
 };
 
 const ENSEIGNANT_SOURCE_LABEL: Record<string, string> = {
-  seance: "enseignant de la séance",
-  ecue: "enseignant affecté à l'ECUE",
-  session: "enseignant de la session",
+  get seance() { return tx("screens.common.enseignantDeLaSeance"); },
+  get ecue() { return tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.enseignantAffecteALEcue"); },
+  get session() { return tx("screens.common.enseignantDeLaSession"); },
 };
 
 function fmtHeures(h: number | null | undefined): string {
@@ -173,7 +174,7 @@ export default function StudentPresencesPage() {
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
-        Retour au récapitulatif par étudiant
+        {tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.retourAuRecapitulatifParEtudiant")}
       </button>
 
       {!filiereId ? (
@@ -181,8 +182,7 @@ export default function StudentPresencesPage() {
           <CardContent className="flex items-center gap-3 py-8 text-amber-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
-              Classe manquante dans l'adresse. Revenez à l'historique des présences et cliquez sur
-              « Détails » depuis le récapitulatif par étudiant.
+              {tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.classeManquanteDansLAdresseRevenez")}
             </p>
           </CardContent>
         </Card>
@@ -194,7 +194,7 @@ export default function StudentPresencesPage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Étudiant introuvable."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.etudiantIntrouvable")}</p>
           </CardContent>
         </Card>
       ) : (
@@ -213,29 +213,26 @@ export default function StudentPresencesPage() {
               )}
             </div>
             <p className="text-muted-foreground mt-2">
-              {semestreLibelle ? `${semestreLibelle} · ` : "Tous les semestres · "}
-              {recap?.nb_seances ?? seances.length} séance
-              {Number(recap?.nb_seances ?? seances.length) > 1 ? "s" : ""} sur{" "}
-              {parEcue.length} matière{parEcue.length > 1 ? "s" : ""} (ECUE)
+              {txn("screens.professionnel.admin.presences.etudiant.pStudentId.page.seanceSurMatiereEcue", { value: semestreLibelle ? `${semestreLibelle} · ` : (tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.tousLesSemestres") + " "), value2: recap?.nb_seances ?? seances.length, value3: Number(recap?.nb_seances ?? seances.length) > 1 ? "s" : "", parEcueLength: parEcue.length, value4: parEcue.length > 1 ? "s" : "" })}
               {Number(recap?.nb_non_pointe) > 0
-                ? ` · ${recap.nb_non_pointe} non pointée${Number(recap.nb_non_pointe) > 1 ? "s" : ""}`
+                ? (" " + tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.nonPointee", { nb_non_pointe: recap.nb_non_pointe, value: Number(recap.nb_non_pointe) > 1 ? "s" : "" }))
                 : ""}
             </p>
           </div>
 
           {/* Récapitulatif */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
-            <StatCard label="Pointages" value={recap?.nb_appels ?? 0} color="from-indigo-500 to-blue-600" />
-            <StatCard label="Présents" value={recap?.nb_present ?? 0} color="from-emerald-500 to-green-600" />
-            <StatCard label="Absents" value={recap?.nb_absent ?? 0} color="from-red-500 to-rose-600" />
-            <StatCard label="Retards" value={recap?.nb_retard ?? 0} color="from-amber-500 to-orange-600" />
+            <StatCard label={tx("screens.common.pointages")} value={recap?.nb_appels ?? 0} color="from-indigo-500 to-blue-600" />
+            <StatCard label={tx("screens.common.presents2")} value={recap?.nb_present ?? 0} color="from-emerald-500 to-green-600" />
+            <StatCard label={tx("screens.common.absents2")} value={recap?.nb_absent ?? 0} color="from-red-500 to-rose-600" />
+            <StatCard label={tx("screens.common.retards")} value={recap?.nb_retard ?? 0} color="from-amber-500 to-orange-600" />
             <StatCard
-              label="Heures d'absence"
+              label={tx("screens.common.heuresDAbsence")}
               value={fmtHeures(recap?.heures_absence)}
               color="from-fuchsia-500 to-pink-600"
             />
             <StatCard
-              label="Taux de présence"
+              label={tx("screens.common.tauxDePresence")}
               value={taux == null ? "—" : `${taux}%`}
               color="from-sky-500 to-cyan-600"
             />
@@ -247,7 +244,7 @@ export default function StudentPresencesPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher une matière, une séance, un enseignant…"
+              placeholder={tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.rechercherUneMatiereUneSeanceUn")}
               className="pl-9"
             />
           </div>
@@ -256,9 +253,9 @@ export default function StudentPresencesPage() {
           <Card className="shadow-sm overflow-hidden">
             <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
               <BookOpen className="h-4 w-4 text-indigo-500 shrink-0" />
-              <span className="font-semibold">Séances par matière (ECUE)</span>
+              <span className="font-semibold">{tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.seancesParMatiereEcue")}</span>
               <span className="text-xs text-muted-foreground">
-                · {filteredSeances.length} séance{filteredSeances.length > 1 ? "s" : ""}
+                {txn("screens.professionnel.admin.presences.etudiant.pStudentId.page.seance", { filteredSeancesLength: filteredSeances.length, value: filteredSeances.length > 1 ? "s" : "" })}
               </span>
               {parEcue.length > 0 && (
                 <button
@@ -267,14 +264,14 @@ export default function StudentPresencesPage() {
                   }
                   className="ml-auto shrink-0 rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted"
                 >
-                  {toutDeplie ? "Tout replier" : "Tout déplier"}
+                  {toutDeplie ? tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.toutReplier") : tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.toutDeplier")}
                 </button>
               )}
             </div>
             <CardContent className="p-0">
               {parEcue.length === 0 ? (
                 <p className="py-10 text-center text-muted-foreground text-sm">
-                  Aucune séance pour cet étudiant sur ce périmètre.
+                  {tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.aucuneSeancePourCetEtudiantSur")}
                 </p>
               ) : (
                 <div className="divide-y divide-border/60">
@@ -300,7 +297,7 @@ export default function StudentPresencesPage() {
                             )}
                             <span className="font-semibold text-foreground">{g.ecue_libelle}</span>
                             <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
-                              {g.seances.length} séance{g.seances.length > 1 ? "s" : ""}
+                              {txn("screens.professionnel.admin.presences.etudiant.pStudentId.page.seance2", { seancesLength: g.seances.length, value: g.seances.length > 1 ? "s" : "" })}
                             </span>
                           </span>
                           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6 text-xs text-foreground/70">
@@ -313,7 +310,7 @@ export default function StudentPresencesPage() {
                             {g.heuresAbsence > 0 && (
                               <span className="flex items-center gap-1 text-red-600">
                                 <Clock className="h-3 w-3" />
-                                {fmtHeures(g.heuresAbsence)} d'absence
+                                {txn("screens.professionnel.admin.presences.etudiant.pStudentId.page.dAbsence", { heuresAbsence: fmtHeures(g.heuresAbsence) })}
                               </span>
                             )}
                           </span>
@@ -360,13 +357,13 @@ function SeanceEtudiantCard({ s, studentId }: { s: any; studentId: string }) {
             st?.className ?? "bg-gray-100 text-gray-600"
           }`}
         >
-          {st?.label ?? "Non pointé"}
+          {st?.label ?? tx("screens.common.nonPointe")}
         </span>
       </div>
 
       <div className="flex-1 space-y-2 px-4 py-3">
         <p className="font-semibold">
-          {s.seance_libelle || <span className="text-muted-foreground">Séance sans libellé</span>}
+          {s.seance_libelle || <span className="text-muted-foreground">{tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.seanceSansLibelle")}</span>}
         </p>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
@@ -410,11 +407,10 @@ function SeanceEtudiantCard({ s, studentId }: { s: any; studentId: string }) {
         <span className="text-[11px] text-muted-foreground">
           {s.pointe_le ? (
             <>
-              pointé le {fmtDateHeureFr(s.pointe_le)}
-              {s.pointe_par ? ` par ${s.pointe_par}` : ""}
+              {txn("screens.professionnel.admin.presences.etudiant.pStudentId.page.pointeLe", { pointe_le: fmtDateHeureFr(s.pointe_le), value: s.pointe_par ? (" " + tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.par", { pointe_par: s.pointe_par })) : "" })}
             </>
           ) : (
-            "appel non enregistré"
+            tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.appelNonEnregistre")
           )}
         </span>
         {/* `student_id` : la fiche de séance s'ouvre sur le pointage de CET
@@ -424,7 +420,7 @@ function SeanceEtudiantCard({ s, studentId }: { s: any; studentId: string }) {
           className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
         >
           <Eye className="h-3.5 w-3.5" />
-          La séance
+          {tx("screens.professionnel.admin.presences.etudiant.pStudentId.page.laSeance")}
         </Link>
       </div>
     </div>

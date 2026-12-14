@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import {
   Form,
   Input,
@@ -34,7 +35,7 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
     try {
       const dataToSubmit = programme ? values : { ...values, status: "active" as const };
       await onSubmit(dataToSubmit);
-      message.success(programme ? "Programme modifie avec succes" : "Programme cree avec succes");
+      message.success(programme ? tx("screens.components.academic.antdProgrammeForm.programmeModifieAvecSucces") : tx("screens.components.academic.antdProgrammeForm.programmeCreeAvecSucces"));
     } catch (error: any) {
       console.error("Erreur lors de la soumission:", error);
       if (error.errors) {
@@ -47,7 +48,7 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
           ]);
         });
       } else {
-        message.error("Erreur lors de l'enregistrement");
+        message.error(tx("screens.common.erreurLorsDeLEnregistrement"));
       }
     }
   };
@@ -56,7 +57,7 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
     <Card
       title={
         <Title level={4} style={{ margin: 0 }}>
-          {programme ? "Modifier le programme" : "Nouveau programme"}
+          {programme ? tx("screens.components.academic.antdProgrammeForm.modifierLeProgramme") : tx("screens.components.academic.antdProgrammeForm.nouveauProgramme")}
         </Title>
       }
       style={{ maxWidth: 800, margin: "0 auto" }}
@@ -74,36 +75,36 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
         requiredMark={false}
       >
         <Form.Item
-          label="Nom du programme"
+          label={tx("screens.components.academic.antdProgrammeForm.nomDuProgramme")}
           name="name"
           rules={[
-            { required: true, message: "Le nom du programme est requis" },
-            { max: 100, message: "Le nom ne peut pas depasser 100 caracteres" },
+            { required: true, message: tx("screens.components.academic.antdProgrammeForm.leNomDuProgrammeEstRequis") },
+            { max: 100, message: tx("screens.components.academic.antdProgrammeForm.leNomNePeutPasDepasser") },
           ]}
         >
-          <Input placeholder="Ex: SLAM - Solutions Logicielles" size="large" />
+          <Input placeholder={tx("screens.components.academic.antdProgrammeForm.exSlamSolutionsLogicielles")} size="large" />
         </Form.Item>
 
         <Form.Item
-          label="Code"
+          label={tx("screens.common.code")}
           name="code"
           rules={[
-            { required: true, message: "Le code est requis" },
-            { max: 20, message: "Le code ne peut pas depasser 20 caracteres" },
+            { required: true, message: tx("screens.common.leCodeEstRequis") },
+            { max: 20, message: tx("screens.components.academic.antdProgrammeForm.leCodeNePeutPasDepasser") },
           ]}
         >
-          <Input placeholder="Ex: SLAM" size="large" />
+          <Input placeholder={tx("screens.components.academic.antdProgrammeForm.exSlam")} size="large" />
         </Form.Item>
 
         <Form.Item
-          label="Cycle"
+          label={tx("screens.common.cycle")}
           name="cycleId"
           rules={[
-            { required: true, message: "Le cycle est requis" },
+            { required: true, message: tx("screens.common.leCycleEstRequis") },
             {
               validator: (_, value) => {
                 if (value === "no-cycles") {
-                  return Promise.reject(new Error("Veuillez selectionner un cycle valide"));
+                  return Promise.reject(new Error(tx("screens.components.academic.antdProgrammeForm.veuillezSelectionnerUnCycleValide")));
                 }
                 return Promise.resolve();
               },
@@ -112,7 +113,7 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
         >
           <Select
             size="large"
-            placeholder="Selectionner un cycle"
+            placeholder={tx("screens.components.academic.antdProgrammeForm.selectionnerUnCycle")}
             showSearch
             filterOption={(input, option) =>
               String(option?.children || "").toLowerCase().includes(input.toLowerCase())
@@ -126,23 +127,23 @@ export function AntdProgrammeForm({ programme, onSubmit, onCancel, isLoading }: 
               ))
             ) : (
               <Option value="no-cycles" disabled>
-                Aucun cycle disponible
+                {tx("screens.common.aucunCycleDisponible")}
               </Option>
             )}
           </Select>
         </Form.Item>
 
-        <Form.Item label="Description" name="description">
-          <TextArea placeholder="Description du programme..." rows={4} size="large" />
+        <Form.Item label={tx("screens.common.description")} name="description">
+          <TextArea placeholder={tx("screens.components.academic.antdProgrammeForm.descriptionDuProgramme")} rows={4} size="large" />
         </Form.Item>
 
         <Form.Item style={{ marginBottom: 0, marginTop: 24 }}>
           <Space style={{ width: "100%", justifyContent: "flex-end" }}>
             <Button onClick={onCancel} size="large" icon={<CloseOutlined />}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="primary" htmlType="submit" loading={isLoading} size="large" icon={<SaveOutlined />}>
-              {isLoading ? "Enregistrement..." : "Enregistrer"}
+              {isLoading ? tx("screens.common.enregistrement") : tx("screens.common.enregistrer")}
             </Button>
           </Space>
         </Form.Item>

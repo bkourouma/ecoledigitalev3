@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Input, Label } from "@ecoledigitale/ui";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ArrowLeft, Upload, FileText, AlertTriangle, CheckCircle, Download, Send } from "lucide-react";
@@ -34,7 +35,7 @@ export default function SubmitHomeworkPage() {
 
     // Validate file type
     if (file.type !== 'application/pdf') {
-      alert('Seuls les fichiers PDF sont acceptés.');
+      alert(tx("screens.evaluations.pId.submit.page.seulsLesFichiersPdfSontAcceptes"));
       return;
     }
 
@@ -42,7 +43,7 @@ export default function SubmitHomeworkPage() {
     const maxSizeMB = assignment?.max_file_size_mb || 10;
     const fileSizeMB = file.size / (1024 * 1024);
     if (fileSizeMB > maxSizeMB) {
-      alert(`Le fichier est trop volumineux. Taille maximale: ${maxSizeMB}MB`);
+      alert(tx("screens.evaluations.pId.submit.page.leFichierEstTropVolumineuxTaille", { maxSizeMB }));
       return;
     }
 
@@ -96,7 +97,7 @@ export default function SubmitHomeworkPage() {
         submitted_file_size_mb: fileSizeMB
       });
     } catch (error) {
-      alert('Erreur lors du téléchargement: ' + String(error));
+      alert(tx("screens.evaluations.pId.submit.page.erreurLorsDuTelechargement", { error: String(error) }));
     }
   };
 
@@ -119,7 +120,7 @@ export default function SubmitHomeworkPage() {
 
       setSelectedFile(null);
     } catch (error) {
-      alert('Erreur lors de la mise à jour: ' + String(error));
+      alert(tx("screens.evaluations.pId.submit.page.erreurLorsDeLaMiseA", { error: String(error) }));
     }
   };
 
@@ -127,7 +128,7 @@ export default function SubmitHomeworkPage() {
     if (!submission) return;
 
     if (!submission.submitted_file_url) {
-      alert('Veuillez d\'abord télécharger un fichier.');
+      alert(tx("screens.evaluations.pId.submit.page.veuillezDAbordTelechargerUnFichier"));
       return;
     }
 
@@ -140,7 +141,7 @@ export default function SubmitHomeworkPage() {
 
       router.push(`/evaluations/${assignmentId}`);
     } catch (error) {
-      alert('Erreur lors de la soumission: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaSoumission", { error: String(error) }));
       setIsSubmitting(false);
     }
   };
@@ -149,8 +150,8 @@ export default function SubmitHomeworkPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Chargement...</h2>
-          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Préparation du devoir</p>
+          <h2 className="text-2xl font-bold mb-2">{tx("screens.common.chargement2")}</h2>
+          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.evaluations.pId.submit.page.preparationDuDevoir")}</p>
         </div>
       </div>
     );
@@ -167,12 +168,12 @@ export default function SubmitHomeworkPage() {
         <Link href={`/evaluations/${assignmentId}`}>
           <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         </Link>
         <div>
           <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{assignment.title}</h2>
-          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">Soumission de devoir</p>
+          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{tx("screens.evaluations.pId.submit.page.soumissionDeDevoir")}</p>
         </div>
       </div>
 
@@ -181,9 +182,9 @@ export default function SubmitHomeworkPage() {
         <Alert>
           <CheckCircle className="h-4 w-4" />
           <AlertDescription>
-            Votre devoir a été soumis le {submission?.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}.
+            {tx("screens.evaluations.pId.submit.page.votreDevoirAEteSoumisLe")} {submission?.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}.
             {submission?.status === 'graded' && submission.final_score && (
-              <> Note: {submission.final_score}/20</>
+              <> {txn("screens.evaluations.pId.submit.page.note20", { final_score: submission.final_score })}</>
             )}
           </AlertDescription>
         </Alert>
@@ -193,9 +194,9 @@ export default function SubmitHomeworkPage() {
         <Alert>
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Attention: Cette soumission est en retard.
+            {tx("screens.evaluations.pId.submit.page.attentionCetteSoumissionEstEnRetard")}
             {assignment.late_penalty_percent > 0 && (
-              <> Une pénalité de {assignment.late_penalty_percent}% sera appliquée.</>
+              <> {txn("screens.evaluations.pId.submit.page.unePenaliteDeSeraAppliquee", { late_penalty_percent: assignment.late_penalty_percent })}</>
             )}
           </AlertDescription>
         </Alert>
@@ -204,29 +205,29 @@ export default function SubmitHomeworkPage() {
       {/* Assignment Details */}
       <Card>
         <CardHeader>
-          <CardTitle>Détails du devoir</CardTitle>
+          <CardTitle>{tx("screens.evaluations.pId.submit.page.detailsDuDevoir")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div>
-              <p className="font-medium">Échéance</p>
+              <p className="font-medium">{tx("screens.common.echeance2")}</p>
               <p className="text-muted-foreground">
                 {format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr })}
               </p>
             </div>
             <div>
-              <p className="font-medium">Format</p>
-              <p className="text-muted-foreground">PDF uniquement</p>
+              <p className="font-medium">{tx("screens.evaluations.pId.submit.page.format")}</p>
+              <p className="text-muted-foreground">{tx("screens.evaluations.pId.submit.page.pdfUniquement")}</p>
             </div>
             <div>
-              <p className="font-medium">Taille max</p>
+              <p className="font-medium">{tx("screens.common.tailleMax")}</p>
               <p className="text-muted-foreground">{assignment.max_file_size_mb}MB</p>
             </div>
           </div>
 
           {assignment.subject_content && (
             <div>
-              <h4 className="font-medium mb-2">Consignes</h4>
+              <h4 className="font-medium mb-2">{tx("screens.common.consignes")}</h4>
               <div className="bg-muted p-4 rounded-md">
                 <pre className="whitespace-pre-wrap text-sm">
                   {assignment.subject_content}
@@ -237,7 +238,7 @@ export default function SubmitHomeworkPage() {
 
           {assignment.subject_document_url && (
             <div>
-              <h4 className="font-medium mb-2">Document joint</h4>
+              <h4 className="font-medium mb-2">{tx("screens.common.documentJoint")}</h4>
               <Button
                 variant="outline"
                 onClick={async () => {
@@ -255,7 +256,7 @@ export default function SubmitHomeworkPage() {
                     });
 
                     if (!response.ok) {
-                      throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                      throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                     }
 
                     // Create blob and download
@@ -270,12 +271,12 @@ export default function SubmitHomeworkPage() {
                     window.URL.revokeObjectURL(url);
                   } catch (error) {
                     console.error('Erreur lors du téléchargement:', error);
-                    alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                    alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                   }
                 }}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Télécharger le sujet
+                {tx("screens.common.telechargerLeSujet")}
               </Button>
             </div>
           )}
@@ -286,7 +287,7 @@ export default function SubmitHomeworkPage() {
       {!isSubmitted && (
         <Card>
           <CardHeader>
-            <CardTitle>Télécharger votre devoir</CardTitle>
+            <CardTitle>{tx("screens.evaluations.pId.submit.page.telechargerVotreDevoir")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Current file */}
@@ -320,7 +321,7 @@ export default function SubmitHomeworkPage() {
                         });
 
                         if (!response.ok) {
-                          throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                          throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                         }
 
                         // Create blob and download
@@ -335,7 +336,7 @@ export default function SubmitHomeworkPage() {
                         window.URL.revokeObjectURL(url);
                       } catch (error) {
                         console.error('Erreur lors du téléchargement:', error);
-                        alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                        alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                       }
                     }}
                   >
@@ -349,7 +350,7 @@ export default function SubmitHomeworkPage() {
             <div className="space-y-4">
               <div>
                 <Label htmlFor="file-upload">
-                  {hasFile ? 'Remplacer le fichier' : 'Sélectionner un fichier PDF'}
+                  {hasFile ? tx("screens.evaluations.pId.submit.page.remplacerLeFichier") : tx("screens.common.selectionnerUnFichierPdf")}
                 </Label>
                 <Input
                   id="file-upload"
@@ -379,7 +380,7 @@ export default function SubmitHomeworkPage() {
               {isUploading && (
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span>Téléchargement en cours...</span>
+                    <span>{tx("screens.common.telechargementEnCours2")}</span>
                     <span>{uploadProgress}%</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -398,15 +399,15 @@ export default function SubmitHomeworkPage() {
                   disabled={createSubmissionMutation.isPending || updateSubmissionMutation.isPending}
                 >
                   <Upload className="h-4 w-4 mr-2" />
-                  {hasFile ? 'Mettre à jour le fichier' : 'Télécharger le fichier'}
+                  {hasFile ? tx("screens.evaluations.pId.submit.page.mettreAJourLeFichier") : tx("screens.common.telechargerLeFichier")}
                 </Button>
               )}
             </div>
 
             <div className="text-sm text-muted-foreground space-y-1">
-              <p>• Format accepté: PDF uniquement</p>
-              <p>• Taille maximale: {assignment.max_file_size_mb}MB</p>
-              <p>• Vous pouvez remplacer votre fichier jusqu'à la soumission finale</p>
+              <p>{tx("screens.common.formatAcceptePdfUniquement")}</p>
+              <p>{txn("screens.common.tailleMaximaleMb", { max_file_size_mb: assignment.max_file_size_mb })}</p>
+              <p>{tx("screens.evaluations.pId.submit.page.vousPouvezRemplacerVotreFichierJusqu")}</p>
             </div>
           </CardContent>
         </Card>
@@ -416,7 +417,7 @@ export default function SubmitHomeworkPage() {
       <div className="flex justify-end gap-4">
         <Link href={`/evaluations/${assignmentId}`}>
           <Button variant="outline">
-            {isSubmitted ? 'Retour' : 'Annuler'}
+            {isSubmitted ? tx("screens.common.retour") : tx("screens.common.annuler")}
           </Button>
         </Link>
 
@@ -426,7 +427,7 @@ export default function SubmitHomeworkPage() {
             disabled={isSubmitting}
           >
             <Send className="h-4 w-4 mr-2" />
-            {isSubmitting ? 'Soumission...' : 'Soumettre le devoir'}
+            {isSubmitting ? tx("screens.common.soumission") : tx("screens.common.soumettreLeDevoir")}
           </Button>
         )}
       </div>
@@ -435,32 +436,32 @@ export default function SubmitHomeworkPage() {
       {submission && (
         <Card>
           <CardHeader>
-            <CardTitle>Historique</CardTitle>
+            <CardTitle>{tx("screens.common.historique")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
-                <span>Tentative</span>
+                <span>{tx("screens.common.tentative")}</span>
                 <span>{submission.attempt_number}</span>
               </div>
               
               {submission.submitted_at && (
                 <div className="flex justify-between">
-                  <span>Date de soumission</span>
+                  <span>{tx("screens.common.dateDeSoumission")}</span>
                   <span>{format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}</span>
                 </div>
               )}
               
               {submission.final_score !== undefined && (
                 <div className="flex justify-between">
-                  <span>Note finale</span>
+                  <span>{tx("screens.common.noteFinale")}</span>
                   <span className="font-medium">{submission.final_score}/20</span>
                 </div>
               )}
               
               {submission.feedback && (
                 <div className="mt-4">
-                  <h5 className="font-medium mb-2">Commentaires du professeur</h5>
+                  <h5 className="font-medium mb-2">{tx("screens.evaluations.pId.submit.page.commentairesDuProfesseur")}</h5>
                   <div className="bg-muted p-3 rounded-md">
                     {submission.feedback}
                   </div>

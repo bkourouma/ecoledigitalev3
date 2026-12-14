@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import {
@@ -76,10 +77,10 @@ interface ConsolidatedPayment {
 }
 
 const statusConfig = {
-  calculated: { label: 'Calculé', color: 'bg-blue-100 text-blue-800', icon: Clock },
-  approved: { label: 'Approuvé', color: 'bg-green-100 text-green-800', icon: CheckCircle },
-  paid: { label: 'Payé', color: 'bg-gray-100 text-gray-800', icon: DollarSign },
-  cancelled: { label: 'Annulé', color: 'bg-red-100 text-red-800', icon: Clock },
+  calculated: { get label() { return tx("screens.common.calcule"); }, color: 'bg-blue-100 text-blue-800', icon: Clock },
+  approved: { get label() { return tx("screens.common.approuve"); }, color: 'bg-green-100 text-green-800', icon: CheckCircle },
+  paid: { get label() { return tx("screens.common.paye"); }, color: 'bg-gray-100 text-gray-800', icon: DollarSign },
+  cancelled: { get label() { return tx("screens.common.annule"); }, color: 'bg-red-100 text-red-800', icon: Clock },
 };
 
 export default function PaymentManagePage() {
@@ -178,15 +179,15 @@ export default function PaymentManagePage() {
         setPayments(data.data || []);
       } else {
         toast({
-          title: "Erreur",
-          description: "Impossible de charger les paiements",
+          title: tx("screens.common.erreur"),
+          description: tx("screens.payments.manage.page.impossibleDeChargerLesPaiements"),
           variant: "destructive",
         });
       }
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Erreur de connexion",
+        title: tx("screens.common.erreur"),
+        description: tx("screens.common.erreurDeConnexion"),
         variant: "destructive",
       });
     } finally {
@@ -204,22 +205,22 @@ export default function PaymentManagePage() {
 
       if (response.ok) {
         toast({
-          title: "Succès",
-          description: `Paiement ${newStatus === 'approved' ? 'approuvé' : 'marqué comme payé'}`,
+          title: tx("screens.payments.manage.page.succes"),
+          description: tx("screens.payments.manage.page.paiement", { value: newStatus === 'approved' ? tx("screens.payments.manage.page.approuve") : tx("screens.payments.manage.page.marqueCommePaye") }),
         });
         fetchPayments();
       } else {
         const error = await response.json();
         toast({
-          title: "Erreur",
-          description: error.message || "Impossible de changer le statut",
+          title: tx("screens.common.erreur"),
+          description: error.message || tx("screens.payments.manage.page.impossibleDeChangerLeStatut"),
           variant: "destructive",
         });
       }
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Erreur de connexion",
+        title: tx("screens.common.erreur"),
+        description: tx("screens.common.erreurDeConnexion"),
         variant: "destructive",
       });
     }
@@ -252,17 +253,17 @@ export default function PaymentManagePage() {
       }
 
       toast({
-        title: "Succès",
+        title: tx("screens.payments.manage.page.succes"),
         description:
           toStatus === 'approved'
-            ? `${targetPayments.length} paiement(s) approuvé(s)`
-            : `${targetPayments.length} paiement(s) marqué(s) comme payé(s)`,
+            ? tx("screens.payments.manage.page.paiementSApprouveS", { targetPaymentsLength: targetPayments.length })
+            : tx("screens.payments.manage.page.paiementSMarqueSCommePaye", { targetPaymentsLength: targetPayments.length }),
       });
       fetchPayments();
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Impossible de mettre à jour les paiements",
+        title: tx("screens.common.erreur"),
+        description: tx("screens.payments.manage.page.impossibleDeMettreAJourLes"),
         variant: "destructive",
       });
     }
@@ -279,14 +280,14 @@ export default function PaymentManagePage() {
       };
       exportPaymentsToExcel(exportData);
       toast({
-        title: "Export réussi",
-        description: `${filteredPayments.length} paiements exportés en Excel`,
+        title: tx("screens.payments.manage.page.exportReussi"),
+        description: tx("screens.payments.manage.page.paiementsExportesEnExcel", { filteredPaymentsLength: filteredPayments.length }),
       });
     } catch (error) {
       console.error("Failed to export to Excel:", error);
       toast({
-        title: "Erreur d'export",
-        description: "Impossible d'exporter les données en Excel",
+        title: tx("screens.payments.manage.page.erreurDExport"),
+        description: tx("screens.payments.manage.page.impossibleDExporterLesDonneesEn"),
         variant: "destructive",
       });
     } finally {
@@ -305,14 +306,14 @@ export default function PaymentManagePage() {
       };
       exportPaymentsToWord(exportData);
       toast({
-        title: "Export réussi",
-        description: `${filteredPayments.length} paiements exportés en Word`,
+        title: tx("screens.payments.manage.page.exportReussi"),
+        description: tx("screens.payments.manage.page.paiementsExportesEnWord", { filteredPaymentsLength: filteredPayments.length }),
       });
     } catch (error) {
       console.error("Failed to export to Word:", error);
       toast({
-        title: "Erreur d'export",
-        description: "Impossible d'exporter les données en Word",
+        title: tx("screens.payments.manage.page.erreurDExport"),
+        description: tx("screens.payments.manage.page.impossibleDExporterLesDonneesEn2"),
         variant: "destructive",
       });
     } finally {
@@ -368,7 +369,7 @@ export default function PaymentManagePage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <Clock className="w-8 h-8 animate-spin mx-auto mb-4 text-gray-400" />
-          <p className="text-gray-600">Chargement des paiements...</p>
+          <p className="text-gray-600">{tx("screens.common.chargementDesPaiements")}</p>
         </div>
       </div>
     );
@@ -378,8 +379,8 @@ export default function PaymentManagePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-white">Gestion des Paiements</h1>
-          <p className="text-white">Approuvez et suivez les paiements des enseignants</p>
+          <h1 className="text-2xl font-bold text-white">{tx("screens.payments.manage.page.gestionDesPaiements")}</h1>
+          <p className="text-white">{tx("screens.payments.manage.page.approuvezEtSuivezLesPaiementsDes")}</p>
         </div>
         <div className="flex gap-3">
           <div className="flex gap-2">
@@ -394,7 +395,7 @@ export default function PaymentManagePage() {
               ) : (
                 <FileSpreadsheet className="h-4 w-4 mr-2" />
               )}
-              Exporter Excel
+              {tx("screens.payments.manage.page.exporterExcel")}
             </Button>
             <Button
               variant="outline"
@@ -407,7 +408,7 @@ export default function PaymentManagePage() {
               ) : (
                 <FileText className="h-4 w-4 mr-2" />
               )}
-              Exporter Word
+              {tx("screens.payments.manage.page.exporterWord")}
             </Button>
           </div>
         </div>
@@ -420,10 +421,10 @@ export default function PaymentManagePage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-blue-600">Total Paiements</p>
+                <p className="text-sm font-medium text-blue-600">{tx("screens.payments.manage.page.totalPaiements")}</p>
                 <p className="text-3xl font-bold text-blue-900">{filteredPayments.length}</p>
                 <p className="text-xs text-blue-600 mt-1">
-                  {filteredPayments.length !== payments.length && `sur ${payments.length} total`}
+                  {filteredPayments.length !== payments.length && tx("screens.payments.manage.page.surTotal", { paymentsLength: payments.length })}
                 </p>
               </div>
               <div className="h-12 w-12 bg-blue-200 rounded-full flex items-center justify-center">
@@ -438,13 +439,13 @@ export default function PaymentManagePage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-green-600">Montant Total</p>
+                <p className="text-sm font-medium text-green-600">{tx("screens.payments.manage.page.montantTotal")}</p>
                 <p className="text-2xl font-bold text-green-900">
                   {formatCurrency(
                     filteredPayments.reduce((sum, p) => sum + parseFloat(p.total_amount), 0).toString()
                   )}
                 </p>
-                <p className="text-xs text-green-600 mt-1">Tous statuts confondus</p>
+                <p className="text-xs text-green-600 mt-1">{tx("screens.payments.manage.page.tousStatutsConfondus")}</p>
               </div>
               <div className="h-12 w-12 bg-green-200 rounded-full flex items-center justify-center">
                 <DollarSign className="h-6 w-6 text-green-700" />
@@ -458,7 +459,7 @@ export default function PaymentManagePage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-purple-600">Approuvés</p>
+                <p className="text-sm font-medium text-purple-600">{tx("screens.payments.manage.page.approuves")}</p>
                 <p className="text-3xl font-bold text-purple-900">
                   {filteredPayments.filter(p => p.status === 'approved').length}
                 </p>
@@ -483,7 +484,7 @@ export default function PaymentManagePage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-orange-600">En Attente</p>
+                <p className="text-sm font-medium text-orange-600">{tx("screens.common.enAttente")}</p>
                 <p className="text-3xl font-bold text-orange-900">
                   {filteredPayments.filter(p => p.status === 'calculated').length}
                 </p>
@@ -511,7 +512,7 @@ export default function PaymentManagePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-emerald-600">Paiements Effectués</p>
+                <p className="text-sm font-medium text-emerald-600">{tx("screens.payments.manage.page.paiementsEffectues")}</p>
                 <p className="text-2xl font-bold text-emerald-900">
                   {filteredPayments.filter(p => p.status === 'paid').length}
                 </p>
@@ -536,7 +537,7 @@ export default function PaymentManagePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-indigo-600">Paiement Moyen</p>
+                <p className="text-sm font-medium text-indigo-600">{tx("screens.payments.manage.page.paiementMoyen")}</p>
                 <p className="text-2xl font-bold text-indigo-900">
                   {filteredPayments.length > 0
                     ? formatCurrency(
@@ -545,7 +546,7 @@ export default function PaymentManagePage() {
                     : formatCurrency('0')
                   }
                 </p>
-                <p className="text-xs text-indigo-600 mt-1">Par enseignant</p>
+                <p className="text-xs text-indigo-600 mt-1">{tx("screens.payments.manage.page.parEnseignant")}</p>
               </div>
               <div className="h-10 w-10 bg-indigo-200 rounded-full flex items-center justify-center">
                 <Calendar className="h-5 w-5 text-indigo-700" />
@@ -559,11 +560,11 @@ export default function PaymentManagePage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-teal-600">Enseignants Payés</p>
+                <p className="text-sm font-medium text-teal-600">{tx("screens.payments.manage.page.enseignantsPayes")}</p>
                 <p className="text-2xl font-bold text-teal-900">
                   {new Set(filteredPayments.map(p => p.teacher_name)).size}
                 </p>
-                <p className="text-xs text-teal-600 mt-1">Enseignants uniques</p>
+                <p className="text-xs text-teal-600 mt-1">{tx("screens.payments.manage.page.enseignantsUniques")}</p>
               </div>
               <div className="h-10 w-10 bg-teal-200 rounded-full flex items-center justify-center">
                 <Users className="h-5 w-5 text-teal-700" />
@@ -579,7 +580,7 @@ export default function PaymentManagePage() {
           <div className="flex flex-col gap-4">
             {/* View Mode Toggle */}
             <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-white">Mode d'affichage:</span>
+              <span className="text-sm font-medium text-white">{tx("screens.payments.manage.page.modeDAffichage")}</span>
               <div className="flex bg-gray-100 rounded-lg p-1">
                 <button
                   onClick={() => setViewMode('consolidated')}
@@ -589,7 +590,7 @@ export default function PaymentManagePage() {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  Vue consolidée (par enseignant)
+                  {tx("screens.payments.manage.page.vueConsolideeParEnseignant")}
                 </button>
                 <button
                   onClick={() => setViewMode('detailed')}
@@ -599,7 +600,7 @@ export default function PaymentManagePage() {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  Vue détaillée (par paiement)
+                  {tx("screens.payments.manage.page.vueDetailleeParPaiement")}
                 </button>
               </div>
             </div>
@@ -611,8 +612,8 @@ export default function PaymentManagePage() {
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <Input
                     placeholder={viewMode === 'consolidated'
-                      ? "Rechercher par enseignant..."
-                      : "Rechercher par enseignant ou période..."
+                      ? tx("screens.payments.manage.page.rechercherParEnseignant")
+                      : tx("screens.payments.manage.page.rechercherParEnseignantOuPeriode")
                     }
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -622,14 +623,14 @@ export default function PaymentManagePage() {
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-48">
-                  <SelectValue placeholder="Filtrer par statut" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParStatut")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="calculated">Calculé</SelectItem>
-                  <SelectItem value="approved">Approuvé</SelectItem>
-                  <SelectItem value="paid">Payé</SelectItem>
-                  <SelectItem value="cancelled">Annulé</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="calculated">{tx("screens.common.calcule")}</SelectItem>
+                  <SelectItem value="approved">{tx("screens.common.approuve")}</SelectItem>
+                  <SelectItem value="paid">{tx("screens.common.paye")}</SelectItem>
+                  <SelectItem value="cancelled">{tx("screens.common.annule")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -645,11 +646,11 @@ export default function PaymentManagePage() {
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
                 <CreditCard className="w-12 h-12 text-gray-400 mb-4" />
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun enseignant trouvé</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucunEnseignantTrouve")}</h3>
                 <p className="text-gray-600 text-center">
                   {searchTerm || statusFilter !== "all"
-                    ? "Aucun enseignant ne correspond à vos critères de recherche."
-                    : "Aucun paiement n'a été calculé pour le moment."
+                    ? tx("screens.payments.manage.page.aucunEnseignantNeCorrespondAVos")
+                    : tx("screens.payments.manage.page.aucunPaiementNAEteCalcule")
                   }
                 </p>
               </CardContent>
@@ -676,29 +677,29 @@ export default function PaymentManagePage() {
                           <h3 className="font-semibold text-gray-50">{consolidated.teacher_name}</h3>
                           <Badge className={statusConfig[overallStatus].color}>
                             <StatusIcon className="w-3 h-3 mr-1" />
-                            {consolidated.payment_count} paiement{consolidated.payment_count > 1 ? 's' : ''}
+                            {txn("screens.payments.manage.page.paiement2", { payment_count: consolidated.payment_count, value: consolidated.payment_count > 1 ? 's' : '' })}
                           </Badge>
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-white mb-3">
                           <div>
-                            <span className="font-medium text-white">Email:</span>
+                            <span className="font-medium text-white">{tx("screens.common.email2")}</span>
                             <br />
                             {consolidated.teacher_email}
                           </div>
                           <div>
-                            <span className="font-medium text-white">Périodes:</span>
+                            <span className="font-medium text-white">{tx("screens.payments.manage.page.periodes")}</span>
                             <br />
                             {consolidated.periods.slice(0, 2).join(', ')}
                             {consolidated.periods.length > 2 && ` +${consolidated.periods.length - 2}`}
                           </div>
                           <div>
-                            <span className="font-medium text-white">Types:</span>
+                            <span className="font-medium text-white">{tx("screens.payments.manage.page.types")}</span>
                             <br />
                             {consolidated.payment_types.join(', ')}
                           </div>
                           <div>
-                            <span className="font-medium text-white">Montant total:</span>
+                            <span className="font-medium text-white">{tx("screens.common.montantTotal")}</span>
                             <br />
                             <span className="font-bold text-white text-lg">
                               {formatCurrency(consolidated.total_amount.toString())}
@@ -710,22 +711,22 @@ export default function PaymentManagePage() {
                         <div className="flex gap-4 text-xs">
                           {consolidated.statuses.calculated > 0 && (
                             <span className="text-orange-600">
-                              {consolidated.statuses.calculated} calculé{consolidated.statuses.calculated > 1 ? 's' : ''}
+                              {txn("screens.payments.manage.page.calcule", { calculated: consolidated.statuses.calculated, value: consolidated.statuses.calculated > 1 ? 's' : '' })}
                             </span>
                           )}
                           {consolidated.statuses.approved > 0 && (
                             <span className="text-purple-600">
-                              {consolidated.statuses.approved} approuvé{consolidated.statuses.approved > 1 ? 's' : ''}
+                              {txn("screens.payments.manage.page.approuve2", { approved: consolidated.statuses.approved, value: consolidated.statuses.approved > 1 ? 's' : '' })}
                             </span>
                           )}
                           {consolidated.statuses.paid > 0 && (
                             <span className="text-green-600">
-                              {consolidated.statuses.paid} payé{consolidated.statuses.paid > 1 ? 's' : ''}
+                              {txn("screens.payments.manage.page.paye", { paid: consolidated.statuses.paid, value: consolidated.statuses.paid > 1 ? 's' : '' })}
                             </span>
                           )}
                           {consolidated.statuses.cancelled > 0 && (
                             <span className="text-red-600">
-                              {consolidated.statuses.cancelled} annulé{consolidated.statuses.cancelled > 1 ? 's' : ''}
+                              {txn("screens.payments.manage.page.annule", { cancelled: consolidated.statuses.cancelled, value: consolidated.statuses.cancelled > 1 ? 's' : '' })}
                             </span>
                           )}
                         </div>
@@ -741,7 +742,7 @@ export default function PaymentManagePage() {
                             className="bg-green-600 hover:bg-green-700"
                           >
                             <CheckCircle className="w-4 h-4 mr-1" />
-                            Approuver
+                            {tx("screens.common.approuver")}
                           </Button>
                         )}
                         {consolidated.statuses.approved > 0 && (
@@ -753,7 +754,7 @@ export default function PaymentManagePage() {
                             }
                           >
                             <DollarSign className="w-4 h-4 mr-1" />
-                            Marquer payé
+                            {tx("screens.payments.manage.page.marquerPaye")}
                           </Button>
                         )}
                         <Button
@@ -766,12 +767,12 @@ export default function PaymentManagePage() {
                               teacherName: consolidated.teacher_name,
                               teacherEmail: consolidated.teacher_email,
                               payments: consolidated.individual_payments,
-                              organisationName: 'Imhotep Academy - Bulletin de paie'
+                              organisationName: tx("screens.common.imhotepAcademyBulletinDePaie")
                             });
                           }}
                         >
                           <FileText className="w-4 h-4 mr-1" />
-                          Bulletin DOCX
+                          {tx("screens.payments.manage.page.bulletinDocx")}
                         </Button>
                       </div>
                     </div>
@@ -786,11 +787,11 @@ export default function PaymentManagePage() {
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
                 <CreditCard className="w-12 h-12 text-gray-400 mb-4" />
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun paiement trouvé</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucunPaiementTrouve")}</h3>
                 <p className="text-gray-600 text-center">
                   {searchTerm || statusFilter !== "all"
-                    ? "Aucun paiement ne correspond à vos critères de recherche."
-                    : "Aucun paiement n'a été calculé pour le moment."
+                    ? tx("screens.common.aucunPaiementNeCorrespondAVos")
+                    : tx("screens.payments.manage.page.aucunPaiementNAEteCalcule")
                   }
                 </p>
               </CardContent>
@@ -812,24 +813,24 @@ export default function PaymentManagePage() {
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-white">
                           <div>
-                            <span className="font-medium text-white">Période:</span>
+                            <span className="font-medium text-white">{tx("screens.common.periode3")}</span>
                             <br />
                             {payment.period_name}
                           </div>
                           <div>
-                            <span className="font-medium text-white">Type:</span>
+                            <span className="font-medium text-white">{tx("screens.common.type")}</span>
                             <br />
                             {payment.payment_type}
                           </div>
                           <div>
-                            <span className="font-medium text-white">Montant total:</span>
+                            <span className="font-medium text-white">{tx("screens.common.montantTotal")}</span>
                             <br />
                             <span className="font-semibold text-white">
                               {formatCurrency(payment.total_amount, payment.currency)}
                             </span>
                           </div>
                           <div>
-                            <span className="font-medium text-white">Calculé le:</span>
+                            <span className="font-medium text-white">{tx("screens.common.calculeLe")}</span>
                             <br />
                             {formatDate(payment.calculated_at)}
                           </div>
@@ -843,7 +844,7 @@ export default function PaymentManagePage() {
                             className="bg-green-600 hover:bg-green-700"
                           >
                             <CheckCircle className="w-4 h-4 mr-1" />
-                            Approuver
+                            {tx("screens.common.approuver")}
                           </Button>
                         )}
                         {payment.status === 'approved' && (
@@ -853,7 +854,7 @@ export default function PaymentManagePage() {
                             onClick={() => handleStatusChange(payment.id, 'paid')}
                           >
                             <DollarSign className="w-4 h-4 mr-1" />
-                            Marquer payé
+                            {tx("screens.payments.manage.page.marquerPaye")}
                           </Button>
                         )}
                       </div>

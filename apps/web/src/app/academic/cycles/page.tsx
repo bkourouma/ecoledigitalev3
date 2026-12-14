@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
@@ -47,7 +48,7 @@ export default function CyclesPage() {
   };
 
   const handleDelete = async (cycle: Cycle) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer le cycle "${cycle.name}" ?\n\nCette action est irréversible et supprimera également tous les programmes associés.`;
+    const confirmMessage = tx("screens.academic.cycles.page.etesVousSurDeVouloirSupprimer", { cycleName: cycle.name });
 
     if (window.confirm(confirmMessage)) {
       try {
@@ -57,8 +58,8 @@ export default function CyclesPage() {
         // The query will be invalidated automatically by the mutation
       } catch (error: any) {
         console.error("Error deleting cycle:", error);
-        const errorMessage = error?.message || "Erreur inconnue lors de la suppression";
-        alert(`Erreur lors de la suppression du cycle: ${errorMessage}\n\nVeuillez vérifier que le serveur API est démarré et réessayer.`);
+        const errorMessage = error?.message || tx("screens.common.erreurInconnueLorsDeLaSuppression");
+        alert(tx("screens.academic.cycles.page.erreurLorsDeLaSuppressionDu", { errorMessage }));
       }
     }
   };
@@ -70,9 +71,9 @@ export default function CyclesPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Cycles académiques</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.cyclesAcademiques")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les cycles de formation et leurs programmes
+              {tx("screens.academic.cycles.page.gerezLesCyclesDeFormationEt")}
             </p>
           </div>
         </div>
@@ -84,13 +85,13 @@ export default function CyclesPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les cycles. Vérifiez votre connexion.
+                  {tx("screens.academic.cycles.page.impossibleDeChargerLesCyclesVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -104,10 +105,10 @@ export default function CyclesPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Cycles académiques
+            {tx("screens.common.cyclesAcademiques")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les cycles de formation et leurs programmes
+            {tx("screens.academic.cycles.page.gerezLesCyclesDeFormationEt")}
           </p>
         </div>
         <Button
@@ -115,7 +116,7 @@ export default function CyclesPage() {
           className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouveau cycle
+          {tx("screens.common.nouveauCycle")}
         </Button>
       </div>
 
@@ -126,7 +127,7 @@ export default function CyclesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total cycles
+                  {tx("screens.academic.cycles.page.totalCycles")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{cycles.length}</p>
               </div>
@@ -140,7 +141,7 @@ export default function CyclesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Actifs
+                  {tx("screens.common.actifs")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {cycles.filter(c => c.status === 'active').length}
@@ -156,7 +157,7 @@ export default function CyclesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Brouillons
+                  {tx("screens.common.brouillons")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {cycles.filter(c => c.status === 'draft').length}
@@ -172,12 +173,12 @@ export default function CyclesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Durée moyenne
+                  {tx("screens.academic.cycles.page.dureeMoyenne")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {cycles.length > 0
                     ? Math.round(cycles.reduce((acc, c) => acc + c.durationMonths, 0) / cycles.length)
-                    : 0} <span className="text-lg">mois</span>
+                    : 0} <span className="text-lg">{tx("screens.common.mois2")}</span>
                 </p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -196,7 +197,7 @@ export default function CyclesPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, code ou description..."
+                placeholder={tx("screens.academic.cycles.page.rechercherParNomCodeOuDescription")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-blue-500 focus:ring-blue-500"
@@ -216,13 +217,13 @@ export default function CyclesPage() {
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-blue-500 focus:ring-blue-500">
                   <Filter className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par statut" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParStatut")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="active">Actifs</SelectItem>
-                  <SelectItem value="draft">Brouillons</SelectItem>
-                  <SelectItem value="archived">Archivés</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="active">{tx("screens.common.actifs")}</SelectItem>
+                  <SelectItem value="draft">{tx("screens.common.brouillons")}</SelectItem>
+                  <SelectItem value="archived">{tx("screens.academic.cycles.page.archives")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -231,7 +232,7 @@ export default function CyclesPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredCycles.length}</span>
               <span className="ml-1">
-                {filteredCycles.length === 1 ? 'cycle trouvé' : 'cycles trouvés'}
+                {filteredCycles.length === 1 ? tx("screens.academic.cycles.page.cycleTrouve") : tx("screens.academic.cycles.page.cyclesTrouves")}
               </span>
             </div>
           </div>
@@ -246,7 +247,7 @@ export default function CyclesPage() {
               <div className="bg-gradient-to-br from-blue-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des cycles...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.cycles.page.chargementDesCycles")}</p>
             </div>
           </CardContent>
         </Card>
@@ -267,11 +268,11 @@ export default function CyclesPage() {
 
                 <div className="space-y-2 mb-4">
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Code:</span> {cycle.code}
+                    <span className="font-medium">{tx("screens.common.code2")}</span> {cycle.code}
                   </p>
                   {cycle.certificationLevel && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Niveau:</span> {cycle.certificationLevel}
+                      <span className="font-medium">{tx("screens.academic.cycles.page.niveau")}</span> {cycle.certificationLevel}
                     </p>
                   )}
                 </div>
@@ -291,7 +292,7 @@ export default function CyclesPage() {
                       e.stopPropagation();
                       handleView(cycle);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -303,7 +304,7 @@ export default function CyclesPage() {
                       e.stopPropagation();
                       handleEdit(cycle);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -316,7 +317,7 @@ export default function CyclesPage() {
                       handleDelete(cycle);
                     }}
                     disabled={deleteCycleMutation.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteCycleMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -344,9 +345,9 @@ export default function CyclesPage() {
                 <GraduationCap className="h-10 w-10 text-blue-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun cycle trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunCycleTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre premier cycle académique
+                  {tx("screens.common.commencezParCreerVotrePremierCycle")}
                 </p>
               </div>
               <Button
@@ -354,7 +355,7 @@ export default function CyclesPage() {
                 className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer un cycle
+                {tx("screens.common.creerUnCycle")}
               </Button>
             </div>
           </CardContent>
@@ -370,9 +371,9 @@ export default function CyclesPage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucun cycle ne correspond à vos critères de recherche
+                  {tx("screens.academic.cycles.page.aucunCycleNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -385,14 +386,14 @@ export default function CyclesPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer les filtres
+                  {tx("screens.common.effacerLesFiltres")}
                 </Button>
                 <Button
                   onClick={handleCreateNew}
                   className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouveau cycle
+                  {tx("screens.common.nouveauCycle")}
                 </Button>
               </div>
             </div>

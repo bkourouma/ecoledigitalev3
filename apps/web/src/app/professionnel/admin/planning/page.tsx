@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -51,12 +52,12 @@ import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
  */
 
 const JOURS: Record<number, string> = {
-  1: "Lundi",
-  2: "Mardi",
-  3: "Mercredi",
-  4: "Jeudi",
-  5: "Vendredi",
-  6: "Samedi",
+  get 1() { return tx("screens.common.lundi"); },
+  get 2() { return tx("screens.common.mardi"); },
+  get 3() { return tx("screens.common.mercredi"); },
+  get 4() { return tx("screens.common.jeudi"); },
+  get 5() { return tx("screens.common.vendredi"); },
+  get 6() { return tx("screens.common.samedi"); },
 };
 const DAY_KEYS = [1, 2, 3, 4, 5, 6];
 // Plage horaire : 08H–09H … 19H–20H (8h → 20h max).
@@ -224,21 +225,21 @@ export default function ProfessionalPlanningPage() {
     try {
       await openEmploiTempsPdf(et, win);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'export PDF.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLExportPdf"));
     }
   }
 
   // Enregistre tous les créneaux saisis en une fois.
   async function saveRows() {
     setError(null);
-    if (rows.length === 0) return setError("Ajoutez au moins un créneau.");
-    if (!dateDebut || !dateFin) return setError("Renseignez la date de début et la date de fin.");
+    if (rows.length === 0) return setError(tx("screens.professionnel.admin.planning.page.ajoutezAuMoinsUnCreneau"));
+    if (!dateDebut || !dateFin) return setError(tx("screens.professionnel.admin.planning.page.renseignezLaDateDeDebutEt"));
     if (dateFin < dateDebut)
-      return setError("La date de fin doit être postérieure ou égale à la date de début.");
+      return setError(tx("screens.professionnel.admin.planning.page.laDateDeFinDoitEtre"));
     for (const r of rows) {
-      if (!r.ecueKey) return setError("Chaque créneau doit avoir une ECUE.");
+      if (!r.ecueKey) return setError(tx("screens.professionnel.admin.planning.page.chaqueCreneauDoitAvoirUneEcue"));
       if (Number(r.hFin) <= Number(r.hDebut))
-        return setError("Sur chaque créneau, l'heure de fin doit suivre l'heure de début.");
+        return setError(tx("screens.professionnel.admin.planning.page.surChaqueCreneauLHeureDe"));
     }
     setSaving(true);
     try {
@@ -259,7 +260,7 @@ export default function ProfessionalPlanningPage() {
       }
       setRows([]);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement des créneaux.");
+      setError(err?.message ?? tx("screens.professionnel.admin.planning.page.erreurLorsDeLEnregistrementDes"));
     } finally {
       setSaving(false);
     }
@@ -270,7 +271,7 @@ export default function ProfessionalPlanningPage() {
     try {
       await deleteMut.mutateAsync(s.id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -280,14 +281,14 @@ export default function ProfessionalPlanningPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Emploi du temps
+            {tx("screens.common.emploiDuTemps")}
           </h1>
         </div>
         <div className="flex gap-2">
           <Link href="/professionnel/admin/planning/consultation">
             <Button variant="outline">
               <Eye className="h-4 w-4 mr-2" />
-              Consulter
+              {tx("screens.common.consulter")}
             </Button>
           </Link>
           <Button
@@ -296,7 +297,7 @@ export default function ProfessionalPlanningPage() {
             className="bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white"
           >
             <FileDown className="h-4 w-4 mr-2" />
-            Exporter en PDF
+            {tx("screens.common.exporterEnPdf")}
           </Button>
           <Button
             onClick={() => et && downloadEmploiTempsDocx(et)}
@@ -304,7 +305,7 @@ export default function ProfessionalPlanningPage() {
             className="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white"
           >
             <FileDown className="h-4 w-4 mr-2" />
-            Exporter en Word
+            {tx("screens.common.exporterEnWord")}
           </Button>
         </div>
       </div>
@@ -318,22 +319,22 @@ export default function ProfessionalPlanningPage() {
       {/* Filière + semestre */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Classe et semestre</CardTitle>
+          <CardTitle>{tx("screens.professionnel.admin.planning.page.classeEtSemestre")}</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Nom de la classe</label>
+            <label className="text-sm font-medium">{tx("screens.common.nomDeLaClasse")}</label>
             <SearchableSelect
               value={nomKey}
               onChange={selectNom}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
-              searchPlaceholder="Rechercher un nom de classe…"
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               placeholder={
                 nomsQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : noms.length === 0
-                    ? "Aucune classe avec une session en cours"
-                    : "Sélectionner un nom de classe"
+                    ? tx("screens.professionnel.admin.planning.page.aucuneClasseAvecUneSessionEn")
+                    : tx("screens.common.selectionnerUnNomDeClasse")
               }
               options={noms.map((n) => ({
                 value: `${n.classe_id}|${n.nom}`,
@@ -342,7 +343,7 @@ export default function ProfessionalPlanningPage() {
             />
             {nomClasse && (
               <p className="text-xs text-muted-foreground">
-                Classe :{" "}
+                {tx("screens.common.classe4")}{" "}
                 {noms.find((n) => `${n.classe_id}|${n.nom}` === nomKey)?.classe_nom ??
                   "—"}
               </p>
@@ -350,7 +351,7 @@ export default function ProfessionalPlanningPage() {
           </div>
           {filiereId && (
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Semestre</label>
+              <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
               <SearchableSelect
                 value={semestreId}
                 onChange={(v) => {
@@ -360,10 +361,10 @@ export default function ProfessionalPlanningPage() {
                 icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
                 placeholder={
                   semestresQuery.isLoading
-                    ? "Chargement…"
+                    ? tx("screens.common.chargement")
                     : semestres.length === 0
-                    ? "Aucun semestre"
-                    : "Sélectionner un semestre"
+                    ? tx("screens.common.aucunSemestre")
+                    : tx("screens.common.selectionnerUnSemestre")
                 }
                 options={semestres.map((s) => ({ value: s.id, label: s.libelle }))}
               />
@@ -380,28 +381,27 @@ export default function ProfessionalPlanningPage() {
             <span className="font-medium text-foreground">{et.filiere_nom}</span>
             <span>· {et.libelle}</span>
             <span>
-              · Du {fmtDate(et.date_debut)} au {fmtDate(et.date_fin)}
+              {txn("screens.common.duAu2", { date_debut: fmtDate(et.date_debut), date_fin: fmtDate(et.date_fin) })}
             </span>
           </div>
 
           {/* Construction des créneaux */}
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-base">Créneaux à enregistrer</CardTitle>
+              <CardTitle className="text-base">{tx("screens.professionnel.admin.planning.page.creneauxAEnregistrer")}</CardTitle>
               <CardDescription>
-                Une ligne = un créneau. L'enseignant est repris automatiquement de l'ECUE. Les dates
-                ci-dessous s'appliquent à tous les créneaux saisis.
+                {tx("screens.professionnel.admin.planning.page.uneLigneUnCreneauLEnseignant")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Dates communes */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-medium">Date de début</Label>
+                  <Label className="text-xs font-medium">{tx("screens.common.dateDeDebut2")}</Label>
                   <Input type="date" value={dateDebut} onChange={(e) => setDateDebut(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-medium">Date de fin</Label>
+                  <Label className="text-xs font-medium">{tx("screens.common.dateDeFin")}</Label>
                   <Input type="date" value={dateFin} onChange={(e) => setDateFin(e.target.value)} />
                 </div>
               </div>
@@ -420,8 +420,8 @@ export default function ProfessionalPlanningPage() {
                         <SearchableSelect
                           value={r.ecueKey}
                           onChange={(v) => updateRow(r.rowId, "ecueKey", v)}
-                          placeholder={ecueQuery.isLoading ? "Chargement…" : "Sélectionner une ECUE"}
-                          searchPlaceholder="Rechercher une ECUE…"
+                          placeholder={ecueQuery.isLoading ? tx("screens.common.chargement") : tx("screens.professionnel.admin.planning.page.selectionnerUneEcue")}
+                          searchPlaceholder={tx("screens.common.rechercherUneEcue")}
                           options={ecues.map((e) => ({
                             value: `${e.ue_session_id}|${e.ecue_id}`,
                             label: `${e.ecue_code} — ${e.ecue_libelle}`,
@@ -429,7 +429,7 @@ export default function ProfessionalPlanningPage() {
                         />
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <Label className="text-xs font-medium">Jour</Label>
+                        <Label className="text-xs font-medium">{tx("screens.common.jour")}</Label>
                         <Select value={r.jour} onValueChange={(v) => updateRow(r.rowId, "jour", v)}>
                           <SelectTrigger>
                             <SelectValue />
@@ -444,7 +444,7 @@ export default function ProfessionalPlanningPage() {
                         </Select>
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <Label className="text-xs font-medium">Début</Label>
+                        <Label className="text-xs font-medium">{tx("screens.common.debut")}</Label>
                         <Select value={r.hDebut} onValueChange={(v) => updateRow(r.rowId, "hDebut", v)}>
                           <SelectTrigger>
                             <SelectValue />
@@ -459,7 +459,7 @@ export default function ProfessionalPlanningPage() {
                         </Select>
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <Label className="text-xs font-medium">Fin</Label>
+                        <Label className="text-xs font-medium">{tx("screens.common.fin2")}</Label>
                         <Select value={r.hFin} onValueChange={(v) => updateRow(r.rowId, "hFin", v)}>
                           <SelectTrigger>
                             <SelectValue />
@@ -474,14 +474,14 @@ export default function ProfessionalPlanningPage() {
                         </Select>
                       </div>
                       <div className="min-w-0 flex-1 space-y-1">
-                        <Label className="text-xs font-medium">Salle</Label>
+                        <Label className="text-xs font-medium">{tx("screens.common.salle")}</Label>
                         <SearchableSelect
                           value={r.salleId}
                           onChange={(v) => updateRow(r.rowId, "salleId", v)}
                           placeholder="—"
-                          searchPlaceholder="Rechercher une salle…"
+                          searchPlaceholder={tx("screens.professionnel.admin.planning.page.rechercherUneSalle")}
                           options={[
-                            { value: NONE, label: "— Aucune —" },
+                            { value: NONE, label: tx("screens.common.aucune") },
                             ...classrooms.map((c) => ({ value: c.id, label: c.name })),
                           ]}
                         />
@@ -492,15 +492,15 @@ export default function ProfessionalPlanningPage() {
                         size="icon"
                         onClick={() => removeRow(r.rowId)}
                         className="shrink-0 text-red-600 hover:bg-red-50"
-                        title="Retirer ce créneau"
+                        title={tx("screens.professionnel.admin.planning.page.retirerCeCreneau")}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Enseignant :{" "}
+                      {tx("screens.professionnel.admin.planning.page.enseignant")}{" "}
                       <span className={ec && teacherName(ec) ? "text-red-600 font-medium" : ""}>
-                        {ec ? teacherName(ec) || "— non affecté —" : "—"}
+                        {ec ? teacherName(ec) || tx("screens.professionnel.admin.planning.page.nonAffecte") : "—"}
                       </span>
                     </p>
                   </div>
@@ -510,14 +510,14 @@ export default function ProfessionalPlanningPage() {
               {/* Ajouter une ligne */}
               <Button type="button" variant="outline" className="w-full" onClick={addRow}>
                 <Plus className="h-4 w-4 mr-2" />
-                Ajouter un créneau
+                {tx("screens.common.ajouterUnCreneau")}
               </Button>
 
               {/* Enregistrer tout */}
               {rows.length > 0 && (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3">
                   <span className="text-sm font-medium text-indigo-900">
-                    {rows.length} créneau{rows.length > 1 ? "x" : ""} à enregistrer
+                    {txn("screens.professionnel.admin.planning.page.creneauAEnregistrer", { rowsLength: rows.length, value: rows.length > 1 ? "x" : "" })}
                   </span>
                   <Button
                     type="button"
@@ -530,7 +530,7 @@ export default function ProfessionalPlanningPage() {
                     ) : (
                       <CheckCircle2 className="h-4 w-4 mr-2" />
                     )}
-                    Enregistrer {rows.length} créneau{rows.length > 1 ? "x" : ""}
+                    {txn("screens.professionnel.admin.planning.page.enregistrerCreneau", { rowsLength: rows.length, value: rows.length > 1 ? "x" : "" })}
                   </Button>
                 </div>
               )}
@@ -544,7 +544,7 @@ export default function ProfessionalPlanningPage() {
                 <thead>
                   <tr>
                     <th className="border border-indigo-700 bg-indigo-600 text-white text-left px-3 py-2 w-32">
-                      HORAIRES
+                      {tx("screens.common.horaires2")}
                     </th>
                     {DAY_KEYS.map((d) => (
                       <th
@@ -590,7 +590,7 @@ export default function ProfessionalPlanningPage() {
                                       type="button"
                                       onClick={() => setSlotASupprimer(s)}
                                       className="absolute top-0 right-0 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                                      title="Supprimer"
+                                      title={tx("screens.common.supprimer")}
                                     >
                                       <Trash2 className="h-3.5 w-3.5" />
                                     </button>
@@ -602,7 +602,7 @@ export default function ProfessionalPlanningPage() {
                                           : "text-gray-500 font-medium"
                                       }
                                     >
-                                      {teacherName(s) || "Non affecté"}
+                                      {teacherName(s) || tx("screens.common.nonAffecte")}
                                     </span>
                                     {(s.classroom_name || s.classroom_code) && (
                                       <span className="text-blue-700 font-medium">
@@ -632,14 +632,13 @@ export default function ProfessionalPlanningPage() {
         onOpenChange={(open) => {
           if (!open) setSlotASupprimer(null);
         }}
-        title="Supprimer ce créneau ?"
+        title={tx("screens.professionnel.admin.planning.page.supprimerCeCreneau")}
         description={
           slotASupprimer
-            ? `${slotASupprimer.ecue_libelle ?? "Ce cours"} disparaîtra de l'emploi du temps de la classe. ` +
-              `Les séances déjà faites ne sont pas touchées.`
+            ? tx("screens.professionnel.admin.planning.page.disparaitraDeLEmploiDuTemps", { value: slotASupprimer.ecue_libelle ?? tx("screens.professionnel.admin.planning.page.ceCours") })
             : ""
         }
-        confirmText="Supprimer"
+        confirmText={tx("screens.common.supprimer")}
         variant="destructive"
         loading={deleteMut.isPending}
         onConfirm={() => {

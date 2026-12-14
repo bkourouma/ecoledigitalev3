@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -40,11 +41,11 @@ import type {
 } from "@ecoledigitale/contracts/rso/recommandations/recommandation.contracts";
 
 const recommendationSchema = z.object({
-  titre: z.string().min(10, "Le titre doit contenir au moins 10 caractères").max(255, "Le titre est trop long"),
-  description: z.string().min(150, "La description doit contenir au moins 150 caractères"),
+  titre: z.string().min(10, tx("screens.components.rso.recommandations.recommendationForm.leTitreDoitContenirAuMoins")).max(255, tx("screens.common.leTitreEstTropLong")),
+  description: z.string().min(150, tx("screens.components.rso.recommandations.recommendationForm.laDescriptionDoitContenirAuMoins")),
   priorite: z.enum(["basse", "moyenne", "haute", "critique"]),
   responsableId: z.number().int().positive().nullable().optional(),
-  dateEcheance: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)").nullable().optional(),
+  dateEcheance: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")).nullable().optional(),
 });
 
 interface RecommendationFormProps {
@@ -113,7 +114,7 @@ export function RecommendationForm({
       onSuccess?.();
       onClose();
     } catch (err: any) {
-      setError(err.message || "Erreur lors de la sauvegarde");
+      setError(err.message || tx("screens.common.erreurLorsDeLaSauvegarde"));
     }
   };
 
@@ -124,12 +125,12 @@ export function RecommendationForm({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {recommendation ? "Modifier la Recommandation" : "Créer une Recommandation"}
+            {recommendation ? tx("screens.components.rso.recommandations.recommendationForm.modifierLaRecommandation") : tx("screens.components.rso.recommandations.recommendationForm.creerUneRecommandation")}
           </DialogTitle>
           <DialogDescription>
             {recommendation
-              ? "Modifiez les informations de la recommandation"
-              : "Créez une nouvelle recommandation pour cette activité"}
+              ? tx("screens.components.rso.recommandations.recommendationForm.modifiezLesInformationsDeLaRecommandation")
+              : tx("screens.components.rso.recommandations.recommendationForm.creezUneNouvelleRecommandationPourCette")}
           </DialogDescription>
         </DialogHeader>
 
@@ -146,11 +147,11 @@ export function RecommendationForm({
               name="titre"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Titre *</FormLabel>
+                  <FormLabel>{tx("screens.common.titre")}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Ex: Améliorer la signalétique d'évacuation" />
+                    <Input {...field} placeholder={tx("screens.components.rso.recommandations.recommendationForm.exAmeliorerLaSignaletiqueDEvacuation")} />
                   </FormControl>
-                  <FormDescription>Minimum 10 caractères</FormDescription>
+                  <FormDescription>{tx("screens.components.rso.recommandations.recommendationForm.minimum10Caracteres")}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -161,15 +162,15 @@ export function RecommendationForm({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description *</FormLabel>
+                  <FormLabel>{tx("screens.components.rso.recommandations.recommendationForm.description")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
                       rows={6}
-                      placeholder="Décrivez en détail la recommandation, les points à améliorer, et les actions suggérées..."
+                      placeholder={tx("screens.components.rso.recommandations.recommendationForm.decrivezEnDetailLaRecommandationLes")}
                     />
                   </FormControl>
-                  <FormDescription>Minimum 150 caractères</FormDescription>
+                  <FormDescription>{tx("screens.components.rso.recommandations.recommendationForm.minimum150Caracteres")}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -181,7 +182,7 @@ export function RecommendationForm({
                 name="priorite"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Priorité *</FormLabel>
+                    <FormLabel>{tx("screens.components.rso.recommandations.recommendationForm.priorite")}</FormLabel>
                     <Select
                       value={field.value}
                       onValueChange={(value) => field.onChange(value as RecommendationPriority)}
@@ -192,10 +193,10 @@ export function RecommendationForm({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="basse">Basse</SelectItem>
-                        <SelectItem value="moyenne">Moyenne</SelectItem>
-                        <SelectItem value="haute">Haute</SelectItem>
-                        <SelectItem value="critique">Critique</SelectItem>
+                        <SelectItem value="basse">{tx("screens.common.basse")}</SelectItem>
+                        <SelectItem value="moyenne">{tx("screens.common.moyenne")}</SelectItem>
+                        <SelectItem value="haute">{tx("screens.common.haute")}</SelectItem>
+                        <SelectItem value="critique">{tx("screens.common.critique")}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -208,7 +209,7 @@ export function RecommendationForm({
                 name="dateEcheance"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date d'échéance</FormLabel>
+                    <FormLabel>{tx("screens.common.dateDEcheance2")}</FormLabel>
                     <FormControl>
                       <Input
                         type="date"
@@ -228,18 +229,18 @@ export function RecommendationForm({
               name="responsableId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Responsable</FormLabel>
+                  <FormLabel>{tx("screens.components.rso.recommandations.recommendationForm.responsable")}</FormLabel>
                   <Select
                     value={field.value?.toString() || ""}
                     onValueChange={(value) => field.onChange(value ? parseInt(value, 10) : null)}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner un responsable (optionnel)" />
+                        <SelectValue placeholder={tx("screens.components.rso.recommandations.recommendationForm.selectionnerUnResponsableOptionnel")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="">Aucun responsable</SelectItem>
+                      <SelectItem value="">{tx("screens.components.rso.recommandations.recommendationForm.aucunResponsable")}</SelectItem>
                       {pfsoAgents?.map((agent) => (
                         <SelectItem key={agent.id} value={agent.id.toString()}>
                           {agent.prenoms} {agent.nom}
@@ -247,7 +248,7 @@ export function RecommendationForm({
                       ))}
                     </SelectContent>
                   </Select>
-                  <FormDescription>Agent PFSO responsable de la mise en œuvre</FormDescription>
+                  <FormDescription>{tx("screens.components.rso.recommandations.recommendationForm.agentPfsoResponsableDeLaMise")}</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -255,18 +256,18 @@ export function RecommendationForm({
 
             <div className="flex justify-end gap-2 pt-4">
               <Button type="button" variant="outline" onClick={onClose} disabled={isLoading}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button type="submit" disabled={isLoading}>
                 {isLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Enregistrement...
+                    {tx("screens.common.enregistrement")}
                   </>
                 ) : recommendation ? (
-                  "Modifier"
+                  tx("screens.common.modifier")
                 ) : (
-                  "Créer"
+                  tx("screens.common.creer")
                 )}
               </Button>
             </div>

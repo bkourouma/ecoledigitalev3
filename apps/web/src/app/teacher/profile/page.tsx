@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { useSession } from 'next-auth/react';
@@ -47,9 +48,9 @@ const statusConfig: Record<TeacherStatus, {
   label: string; 
   variant: "default" | "secondary" | "success" | "warning" | "destructive";
 }> = {
-  active: { label: "Actif", variant: "success" },
-  inactive: { label: "Inactif", variant: "secondary" },
-  suspended: { label: "Suspendu", variant: "destructive" },
+  active: { get label() { return tx("screens.common.actif"); }, variant: "success" },
+  inactive: { get label() { return tx("screens.common.inactif"); }, variant: "secondary" },
+  suspended: { get label() { return tx("screens.common.suspendu"); }, variant: "destructive" },
 };
 
 const contractConfig: Record<ContractType, { 
@@ -58,7 +59,7 @@ const contractConfig: Record<ContractType, {
 }> = {
   permanent: { label: "CDI", variant: "default" },
   temporary: { label: "CDD", variant: "secondary" },
-  freelance: { label: "Vacataire", variant: "outline" },
+  freelance: { get label() { return tx("screens.common.vacataire"); }, variant: "outline" },
 };
 
 export default function TeacherProfilePage() {
@@ -140,9 +141,9 @@ export default function TeacherProfilePage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Profil introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.profilIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Votre profil enseignant n'a pas été trouvé. Veuillez contacter l'administrateur.
+                  {tx("screens.common.votreProfilEnseignantNAPas")}
                 </p>
               </div>
             </div>
@@ -167,7 +168,7 @@ export default function TeacherProfilePage() {
   };
 
   const formatDate = (dateString: string | undefined) => {
-    if (!dateString) return 'Non spécifié';
+    if (!dateString) return tx("screens.common.nonSpecifie");
     return new Date(dateString).toLocaleDateString(formatLocale(), {
       day: 'numeric',
       month: 'long',
@@ -193,7 +194,7 @@ export default function TeacherProfilePage() {
                   {teacher.firstName} {teacher.lastName}
                 </h1>
                 <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                  Profil Enseignant
+                  {tx("screens.teacher.profile.page.profilEnseignant")}
                 </p>
               </div>
             </div>
@@ -219,24 +220,24 @@ export default function TeacherProfilePage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="h-5 w-5" />
-                  Informations Personnelles
+                  {tx("screens.common.informationsPersonnelles2")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Prénom</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.prenom2")}</p>
                     <p className="text-lg font-semibold">{teacher.firstName}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Nom</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.nom2")}</p>
                     <p className="text-lg font-semibold">{teacher.lastName}</p>
                   </div>
                 </div>
 
                 {teacher.employeeNumber && (
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Numéro d'employé</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.numeroDEmploye")}</p>
                     <p className="text-lg">{teacher.employeeNumber}</p>
                   </div>
                 )}
@@ -257,7 +258,7 @@ export default function TeacherProfilePage() {
                     <div className="flex items-center gap-2">
                       <Phone className="h-4 w-4 text-muted-foreground" />
                       <div>
-                        <p className="text-sm font-medium text-muted-foreground">Téléphone</p>
+                        <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.telephone")}</p>
                         <p className="text-sm">{teacher.phone}</p>
                       </div>
                     </div>
@@ -272,13 +273,13 @@ export default function TeacherProfilePage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Award className="h-5 w-5" />
-                    Profil Académique
+                    {tx("screens.teacher.profile.page.profilAcademique")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {teacher.specialties && teacher.specialties.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-muted-foreground mb-2">Spécialités</p>
+                      <p className="text-sm font-medium text-muted-foreground mb-2">{tx("screens.common.specialites")}</p>
                       <div className="flex flex-wrap gap-2">
                         {teacher.specialties.map((specialty, index) => (
                           <Badge key={index} variant="secondary">
@@ -291,7 +292,7 @@ export default function TeacherProfilePage() {
 
                   {teacher.qualifications && teacher.qualifications.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium text-muted-foreground mb-2">Qualifications</p>
+                      <p className="text-sm font-medium text-muted-foreground mb-2">{tx("screens.common.qualifications")}</p>
                       <div className="flex flex-wrap gap-2">
                         {teacher.qualifications.map((qualification, index) => (
                           <Badge key={index} variant="outline">
@@ -304,7 +305,7 @@ export default function TeacherProfilePage() {
 
                   {teacher.bio && (
                     <div>
-                      <p className="text-sm font-medium text-muted-foreground mb-2">Biographie</p>
+                      <p className="text-sm font-medium text-muted-foreground mb-2">{tx("screens.common.biographie")}</p>
                       <p className="text-sm leading-relaxed">{teacher.bio}</p>
                     </div>
                   )}
@@ -319,14 +320,14 @@ export default function TeacherProfilePage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <GraduationCap className="h-5 w-5" />
-                      Mes Classes
+                      {tx("screens.teacher.profile.page.mesClasses")}
                     </CardTitle>
                     <CardDescription>
-                      {totalClasses} classes assignées
+                      {txn("screens.teacher.profile.page.classesAssignees", { totalClasses })}
                     </CardDescription>
                   </div>
                   <Link href="/teacher/students">
-                    <Button variant="outline" size="sm">Voir tout</Button>
+                    <Button variant="outline" size="sm">{tx("screens.teacher.profile.page.voirTout")}</Button>
                   </Link>
                 </div>
               </CardHeader>
@@ -346,18 +347,18 @@ export default function TeacherProfilePage() {
                           </p>
                         </div>
                         {classItem.capacity && (
-                          <Badge variant="secondary">{classItem.capacity} places</Badge>
+                          <Badge variant="secondary">{txn("screens.common.places", { capacity: classItem.capacity })}</Badge>
                         )}
                       </div>
                     ))}
                     {classes.length > 5 && (
                       <p className="text-sm text-muted-foreground text-center">
-                        +{classes.length - 5} autres classes
+                        {txn("screens.teacher.profile.page.autresClasses", { value: classes.length - 5 })}
                       </p>
                     )}
                   </div>
                 ) : (
-                  <p className="text-center text-muted-foreground py-8">Aucune classe assignée</p>
+                  <p className="text-center text-muted-foreground py-8">{tx("screens.teacher.profile.page.aucuneClasseAssignee")}</p>
                 )}
               </CardContent>
             </Card>
@@ -371,7 +372,7 @@ export default function TeacherProfilePage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Briefcase className="h-5 w-5" />
-                  Détails d'Emploi
+                  {tx("screens.teacher.profile.page.detailsDEmploi")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -379,7 +380,7 @@ export default function TeacherProfilePage() {
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <div>
-                      <p className="text-sm font-medium text-muted-foreground">Date d'embauche</p>
+                      <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.dateDEmbauche")}</p>
                       <p className="text-sm">{formatDate(teacher.hireDate)}</p>
                     </div>
                   </div>
@@ -389,7 +390,7 @@ export default function TeacherProfilePage() {
                   <div className="flex items-center gap-2">
                     <Euro className="h-4 w-4 text-muted-foreground" />
                     <div>
-                      <p className="text-sm font-medium text-muted-foreground">Taux horaire</p>
+                      <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.tauxHoraire")}</p>
                       <p className="text-sm">{formatAmountFCFA(teacher.hourlyRate)}/heure</p>
                     </div>
                   </div>
@@ -398,7 +399,7 @@ export default function TeacherProfilePage() {
                 <Separator />
 
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Type de contrat</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.typeDeContrat2")}</p>
                   <Badge variant={contractInfo.variant} className="mt-1">
                     {contractInfo.label}
                   </Badge>
@@ -407,14 +408,14 @@ export default function TeacherProfilePage() {
                 <Separator />
                 
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Créé le</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.creeLe")}</p>
                   <p className="text-sm">
                     {new Date(teacher.createdAt).toLocaleDateString(formatLocale())}
                   </p>
                 </div>
                 
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Dernière modification</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.derniereModification")}</p>
                   <p className="text-sm">
                     {new Date(teacher.updatedAt).toLocaleDateString(formatLocale())}
                   </p>
@@ -425,37 +426,37 @@ export default function TeacherProfilePage() {
             {/* Quick Actions */}
             <Card>
               <CardHeader>
-                <CardTitle>Actions Rapides</CardTitle>
+                <CardTitle>{tx("screens.common.actionsRapides")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 <Link href="/teacher/courses" className="block">
                   <Button variant="outline" className="w-full justify-start" size="sm">
                     <BookOpen className="h-4 w-4 mr-2" />
-                    Mes Cours
+                    {tx("screens.common.mesCours")}
                   </Button>
                 </Link>
                 <Link href="/teacher/students" className="block">
                   <Button variant="outline" className="w-full justify-start" size="sm">
                     <Users className="h-4 w-4 mr-2" />
-                    Mes Étudiants
+                    {tx("screens.common.mesEtudiants")}
                   </Button>
                 </Link>
                 <Link href="/teacher/assignments/create" className="block">
                   <Button variant="outline" className="w-full justify-start" size="sm">
                     <FileText className="h-4 w-4 mr-2" />
-                    Créer un Devoir
+                    {tx("screens.teacher.profile.page.creerUnDevoir")}
                   </Button>
                 </Link>
                 <Link href="/teacher/hours" className="block">
                   <Button variant="outline" className="w-full justify-start" size="sm">
                     <Clock className="h-4 w-4 mr-2" />
-                    Mes Heures
+                    {tx("screens.teacher.profile.page.mesHeures")}
                   </Button>
                 </Link>
                 <Link href="/teacher/payments" className="block">
                   <Button variant="outline" className="w-full justify-start" size="sm">
                     <DollarSign className="h-4 w-4 mr-2" />
-                    Mes Paiements
+                    {tx("screens.common.mesPaiements")}
                   </Button>
                 </Link>
               </CardContent>

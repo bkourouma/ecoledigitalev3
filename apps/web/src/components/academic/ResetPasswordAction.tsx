@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Button, Alert, AlertTitle, AlertDescription } from "@ecoledigitale/ui";
 import { KeyRound, Copy, Check, Loader2, AlertCircle } from "lucide-react";
@@ -38,7 +39,7 @@ export function ResetPasswordAction({ onReset, personLabel, className }: Props) 
       setPassword(await onReset());
       setPhase("done");
     } catch (e: any) {
-      setError(e?.message || "Impossible de réinitialiser le mot de passe.");
+      setError(e?.message || tx("screens.components.academic.resetPasswordAction.impossibleDeReinitialiserLeMotDe"));
       setPhase("idle");
     }
   };
@@ -57,7 +58,7 @@ export function ResetPasswordAction({ onReset, personLabel, className }: Props) 
     return (
       <Alert className={className}>
         <KeyRound className="h-4 w-4" />
-        <AlertTitle>Nouveau mot de passe</AlertTitle>
+        <AlertTitle>{tx("screens.common.nouveauMotDePasse")}</AlertTitle>
         <AlertDescription>
           <div className="flex items-center gap-2 mt-2">
             <code className="px-2 py-1 rounded bg-muted font-mono text-sm select-all">
@@ -65,12 +66,11 @@ export function ResetPasswordAction({ onReset, personLabel, className }: Props) 
             </code>
             <Button variant="outline" size="sm" onClick={copier}>
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              <span className="ml-2">{copied ? "Copié" : "Copier"}</span>
+              <span className="ml-2">{copied ? tx("screens.common.copie") : tx("screens.common.copier")}</span>
             </Button>
           </div>
           <p className="text-xs text-muted-foreground mt-2">
-            Notez-le maintenant et transmettez-le à {personLabel} : il ne sera plus
-            affiché. L&apos;ancien mot de passe ne fonctionne plus.
+            {txn("screens.components.academic.resetPasswordAction.notezLeMaintenantEtTransmettezLe", { personLabel })}
           </p>
         </AlertDescription>
       </Alert>
@@ -81,18 +81,17 @@ export function ResetPasswordAction({ onReset, personLabel, className }: Props) 
     return (
       <Alert className={className}>
         <AlertCircle className="h-4 w-4" />
-        <AlertTitle>Réinitialiser le mot de passe de {personLabel} ?</AlertTitle>
+        <AlertTitle>{txn("screens.components.academic.resetPasswordAction.reinitialiserLeMotDePasseDe", { personLabel })}</AlertTitle>
         <AlertDescription>
           <p className="text-sm">
-            Un nouveau mot de passe sera généré et affiché une seule fois.
-            L&apos;ancien cessera immédiatement de fonctionner.
+            {tx("screens.components.academic.resetPasswordAction.unNouveauMotDePasseSera")}
           </p>
           <div className="flex gap-2 mt-3">
             <Button size="sm" onClick={lancer}>
-              Réinitialiser
+              {tx("screens.common.reinitialiser")}
             </Button>
             <Button variant="outline" size="sm" onClick={() => setPhase("idle")}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
           </div>
         </AlertDescription>
@@ -113,7 +112,7 @@ export function ResetPasswordAction({ onReset, personLabel, className }: Props) 
         ) : (
           <KeyRound className="h-4 w-4 mr-2" />
         )}
-        Réinitialiser le mot de passe
+        {tx("screens.components.academic.resetPasswordAction.reinitialiserLeMotDePasse")}
       </Button>
       {error ? <p className="text-sm text-destructive mt-2">{error}</p> : null}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
@@ -62,17 +63,17 @@ import { useFiltresScolaires } from "@/components/FiltresScolaires";
  */
 
 const EVAL_TYPE_LABEL: Record<string, string> = {
-  online: "En ligne",
-  pdf: "Sujet PDF",
+  get online() { return tx("screens.common.enLigne"); },
+  get pdf() { return tx("screens.common.sujetPdf"); },
   ai_generated: "IA",
 };
 
 const ECUE_STATUT: Record<string, { label: string; cls: string }> = {
-  valide: { label: "Validé", cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300" },
-  compense: { label: "Compensé", cls: "border-sky-500/40 bg-sky-500/15 text-sky-300" },
-  insuffisant: { label: "Insuffisant", cls: "border-amber-500/40 bg-amber-500/15 text-amber-300" },
-  eliminatoire: { label: "Éliminatoire", cls: "border-red-500/40 bg-red-500/15 text-red-300" },
-  en_cours: { label: "En attente", cls: "border-slate-500/40 bg-slate-500/15 text-slate-300" },
+  valide: { get label() { return tx("screens.common.valide"); }, cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300" },
+  compense: { get label() { return tx("screens.common.compense"); }, cls: "border-sky-500/40 bg-sky-500/15 text-sky-300" },
+  insuffisant: { get label() { return tx("screens.common.insuffisant"); }, cls: "border-amber-500/40 bg-amber-500/15 text-amber-300" },
+  eliminatoire: { get label() { return tx("screens.common.eliminatoire"); }, cls: "border-red-500/40 bg-red-500/15 text-red-300" },
+  en_cours: { get label() { return tx("screens.common.enAttente2"); }, cls: "border-slate-500/40 bg-slate-500/15 text-slate-300" },
 };
 
 function noteColor(x: number | null | undefined): string {
@@ -138,11 +139,10 @@ export default function ParentHomeworkPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-emerald-500 to-blue-500 bg-clip-text text-transparent flex items-center gap-3 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <ClipboardList className="h-8 w-8 text-emerald-400 shrink-0" />
-            Devoirs & Notes
+            {tx("screens.parent.homework.page.devoirsNotes")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Les devoirs, évaluations et notes réels de votre enfant, saisis par
-            ses enseignants.
+            {tx("screens.parent.homework.page.lesDevoirsEvaluationsEtNotesReels")}
           </p>
         </div>
         {children.length > 1 && (
@@ -150,7 +150,7 @@ export default function ParentHomeworkPage() {
             <Select value={childId} onValueChange={setChildId}>
               <SelectTrigger>
                 <Users className="h-4 w-4 mr-2 text-muted-foreground" />
-                <SelectValue placeholder="Choisir un enfant" />
+                <SelectValue placeholder={tx("screens.common.choisirUnEnfant")} />
               </SelectTrigger>
               <SelectContent>
                 {children.map((c) => (
@@ -167,22 +167,22 @@ export default function ParentHomeworkPage() {
       {childrenQuery.isLoading ? (
         <div className="flex items-center justify-center py-16">
           <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
-          <span className="ml-2 text-lg text-muted-foreground">Chargement…</span>
+          <span className="ml-2 text-lg text-muted-foreground">{tx("screens.common.chargement")}</span>
         </div>
       ) : childrenQuery.isError ? (
         <Card>
           <CardContent className="p-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
             <p className="text-muted-foreground mb-4">
-              {(childrenQuery.error as Error)?.message ?? "Impossible de charger vos enfants."}
+              {(childrenQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerVosEnfants")}
             </p>
-            <Button onClick={() => childrenQuery.refetch()}>Réessayer</Button>
+            <Button onClick={() => childrenQuery.refetch()}>{tx("screens.common.reessayer")}</Button>
           </CardContent>
         </Card>
       ) : children.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucun enfant n'est rattaché à votre compte.
+            {tx("screens.common.aucunEnfantNEstRattacheA")}
           </CardContent>
         </Card>
       ) : (
@@ -190,7 +190,7 @@ export default function ParentHomeworkPage() {
           {selectedChild && (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <GraduationCap className="h-4 w-4 text-emerald-400" />
-              Suivi de{" "}
+              {tx("screens.parent.homework.page.suiviDe")}{" "}
               <span className="font-semibold text-foreground">{childName(selectedChild)}</span>
               {selectedChild.student_number && (
                 <span className="font-mono text-xs">· {selectedChild.student_number}</span>
@@ -203,11 +203,11 @@ export default function ParentHomeworkPage() {
             <nav className="flex gap-2">
               <TabButton active={tab === "devoirs"} onClick={() => setTab("devoirs")}>
                 <ClipboardList className="h-4 w-4" />
-                Devoirs & évaluations
+                {tx("screens.parent.homework.page.devoirsEvaluations")}
               </TabButton>
               <TabButton active={tab === "notes"} onClick={() => setTab("notes")}>
                 <Award className="h-4 w-4" />
-                Notes
+                {tx("screens.common.notes")}
               </TabButton>
             </nav>
           </div>
@@ -272,7 +272,7 @@ function SubmissionBadge({ a }: { a: any }) {
     return (
       <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
         <CheckCircle2 className="h-3 w-3 mr-1" />
-        Corrigé
+        {tx("screens.common.corrige")}
       </Badge>
     );
   }
@@ -280,7 +280,7 @@ function SubmissionBadge({ a }: { a: any }) {
     return (
       <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-300">
         <Hourglass className="h-3 w-3 mr-1" />
-        {st === "en_correction" ? "En correction" : "Soumis"}
+        {st === "en_correction" ? tx("screens.common.enCorrection") : tx("screens.common.soumis")}
       </Badge>
     );
   }
@@ -296,7 +296,7 @@ function SubmissionBadge({ a }: { a: any }) {
       }
     >
       <Clock className="h-3 w-3 mr-1" />
-      {late ? "Non rendu" : "À faire"}
+      {late ? tx("screens.common.nonRendu") : tx("screens.common.aFaire")}
     </Badge>
   );
 }
@@ -331,7 +331,7 @@ function AssignmentsSection({ childId }: { childId: string }) {
         <CardContent className="flex items-center gap-3 py-8 text-red-300">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="text-sm">
-            {(query.error as Error)?.message ?? "Impossible de charger les devoirs."}
+            {(query.error as Error)?.message ?? tx("screens.parent.homework.page.impossibleDeChargerLesDevoirs")}
           </p>
         </CardContent>
       </Card>
@@ -341,7 +341,7 @@ function AssignmentsSection({ childId }: { childId: string }) {
     return (
       <Card>
         <CardContent className="py-16 text-center text-muted-foreground">
-          Aucun devoir ni évaluation pour le moment.
+          {tx("screens.parent.homework.page.aucunDevoirNiEvaluationPourLe")}
         </CardContent>
       </Card>
     );
@@ -354,15 +354,15 @@ function AssignmentsSection({ childId }: { childId: string }) {
       {items.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucun devoir pour les filtres sélectionnés.
+            {tx("screens.parent.homework.page.aucunDevoirPourLesFiltresSelectionnes")}
           </CardContent>
         </Card>
       ) : (
         <>
       <div className="grid grid-cols-3 gap-4">
-        <StatCard icon={<ClipboardList className="h-5 w-5 text-emerald-400" />} label="Total" value={stats.total} />
-        <StatCard icon={<CheckCircle2 className="h-5 w-5 text-sky-400" />} label="Corrigés" value={stats.notes} />
-        <StatCard icon={<Hourglass className="h-5 w-5 text-amber-400" />} label="En attente" value={stats.attente} />
+        <StatCard icon={<ClipboardList className="h-5 w-5 text-emerald-400" />} label={tx("screens.common.total")} value={stats.total} />
+        <StatCard icon={<CheckCircle2 className="h-5 w-5 text-sky-400" />} label={tx("screens.parent.homework.page.corriges")} value={stats.notes} />
+        <StatCard icon={<Hourglass className="h-5 w-5 text-amber-400" />} label={tx("screens.common.enAttente2")} value={stats.attente} />
       </div>
 
       <Card>
@@ -371,11 +371,11 @@ function AssignmentsSection({ childId }: { childId: string }) {
             <table className="min-w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5 text-left font-medium">Devoir / Évaluation</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Matière (ECUE)</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Échéance</th>
-                  <th className="px-3 py-2.5 text-center font-medium">Statut</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Note</th>
+                  <th className="px-4 py-2.5 text-left font-medium">{tx("screens.parent.homework.page.devoirEvaluation")}</th>
+                  <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.matiereEcue")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.echeance2")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium">{tx("screens.common.statut")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.note3")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -388,11 +388,11 @@ function AssignmentsSection({ childId }: { childId: string }) {
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
                           {a.type === "examen" ? (
                             <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-300">
-                              Examen
+                              {tx("screens.common.examen")}
                             </Badge>
                           ) : (
                             <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-300">
-                              Devoir
+                              {tx("screens.common.devoir")}
                             </Badge>
                           )}
                           <EvalTypeBadge type={a.evaluation_type} />
@@ -462,7 +462,7 @@ function NotesSection({ childId }: { childId: string }) {
         <CardContent className="flex items-center gap-3 py-8 text-red-300">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="text-sm">
-            {(semestresQuery.error as Error)?.message ?? "Impossible de charger les notes."}
+            {(semestresQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesNotes")}
           </p>
         </CardContent>
       </Card>
@@ -472,7 +472,7 @@ function NotesSection({ childId }: { childId: string }) {
     return (
       <Card>
         <CardContent className="py-16 text-center text-muted-foreground">
-          Aucune note disponible : votre enfant n'est inscrit à aucun semestre pour l'instant.
+          {tx("screens.parent.homework.page.aucuneNoteDisponibleVotreEnfantN")}
         </CardContent>
       </Card>
     );
@@ -485,17 +485,15 @@ function NotesSection({ childId }: { childId: string }) {
       {sorted.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucun semestre pour les filtres sélectionnés.
+            {tx("screens.common.aucunSemestrePourLesFiltresSelectionnes")}
           </CardContent>
         </Card>
       ) : (
         sorted.map((s) => <SemesterNotes key={s.id} childId={childId} semestre={s} />)
       )}
       <p className="text-xs text-muted-foreground">
-        Chaque matière (ECUE) : <span className="font-medium">Devoirs</span> (une
-        pastille par devoir) · <span className="font-medium">Examen</span> ·{" "}
-        <span className="font-medium">Note</span> = moyenne des devoirs × 0,4 +
-        examen × 0,6. La couleur de la Note indique le statut.
+        {tx("screens.common.chaqueMatiereEcue")} <span className="font-medium">{tx("screens.common.devoirs")}</span> {tx("screens.parent.homework.page.unePastilleParDevoir")} <span className="font-medium">{tx("screens.common.examen")}</span> ·{" "}
+        <span className="font-medium">{tx("screens.common.note3")}</span> {tx("screens.parent.homework.page.moyenneDesDevoirs04Examen")}
       </p>
     </div>
   );
@@ -555,10 +553,10 @@ function SemesterNotes({ childId, semestre }: { childId: string; semestre: any }
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">
               <TrendingUp className="h-3.5 w-3.5 mr-1" />
-              Moyenne {fmtNote(bulletin.moyenne_session)}
+              {txn("screens.common.moyenne2", { moyenne_session: fmtNote(bulletin.moyenne_session) })}
             </Badge>
             <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">
-              {bulletin.credits_valides ?? 0}/{bulletin.credits_total ?? 0} crédits
+              {txn("screens.common.credits3", { value: bulletin.credits_valides ?? 0, value2: bulletin.credits_total ?? 0 })}
             </Badge>
             <DecisionBadge decision={bulletin.decision} />
           </div>
@@ -573,23 +571,23 @@ function SemesterNotes({ childId, semestre }: { childId: string; semestre: any }
         ) : query.isError ? (
           <div className="flex items-center gap-3 px-4 py-8 text-red-300">
             <AlertCircle className="h-5 w-5 shrink-0" />
-            <p className="text-sm">{(query.error as Error)?.message ?? "Erreur."}</p>
+            <p className="text-sm">{(query.error as Error)?.message ?? tx("screens.common.erreur6")}</p>
           </div>
         ) : ues.length === 0 ? (
           <div className="px-4 py-10 text-center text-muted-foreground text-sm">
-            Aucune note disponible pour ce semestre pour l'instant.
+            {tx("screens.common.aucuneNoteDisponiblePourCeSemestre")}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5 text-left font-medium">Unité d'enseignement / Matière</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Devoirs</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Examen</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Note /20</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Crédits</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Statut</th>
+                  <th className="px-4 py-2.5 text-left font-medium">{tx("screens.common.uniteDEnseignementMatiere")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.devoirs")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.examen")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.parent.homework.page.note20")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.credits2")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.statut")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -605,14 +603,14 @@ function SemesterNotes({ childId, semestre }: { childId: string; semestre: any }
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border bg-muted/20 px-4 py-3 text-sm">
             <span className="flex items-center gap-1.5 text-muted-foreground">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              UE validées :{" "}
+              {tx("screens.common.ueValidees")}{" "}
               <span className="font-semibold text-foreground">
                 {bulletin.nb_ue_validees ?? 0}/{bulletin.nb_ue_total ?? 0}
               </span>
             </span>
             <span className="flex items-center gap-1.5 text-muted-foreground">
               <Star className="h-4 w-4 text-amber-400" />
-              Moyenne :{" "}
+              {tx("screens.common.moyenne3")}{" "}
               <span className={`font-semibold ${noteColor(bulletin.moyenne_session)}`}>
                 {fmtNote(bulletin.moyenne_session)}
               </span>
@@ -648,7 +646,7 @@ function DevoirsCell({ devoirs, moyenne }: { devoirs: any[]; moyenne: number | n
           className={`inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-mono ${
             d.kind === "eval" ? "bg-sky-500/15 text-sky-200" : "bg-slate-500/15 text-slate-200"
           }`}
-          title={d.label ?? (d.kind === "eval" ? "Évaluation" : "Devoir")}
+          title={d.label ?? (d.kind === "eval" ? tx("screens.common.evaluation") : tx("screens.common.devoir"))}
         >
           {fmtNote(d.note)}
         </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import {
   LayoutDashboard,
@@ -19,7 +20,7 @@ interface RSOSureteSidebarProps {
 const sureteMenuItems = [
   {
     icon: LayoutDashboard,
-    label: 'Tableau de Bord',
+    get label() { return tx("screens.common.tableauDeBord"); },
     href: '/rso/surete/dashboard',
   },
 ];
@@ -70,14 +71,14 @@ export function RSOSureteSidebar({ onCloseMobileMenu }: RSOSureteSidebarProps) {
           <div className="w-8 h-8 bg-gradient-to-r from-red-500 to-orange-600 rounded-lg flex items-center justify-center">
             <Shield className="w-5 h-5 text-white" />
           </div>
-          <span className="text-white font-normal text-xs tracking-wide">RSO-Sûreté</span>
+          <span className="text-white font-normal text-xs tracking-wide">{tx("screens.components.rso.surete.rSOSureteSidebar.rsoSurete")}</span>
         </div>
         {/* Mobile close button */}
         {onCloseMobileMenu && (
           <button
             onClick={onCloseMobileMenu}
             className="md:hidden p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-md transition-colors"
-            aria-label="Close menu"
+            aria-label={tx("screens.common.closeMenu")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -117,7 +118,7 @@ export function RSOSureteSidebar({ onCloseMobileMenu }: RSOSureteSidebarProps) {
           className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-[16px] font-normal text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
         >
           <LogOut className="w-5 h-5" />
-          <span>Déconnexion</span>
+          <span>{tx("screens.common.deconnexion")}</span>
         </button>
       </div>
     </div>

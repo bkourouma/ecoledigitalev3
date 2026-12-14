@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
   CreateProfessionalEcue,
@@ -43,7 +44,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }
@@ -511,7 +512,7 @@ export function useUploadJustificatif() {
       } catch {
         /* réponse non JSON */
       }
-      if (!res.ok) throw new Error(json?.message ?? `Erreur HTTP ${res.status}`);
+      if (!res.ok) throw new Error(json?.message ?? tx("screens.common.erreurHttp", { status: res.status }));
       return json?.data ?? json;
     },
     onSuccess: (_d, v) =>
@@ -544,7 +545,7 @@ export async function fetchJustificatifUrl(seanceId: string, studentId: string):
     headers,
   });
   if (!res.ok) {
-    let msg = `Erreur HTTP ${res.status}`;
+    let msg = tx("screens.common.erreurHttp", { status: res.status });
     try {
       msg = (await res.json())?.message ?? msg;
     } catch {

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -68,7 +69,7 @@ const downloadMaterial = async (materialId: string, materialTitle: string) => {
     }
   } catch (error) {
     console.error('Download failed:', error);
-    alert('Erreur lors du téléchargement du fichier. Veuillez réessayer.');
+    alert(tx("screens.student.content.page.erreurLorsDuTelechargementDuFichier"));
   }
 };
 
@@ -112,7 +113,7 @@ export default function StudentContentPage() {
         });
 
         if (!response.ok) {
-          throw new Error('Erreur lors de la récupération des supports');
+          throw new Error(tx("screens.common.erreurLorsDeLaRecuperationDes"));
         }
 
         const data = await response.json();
@@ -202,10 +203,10 @@ export default function StudentContentPage() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                Contenu Récent
+                {tx("screens.common.contenuRecent")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Accédez à tous les supports de cours de vos matières
+                {tx("screens.student.content.page.accedezATousLesSupportsDe")}
               </p>
             </div>
           </div>
@@ -222,7 +223,7 @@ export default function StudentContentPage() {
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
-                    placeholder="Rechercher un support de cours..."
+                    placeholder={tx("screens.student.content.page.rechercherUnSupportDeCours")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-10"
@@ -235,7 +236,7 @@ export default function StudentContentPage() {
                   onChange={(e) => setSelectedCourse(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
-                  <option value="all">Tous les cours</option>
+                  <option value="all">{tx("screens.common.tousLesCours")}</option>
                   {courses.map((course: any) => (
                     <option key={course.id} value={course.id}>
                       {course.name}
@@ -298,7 +299,7 @@ export default function StudentContentPage() {
                         }}
                       >
                         <Play className="h-4 w-4 mr-2" />
-                        Regarder
+                        {tx("screens.student.content.page.regarder")}
                       </Button>
                     ) : (
                       <Button
@@ -308,12 +309,12 @@ export default function StudentContentPage() {
                         onClick={() => downloadMaterial(material.id, material.title || material.fileName)}
                       >
                         <Download className="h-4 w-4 mr-2" />
-                        Télécharger
+                        {tx("screens.common.telecharger")}
                       </Button>
                     )}
                     <Link href={`/student/courses/${material.courseId}`}>
                       <Button size="sm" variant="outline">
-                        Voir le cours
+                        {tx("screens.common.voirLeCours")}
                       </Button>
                     </Link>
                   </div>
@@ -327,13 +328,13 @@ export default function StudentContentPage() {
               <FolderOpen className="h-16 w-16 text-gray-400 mb-4" />
               <h3 className="text-lg font-medium text-gray-900 mb-2">
                 {searchQuery || selectedCourse !== 'all' 
-                  ? 'Aucun résultat trouvé' 
-                  : 'Aucun contenu disponible'}
+                  ? tx("screens.common.aucunResultatTrouve") 
+                  : tx("screens.student.content.page.aucunContenuDisponible")}
               </h3>
               <p className="text-gray-600 text-center max-w-md">
                 {searchQuery || selectedCourse !== 'all'
-                  ? 'Essayez de modifier vos critères de recherche ou de filtre.'
-                  : 'Aucun support de cours n\'a été publié pour vos matières pour le moment.'}
+                  ? tx("screens.student.content.page.essayezDeModifierVosCriteresDe")
+                  : tx("screens.student.content.page.aucunSupportDeCoursNA")}
               </p>
               {searchQuery && (
                 <Button
@@ -344,7 +345,7 @@ export default function StudentContentPage() {
                     setSelectedCourse('all');
                   }}
                 >
-                  Réinitialiser les filtres
+                  {tx("screens.common.reinitialiserLesFiltres")}
                 </Button>
               )}
             </CardContent>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -119,11 +120,11 @@ export function ParentTeacherMessages({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-green-100 text-green-800">Active</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.active")}</Badge>;
       case 'archived':
-        return <Badge className="bg-gray-100 text-gray-800">Archivée</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800">{tx("screens.parent.components.messages.parentTeacherMessages.archivee")}</Badge>;
       case 'closed':
-        return <Badge className="bg-red-100 text-red-800">Fermée</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.parent.components.messages.parentTeacherMessages.fermee")}</Badge>;
       default:
         return null;
     }
@@ -204,10 +205,10 @@ export function ParentTeacherMessages({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-emerald-600" />
-            Conversations Parent-Enseignant
+            {tx("screens.parent.components.messages.parentTeacherMessages.conversationsParentEnseignant")}
           </CardTitle>
           <CardDescription>
-            Conversations avec les enseignants de vos enfants
+            {tx("screens.parent.components.messages.parentTeacherMessages.conversationsAvecLesEnseignantsDeVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -226,13 +227,13 @@ export function ParentTeacherMessages({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-emerald-600" />
-            Conversations Parent-Enseignant
+            {tx("screens.parent.components.messages.parentTeacherMessages.conversationsParentEnseignant")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium mb-2">Erreur lors du chargement des conversations</p>
+            <p className="text-red-600 font-medium mb-2">{tx("screens.common.erreurLorsDuChargementDesConversations")}</p>
             <p className="text-gray-600 text-sm">{error.message}</p>
           </div>
         </CardContent>
@@ -247,10 +248,10 @@ export function ParentTeacherMessages({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-emerald-600" />
-            Conversations Parent-Enseignant
+            {tx("screens.parent.components.messages.parentTeacherMessages.conversationsParentEnseignant")}
           </CardTitle>
           <CardDescription>
-            Conversations avec les enseignants de vos enfants
+            {tx("screens.parent.components.messages.parentTeacherMessages.conversationsAvecLesEnseignantsDeVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -258,7 +259,7 @@ export function ParentTeacherMessages({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {children && children.length > 0 && (
@@ -267,10 +268,10 @@ export function ParentTeacherMessages({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`parent-messages-child-${index}`} value={child.id}>
                         {child.name}
@@ -284,26 +285,26 @@ export function ParentTeacherMessages({
                 onValueChange={(value) => handleFilterChange('status', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Statut" />
+                  <SelectValue placeholder={tx("screens.common.statut")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="archived">Archivée</SelectItem>
-                  <SelectItem value="closed">Fermée</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="active">{tx("screens.common.active")}</SelectItem>
+                  <SelectItem value="archived">{tx("screens.parent.components.messages.parentTeacherMessages.archivee")}</SelectItem>
+                  <SelectItem value="closed">{tx("screens.parent.components.messages.parentTeacherMessages.fermee")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             {(filters.childId || filters.teacherId || filters.status) && (
               <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             )}
           </div>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Mail className="h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 font-medium mb-2">Aucune conversation</p>
-            <p className="text-gray-500 text-sm">Vous n'avez pas encore de conversations avec les enseignants</p>
+            <p className="text-gray-600 font-medium mb-2">{tx("screens.common.aucuneConversation")}</p>
+            <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.parentTeacherMessages.vousNAvezPasEncoreDe")}</p>
           </div>
         </CardContent>
       </Card>
@@ -319,10 +320,10 @@ export function ParentTeacherMessages({
             <div>
               <CardTitle className="flex items-center gap-2">
                 <MessageSquare className="h-5 w-5 text-emerald-600" />
-                Conversations Parent-Enseignant
+                {tx("screens.parent.components.messages.parentTeacherMessages.conversationsParentEnseignant")}
               </CardTitle>
               <CardDescription>
-                Conversations avec les enseignants de vos enfants
+                {tx("screens.parent.components.messages.parentTeacherMessages.conversationsAvecLesEnseignantsDeVos")}
               </CardDescription>
             </div>
             <Button
@@ -330,7 +331,7 @@ export function ParentTeacherMessages({
               className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700"
             >
               <Plus className="h-4 w-4" />
-              Nouvelle Conversation
+              {tx("screens.parent.components.messages.parentTeacherMessages.nouvelleConversation")}
             </Button>
           </div>
         </CardHeader>
@@ -339,15 +340,15 @@ export function ParentTeacherMessages({
           {showNewConversationForm && (
             <Card className="mb-6 border-emerald-200 bg-emerald-50/50">
               <CardHeader>
-                <CardTitle className="text-lg">Nouvelle Conversation</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.parent.components.messages.parentTeacherMessages.nouvelleConversation")}</CardTitle>
                 <CardDescription>
-                  Créez une nouvelle conversation avec un enseignant de votre enfant
+                  {tx("screens.parent.components.messages.parentTeacherMessages.creezUneNouvelleConversationAvecUn")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleStartConversation} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="new-child">Enfant *</Label>
+                    <Label htmlFor="new-child">{tx("screens.parent.components.messages.parentTeacherMessages.enfant")}</Label>
                     <Select
                       value={newConversationData.childId}
                       onValueChange={(value) => {
@@ -360,7 +361,7 @@ export function ParentTeacherMessages({
                       required
                     >
                       <SelectTrigger id="new-child">
-                        <SelectValue placeholder="Sélectionner un enfant" />
+                        <SelectValue placeholder={tx("screens.common.selectionnerUnEnfant")} />
                       </SelectTrigger>
                       <SelectContent>
                         {children?.map((child, index) => (
@@ -373,15 +374,15 @@ export function ParentTeacherMessages({
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="new-teacher">Enseignant *</Label>
+                    <Label htmlFor="new-teacher">{tx("screens.common.enseignant3")}</Label>
                     {isLoadingTeachers ? (
                       <div className="flex items-center gap-2 text-sm text-gray-500">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Chargement des enseignants...
+                        {tx("screens.common.chargementDesEnseignants")}
                       </div>
                     ) : availableTeachers.length === 0 && newConversationData.childId ? (
                       <p className="text-sm text-gray-500">
-                        Aucun enseignant assigné à cet enfant
+                        {tx("screens.parent.components.messages.parentTeacherMessages.aucunEnseignantAssigneACetEnfant")}
                       </p>
                     ) : (
                       <Select
@@ -393,7 +394,7 @@ export function ParentTeacherMessages({
                         disabled={!newConversationData.childId || isLoadingTeachers}
                       >
                         <SelectTrigger id="new-teacher">
-                          <SelectValue placeholder="Sélectionner un enseignant" />
+                          <SelectValue placeholder={tx("screens.common.selectionnerUnEnseignant")} />
                         </SelectTrigger>
                         <SelectContent>
                           {availableTeachers.map((teacher, index) => {
@@ -412,27 +413,27 @@ export function ParentTeacherMessages({
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="new-subject">Sujet *</Label>
+                    <Label htmlFor="new-subject">{tx("screens.common.sujet")}</Label>
                     <Input
                       id="new-subject"
                       value={newConversationData.subject}
                       onChange={(e) =>
                         setNewConversationData({ ...newConversationData, subject: e.target.value })
                       }
-                      placeholder="Ex: Question sur les devoirs"
+                      placeholder={tx("screens.parent.components.messages.parentTeacherMessages.exQuestionSurLesDevoirs")}
                       required
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="new-content">Message *</Label>
+                    <Label htmlFor="new-content">{tx("screens.common.message2")}</Label>
                     <Textarea
                       id="new-content"
                       value={newConversationData.content}
                       onChange={(e) =>
                         setNewConversationData({ ...newConversationData, content: e.target.value })
                       }
-                      placeholder="Rédigez votre message..."
+                      placeholder={tx("screens.common.redigezVotreMessage")}
                       rows={4}
                       required
                     />
@@ -461,12 +462,12 @@ export function ParentTeacherMessages({
                       {startConversationMutation.isPending ? (
                         <>
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Création...
+                          {tx("screens.common.creation")}
                         </>
                       ) : (
                         <>
                           <Send className="h-4 w-4 mr-2" />
-                          Créer la conversation
+                          {tx("screens.parent.components.messages.parentTeacherMessages.creerLaConversation")}
                         </>
                       )}
                     </Button>
@@ -484,16 +485,16 @@ export function ParentTeacherMessages({
                         setNewChannels({ whatsapp: false, email: false });
                       }}
                     >
-                      Annuler
+                      {tx("screens.common.annuler")}
                     </Button>
                   </div>
                   {startConversationMutation.isError && (
                     <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md text-sm">
-                      <p className="font-medium">Erreur lors de la création</p>
+                      <p className="font-medium">{tx("screens.parent.components.messages.parentTeacherMessages.erreurLorsDeLaCreation")}</p>
                       <p className="mt-1">
                         {startConversationMutation.error instanceof Error
                           ? startConversationMutation.error.message
-                          : 'Une erreur est survenue'}
+                          : tx("screens.common.uneErreurEstSurvenue")}
                       </p>
                     </div>
                   )}
@@ -506,7 +507,7 @@ export function ParentTeacherMessages({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {children && children.length > 0 && (
@@ -515,10 +516,10 @@ export function ParentTeacherMessages({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`parent-messages-child-${index}`} value={child.id}>
                         {child.name}
@@ -532,19 +533,19 @@ export function ParentTeacherMessages({
                 onValueChange={(value) => handleFilterChange('status', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Statut" />
+                  <SelectValue placeholder={tx("screens.common.statut")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="archived">Archivée</SelectItem>
-                  <SelectItem value="closed">Fermée</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="active">{tx("screens.common.active")}</SelectItem>
+                  <SelectItem value="archived">{tx("screens.parent.components.messages.parentTeacherMessages.archivee")}</SelectItem>
+                  <SelectItem value="closed">{tx("screens.parent.components.messages.parentTeacherMessages.fermee")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             {(filters.childId || filters.teacherId || filters.status) && (
               <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             )}
           </div>
@@ -566,18 +567,18 @@ export function ParentTeacherMessages({
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="font-semibold text-gray-900">{conv.subject}</h3>
                       {conv.unreadCount > 0 && (
-                        <Badge className="bg-blue-100 text-blue-800">{conv.unreadCount} non lu(s)</Badge>
+                        <Badge className="bg-blue-100 text-blue-800">{txn("screens.parent.components.messages.parentTeacherMessages.nonLuS", { unreadCount: conv.unreadCount })}</Badge>
                       )}
                       {getStatusBadge(conv.status)}
                     </div>
                     <div className="flex items-center gap-4 text-sm text-gray-600 mb-2">
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Enseignant: {conv.teacherName}</span>
+                        <span>{txn("screens.parent.components.messages.parentTeacherMessages.enseignant", { teacherName: conv.teacherName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Enfant: {conv.childName}</span>
+                        <span>{txn("screens.common.enfant3", { childName: conv.childName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
@@ -597,7 +598,7 @@ export function ParentTeacherMessages({
           {pagination && pagination.totalPages > 1 && (
             <div className="flex items-center justify-between mt-6 pt-4 border-t">
               <div className="text-sm text-gray-600">
-                Page {pagination.page} sur {pagination.totalPages} ({pagination.total} conversations)
+                {txn("screens.parent.components.messages.parentTeacherMessages.pageSurConversations", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
               </div>
               <div className="flex gap-2">
                 <Button
@@ -606,7 +607,7 @@ export function ParentTeacherMessages({
                   onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                   disabled={pagination.page === 1}
                 >
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <Button
                   variant="outline"
@@ -614,7 +615,7 @@ export function ParentTeacherMessages({
                   onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                   disabled={pagination.page === pagination.totalPages}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                 </Button>
               </div>
             </div>
@@ -639,11 +640,11 @@ export function ParentTeacherMessages({
                     <div className="flex items-center gap-4 text-sm text-gray-600">
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Enseignant: {conversation.teacherName}</span>
+                        <span>{txn("screens.parent.components.messages.parentTeacherMessages.enseignant", { teacherName: conversation.teacherName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Enfant: {conversation.childName}</span>
+                        <span>{txn("screens.common.enfant3", { childName: conversation.childName })}</span>
                       </div>
                       {getStatusBadge(conversation.status)}
                     </div>
@@ -675,8 +676,8 @@ export function ParentTeacherMessages({
               ) : messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
                   <Mail className="h-12 w-12 text-gray-400 mb-4" />
-                  <p className="text-gray-600 font-medium mb-2">Aucun message</p>
-                  <p className="text-gray-500 text-sm">Cette conversation ne contient pas encore de messages</p>
+                  <p className="text-gray-600 font-medium mb-2">{tx("screens.common.aucunMessage")}</p>
+                  <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.parentTeacherMessages.cetteConversationNeContientPasEncore")}</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -696,7 +697,7 @@ export function ParentTeacherMessages({
                         >
                           <div className="flex items-center gap-2 mb-2">
                             <span className="font-semibold text-sm">
-                              {isParentMessage ? 'Vous' : message.senderName}
+                              {isParentMessage ? tx("screens.parent.components.messages.parentTeacherMessages.vous") : message.senderName}
                             </span>
                             <span className="text-xs opacity-70">
                               {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
@@ -707,7 +708,7 @@ export function ParentTeacherMessages({
                               })}
                             </span>
                             {message.isRead && isParentMessage && (
-                              <span className="text-xs opacity-70">✓ Lu</span>
+                              <span className="text-xs opacity-70">{tx("screens.parent.components.messages.parentTeacherMessages.lu")}</span>
                             )}
                           </div>
                           <p className="text-sm whitespace-pre-wrap leading-relaxed">{message.content}</p>
@@ -726,11 +727,11 @@ export function ParentTeacherMessages({
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="reply-textarea" className="block text-sm font-medium text-gray-700 mb-2">
-                      Votre réponse
+                      {tx("screens.common.votreReponse")}
                     </label>
                     <Textarea
                       id="reply-textarea"
-                      placeholder="Tapez votre message ici..."
+                      placeholder={tx("screens.parent.components.messages.parentTeacherMessages.tapezVotreMessageIci")}
                       value={replyContent}
                       onChange={(e) => setReplyContent(e.target.value)}
                       rows={4}
@@ -745,7 +746,7 @@ export function ParentTeacherMessages({
                       }}
                     />
                     <p className="text-xs text-gray-500 mt-1">
-                      Appuyez sur Ctrl+Entrée (ou Cmd+Entrée sur Mac) pour envoyer rapidement
+                      {tx("screens.parent.components.messages.parentTeacherMessages.appuyezSurCtrlEntreeOuCmd")}
                     </p>
                   </div>
                   <MessageChannelsField
@@ -765,7 +766,7 @@ export function ParentTeacherMessages({
                       }}
                       disabled={isReplying || replyMutation.isPending}
                     >
-                      Fermer
+                      {tx("screens.common.fermer")}
                     </Button>
                     <Button
                       onClick={handleReply}
@@ -775,23 +776,23 @@ export function ParentTeacherMessages({
                       {isReplying || replyMutation.isPending ? (
                         <>
                           <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                          Envoi en cours...
+                          {tx("screens.common.envoiEnCours")}
                         </>
                       ) : (
                         <>
                           <Send className="h-4 w-4 mr-2" />
-                          Envoyer la réponse
+                          {tx("screens.common.envoyerLaReponse")}
                         </>
                       )}
                     </Button>
                   </div>
                   {(replyMutation.isError) && (
                     <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md text-sm">
-                      <p className="font-medium">Erreur lors de l'envoi</p>
+                      <p className="font-medium">{tx("screens.parent.components.messages.parentTeacherMessages.erreurLorsDeLEnvoi")}</p>
                       <p className="mt-1">
                         {replyMutation.error instanceof Error
                           ? replyMutation.error.message
-                          : 'Une erreur est survenue lors de l\'envoi de votre message'}
+                          : tx("screens.parent.components.messages.parentTeacherMessages.uneErreurEstSurvenueLorsDe")}
                       </p>
                     </div>
                   )}
@@ -802,7 +803,7 @@ export function ParentTeacherMessages({
               <div className="p-6 border-t bg-gray-50">
                 <div className="text-center py-4">
                   <p className="text-gray-600 text-sm">
-                    Cette conversation est fermée. Vous ne pouvez plus y répondre.
+                    {tx("screens.parent.components.messages.parentTeacherMessages.cetteConversationEstFermeeVousNe")}
                   </p>
                 </div>
               </div>

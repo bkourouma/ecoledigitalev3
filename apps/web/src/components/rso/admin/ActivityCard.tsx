@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
 import { RSOActivity } from "@/lib/rso/activities";
@@ -27,10 +28,10 @@ interface ActivityCardProps {
 }
 
 const statusLabels: Record<string, string> = {
-  planifie: "Planifié",
-  en_cours: "En cours",
-  termine: "Terminé",
-  annule: "Annulé",
+  get planifie() { return tx("screens.common.planifie"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.termine"); },
+  get annule() { return tx("screens.common.annule"); },
 };
 
 const statusColors: Record<string, string> = {
@@ -79,12 +80,12 @@ export function ActivityCard({ activity, onEdit, onDelete, onView, installationN
               <CardTitle className="text-lg line-clamp-2" id={`activity-title-${activity.id}`}>
                 {activity.titre}
               </CardTitle>
-              <CardDescription className="text-sm line-clamp-1" aria-label={`Type: ${activity.type}`}>
+              <CardDescription className="text-sm line-clamp-1" aria-label={tx("screens.components.rso.admin.activityCard.type", { type: activity.type })}>
                 <Tag className="h-3 w-3 inline mr-1" />
                 {activity.type}
               </CardDescription>
             </div>
-            <Badge className={`${statusColors[activity.statut] || "bg-gray-100 text-gray-800"} shrink-0`} aria-label={`Statut: ${statusLabels[activity.statut] || activity.statut}`}>
+            <Badge className={`${statusColors[activity.statut] || "bg-gray-100 text-gray-800"} shrink-0`} aria-label={tx("screens.components.rso.admin.activityCard.statut", { value: statusLabels[activity.statut] || activity.statut })}>
               {statusLabels[activity.statut] || activity.statut}
             </Badge>
           </div>
@@ -116,25 +117,25 @@ export function ActivityCard({ activity, onEdit, onDelete, onView, installationN
           <div className="mt-auto pt-3 border-t space-y-1">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span className="truncate">Créée le: {formatDate(activity.createdAt)}</span>
+              <span className="truncate">{txn("screens.common.creeeLe", { createdAt: formatDate(activity.createdAt) })}</span>
             </div>
             {activity.updatedAt !== activity.createdAt && (
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span className="truncate">Modifiée le: {formatDate(activity.updatedAt)}</span>
+                <span className="truncate">{txn("screens.common.modifieeLe", { updatedAt: formatDate(activity.updatedAt) })}</span>
               </div>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-2 pt-3 border-t justify-end" role="toolbar" aria-label="Actions activité">
+          <div className="flex gap-2 pt-3 border-t justify-end" role="toolbar" aria-label={tx("screens.components.rso.admin.activityCard.actionsActivite")}>
             {onView && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onView(activity)}
-                title="Voir les détails"
-                aria-label={`Voir les détails de ${activity.titre}`}
+                title={tx("screens.common.voirLesDetails")}
+                aria-label={tx("screens.components.rso.admin.activityCard.voirLesDetailsDe", { titre: activity.titre })}
               >
                 <Eye className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -143,8 +144,8 @@ export function ActivityCard({ activity, onEdit, onDelete, onView, installationN
               variant="outline"
               size="sm"
               onClick={() => onEdit(activity)}
-              title="Modifier"
-              aria-label={`Modifier ${activity.titre}`}
+              title={tx("screens.common.modifier")}
+              aria-label={tx("screens.components.rso.admin.activityCard.modifier", { titre: activity.titre })}
             >
               <Edit className="w-4 h-4" aria-hidden="true" />
             </Button>
@@ -153,8 +154,8 @@ export function ActivityCard({ activity, onEdit, onDelete, onView, installationN
                 variant="outline"
                 size="sm"
                 onClick={handleDelete}
-                title="Supprimer"
-                aria-label={`Supprimer ${activity.titre}`}
+                title={tx("screens.common.supprimer")}
+                aria-label={tx("screens.components.rso.admin.activityCard.supprimer", { titre: activity.titre })}
                 className="text-red-600 hover:text-red-700 hover:border-red-300"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -168,19 +169,18 @@ export function ActivityCard({ activity, onEdit, onDelete, onView, installationN
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer l'activité</AlertDialogTitle>
+            <AlertDialogTitle>{tx("screens.components.rso.admin.activityCard.supprimerLActivite")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Êtes-vous sûr de vouloir supprimer l'activité "{activity.titre}" ?
-              Cette action est irréversible.
+              {txn("screens.components.rso.admin.activityCard.etesVousSurDeVouloirSupprimer", { titre: activity.titre })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{tx("screens.common.annuler")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Supprimer
+              {tx("screens.common.supprimer")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

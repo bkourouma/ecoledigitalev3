@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Badge,
@@ -84,10 +85,10 @@ export default function CommerciauxPage() {
 
   async function enregistrer() {
     const nom = form.nom.trim();
-    if (!nom) return setErreur("Le nom est requis.");
+    if (!nom) return setErreur(tx("screens.common.leNomEstRequis2"));
     const taux = Number(form.taux_commission.replace(",", "."));
     if (!Number.isFinite(taux) || taux < 0 || taux > 100) {
-      return setErreur("Le taux doit être compris entre 0 et 100 %.");
+      return setErreur(tx("screens.professionnel.admin.prospection.commerciaux.page.leTauxDoitEtreComprisEntre"));
     }
     setErreur(null);
 
@@ -104,7 +105,7 @@ export default function CommerciauxPage() {
       else await createCommercial.mutateAsync(payload);
       setOuvert(false);
     } catch (error: any) {
-      setErreur(error?.message ?? "Enregistrement impossible.");
+      setErreur(error?.message ?? tx("screens.common.enregistrementImpossible"));
     }
   }
 
@@ -112,16 +113,16 @@ export default function CommerciauxPage() {
     try {
       await updateCommercial.mutateAsync({ id: c.id, actif: !c.actif });
     } catch (error: any) {
-      window.alert(error?.message ?? "Modification impossible.");
+      window.alert(error?.message ?? tx("screens.professionnel.admin.prospection.commerciaux.page.modificationImpossible"));
     }
   }
 
   async function supprimer(c: CommercialDto) {
-    if (!window.confirm(`Supprimer définitivement ${c.nom} ?`)) return;
+    if (!window.confirm(tx("screens.professionnel.admin.prospection.commerciaux.page.supprimerDefinitivement", { cNom: c.nom }))) return;
     try {
       await deleteCommercial.mutateAsync(c.id);
     } catch (error: any) {
-      window.alert(error?.message ?? "Suppression impossible.");
+      window.alert(error?.message ?? tx("screens.common.suppressionImpossible2"));
     }
   }
 
@@ -131,11 +132,10 @@ export default function CommerciauxPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Briefcase className="h-7 w-7 text-indigo-500" />
-            Commerciaux
+            {tx("screens.common.commerciaux")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Le taux indiqué ici est celui proposé par défaut lors d&apos;une nouvelle inscription ;
-            il reste modifiable étudiant par étudiant.
+            {tx("screens.professionnel.admin.prospection.commerciaux.page.leTauxIndiqueIciEstCelui")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -148,7 +148,7 @@ export default function CommerciauxPage() {
           />
           <Button onClick={ouvrirCreation}>
             <Plus className="h-4 w-4 mr-2" />
-            Ajouter un commercial
+            {tx("screens.professionnel.admin.prospection.commerciaux.page.ajouterUnCommercial")}
           </Button>
         </div>
       </div>
@@ -162,36 +162,35 @@ export default function CommerciauxPage() {
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="text-base">
-            {commerciaux.length} {commerciaux.length > 1 ? "commerciaux" : "commercial"}
+            {commerciaux.length} {commerciaux.length > 1 ? tx("screens.professionnel.admin.prospection.commerciaux.page.commerciaux") : tx("screens.professionnel.admin.prospection.commerciaux.page.commercial")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           {commerciauxQuery.isLoading ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin inline mr-2" />
-              Chargement…
+              {tx("screens.common.chargement")}
             </p>
           ) : commerciauxQuery.isError ? (
             <p className="py-8 text-center text-sm text-red-600">
               <AlertTriangle className="h-4 w-4 inline mr-2" />
-              {(commerciauxQuery.error as Error)?.message ?? "Chargement impossible."}
+              {(commerciauxQuery.error as Error)?.message ?? tx("screens.common.chargementImpossible")}
             </p>
           ) : commerciaux.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
-              Aucun commercial. La liste se remplit aussi toute seule : à l&apos;inscription, le
-              canal « Commercial IPAM » permet d&apos;en ajouter un à la volée.
+              {tx("screens.professionnel.admin.prospection.commerciaux.page.aucunCommercialLaListeSeRemplit")}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="py-2 pr-3">Nom</th>
-                    <th className="py-2 pr-3">Téléphone</th>
+                    <th className="py-2 pr-3">{tx("screens.common.nom2")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.telephone")}</th>
                     <th className="py-2 pr-3">Email</th>
-                    <th className="py-2 pr-3 text-right">Taux par défaut</th>
-                    <th className="py-2 pr-3 text-right">Étudiants</th>
-                    <th className="py-2 pr-3">Statut</th>
+                    <th className="py-2 pr-3 text-right">{tx("screens.professionnel.admin.prospection.commerciaux.page.tauxParDefaut")}</th>
+                    <th className="py-2 pr-3 text-right">{tx("screens.common.etudiants")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.statut")}</th>
                     <th className="py-2" />
                   </tr>
                 </thead>
@@ -206,7 +205,7 @@ export default function CommerciauxPage() {
                       <td className="py-2 pr-3">
                         <button type="button" onClick={() => void basculerActif(c)}>
                           <Badge variant={c.actif ? "default" : "secondary"}>
-                            {c.actif ? "Actif" : "Inactif"}
+                            {c.actif ? tx("screens.common.actif") : tx("screens.common.inactif")}
                           </Badge>
                         </button>
                       </td>
@@ -230,7 +229,7 @@ export default function CommerciauxPage() {
       <Dialog open={ouvert} onOpenChange={setOuvert}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{edite ? `Modifier ${edite.nom}` : "Nouveau commercial"}</DialogTitle>
+            <DialogTitle>{edite ? tx("screens.professionnel.admin.prospection.commerciaux.page.modifier", { editeNom: edite.nom }) : tx("screens.common.nouveauCommercial")}</DialogTitle>
           </DialogHeader>
           {erreur && (
             <div className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -239,16 +238,16 @@ export default function CommerciauxPage() {
           )}
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Nom</label>
+              <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.nom2")}</label>
               <Input
                 value={form.nom}
                 onChange={(e) => setForm({ ...form, nom: e.target.value })}
-                placeholder="Nom et prénoms"
+                placeholder={tx("screens.common.nomEtPrenoms")}
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Téléphone</label>
+                <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.telephone")}</label>
                 <Input
                   value={form.telephone}
                   onChange={(e) => setForm({ ...form, telephone: e.target.value })}
@@ -256,7 +255,7 @@ export default function CommerciauxPage() {
               </div>
               <div>
                 <label className="text-xs font-medium text-muted-foreground">
-                  Taux par défaut (%)
+                  {tx("screens.professionnel.admin.prospection.commerciaux.page.tauxParDefaut2")}
                 </label>
                 <Input
                   value={form.taux_commission}
@@ -274,21 +273,21 @@ export default function CommerciauxPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Note</label>
+              <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.note3")}</label>
               <Input
                 value={form.note}
                 onChange={(e) => setForm({ ...form, note: e.target.value })}
-                placeholder="Facultatif"
+                placeholder={tx("screens.common.facultatif")}
               />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setOuvert(false)}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button onClick={() => void enregistrer()} disabled={enCours}>
               {enCours && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Enregistrer
+              {tx("screens.common.enregistrer")}
             </Button>
           </div>
         </DialogContent>

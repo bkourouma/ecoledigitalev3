@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
 import { Switch } from "@/components/ui/switch";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -175,7 +176,7 @@ export default function CreateEvaluationPage() {
     if (!raw) return null;
     return {
       id: raw.id || raw.courseId || "",
-      name: raw.name || raw.courseName || "Cours sélectionné",
+      name: raw.name || raw.courseName || tx("screens.academic.evaluations.create.page.coursSelectionne"),
       code: raw.code || raw.courseCode || "",
     };
   }, [lockedCourseData]);
@@ -196,11 +197,11 @@ export default function CreateEvaluationPage() {
     const file = event.target.files?.[0];
     if (file) {
       if (file.type !== 'application/pdf') {
-        setErrors(prev => ({ ...prev, subject_document: "Seuls les fichiers PDF sont acceptés" }));
+        setErrors(prev => ({ ...prev, subject_document: tx("screens.common.seulsLesFichiersPdfSontAcceptes") }));
         return;
       }
       if (file.size > 50 * 1024 * 1024) { // 50MB limit
-        setErrors(prev => ({ ...prev, subject_document: "Le fichier ne doit pas dépasser 50MB" }));
+        setErrors(prev => ({ ...prev, subject_document: tx("screens.academic.evaluations.create.page.leFichierNeDoitPasDepasser") }));
         return;
       }
       setSelectedFile(file);
@@ -232,33 +233,33 @@ export default function CreateEvaluationPage() {
     const newErrors: Record<string, string> = {};
 
     if (!formData.course_id) {
-      newErrors.course_id = "Veuillez sélectionner un cours";
+      newErrors.course_id = tx("screens.academic.evaluations.create.page.veuillezSelectionnerUnCours");
     }
     if (!formData.title.trim()) {
-      newErrors.title = "Le titre est requis";
+      newErrors.title = tx("screens.common.leTitreEstRequis");
     }
 
     if (formData.type === "evaluation" && formData.evaluation_type !== "ai_generated") {
       if (!formData.duration_minutes || formData.duration_minutes <= 0) {
-        newErrors.duration_minutes = "La durée doit être supérieure à 0";
+        newErrors.duration_minutes = tx("screens.common.laDureeDoitEtreSuperieureA");
       }
     }
 
     if (formData.type === "homework") {
       if (contentType === "text") {
         if (!formData.subject_content?.trim()) {
-          newErrors.subject_content = "Le contenu du sujet est requis";
+          newErrors.subject_content = tx("screens.academic.evaluations.create.page.leContenuDuSujetEstRequis");
         }
       } else if (contentType === "pdf") {
         if (!selectedFile && !formData.subject_document_url) {
-          newErrors.subject_document = "Veuillez sélectionner un fichier PDF";
+          newErrors.subject_document = tx("screens.academic.evaluations.create.page.veuillezSelectionnerUnFichierPdf");
         }
       }
     }
 
     if (formData.evaluation_type === "ai_generated") {
       if (!formData.source_documents || formData.source_documents.length === 0) {
-        newErrors.source_documents = "Veuillez sélectionner au moins un document source";
+        newErrors.source_documents = tx("screens.academic.evaluations.create.page.veuillezSelectionnerAuMoinsUnDocument");
       }
 
       const totalQuestions = (formData.ai_config?.mcq || 0) +
@@ -267,11 +268,11 @@ export default function CreateEvaluationPage() {
                             (formData.ai_config?.true_false || 0);
 
       if (totalQuestions === 0) {
-        newErrors.ai_config = "Veuillez spécifier au moins un type de question";
+        newErrors.ai_config = tx("screens.academic.evaluations.create.page.veuillezSpecifierAuMoinsUnType");
       }
 
       if (totalQuestions > 50) {
-        newErrors.ai_config = "Maximum 50 questions peuvent être générées à la fois";
+        newErrors.ai_config = tx("screens.academic.evaluations.create.page.maximum50QuestionsPeuventEtreGenerees");
       }
     }
 
@@ -389,30 +390,30 @@ export default function CreateEvaluationPage() {
           if (!uploadResponse.ok) {
             const errorData = await uploadResponse.text();
             console.error("Upload error:", errorData);
-            throw new Error(`Échec du téléchargement du fichier: ${uploadResponse.status}`);
+            throw new Error(tx("screens.academic.evaluations.create.page.echecDuTelechargementDuFichier", { status: uploadResponse.status }));
           }
 
           const uploadResult = await uploadResponse.json();
           console.log("File uploaded successfully:", uploadResult);
 
           // Show success message to user
-          alert(`✅ Évaluation créée avec succès!\nFichier PDF téléchargé: ${uploadResult.originalName}`);
+          alert(tx("screens.academic.evaluations.create.page.evaluationCreeeAvecSuccesFichierPdf", { originalName: uploadResult.originalName }));
         } catch (uploadError) {
           console.error("File upload failed:", uploadError);
           // Show error but don't fail the whole process since assignment was created
-          alert(`⚠️ Évaluation créée mais échec du téléchargement du fichier: ${uploadError.message}\nVous pouvez réessayer plus tard.`);
+          alert(tx("screens.academic.evaluations.create.page.evaluationCreeeMaisEchecDuTelechargement", { message: uploadError.message }));
         }
       } else if (formData.evaluation_type === 'ai_generated') {
         // Show success message for AI evaluations
-        alert("✅ Évaluation IA créée avec succès! La génération des questions est en cours...");
+        alert(tx("screens.academic.evaluations.create.page.evaluationIaCreeeAvecSuccesLa"));
       } else {
         // Show success message for other assignments
-        alert("✅ Évaluation créée avec succès!");
+        alert(tx("screens.academic.evaluations.create.page.evaluationCreeeAvecSucces"));
       }
       // Always redirect to the newly created evaluation details page
       router.push(`/academic/evaluations/${assignment.id}`);
     } catch (error) {
-      alert('Erreur lors de la création: ' + String(error));
+      alert(tx("screens.academic.evaluations.create.page.erreurLorsDeLaCreation", { error: String(error) }));
     }
   };
 
@@ -426,15 +427,15 @@ export default function CreateEvaluationPage() {
         <Link href={courseId ? `/academic/courses/${courseId}` : "/academic/evaluations"}>
           <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         </Link>
         <div>
           <h2 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Créer une évaluation
+            {tx("screens.common.creerUneEvaluation")}
           </h2>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une nouvelle évaluation en ligne, un devoir PDF, ou générez-la avec l'IA
+            {tx("screens.academic.evaluations.create.page.creezUneNouvelleEvaluationEnLigne")}
           </p>
         </div>
       </div>
@@ -444,21 +445,21 @@ export default function CreateEvaluationPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
-              Informations générales
+              {tx("screens.common.informationsGenerales")}
             </CardTitle>
             <CardDescription>
-              Définissez les informations de base de votre évaluation
+              {tx("screens.academic.evaluations.create.page.definissezLesInformationsDeBaseDe")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Type Selection - Tile style */}
             <div className="space-y-3">
-              <Label>Type d'évaluation</Label>
+              <Label>{tx("screens.academic.evaluations.create.page.typeDEvaluation")}</Label>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {[
-                  { key: 'online', title: "En ligne (QCM)", desc: "Questions interactives", color: 'from-green-500 to-emerald-600' },
-                  { key: 'pdf', title: "Devoir PDF", desc: "Sujet au format PDF", color: 'from-blue-500 to-cyan-600' },
-                  { key: 'ai_generated', title: "Évaluation IA", desc: "Génération automatique", color: 'from-purple-500 to-pink-600' },
+                  { key: 'online', title: tx("screens.academic.evaluations.create.page.enLigneQcm"), desc: tx("screens.academic.evaluations.create.page.questionsInteractives"), color: 'from-green-500 to-emerald-600' },
+                  { key: 'pdf', title: tx("screens.common.devoirPdf"), desc: tx("screens.academic.evaluations.create.page.sujetAuFormatPdf"), color: 'from-blue-500 to-cyan-600' },
+                  { key: 'ai_generated', title: tx("screens.common.evaluationIa"), desc: tx("screens.academic.evaluations.create.page.generationAutomatique"), color: 'from-purple-500 to-pink-600' },
                 ].map((opt) => {
                   const isActive = (formData.evaluation_type || (formData.type === 'homework' ? 'pdf' : 'online')) === opt.key;
                   return (
@@ -505,22 +506,20 @@ export default function CreateEvaluationPage() {
             {/* Two-column form layout on md+ */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="course_id">Cours *</Label>
+                <Label htmlFor="course_id">{tx("screens.common.cours3")}</Label>
                 {hasLockedCourseFromUrl ? (
                   <>
                     <Input
                       value={
                         lockedCourse
                           ? `${lockedCourse.name} (${lockedCourse.code})`
-                          : formData.course_id
-                            ? "Chargement du cours sélectionné..."
-                            : "Chargement du cours sélectionné..."
+                          : tx("screens.academic.evaluations.create.page.chargementDuCoursSelectionne")
                       }
                       readOnly
                       disabled
                     />
                     <p className="text-xs text-muted-foreground">
-                      Cours verrouillé depuis la sélection précédente.
+                      {tx("screens.academic.evaluations.create.page.coursVerrouilleDepuisLaSelectionPrecedente")}
                     </p>
                   </>
                 ) : (
@@ -533,7 +532,7 @@ export default function CreateEvaluationPage() {
                     }}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionnez un cours" />
+                      <SelectValue placeholder={tx("screens.common.selectionnezUnCours")} />
                     </SelectTrigger>
                     <SelectContent>
                       {availableCourses.map((course: any) => (
@@ -548,23 +547,23 @@ export default function CreateEvaluationPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="title">Titre *</Label>
+                <Label htmlFor="title">{tx("screens.common.titre")}</Label>
                 <Input
                   id="title"
                   value={formData.title}
                   onChange={(e) => handleInputChange("title", e.target.value)}
-                  placeholder="Ex: Quiz JavaScript - Chapitre 3"
+                  placeholder={tx("screens.academic.evaluations.create.page.exQuizJavascriptChapitre3")}
                 />
                 {errors.title && <p className="text-xs text-red-600 border border-red-200 bg-red-50/40 rounded px-2 py-1 mt-1">{errors.title}</p>}
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">{tx("screens.common.description")}</Label>
                 <Textarea
                   id="description"
                   value={formData.description}
                   onChange={(e) => handleInputChange("description", e.target.value)}
-                  placeholder="Description de l'évaluation..."
+                  placeholder={tx("screens.academic.evaluations.create.page.descriptionDeLEvaluation")}
                   rows={3}
                 />
               </div>
@@ -580,17 +579,17 @@ export default function CreateEvaluationPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-4 w-4" />
-                Paramètres de l'évaluation
+                {tx("screens.common.parametresDeLEvaluation")}
               </CardTitle>
               <CardDescription>
-                Configurez les paramètres spécifiques à l'évaluation en ligne
+                {tx("screens.academic.evaluations.create.page.configurezLesParametresSpecifiquesAL")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
               {/* Duration */}
               <div className="space-y-2 md:col-span-1">
-                <Label htmlFor="duration_minutes">Durée (en minutes) *</Label>
+                <Label htmlFor="duration_minutes">{tx("screens.academic.evaluations.create.page.dureeEnMinutes")}</Label>
                 <Input
                   id="duration_minutes"
                   type="number"
@@ -604,7 +603,7 @@ export default function CreateEvaluationPage() {
 
               {/* Max Attempts */}
               <div className="space-y-2 md:col-span-1">
-                <Label htmlFor="max_attempts">Nombre de tentatives autorisées</Label>
+                <Label htmlFor="max_attempts">{tx("screens.academic.evaluations.create.page.nombreDeTentativesAutorisees")}</Label>
                 <Input
                   id="max_attempts"
                   type="number"
@@ -621,12 +620,12 @@ export default function CreateEvaluationPage() {
                   checked={formData.shuffle_questions}
                   onCheckedChange={(checked) => handleInputChange("shuffle_questions", checked)}
                 />
-                <Label htmlFor="shuffle_questions">Mélanger les questions</Label>
+                <Label htmlFor="shuffle_questions">{tx("screens.academic.evaluations.create.page.melangerLesQuestions")}</Label>
               </div>
 
               {/* Show Results Mode */}
               <div className="space-y-2 md:col-span-1">
-                <Label>Affichage des résultats</Label>
+                <Label>{tx("screens.common.affichageDesResultats")}</Label>
                 <Select
                   value={formData.show_results_mode}
                   onValueChange={(value) => handleInputChange("show_results_mode", value)}
@@ -635,9 +634,9 @@ export default function CreateEvaluationPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="immediate">Immédiatement après soumission</SelectItem>
-                    <SelectItem value="after_end">Après la fin de l'évaluation</SelectItem>
-                    <SelectItem value="after_correction">Après correction manuelle</SelectItem>
+                    <SelectItem value="immediate">{tx("screens.common.immediatementApresSoumission")}</SelectItem>
+                    <SelectItem value="after_end">{tx("screens.academic.evaluations.create.page.apresLaFinDeLEvaluation")}</SelectItem>
+                    <SelectItem value="after_correction">{tx("screens.academic.evaluations.create.page.apresCorrectionManuelle")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -652,16 +651,16 @@ export default function CreateEvaluationPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="h-4 w-4" />
-                Paramètres du devoir
+                {tx("screens.common.parametresDuDevoir")}
               </CardTitle>
               <CardDescription>
-                Configurez les paramètres spécifiques au devoir PDF
+                {tx("screens.academic.evaluations.create.page.configurezLesParametresSpecifiquesAuDevoir")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Subject Content Type Selection */}
               <div className="space-y-4">
-                <Label>Type de contenu du sujet *</Label>
+                <Label>{tx("screens.academic.evaluations.create.page.typeDeContenuDuSujet")}</Label>
                 <RadioGroup
                   value={contentType}
                   onValueChange={(value: "text" | "pdf") => setContentType(value)}
@@ -670,13 +669,13 @@ export default function CreateEvaluationPage() {
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="text" id="content-text" />
                     <Label htmlFor="content-text" className="cursor-pointer">
-                      Texte descriptif
+                      {tx("screens.academic.evaluations.create.page.texteDescriptif")}
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="pdf" id="content-pdf" />
                     <Label htmlFor="content-pdf" className="cursor-pointer">
-                      Document PDF
+                      {tx("screens.academic.evaluations.create.page.documentPdf")}
                     </Label>
                   </div>
                 </RadioGroup>
@@ -685,12 +684,12 @@ export default function CreateEvaluationPage() {
               {/* Text Content */}
               {contentType === "text" && (
                 <div className="space-y-2">
-                  <Label htmlFor="subject_content">Description du sujet *</Label>
+                  <Label htmlFor="subject_content">{tx("screens.academic.evaluations.create.page.descriptionDuSujet")}</Label>
                   <Textarea
                     id="subject_content"
                     value={formData.subject_content || ""}
                     onChange={(e) => handleInputChange("subject_content", e.target.value)}
-                    placeholder="Décrivez le sujet du devoir..."
+                    placeholder={tx("screens.academic.evaluations.create.page.decrivezLeSujetDuDevoir")}
                     rows={6}
                   />
                   {errors.subject_content && <p className="text-xs text-red-600 border border-red-200 bg-red-50/40 rounded px-2 py-1 mt-1">{errors.subject_content}</p>}
@@ -700,7 +699,7 @@ export default function CreateEvaluationPage() {
               {/* PDF Upload */}
               {contentType === "pdf" && (
                 <div className="space-y-2">
-                  <Label htmlFor="pdf-upload">Document PDF du sujet *</Label>
+                  <Label htmlFor="pdf-upload">{tx("screens.academic.evaluations.create.page.documentPdfDuSujet")}</Label>
                   <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
                     {!selectedFile ? (
                       <div className="text-center">
@@ -708,10 +707,10 @@ export default function CreateEvaluationPage() {
                         <div className="mt-4">
                           <Label htmlFor="pdf-upload" className="cursor-pointer">
                             <span className="mt-2 block text-sm font-medium text-white">
-                              Cliquez pour sélectionner un fichier PDF
+                              {tx("screens.academic.evaluations.create.page.cliquezPourSelectionnerUnFichierPdf")}
                             </span>
                             <span className="mt-1 block text-xs text-gray-500">
-                              PDF jusqu'à 50MB
+                              {tx("screens.academic.evaluations.create.page.pdfJusquA50mb")}
                             </span>
                           </Label>
                           <Input
@@ -752,7 +751,7 @@ export default function CreateEvaluationPage() {
 
               {/* Max File Size */}
               <div className="space-y-2">
-                <Label htmlFor="max_file_size_mb">Taille maximale du fichier (MB)</Label>
+                <Label htmlFor="max_file_size_mb">{tx("screens.academic.evaluations.create.page.tailleMaximaleDuFichierMb")}</Label>
                 <Input
                   id="max_file_size_mb"
                   type="number"
@@ -771,12 +770,12 @@ export default function CreateEvaluationPage() {
                     checked={formData.late_submission_allowed}
                     onCheckedChange={(checked) => handleInputChange("late_submission_allowed", checked)}
                   />
-                  <Label htmlFor="late_submission_allowed">Autoriser les soumissions en retard</Label>
+                  <Label htmlFor="late_submission_allowed">{tx("screens.academic.evaluations.create.page.autoriserLesSoumissionsEnRetard")}</Label>
                 </div>
 
                 {formData.late_submission_allowed && (
                   <div className="space-y-2">
-                    <Label htmlFor="late_penalty_percent">Pénalité pour retard (%)</Label>
+                    <Label htmlFor="late_penalty_percent">{tx("screens.academic.evaluations.create.page.penalitePourRetard")}</Label>
                     <Input
                       id="late_penalty_percent"
                       type="number"
@@ -798,16 +797,16 @@ export default function CreateEvaluationPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-4 w-4" />
-                Configuration de l'évaluation IA
+                {tx("screens.academic.evaluations.create.page.configurationDeLEvaluationIa")}
               </CardTitle>
               <CardDescription>
-                Sélectionnez les documents et configurez la génération automatique de questions
+                {tx("screens.academic.evaluations.create.page.selectionnezLesDocumentsEtConfigurezLa")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Document Selection */}
               <div className="space-y-4">
-                <Label>Documents source *</Label>
+                <Label>{tx("screens.academic.evaluations.create.page.documentsSource")}</Label>
                 <DocumentSelector
                   courseId={formData.course_id}
                   selectedDocuments={formData.source_documents || []}
@@ -820,10 +819,10 @@ export default function CreateEvaluationPage() {
 
               {/* Question Configuration */}
               <div className="space-y-4">
-                <Label>Configuration des questions</Label>
+                <Label>{tx("screens.academic.evaluations.create.page.configurationDesQuestions")}</Label>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="mcq_count">Questions à choix multiples (QCM)</Label>
+                    <Label htmlFor="mcq_count">{tx("screens.academic.evaluations.create.page.questionsAChoixMultiplesQcm")}</Label>
                     <Input
                       id="mcq_count"
                       type="number"
@@ -837,7 +836,7 @@ export default function CreateEvaluationPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="short_answer_count">Questions à réponse courte</Label>
+                    <Label htmlFor="short_answer_count">{tx("screens.academic.evaluations.create.page.questionsAReponseCourte")}</Label>
                     <Input
                       id="short_answer_count"
                       type="number"
@@ -851,7 +850,7 @@ export default function CreateEvaluationPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="long_answer_count">Questions à développement</Label>
+                    <Label htmlFor="long_answer_count">{tx("screens.academic.evaluations.create.page.questionsADeveloppement")}</Label>
                     <Input
                       id="long_answer_count"
                       type="number"
@@ -865,7 +864,7 @@ export default function CreateEvaluationPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="true_false_count">Questions Vrai/Faux</Label>
+                    <Label htmlFor="true_false_count">{tx("screens.academic.evaluations.create.page.questionsVraiFaux")}</Label>
                     <Input
                       id="true_false_count"
                       type="number"
@@ -882,22 +881,22 @@ export default function CreateEvaluationPage() {
 
                   {/* Instructions IA */}
                   <div className="space-y-2">
-                    <Label htmlFor="ai_instructions">Instructions pour l’IA (optionnel)</Label>
+                    <Label htmlFor="ai_instructions">{tx("screens.academic.evaluations.create.page.instructionsPourLIaOptionnel")}</Label>
                     <Textarea
                       id="ai_instructions"
-                      placeholder="Ex.: Utilise uniquement les chapitres 1 à 5; Ajoute plus de questions sur les boucles; Évite les sujets non couverts en cours, etc."
+                      placeholder={tx("screens.academic.evaluations.create.page.exUtiliseUniquementLesChapitres1")}
                       value={aiInstructions}
                       onChange={(e) => setAiInstructions(e.target.value)}
                       className="min-h-24"
                     />
-                    <p className="text-xs text-muted-foreground">Ces instructions seront ajoutées au prompt et priment sur les consignes par défaut.</p>
+                    <p className="text-xs text-muted-foreground">{tx("screens.academic.evaluations.create.page.cesInstructionsSerontAjouteesAuPrompt")}</p>
                   </div>
 
               </div>
 
               {/* Difficulty Level */}
               <div className="space-y-2">
-                <Label>Niveau de difficulté</Label>
+                <Label>{tx("screens.academic.evaluations.create.page.niveauDeDifficulte")}</Label>
                 <RadioGroup
                   value={formData.ai_config?.difficulty || 'medium'}
                   onValueChange={(value) => handleInputChange("ai_config", {
@@ -908,15 +907,15 @@ export default function CreateEvaluationPage() {
                 >
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="easy" id="difficulty-easy" />
-                    <Label htmlFor="difficulty-easy">Facile</Label>
+                    <Label htmlFor="difficulty-easy">{tx("screens.common.facile")}</Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="medium" id="difficulty-medium" />
-                    <Label htmlFor="difficulty-medium">Moyen</Label>
+                    <Label htmlFor="difficulty-medium">{tx("screens.common.moyen")}</Label>
                   </div>
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="hard" id="difficulty-hard" />
-                    <Label htmlFor="difficulty-hard">Difficile</Label>
+                    <Label htmlFor="difficulty-hard">{tx("screens.common.difficile")}</Label>
                   </div>
                 </RadioGroup>
               </div>
@@ -924,7 +923,7 @@ export default function CreateEvaluationPage() {
               {/* Total Questions Display */}
               <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
                 <p className="text-sm text-blue-800">
-                  <strong>Total de questions à générer:</strong> {
+                  <strong>{tx("screens.academic.evaluations.create.page.totalDeQuestionsAGenerer")}</strong> {
                     (formData.ai_config?.mcq || 0) +
                     (formData.ai_config?.short_answer || 0) +
                     (formData.ai_config?.long_answer || 0) +
@@ -936,7 +935,7 @@ export default function CreateEvaluationPage() {
                   (formData.ai_config?.long_answer || 0) +
                   (formData.ai_config?.true_false || 0)) === 0 && (
                   <p className="text-xs text-red-600 border border-red-200 bg-red-50/40 rounded px-2 py-1 mt-1">
-                    Veuillez spécifier au moins un type de question
+                    {tx("screens.academic.evaluations.create.page.veuillezSpecifierAuMoinsUnType")}
                   </p>
                 )}
               </div>
@@ -947,15 +946,15 @@ export default function CreateEvaluationPage() {
         {/* Actions */}
         <div className="flex justify-end gap-4">
           <Link href="/academic/evaluations">
-            <Button variant="outline">Annuler</Button>
+            <Button variant="outline">{tx("screens.common.annuler")}</Button>
           </Link>
           <Button type="submit" disabled={createAssignmentMutation.isPending}>
             {createAssignmentMutation.isPending ? (
-              <>Création en cours...</>
+              <>{tx("screens.common.creationEnCours")}</>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Créer l'évaluation
+                {tx("screens.common.creerLEvaluation")}
               </>
             )}
           </Button>

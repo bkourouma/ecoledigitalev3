@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import type { ReactNode } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -23,7 +24,7 @@ export function ChartCard({
   subtitle,
   actions,
   isEmpty = false,
-  emptyLabel = "Aucune donnée sur ce périmètre.",
+  emptyLabel = tx("screens.components.owner.charts.chartCard.aucuneDonneeSurCePerimetre"),
   footnote,
   className,
   children,

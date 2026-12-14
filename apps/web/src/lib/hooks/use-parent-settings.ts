@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -54,7 +55,7 @@ export function useParentProfile() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch parent profile' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToFetchParentProfile") }));
         throw new Error(error.message || 'Failed to fetch parent profile');
       }
       
@@ -85,7 +86,7 @@ export function useUpdateParentProfile() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update parent profile' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToUpdateParentProfile") }));
         throw new Error(error.message || 'Failed to update parent profile');
       }
       
@@ -116,7 +117,7 @@ export function useContactInformation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch contact information' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToFetchContactInformation") }));
         throw new Error(error.message || 'Failed to fetch contact information');
       }
       
@@ -147,7 +148,7 @@ export function useUpdateContactInformation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update contact information' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToUpdateContactInformation") }));
         throw new Error(error.message || 'Failed to update contact information');
       }
       
@@ -178,7 +179,7 @@ export function useEmergencyContacts() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch emergency contacts' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchEmergencyContacts") }));
         throw new Error(error.message || 'Failed to fetch emergency contacts');
       }
       
@@ -209,7 +210,7 @@ export function useAddEmergencyContact() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to add emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToAddEmergencyContact") }));
         throw new Error(error.message || 'Failed to add emergency contact');
       }
       
@@ -240,7 +241,7 @@ export function useUpdateEmergencyContact() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToUpdateEmergencyContact") }));
         throw new Error(error.message || 'Failed to update emergency contact');
       }
       
@@ -267,7 +268,7 @@ export function useRemoveEmergencyContact() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to remove emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToRemoveEmergencyContact") }));
         throw new Error(error.message || 'Failed to remove emergency contact');
       }
       
@@ -298,7 +299,7 @@ export function useNotificationPreferences() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch notification preferences' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToFetchNotificationPreferences") }));
         throw new Error(error.message || 'Failed to fetch notification preferences');
       }
       
@@ -329,7 +330,7 @@ export function useUpdateNotificationPreferences() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update notification preferences' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToUpdateNotificationPreferences") }));
         throw new Error(error.message || 'Failed to update notification preferences');
       }
       
@@ -360,7 +361,7 @@ export function useRelationships() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch relationships' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToFetchRelationships") }));
         throw new Error(error.message || 'Failed to fetch relationships');
       }
       
@@ -391,7 +392,7 @@ export function useChangePassword() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to change password' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentSettings.failedToChangePassword") }));
         throw new Error(error.message || 'Failed to change password');
       }
       

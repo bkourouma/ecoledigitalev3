@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -32,17 +33,17 @@ export function PaymentMethods({
   const getPaymentMethodLabel = (methodType: string) => {
     switch (methodType) {
       case 'card':
-        return 'Carte Bancaire';
+        return tx("screens.common.carteBancaire");
       case 'bank_transfer':
-        return 'Virement Bancaire';
+        return tx("screens.common.virementBancaire2");
       case 'orange_money':
-        return 'Orange Money';
+        return tx("screens.common.orangeMoney");
       case 'mtn_money':
-        return 'MTN Mobile Money';
+        return tx("screens.common.mtnMobileMoney");
       case 'moov_money':
-        return 'Moov Money';
+        return tx("screens.common.moovMoney");
       case 'mobile_money':
-        return 'Mobile Money';
+        return tx("screens.common.mobileMoney");
       default:
         return methodType;
     }
@@ -72,16 +73,16 @@ export function PaymentMethods({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-emerald-600" />
-            Méthodes de Paiement
+            {tx("screens.common.methodesDePaiement")}
           </CardTitle>
           <CardDescription>
-            Consultez vos méthodes de paiement enregistrées
+            {tx("screens.parent.components.payments.paymentMethods.consultezVosMethodesDePaiementEnregistrees")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des méthodes de paiement">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.payments.paymentMethods.chargementDesMethodesDePaiement")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -95,16 +96,16 @@ export function PaymentMethods({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-emerald-600" />
-            Méthodes de Paiement
+            {tx("screens.common.methodesDePaiement")}
           </CardTitle>
           <CardDescription>
-            Consultez vos méthodes de paiement enregistrées
+            {tx("screens.parent.components.payments.paymentMethods.consultezVosMethodesDePaiementEnregistrees")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -117,10 +118,10 @@ export function PaymentMethods({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-emerald-600" />
-          Méthodes de Paiement
+          {tx("screens.common.methodesDePaiement")}
         </CardTitle>
         <CardDescription>
-          Consultez vos méthodes de paiement enregistrées
+          {tx("screens.parent.components.payments.paymentMethods.consultezVosMethodesDePaiementEnregistrees")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -129,9 +130,9 @@ export function PaymentMethods({
           {!methods || methods.length === 0 ? (
             <div className="text-center py-12 border border-gray-300 rounded-lg bg-white" role="status" aria-live="polite">
               <CreditCard className="mx-auto h-16 w-16 text-gray-400 mb-4" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune méthode de paiement</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.payments.paymentMethods.aucuneMethodeDePaiement")}</h3>
               <p className="text-gray-600">
-                Aucune méthode de paiement n'est enregistrée pour le moment.
+                {tx("screens.parent.components.payments.paymentMethods.aucuneMethodeDePaiementNEst")}
               </p>
             </div>
           ) : (
@@ -159,7 +160,7 @@ export function PaymentMethods({
                           {method.isDefault && (
                             <Badge className="bg-emerald-100 text-emerald-800">
                               <CheckCircle className="h-3 w-3 mr-1" />
-                              Par défaut
+                              {tx("screens.parent.components.payments.paymentMethods.parDefaut")}
                             </Badge>
                           )}
                         </div>
@@ -168,13 +169,13 @@ export function PaymentMethods({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-600">
                           {method.last4Digits && (
                             <div className="flex items-center gap-1">
-                              <span className="font-medium">Derniers 4 chiffres:</span>
+                              <span className="font-medium">{tx("screens.parent.components.payments.paymentMethods.derniers4Chiffres")}</span>
                               <span className="font-mono font-bold">**** {method.last4Digits}</span>
                             </div>
                           )}
                           {method.expirationDate && (
                             <div className="flex items-center gap-1">
-                              <span className="font-medium">Date d'expiration:</span>
+                              <span className="font-medium">{tx("screens.parent.components.payments.paymentMethods.dateDExpiration")}</span>
                               <span>{formatDate(method.expirationDate)}</span>
                             </div>
                           )}

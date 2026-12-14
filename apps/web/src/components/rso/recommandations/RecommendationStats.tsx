@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
 import { AlertCircle, CheckCircle, Clock, TrendingUp, AlertTriangle } from "lucide-react";
 import { useRecommendationStats } from "@/lib/rso/recommandations";
@@ -27,42 +28,42 @@ export function RecommendationStats({ installationId }: RecommendationStatsProps
 
   const statsItems = [
     {
-      title: "Total",
+      title: tx("screens.common.total"),
       value: stats.total,
       icon: TrendingUp,
       color: "text-blue-600",
       bgColor: "bg-blue-50",
     },
     {
-      title: "En attente",
+      title: tx("screens.common.enAttente2"),
       value: stats.enAttente,
       icon: Clock,
       color: "text-gray-600",
       bgColor: "bg-gray-50",
     },
     {
-      title: "En cours",
+      title: tx("screens.common.enCours"),
       value: stats.enCours,
       icon: AlertCircle,
       color: "text-blue-600",
       bgColor: "bg-blue-50",
     },
     {
-      title: "Terminées",
+      title: tx("screens.common.terminees"),
       value: stats.terminees,
       icon: CheckCircle,
       color: "text-green-600",
       bgColor: "bg-green-50",
     },
     {
-      title: "Validées",
+      title: tx("screens.common.validees"),
       value: stats.validees,
       icon: CheckCircle,
       color: "text-purple-600",
       bgColor: "bg-purple-50",
     },
     {
-      title: "En retard",
+      title: tx("screens.common.enRetard2"),
       value: stats.enRetard,
       icon: AlertTriangle,
       color: "text-red-600",

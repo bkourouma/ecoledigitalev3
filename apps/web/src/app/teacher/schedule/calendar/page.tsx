@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useSession } from "next-auth/react";
@@ -175,7 +176,7 @@ export default function TeacherScheduleCalendarPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="flex flex-col items-center space-y-4">
           <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
-          <p className="text-gray-600">Chargement de votre calendrier...</p>
+          <p className="text-gray-600">{tx("screens.teacher.schedule.calendar.page.chargementDeVotreCalendrier")}</p>
         </div>
       </div>
     );
@@ -190,16 +191,16 @@ export default function TeacherScheduleCalendarPage() {
             <CalendarIcon className="w-16 h-16 mx-auto" />
           </div>
           <h2 className="text-xl font-semibold text-gray-900 mb-2">
-            Erreur de chargement
+            {tx("screens.common.erreurDeChargement")}
           </h2>
           <p className="text-gray-600 mb-4 whitespace-nowrap text-sm md:text-base">
-            {error instanceof Error ? error.message : "Impossible de charger votre calendrier"}
+            {error instanceof Error ? error.message : tx("screens.teacher.schedule.calendar.page.impossibleDeChargerVotreCalendrier")}
           </p>
           <button
             onClick={() => window.location.reload()}
             className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
           >
-            Réessayer
+            {tx("screens.common.reessayer")}
           </button>
         </div>
       </div>
@@ -216,15 +217,15 @@ export default function TeacherScheduleCalendarPage() {
       >
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Mon Calendrier</h1>
-            <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">Consultez vos cours programmés</p>
+            <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.teacher.schedule.calendar.page.monCalendrier")}</h1>
+            <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{tx("screens.teacher.schedule.calendar.page.consultezVosCoursProgrammes")}</p>
           </div>
           <Button
             variant="outline"
             onClick={() => router.push("/teacher/schedule")}
           >
             <BarChart3 className="h-4 w-4 mr-2" />
-            Vue Hebdomadaire
+            {tx("screens.teacher.schedule.calendar.page.vueHebdomadaire")}
           </Button>
         </div>
       </motion.div>
@@ -238,41 +239,41 @@ export default function TeacherScheduleCalendarPage() {
       >
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Sessions</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.sessions")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total_sessions}</div>
-            <p className="text-xs text-gray-500">Cours programmés</p>
+            <p className="text-xs text-gray-500">{tx("screens.teacher.schedule.calendar.page.coursProgrammes")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Cours</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.cours")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total_courses}</div>
-            <p className="text-xs text-gray-500">Matières enseignées</p>
+            <p className="text-xs text-gray-500">{tx("screens.teacher.schedule.calendar.page.matieresEnseignees")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Classes</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.classes")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total_classes}</div>
-            <p className="text-xs text-gray-500">Groupes d'étudiants</p>
+            <p className="text-xs text-gray-500">{tx("screens.teacher.schedule.calendar.page.groupesDEtudiants")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Heures</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.heures")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{Math.round(stats.total_hours)}</div>
-            <p className="text-xs text-gray-500">Heures totales</p>
+            <p className="text-xs text-gray-500">{tx("screens.common.heuresTotales")}</p>
           </CardContent>
         </Card>
       </motion.div>
@@ -314,14 +315,14 @@ export default function TeacherScheduleCalendarPage() {
             size="sm"
             onClick={() => setViewMode("week")}
           >
-            Semaine
+            {tx("screens.common.semaine")}
           </Button>
           <Button
             variant={viewMode === "month" ? "default" : "outline"}
             size="sm"
             onClick={() => setViewMode("month")}
           >
-            Mois
+            {tx("screens.common.mois")}
           </Button>
         </div>
       </motion.div>
@@ -336,13 +337,13 @@ export default function TeacherScheduleCalendarPage() {
         {isLoadingCalendar ? (
           <Card>
             <CardContent className="pt-6">
-              <p className="text-center text-gray-500">Chargement du calendrier...</p>
+              <p className="text-center text-gray-500">{tx("screens.common.chargementDuCalendrier")}</p>
             </CardContent>
           </Card>
         ) : Object.keys(groupedSessions).length === 0 ? (
           <Alert>
             <AlertDescription>
-              Aucun cours programmé pour cette période.
+              {tx("screens.teacher.schedule.calendar.page.aucunCoursProgrammePourCettePeriode")}
             </AlertDescription>
           </Alert>
         ) : (
@@ -356,7 +357,7 @@ export default function TeacherScheduleCalendarPage() {
                   <div key={courseName} className="border-l-4 border-blue-500 pl-4">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-semibold text-gray-900">{courseName}</h3>
-                      <Badge variant="secondary">{sessions.length} sessions</Badge>
+                      <Badge variant="secondary">{txn("screens.teacher.schedule.calendar.page.sessions", { sessionsLength: sessions.length })}</Badge>
                     </div>
                     <div className="space-y-2">
                       {sessions.slice(0, 3).map((session, idx) => (
@@ -371,7 +372,7 @@ export default function TeacherScheduleCalendarPage() {
                       ))}
                       {sessions.length > 3 && (
                         <p className="text-xs text-gray-500 italic">
-                          ... et {sessions.length - 3} autres sessions
+                          {txn("screens.teacher.schedule.calendar.page.etAutresSessions", { value: sessions.length - 3 })}
                         </p>
                       )}
                     </div>

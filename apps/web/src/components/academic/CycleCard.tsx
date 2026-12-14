@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { Cycle, CycleStatus, CycleType } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge } from "@ecoledigitale/ui";
@@ -12,16 +13,16 @@ interface CycleCardProps {
 }
 
 const statusConfig: Record<CycleStatus, { label: string; variant: "default" | "secondary" | "success" | "warning" }> = {
-  draft: { label: "Brouillon", variant: "secondary" },
-  active: { label: "Actif", variant: "success" },
-  archived: { label: "Archivé", variant: "warning" },
+  draft: { get label() { return tx("screens.common.brouillon"); }, variant: "secondary" },
+  active: { get label() { return tx("screens.common.actif"); }, variant: "success" },
+  archived: { get label() { return tx("screens.common.archive"); }, variant: "warning" },
 };
 
 const typeConfig: Record<CycleType, { label: string; icon: React.ReactNode }> = {
-  academic: { label: "Académique", icon: <GraduationCap className="h-4 w-4" /> },
-  professional: { label: "Professionnel", icon: <Settings className="h-4 w-4" /> },
-  short: { label: "Formation courte", icon: <Clock className="h-4 w-4" /> },
-  certification: { label: "Certification", icon: <Calendar className="h-4 w-4" /> },
+  academic: { get label() { return tx("screens.common.academique"); }, icon: <GraduationCap className="h-4 w-4" /> },
+  professional: { get label() { return tx("screens.common.professionnel"); }, icon: <Settings className="h-4 w-4" /> },
+  short: { get label() { return tx("screens.common.formationCourte"); }, icon: <Clock className="h-4 w-4" /> },
+  certification: { get label() { return tx("screens.common.certification"); }, icon: <Calendar className="h-4 w-4" /> },
 };
 
 export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
@@ -35,7 +36,7 @@ export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
           <div className="space-y-1">
             <CardTitle className="text-lg">{cycle.name}</CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
-              Code: {cycle.code}
+              {txn("screens.common.code3", { code: cycle.code })}
             </CardDescription>
           </div>
           <div className="flex gap-2">
@@ -55,7 +56,7 @@ export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
         {cycle.certificationLevel && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <GraduationCap className="h-4 w-4" />
-            <span>Niveau: {cycle.certificationLevel}</span>
+            <span>{txn("screens.components.academic.cycleCard.niveau", { certificationLevel: cycle.certificationLevel })}</span>
           </div>
         )}
         
@@ -67,7 +68,7 @@ export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(cycle.createdAt).toLocaleDateString(formatLocale())}
+            {txn("screens.common.creeLe2", { value: new Date(cycle.createdAt).toLocaleDateString(formatLocale()) })}
           </span>
           
           {onEdit && (
@@ -78,7 +79,7 @@ export function CycleCard({ cycle, onEdit, onView }: CycleCardProps) {
               }}
               className="text-xs text-primary hover:underline"
             >
-              Modifier
+              {tx("screens.common.modifier")}
             </button>
           )}
         </div>

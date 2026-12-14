@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -36,10 +37,10 @@ const generatePassword = (): string => {
 };
 
 const parentFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom ne peut pas dépasser 100 caractères"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom ne peut pas dépasser 100 caractères"),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.common.lePrenomNePeutPasDepasser")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomNePeutPasDepasser")),
   email: z.string().email("Email invalide"),
-  phone: z.string().max(20, "Le numéro de téléphone ne peut pas dépasser 20 caractères").optional().or(z.literal("")),
+  phone: z.string().max(20, tx("screens.common.leNumeroDeTelephoneNePeut")).optional().or(z.literal("")),
 });
 
 type ParentFormData = z.infer<typeof parentFormSchema>;
@@ -59,7 +60,7 @@ const getStudentName = (student: StudentWithUser): string => {
   if (student.user?.firstName && student.user?.lastName) {
     return `${student.user.firstName} ${student.user.lastName}`;
   }
-  return student.user?.email || "Étudiant inconnu";
+  return student.user?.email || tx("screens.common.etudiantInconnu");
 };
 
 interface StudentComboboxProps {
@@ -119,7 +120,7 @@ function StudentCombobox({ id, students, value, onChange, isLoading }: StudentCo
         className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
       >
         <span className={selectedStudent ? "line-clamp-1" : "line-clamp-1 text-muted-foreground"}>
-          {selectedStudent ? getStudentName(selectedStudent) : "Sélectionner un étudiant"}
+          {selectedStudent ? getStudentName(selectedStudent) : tx("screens.common.selectionnerUnEtudiant")}
         </span>
         <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
       </button>
@@ -132,20 +133,20 @@ function StudentCombobox({ id, students, value, onChange, isLoading }: StudentCo
               ref={searchRef}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un étudiant..."
+              placeholder={tx("screens.common.rechercherUnEtudiant")}
               className="h-9 pl-8"
             />
           </div>
 
           <div className="max-h-60 overflow-y-auto p-1">
             {isLoading ? (
-              <p className="px-3 py-2 text-sm text-muted-foreground">Chargement...</p>
+              <p className="px-3 py-2 text-sm text-muted-foreground">{tx("screens.common.chargement2")}</p>
             ) : students.length === 0 ? (
               <p className="px-3 py-2 text-sm text-muted-foreground">
-                Aucun étudiant sans parent disponible
+                {tx("screens.academic.parents.new.page.aucunEtudiantSansParentDisponible")}
               </p>
             ) : filteredStudents.length === 0 ? (
-              <p className="px-3 py-2 text-sm text-muted-foreground">Aucun étudiant trouvé</p>
+              <p className="px-3 py-2 text-sm text-muted-foreground">{tx("screens.common.aucunEtudiantTrouve")}</p>
             ) : (
               filteredStudents.map((student) => (
                 <button
@@ -262,13 +263,13 @@ export default function NewParentPage() {
       }
     } catch (error: any) {
       console.error("Error creating parent:", error);
-      setFormError(error.message || "Erreur lors de la création du parent");
+      setFormError(error.message || tx("screens.academic.parents.new.page.erreurLorsDeLaCreationDu"));
       return;
     }
 
     if (linkedChildren.length > 0 && !parentId) {
       setPartialOutcome(
-        "Le parent a été créé, mais son identifiant n'a pas été renvoyé : les enfants n'ont pas pu être assignés. Utilisez la page d'assignation."
+        tx("screens.academic.parents.new.page.leParentAEteCreeMais")
       );
       return;
     }
@@ -288,21 +289,21 @@ export default function NewParentPage() {
         await assignMutation.mutateAsync({ studentId: child.studentId, data: payload });
       } catch (error: any) {
         console.error("Error assigning student to parent:", error);
-        failures.push(`${child.studentLabel} : ${error.message || "erreur inconnue"}`);
+        failures.push(`${child.studentLabel} : ${error.message || tx("screens.common.erreurInconnue2")}`);
       }
     }
 
     const problems: string[] = [];
     if (failures.length > 0) {
       problems.push(
-        `Le parent a été créé, mais certaines assignations ont échoué :\n${failures.join(
+        tx("screens.academic.parents.new.page.leParentAEteCreeMais2", { failures: failures.join(
           "\n"
-        )}\nVous pouvez les reprendre depuis la page d'assignation.`
+        ) })
       );
     }
     if (credentialsEmailError) {
       problems.push(
-        `Le parent a été créé, mais l'envoi de ses identifiants par email a échoué : ${credentialsEmailError}`
+        tx("screens.academic.parents.new.page.leParentAEteCreeMais3", { credentialsEmailError })
       );
     }
 
@@ -322,45 +323,45 @@ export default function NewParentPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.back()}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouveau parent
+            {tx("screens.common.nouveauParent")}
           </h1>
-          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">Ajoutez un nouveau parent à votre système</p>
+          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{tx("screens.academic.parents.new.page.ajoutezUnNouveauParentAVotre")}</p>
         </div>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Informations personnelles</CardTitle>
-            <CardDescription>Informations de base sur le parent</CardDescription>
+            <CardTitle>{tx("screens.common.informationsPersonnelles")}</CardTitle>
+            <CardDescription>{tx("screens.common.informationsDeBaseSurLeParent")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName">Prénom *</Label>
-                <Input id="firstName" {...register("firstName")} placeholder="Prénom" />
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
+                <Input id="firstName" {...register("firstName")} placeholder={tx("screens.common.prenom2")} />
                 {errors.firstName && <p className="text-sm text-red-600">{errors.firstName.message}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="lastName">Nom *</Label>
-                <Input id="lastName" {...register("lastName")} placeholder="Nom" />
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
+                <Input id="lastName" {...register("lastName")} placeholder={tx("screens.common.nom2")} />
                 {errors.lastName && <p className="text-sm text-red-600">{errors.lastName.message}</p>}
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email *</Label>
+              <Label htmlFor="email">{tx("screens.common.email")}</Label>
               <Input id="email" type="email" {...register("email")} placeholder="email@example.com" />
               {errors.email && <p className="text-sm text-red-600">{errors.email.message}</p>}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone">Téléphone</Label>
+              <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
               <Input id="phone" type="tel" {...register("phone")} placeholder="+225 07 07 12 34 56" />
               {errors.phone && <p className="text-sm text-red-600">{errors.phone.message}</p>}
             </div>
@@ -369,15 +370,14 @@ export default function NewParentPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Enfants à assigner (optionnel)</CardTitle>
+            <CardTitle>{tx("screens.academic.parents.new.page.enfantsAAssignerOptionnel")}</CardTitle>
             <CardDescription>
-              Seuls les étudiants qui n&apos;ont encore aucun parent assigné sont proposés.
-              L&apos;assignation sera effectuée automatiquement après la création du parent.
+              {tx("screens.academic.parents.new.page.seulsLesEtudiantsQuiNOnt")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="studentToAdd">Étudiant</Label>
+              <Label htmlFor="studentToAdd">{tx("screens.common.etudiant")}</Label>
               <div className="flex gap-2">
                 <div className="flex-1">
                   <StudentCombobox
@@ -390,7 +390,7 @@ export default function NewParentPage() {
                 </div>
                 <Button type="button" variant="outline" onClick={handleAddChild} disabled={!studentToAdd}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Ajouter
+                  {tx("screens.common.ajouter")}
                 </Button>
               </div>
             </div>
@@ -399,7 +399,7 @@ export default function NewParentPage() {
               <div className="text-center py-8 border rounded-lg border-dashed">
                 <Users className="mx-auto h-10 w-10 text-gray-400 mb-3" />
                 <p className="text-gray-600 text-sm">
-                  Aucun enfant sélectionné. Le parent sera créé sans assignation.
+                  {tx("screens.academic.parents.new.page.aucunEnfantSelectionneLeParentSera")}
                 </p>
               </div>
             ) : (
@@ -415,12 +415,12 @@ export default function NewParentPage() {
                         onClick={() => handleRemoveChild(child.studentId)}
                       >
                         <X className="h-4 w-4 mr-2" />
-                        Retirer
+                        {tx("screens.common.retirer")}
                       </Button>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor={`relationshipType-${child.studentId}`}>Type de relation *</Label>
+                      <Label htmlFor={`relationshipType-${child.studentId}`}>{tx("screens.common.typeDeRelation")}</Label>
                       <Select
                         value={child.relationshipType}
                         onValueChange={(value: string) =>
@@ -431,9 +431,9 @@ export default function NewParentPage() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="parent">Parent</SelectItem>
-                          <SelectItem value="guardian">Tuteur</SelectItem>
-                          <SelectItem value="emergency_contact">Contact d&apos;urgence</SelectItem>
+                          <SelectItem value="parent">{tx("screens.common.parent")}</SelectItem>
+                          <SelectItem value="guardian">{tx("screens.common.tuteur")}</SelectItem>
+                          <SelectItem value="emergency_contact">{tx("screens.common.contactDUrgence")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -450,7 +450,7 @@ export default function NewParentPage() {
                           className="rounded"
                         />
                         <Label htmlFor={`isPrimaryContact-${child.studentId}`} className="cursor-pointer">
-                          Contact principal
+                          {tx("screens.common.contactPrincipal")}
                         </Label>
                       </div>
 
@@ -465,7 +465,7 @@ export default function NewParentPage() {
                           className="rounded"
                         />
                         <Label htmlFor={`emergencyContact-${child.studentId}`} className="cursor-pointer">
-                          Contact d&apos;urgence
+                          {tx("screens.common.contactDUrgence")}
                         </Label>
                       </div>
 
@@ -478,7 +478,7 @@ export default function NewParentPage() {
                           className="rounded"
                         />
                         <Label htmlFor={`canPickup-${child.studentId}`} className="cursor-pointer">
-                          Autorisé à récupérer l&apos;étudiant
+                          {tx("screens.common.autoriseARecupererLEtudiant")}
                         </Label>
                       </div>
                     </div>
@@ -496,10 +496,10 @@ export default function NewParentPage() {
             <FormMessage message={partialOutcome} variant="warning" />
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => router.push("/academic/parents/assign")}>
-                Assigner des enfants
+                {tx("screens.academic.parents.new.page.assignerDesEnfants")}
               </Button>
               <Button type="button" onClick={() => router.push("/academic/parents")}>
-                Continuer vers la liste
+                {tx("screens.academic.parents.new.page.continuerVersLaListe")}
               </Button>
             </div>
           </div>
@@ -507,7 +507,7 @@ export default function NewParentPage() {
 
         <div className="flex justify-end gap-4">
           <Button type="button" variant="outline" onClick={() => router.back()}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             type="submit"
@@ -517,14 +517,14 @@ export default function NewParentPage() {
             {isBusy ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                {createParent.isPending ? "Création..." : "Assignation..."}
+                {createParent.isPending ? tx("screens.common.creation") : tx("screens.common.assignation")}
               </>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
                 {linkedChildren.length > 0
-                  ? `Créer le parent et assigner ${linkedChildren.length} enfant${linkedChildren.length > 1 ? "s" : ""}`
-                  : "Créer le parent"}
+                  ? tx("screens.academic.parents.new.page.creerLeParentEtAssignerEnfant", { linkedChildrenLength: linkedChildren.length, value: linkedChildren.length > 1 ? "s" : "" })
+                  : tx("screens.academic.parents.new.page.creerLeParent")}
               </>
             )}
           </Button>

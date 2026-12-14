@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -64,7 +65,7 @@ export default function SuperAdminTenantsPage() {
   };
 
   useEffect(() => {
-    loadTenants().catch(() => setError("Impossible de charger les tenants."));
+    loadTenants().catch(() => setError(tx("screens.superAdmin.tenants.page.impossibleDeChargerLesTenants")));
   }, []);
 
   const createTenant = async (event: React.FormEvent) => {
@@ -74,7 +75,7 @@ export default function SuperAdminTenantsPage() {
     // Même règle que l'API : on la dit avant l'envoi, en clair.
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       setError(
-        "Le slug doit contenir uniquement des lettres minuscules, des chiffres et des tirets, " +
+        (tx("screens.superAdmin.tenants.page.leSlugDoitContenirUniquementDes") + " ") +
           "sans espace ni accent (ex. ecole-test)."
       );
       return;
@@ -90,7 +91,7 @@ export default function SuperAdminTenantsPage() {
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(data.message || "Creation du tenant impossible.");
+        setError(data.message || tx("screens.superAdmin.tenants.page.creationDuTenantImpossible"));
         return;
       }
 
@@ -117,21 +118,21 @@ export default function SuperAdminTenantsPage() {
       body: JSON.stringify({ isActive }),
     });
     if (!response.ok) {
-      setError(await failureMessage(response, "Modification du tenant impossible."));
+      setError(await failureMessage(response, tx("screens.superAdmin.tenants.page.modificationDuTenantImpossible")));
       return;
     }
     await loadTenants();
   };
 
   const deleteTenant = async (tenant: Tenant) => {
-    if (!window.confirm(`Supprimer definitivement le tenant ${tenant.slug} ?`)) return;
+    if (!window.confirm(tx("screens.superAdmin.tenants.page.supprimerDefinitivementLeTenant", { slug: tenant.slug }))) return;
     setError("");
     const response = await fetch(`${apiBaseUrl()}/api/v1/super-admin/tenants/${tenant.id}`, {
       method: "DELETE",
       headers: authHeaders(),
     });
     if (!response.ok) {
-      setError(await failureMessage(response, "Suppression du tenant impossible."));
+      setError(await failureMessage(response, tx("screens.superAdmin.tenants.page.suppressionDuTenantImpossible")));
       return;
     }
     await loadTenants();
@@ -146,34 +147,34 @@ export default function SuperAdminTenantsPage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-bold gradient-text whitespace-nowrap text-2xl leading-tight md:text-3xl">Tenants</h1>
-            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Creation et pilotage global des etablissements.</p>
+            <h1 className="font-bold gradient-text whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.tenants")}</h1>
+            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.superAdmin.tenants.page.creationEtPilotageGlobalDesEtablissements")}</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" asChild>
-              <Link href="/super-admin/roles">Roles</Link>
+              <Link href="/super-admin/roles">{tx("screens.superAdmin.tenants.page.roles")}</Link>
             </Button>
             <Button variant="outline" onClick={() => router.push("/super-admin/login")}>
-              Deconnexion
+              {tx("screens.superAdmin.tenants.page.deconnexion")}
             </Button>
           </div>
         </div>
 
         <Card variant="glass">
           <CardHeader>
-            <CardTitle>Creer un tenant</CardTitle>
+            <CardTitle>{tx("screens.superAdmin.tenants.page.creerUnTenant")}</CardTitle>
             <CardDescription>
-              Les comptes techniques seront crees automatiquement pour tous les roles globaux.
+              {tx("screens.superAdmin.tenants.page.lesComptesTechniquesSerontCreesAutomatiqueme")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={createTenant} className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
               <div>
-                <Label htmlFor="name">Nom</Label>
+                <Label htmlFor="name">{tx("screens.common.nom2")}</Label>
                 <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
               <div>
-                <Label htmlFor="slug">Slug</Label>
+                <Label htmlFor="slug">{tx("screens.superAdmin.tenants.page.slug")}</Label>
                 <Input
                   id="slug"
                   value={slug}
@@ -184,7 +185,7 @@ export default function SuperAdminTenantsPage() {
               </div>
               <div className="flex items-end">
                 <Button type="submit" disabled={loading}>
-                  {loading ? "Creation..." : "Creer"}
+                  {loading ? tx("screens.common.creation2") : tx("screens.common.creer2")}
                 </Button>
               </div>
             </form>
@@ -199,17 +200,17 @@ export default function SuperAdminTenantsPage() {
                 <div>
                   <div className="font-semibold">{tenant.name}</div>
                   <div className="text-sm text-muted-foreground">{tenant.slug}</div>
-                  <div className="text-sm">{tenant.is_active ? "Actif" : "Desactive"}</div>
+                  <div className="text-sm">{tenant.is_active ? tx("screens.common.actif") : tx("screens.common.desactive")}</div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button variant="outline" onClick={() => selectTenant(tenant)}>
-                    Selectionner
+                    {tx("screens.superAdmin.tenants.page.selectionner")}
                   </Button>
                   <Button variant="outline" onClick={() => setActive(tenant, !tenant.is_active)}>
-                    {tenant.is_active ? "Desactiver" : "Activer"}
+                    {tenant.is_active ? tx("screens.common.desactiver") : tx("screens.common.activer")}
                   </Button>
                   <Button variant="destructive" onClick={() => deleteTenant(tenant)}>
-                    Supprimer
+                    {tx("screens.common.supprimer")}
                   </Button>
                 </div>
               </CardContent>

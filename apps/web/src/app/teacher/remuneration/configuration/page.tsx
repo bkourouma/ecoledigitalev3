@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -20,9 +21,9 @@ import { useMaConfigurationPaie, type MaConfigPaie } from "@/lib/hooks/use-profe
  */
 
 const TYPE_LABELS: Record<string, string> = {
-  salary: "Salaire fixe",
-  hourly: "Taux horaire",
-  mixed: "Mixte",
+  get salary() { return tx("screens.common.salaireFixe"); },
+  get hourly() { return tx("screens.common.tauxHoraire"); },
+  get mixed() { return tx("screens.common.mixte"); },
 };
 
 /* Mêmes teintes que côté administration : c'est la même notion, elle doit se
@@ -57,11 +58,10 @@ export default function MaConfigurationRemunerationPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <Settings className="h-7 w-7 text-indigo-500 shrink-0" />
-          Ma configuration de rémunération
+          {tx("screens.teacher.remuneration.configuration.page.maConfigurationDeRemuneration")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Comment votre rémunération est calculée. Ces paramètres sont fixés par
-          l&apos;administration : cet écran les donne à lire, il ne les modifie pas.
+          {tx("screens.teacher.remuneration.configuration.page.commentVotreRemunerationEstCalculeeCes")}
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export default function MaConfigurationRemunerationPage() {
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
-              {(query.error as Error)?.message ?? "Impossible de charger votre configuration."}
+              {(query.error as Error)?.message ?? tx("screens.teacher.remuneration.configuration.page.impossibleDeChargerVotreConfiguration")}
             </p>
           </CardContent>
         </Card>
@@ -85,11 +85,9 @@ export default function MaConfigurationRemunerationPage() {
               <Settings className="h-8 w-8 text-muted-foreground" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold">Aucune configuration</h3>
+              <h3 className="text-lg font-semibold">{tx("screens.common.aucuneConfiguration")}</h3>
               <p className="text-muted-foreground mt-1 max-w-md">
-                Aucune configuration de rémunération ne vous est encore rattachée. Tant
-                qu&apos;elle n&apos;existe pas, aucun bulletin ne peut être établi à votre nom —
-                rapprochez-vous de l&apos;administration.
+                {tx("screens.teacher.remuneration.configuration.page.aucuneConfigurationDeRemunerationNeVous")}
               </p>
             </div>
           </CardContent>
@@ -117,24 +115,24 @@ function LigneConfig({ config, active }: { config: MaConfigPaie; active: boolean
   const donnees: { label: string; valeur: string; hint?: string; fort?: boolean }[] = [];
   if (config.monthly_salary != null) {
     donnees.push({
-      label: "Salaire mensuel",
+      label: tx("screens.common.salaireMensuel2"),
       valeur: fmtMontant(config.monthly_salary),
-      hint: config.annual_salary != null ? `${fmtMontant(config.annual_salary)} / an` : undefined,
+      hint: config.annual_salary != null ? tx("screens.teacher.remuneration.configuration.page.an", { annual_salary: fmtMontant(config.annual_salary) }) : undefined,
       fort: true,
     });
   }
   if (config.default_hourly_rate != null) {
     donnees.push({
-      label: "Taux horaire",
+      label: tx("screens.common.tauxHoraire"),
       valeur: `${fmtMontant(config.default_hourly_rate)}/h`,
       fort: true,
     });
   }
   if (heuresComptent && config.overtime_threshold != null) {
-    donnees.push({ label: "Seuil heures sup.", valeur: `${config.overtime_threshold} h` });
+    donnees.push({ label: tx("screens.common.seuilHeuresSup"), valeur: `${config.overtime_threshold} h` });
   }
   if (heuresComptent && config.overtime_multiplier != null) {
-    donnees.push({ label: "Majoration", valeur: `×${config.overtime_multiplier}` });
+    donnees.push({ label: tx("screens.common.majoration"), valeur: `×${config.overtime_multiplier}` });
   }
 
   return (
@@ -143,18 +141,18 @@ function LigneConfig({ config, active }: { config: MaConfigPaie; active: boolean
         <div className="lg:w-56 shrink-0 min-w-0">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <CalendarRange className="h-4 w-4 text-indigo-500 shrink-0" />
-            {active ? "En vigueur" : "Hors période"}
+            {active ? tx("screens.teacher.remuneration.configuration.page.enVigueur") : tx("screens.teacher.remuneration.configuration.page.horsPeriode")}
           </div>
           <div className="text-xs text-muted-foreground mt-1">
             {fmtDate(config.effective_from)}
-            {config.effective_to ? ` → ${fmtDate(config.effective_to)}` : " → sans fin"}
+            {config.effective_to ? ` → ${fmtDate(config.effective_to)}` : (" " + tx("screens.common.sansFin"))}
           </div>
         </div>
 
         <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 min-w-0">
           {donnees.length === 0 ? (
             <span className="text-sm text-muted-foreground col-span-full">
-              Aucun montant paramétré sur cette configuration.
+              {tx("screens.common.aucunMontantParametreSurCetteConfiguration")}
             </span>
           ) : (
             donnees.map((d) => (

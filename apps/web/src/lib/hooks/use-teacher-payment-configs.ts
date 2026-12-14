@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   CreateTeacherPaymentConfig,
@@ -66,7 +67,7 @@ async function fetchTeacherPaymentConfigs(): Promise<TeacherPaymentConfigsPage> 
   const response = await fetch(`${BASE}?limit=${LIST_LIMIT}`, {
     headers: { "Content-Type": "application/json" },
   });
-  if (!response.ok) await readError(response, "Impossible de charger les configurations");
+  if (!response.ok) await readError(response, tx("screens.lib.hooks.useTeacherPaymentConfigs.impossibleDeChargerLesConfigurations"));
   const payload = await response.json();
   return {
     data: payload.data ?? [],
@@ -78,7 +79,7 @@ async function fetchTeacherPaymentConfig(id: string): Promise<TeacherPaymentConf
   const response = await fetch(`${BASE}/${id}`, {
     headers: { "Content-Type": "application/json" },
   });
-  if (!response.ok) await readError(response, "Impossible de charger la configuration");
+  if (!response.ok) await readError(response, tx("screens.common.impossibleDeChargerLaConfiguration"));
   const payload = await response.json();
   // L'API renvoie { data: TeacherPaymentConfig }.
   return payload.data || payload;
@@ -102,7 +103,7 @@ async function createTeacherPaymentConfig(
       effectiveTo: toApiDate(data.effectiveTo),
     }),
   });
-  if (!response.ok) await readError(response, "Impossible de créer la configuration");
+  if (!response.ok) await readError(response, tx("screens.lib.hooks.useTeacherPaymentConfigs.impossibleDeCreerLaConfiguration"));
   return response.json();
 }
 
@@ -119,13 +120,13 @@ async function updateTeacherPaymentConfig(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!response.ok) await readError(response, "Impossible de mettre à jour la configuration");
+  if (!response.ok) await readError(response, tx("screens.common.impossibleDeMettreAJourLa"));
   return response.json();
 }
 
 async function deleteTeacherPaymentConfig(id: string): Promise<void> {
   const response = await fetch(`${BASE}/${id}`, { method: "DELETE" });
-  if (!response.ok) await readError(response, "Impossible de supprimer la configuration");
+  if (!response.ok) await readError(response, tx("screens.lib.hooks.useTeacherPaymentConfigs.impossibleDeSupprimerLaConfiguration"));
 }
 
 /**

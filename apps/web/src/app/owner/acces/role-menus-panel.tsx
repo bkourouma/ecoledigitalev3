@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, RotateCcw, Save } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -80,9 +81,9 @@ export function RoleMenusPanel() {
     setNotice(null);
     try {
       await saveMenus.mutateAsync({ roleKey, allowedMenuKeys: drafts[roleKey] ?? [] });
-      setNotice(`Menus du rôle « ${MENU_SCOPE_LABELS[roleKey]} » enregistrés.`);
+      setNotice(tx("screens.owner.acces.roleMenusPanel.menusDuRoleEnregistres", { menuScopeLabels: MENU_SCOPE_LABELS[roleKey] }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Enregistrement impossible.");
+      setError(e instanceof Error ? e.message : tx("screens.common.enregistrementImpossible"));
     }
   }
 
@@ -94,7 +95,7 @@ export function RoleMenusPanel() {
     return (
       <div className="flex items-center gap-2 py-12 text-sm text-muted-foreground">
         <Loader2 className="h-4 w-4 animate-spin" />
-        Chargement des menus…
+        {tx("screens.owner.acces.roleMenusPanel.chargementDesMenus")}
       </div>
     );
   }
@@ -103,10 +104,10 @@ export function RoleMenusPanel() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {rolesQ.error instanceof Error ? rolesQ.error.message : "Chargement impossible."}
+          {rolesQ.error instanceof Error ? rolesQ.error.message : tx("screens.common.chargementImpossible")}
         </CardContent>
       </Card>
     );
@@ -115,11 +116,9 @@ export function RoleMenusPanel() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight">Menus par rôle</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{tx("screens.common.menusParRole")}</h2>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Décochez un menu pour le retirer à tous les utilisateurs portant ce rôle ; recochez-le pour
-          le rétablir. Le rôle <code className="text-xs bg-muted px-1 rounded">owner</code> n&apos;est
-          jamais restreint.
+          {tx("screens.owner.acces.roleMenusPanel.decochezUnMenuPourLeRetirer")} <code className="text-xs bg-muted px-1 rounded">owner</code> {tx("screens.owner.acces.roleMenusPanel.nEstJamaisRestreint")}
         </p>
       </div>
 
@@ -156,10 +155,10 @@ export function RoleMenusPanel() {
                 <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
                   <div>
                     <CardTitle className="text-base">
-                      Menus de « {MENU_SCOPE_LABELS[roleKey]} »
+                      {txn("screens.owner.acces.roleMenusPanel.menusDe", { menuScopeLabels: MENU_SCOPE_LABELS[roleKey] })}
                     </CardTitle>
                     <CardDescription>
-                      {draft.size} menu(s) actif(s) sur {total}
+                      {txn("screens.owner.acces.roleMenusPanel.menuSActifSSur", { size: draft.size, total })}
                     </CardDescription>
                   </div>
                   <div className="flex gap-2">
@@ -171,7 +170,7 @@ export function RoleMenusPanel() {
                       disabled={draft.size === total}
                     >
                       <RotateCcw className="h-4 w-4 mr-2" />
-                      Tout rétablir
+                      {tx("screens.owner.acces.roleMenusPanel.toutRetablir")}
                     </Button>
                     <Button
                       type="button"
@@ -184,7 +183,7 @@ export function RoleMenusPanel() {
                       ) : (
                         <Save className="h-4 w-4 mr-2" />
                       )}
-                      Enregistrer
+                      {tx("screens.common.enregistrer")}
                     </Button>
                   </div>
                 </CardHeader>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -107,9 +108,9 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
           <div className="rounded-full bg-indigo-50 p-4">
             <CalendarClock className="h-8 w-8 text-indigo-500" />
           </div>
-          <h3 className="text-lg font-semibold">Choisissez un enfant</h3>
+          <h3 className="text-lg font-semibold">{tx("screens.common.choisissezUnEnfant")}</h3>
           <p className="text-muted-foreground max-w-md">
-            {noChildMessage ?? "Sélectionnez un enfant pour afficher son emploi du temps."}
+            {noChildMessage ?? tx("screens.parent.components.childEmploiTemps.selectionnezUnEnfantPourAfficherSon")}
           </p>
         </CardContent>
       </Card>
@@ -131,7 +132,7 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
           <AlertCircle className="h-6 w-6 shrink-0" />
           <p>
             {(error as Error)?.message ??
-              "Impossible de charger l'emploi du temps de votre enfant."}
+              tx("screens.parent.components.childEmploiTemps.impossibleDeChargerLEmploiDu")}
           </p>
         </CardContent>
       </Card>
@@ -145,7 +146,7 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:max-w-2xl">
           {/* L'année ouvre la cascade : elle occupe sa propre ligne. */}
           <div className="sm:col-span-2">
-            <label className="text-sm font-medium">Année scolaire</label>
+            <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
             <div className="mt-1.5">
               <SearchableSelect
                 value={annee}
@@ -157,14 +158,14 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
                   setSemestreId("");
                 }}
                 icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-                placeholder="Choisir une année"
-                searchPlaceholder="Rechercher une année…"
+                placeholder={tx("screens.common.choisirUneAnnee")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
                 options={anneeOptions}
               />
             </div>
           </div>
           <div>
-            <label className="text-sm font-medium">Nom de classe</label>
+            <label className="text-sm font-medium">{tx("screens.common.nomDeClasse")}</label>
             <div className="mt-1.5">
               <SearchableSelect
                 value={nomClasse}
@@ -176,22 +177,22 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
                 }}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
                 disabled={!annee}
-                placeholder="Choisir une classe"
-                searchPlaceholder="Rechercher un nom de classe…"
+                placeholder={tx("screens.common.choisirUneClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                 options={nomOptions}
               />
             </div>
           </div>
           <div>
-            <label className="text-sm font-medium">Semestre</label>
+            <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
             <div className="mt-1.5">
               <SearchableSelect
                 value={semestreId}
                 onChange={setSemestreId}
                 icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
                 disabled={!nomClasse}
-                placeholder="Choisir un semestre"
-                searchPlaceholder="Rechercher un semestre…"
+                placeholder={tx("screens.common.choisirUnSemestre")}
+                searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
                 options={semestreOptions}
               />
             </div>
@@ -207,17 +208,17 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
             </div>
             <h3 className="text-lg font-semibold">
               {!annee
-                ? "Choisissez une année scolaire"
+                ? tx("screens.common.choisissezUneAnneeScolaire")
                 : !nomClasse
-                  ? "Choisissez une classe"
-                  : "Choisissez un semestre"}
+                  ? tx("screens.common.choisissezUneClasse")
+                  : tx("screens.common.choisissezUnSemestre")}
             </h3>
             <p className="text-muted-foreground max-w-md">
               {!annee
-                ? "Sélectionnez une année scolaire ci-dessus, puis la classe et son semestre, pour afficher les cours."
+                ? tx("screens.parent.components.childEmploiTemps.selectionnezUneAnneeScolaireCiDessus")
                 : !nomClasse
-                  ? "Sélectionnez une classe ci-dessus, puis son semestre, pour afficher les cours."
-                  : "Sélectionnez un semestre ci-dessus pour afficher les cours qui s'y rapportent."}
+                  ? tx("screens.parent.components.childEmploiTemps.selectionnezUneClasseCiDessusPuis")
+                  : tx("screens.common.selectionnezUnSemestreCiDessusPour")}
             </p>
           </CardContent>
         </Card>
@@ -227,10 +228,9 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
             <div className="rounded-full bg-indigo-50 p-4">
               <CalendarClock className="h-8 w-8 text-indigo-500" />
             </div>
-            <h3 className="text-lg font-semibold">Aucun cours planifié</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.common.aucunCoursPlanifie")}</h3>
             <p className="text-muted-foreground max-w-md">
-              Aucun créneau n'est encore programmé pour les sessions de votre enfant. Il
-              apparaîtra ici dès que l'administration aura configuré l'emploi du temps.
+              {tx("screens.parent.components.childEmploiTemps.aucunCreneauNEstEncoreProgramme")}
             </p>
           </CardContent>
         </Card>
@@ -239,9 +239,9 @@ export function ChildEmploiTemps({ childId, noChildMessage }: ChildEmploiTempsPr
           {(period.debut || period.fin) && (
             <div className="flex items-center gap-2 text-sm">
               <CalendarRange className="h-4 w-4 text-indigo-500" />
-              <span className="text-muted-foreground">Période :</span>
+              <span className="text-muted-foreground">{tx("screens.common.periode2")}</span>
               <span className="font-medium text-foreground">
-                Du {fmtDate(period.debut)} au {fmtDate(period.fin)}
+                {txn("screens.common.duAu", { debut: fmtDate(period.debut), fin: fmtDate(period.fin) })}
               </span>
             </div>
           )}

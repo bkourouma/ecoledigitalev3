@@ -1,22 +1,25 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useState } from "react";
 import { Languages } from "lucide-react";
 import { LOCALES, LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, LOCALE_NATIVE_NAMES, isLocale } from "./config";
 
-/** Sélecteur de langue : mémorise le choix dans un cookie puis recharge les composants serveur (aucun changement d'URL). */
+/**
+ * Sélecteur de langue : mémorise le choix dans un cookie puis recharge la page (aucun changement d'URL). Un rechargement
+ * complet, et non `router.refresh()`, parce que les écrans historiques gardent des libellés calculés une fois (constantes
+ * de module, `useMemo`) : ils doivent être recalculés dans la nouvelle langue.
+ */
 export function LocaleSwitcher({ className }: { className?: string }) {
   const t = useTranslations("locale");
   const current = useLocale();
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
 
   function change(next: string) {
     if (!isLocale(next) || next === current) return;
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
-    startTransition(() => router.refresh());
+    setPending(true);
+    window.location.reload();
   }
 
   return (

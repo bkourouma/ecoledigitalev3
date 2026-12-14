@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -20,7 +21,7 @@ export function useParentChildren() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch children list' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchChildrenList") }));
         throw new Error(error.message || 'Failed to fetch children list');
       }
       
@@ -47,7 +48,7 @@ export function useChildDetails(childId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch child details' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchChildDetails") }));
         throw new Error(error.message || 'Failed to fetch child details');
       }
       
@@ -74,7 +75,7 @@ export function useChildGradesSummary(childId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch grades summary' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchGradesSummary") }));
         throw new Error(error.message || 'Failed to fetch grades summary');
       }
       
@@ -102,7 +103,7 @@ export function useChildSchedule(childId: string, week?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch schedule' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchSchedule") }));
         throw new Error(error.message || 'Failed to fetch schedule');
       }
       
@@ -129,8 +130,8 @@ export function useUpcomingClasses(childId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch upcoming classes' }));
-        throw new Error(error.message || 'Failed to fetch upcoming classes');
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchUpcomingClasses") }));
+        throw new Error(error.message || tx("screens.lib.hooks.useParentChildren.failedToFetchUpcomingClasses"));
       }
       
       return response.json();
@@ -180,7 +181,7 @@ export function useChildAttendance(childId: string, page: number = 1) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch attendance records' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchAttendanceRecords") }));
         throw new Error(error.message || 'Failed to fetch attendance records');
       }
       
@@ -251,7 +252,7 @@ export function useAbsenceHistory(childId: string, filters: AbsenceHistoryFilter
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch absence history' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentChildren.failedToFetchAbsenceHistory") }));
         throw new Error(error.message || 'Failed to fetch absence history');
       }
       

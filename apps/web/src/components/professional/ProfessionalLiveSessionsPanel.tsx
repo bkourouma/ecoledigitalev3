@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -32,9 +33,9 @@ interface Props {
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  created: "Programmée",
-  live: "En direct",
-  ended: "Terminée",
+  get created() { return tx("screens.common.programmee"); },
+  get live() { return tx("screens.components.professional.professionalLiveSessionsPanel.enDirect"); },
+  get ended() { return tx("screens.common.terminee"); },
 };
 
 export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: Props) {
@@ -67,17 +68,17 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
       // Aller direct dans la room pour démarrer
       if (created?.id) router.push(`/live/${created.id}`);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaCreation"));
     }
   }
 
   async function handleEnd(id: string) {
-    if (!window.confirm("Terminer définitivement cette séance ?")) return;
+    if (!window.confirm(tx("screens.components.professional.professionalLiveSessionsPanel.terminerDefinitivementCetteSeance"))) return;
     setError(null);
     try {
       await endMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la clôture.");
+      setError(err?.message ?? tx("screens.components.professional.professionalLiveSessionsPanel.erreurLorsDeLaCloture"));
     }
   }
 
@@ -86,15 +87,15 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <div>
-            <CardTitle>Séances visio (LiveKit)</CardTitle>
+            <CardTitle>{tx("screens.components.professional.professionalLiveSessionsPanel.seancesVisioLivekit")}</CardTitle>
             <CardDescription>
-              Réunions en direct rattachées à cette session — partage d'écran, audio/vidéo, enregistrement.
+              {tx("screens.components.professional.professionalLiveSessionsPanel.reunionsEnDirectRattacheesACette")}
             </CardDescription>
           </div>
           {canManage && (
             <Button onClick={() => setShowCreate(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Nouvelle séance
+              {tx("screens.components.professional.professionalLiveSessionsPanel.nouvelleSeance")}
             </Button>
           )}
         </div>
@@ -112,7 +113,7 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
           </div>
         ) : items.length === 0 ? (
           <p className="text-sm text-muted-foreground py-4">
-            Aucune séance visio programmée pour cette session.
+            {tx("screens.components.professional.professionalLiveSessionsPanel.aucuneSeanceVisioProgrammeePourCette")}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -141,7 +142,7 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                           isEnded ? "line-through text-muted-foreground" : ""
                         }`}
                       >
-                        Séance du {new Date(s.created_at).toLocaleString(formatLocale())}
+                        {txn("screens.components.professional.professionalLiveSessionsPanel.seanceDu", { value: new Date(s.created_at).toLocaleString(formatLocale()) })}
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-2">
                         <span
@@ -159,11 +160,11 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                           {STATUS_LABEL[s.status] ?? s.status}
                         </span>
                         {s.recording_enabled && (
-                          <span className="text-[11px]">⏺ enregistrée</span>
+                          <span className="text-[11px]">{tx("screens.components.professional.professionalLiveSessionsPanel.enregistree")}</span>
                         )}
                         {s.creator_first_name && (
                           <span>
-                            par {s.creator_first_name} {s.creator_last_name}
+                            {txn("screens.components.professional.professionalLiveSessionsPanel.par", { creator_first_name: s.creator_first_name, creator_last_name: s.creator_last_name })}
                           </span>
                         )}
                       </p>
@@ -176,7 +177,7 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                         onClick={() => router.push(`/live/${s.id}`)}
                       >
                         <ExternalLink className="h-4 w-4 mr-1" />
-                        Rejoindre
+                        {tx("screens.components.professional.professionalLiveSessionsPanel.rejoindre")}
                       </Button>
                     ) : (
                       <Button
@@ -184,10 +185,10 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                         variant="outline"
                         disabled
                         className="cursor-not-allowed opacity-60"
-                        title="Cette séance est terminée"
+                        title={tx("screens.components.professional.professionalLiveSessionsPanel.cetteSeanceEstTerminee")}
                       >
                         <StopCircle className="h-4 w-4 mr-1" />
-                        Séance terminée
+                        {tx("screens.components.professional.professionalLiveSessionsPanel.seanceTerminee")}
                       </Button>
                     )}
                     {canManage && !isEnded && (
@@ -220,7 +221,7 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
             className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-md"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b">
-              <h3 className="font-semibold">Programmer une séance visio</h3>
+              <h3 className="font-semibold">{tx("screens.components.professional.professionalLiveSessionsPanel.programmerUneSeanceVisio")}</h3>
               <Button
                 type="button"
                 size="sm"
@@ -232,15 +233,15 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
             </div>
             <div className="p-4 space-y-3">
               <div className="space-y-1">
-                <label className="text-sm font-medium">Titre (optionnel)</label>
+                <label className="text-sm font-medium">{tx("screens.components.professional.professionalLiveSessionsPanel.titreOptionnel")}</label>
                 <Input
                   value={titre}
                   onChange={(e) => setTitre(e.target.value)}
-                  placeholder="Cours du 12 juin — Comptabilité"
+                  placeholder={tx("screens.components.professional.professionalLiveSessionsPanel.coursDu12JuinComptabilite")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-medium">Date prévue (info, optionnel)</label>
+                <label className="text-sm font-medium">{tx("screens.components.professional.professionalLiveSessionsPanel.datePrevueInfoOptionnel")}</label>
                 <Input
                   type="datetime-local"
                   value={scheduledAt}
@@ -253,20 +254,19 @@ export function ProfessionalLiveSessionsPanel({ sessionId, canManage = false }: 
                   checked={recordingEnabled}
                   onChange={(e) => setRecordingEnabled(e.target.checked)}
                 />
-                Activer l'enregistrement
+                {tx("screens.components.professional.professionalLiveSessionsPanel.activerLEnregistrement")}
               </label>
               <p className="text-xs text-muted-foreground">
-                Cliquer « Créer & démarrer » provisionne la salle LiveKit puis vous emmène
-                directement dans la room.
+                {tx("screens.components.professional.professionalLiveSessionsPanel.cliquerCreerDemarrerProvisionneLaSalle")}
               </p>
             </div>
             <div className="flex justify-end gap-2 px-4 py-3 border-t border-border bg-muted/40">
               <Button type="button" variant="outline" onClick={() => setShowCreate(false)}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button type="submit" disabled={createMut.isPending}>
                 {createMut.isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                Créer & démarrer
+                {tx("screens.components.professional.professionalLiveSessionsPanel.creerDemarrer")}
               </Button>
             </div>
           </form>

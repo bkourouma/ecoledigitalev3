@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Button, Input } from "@ecoledigitale/ui";
 import { Loader2, Plus, UserRound, Megaphone } from "lucide-react";
@@ -48,15 +49,15 @@ export type DraftResult = { ok: true; value: ProvenanceInput } | { ok: false; me
 
 /** Traduit la saisie en corps d'API, avec les mêmes refus que le serveur. */
 export function draftToInput(draft: ProvenanceDraft): DraftResult {
-  if (!draft.canal) return { ok: false, message: "Choisissez une provenance." };
+  if (!draft.canal) return { ok: false, message: tx("screens.components.prospection.provenanceFields.choisissezUneProvenance") };
 
   if (draft.canal === "commercial") {
     if (!draft.commercial_id) {
-      return { ok: false, message: "Sélectionnez le commercial à créditer." };
+      return { ok: false, message: tx("screens.components.prospection.provenanceFields.selectionnezLeCommercialACrediter") };
     }
     const taux = Number(draft.taux_commission.replace(",", "."));
     if (!Number.isFinite(taux) || taux < 0 || taux > 100) {
-      return { ok: false, message: "Le taux de commission doit être compris entre 0 et 100 %." };
+      return { ok: false, message: tx("screens.components.prospection.provenanceFields.leTauxDeCommissionDoitEtre") };
     }
     return {
       ok: true,
@@ -70,13 +71,13 @@ export function draftToInput(draft: ProvenanceDraft): DraftResult {
   }
 
   if (draft.canal === "connaissance" && !draft.referent_nom.trim()) {
-    return { ok: false, message: "Indiquez le nom de la personne qui a référé l'étudiant." };
+    return { ok: false, message: tx("screens.components.prospection.provenanceFields.indiquezLeNomDeLaPersonne") };
   }
   if (draft.canal === "etudiant" && !draft.referent_student_id) {
-    return { ok: false, message: "Sélectionnez l'étudiant qui a référé." };
+    return { ok: false, message: tx("screens.components.prospection.provenanceFields.selectionnezLEtudiantQuiARefere") };
   }
   if (draft.canal === "autre" && !draft.media_detail.trim()) {
-    return { ok: false, message: "Précisez la provenance." };
+    return { ok: false, message: tx("screens.components.prospection.provenanceFields.precisezLaProvenance") };
   }
 
   return {
@@ -164,7 +165,7 @@ export function ProvenanceFields({
       set({ commercial_id: cree.id, taux_commission: String(cree.taux_commission) });
       setNouveauNom("");
     } catch (error: any) {
-      setErreurCreation(error?.message ?? "Impossible d'ajouter ce commercial.");
+      setErreurCreation(error?.message ?? tx("screens.components.prospection.provenanceFields.impossibleDAjouterCeCommercial"));
     } finally {
       setCreation(false);
     }
@@ -173,13 +174,13 @@ export function ProvenanceFields({
   return (
     <div className="space-y-3">
       <div>
-        <label className="text-xs font-medium text-muted-foreground">Provenance</label>
+        <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.provenance")}</label>
         <SearchableSelect
           value={draft.canal}
           onChange={(value) => set({ canal: value as ProvenanceCanal })}
           options={canalOptions}
-          placeholder="Comment nous a-t-il connus ?"
-          searchPlaceholder="Rechercher…"
+          placeholder={tx("screens.components.prospection.provenanceFields.commentNousATIlConnus")}
+          searchPlaceholder={tx("screens.common.rechercher3")}
           icon={<Megaphone className="h-4 w-4 text-gray-400" />}
           disabled={disabled}
         />
@@ -189,7 +190,7 @@ export function ProvenanceFields({
         <div className="space-y-3 rounded-md border border-indigo-200 bg-indigo-50/40 p-3">
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
             <div>
-              <label className="text-xs font-medium text-muted-foreground">Commercial</label>
+              <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.commercial")}</label>
               <SearchableSelect
                 value={draft.commercial_id}
                 onChange={(value) => {
@@ -204,14 +205,14 @@ export function ProvenanceFields({
                   });
                 }}
                 options={commerciauxActifs.map((c) => ({ value: c.id, label: c.nom }))}
-                placeholder="Sélectionner un commercial"
-                searchPlaceholder="Rechercher un commercial…"
+                placeholder={tx("screens.components.prospection.provenanceFields.selectionnerUnCommercial")}
+                searchPlaceholder={tx("screens.common.rechercherUnCommercial")}
                 icon={<UserRound className="h-4 w-4 text-gray-400" />}
                 disabled={disabled}
               />
             </div>
             <div className="sm:w-32">
-              <label className="text-xs font-medium text-muted-foreground">Commission</label>
+              <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.commission")}</label>
               <div className="relative">
                 <Input
                   value={draft.taux_commission}
@@ -230,12 +231,12 @@ export function ProvenanceFields({
           <div className="flex items-end gap-2">
             <div className="flex-1">
               <label className="text-xs font-medium text-muted-foreground">
-                Nouveau commercial
+                {tx("screens.common.nouveauCommercial")}
               </label>
               <Input
                 value={nouveauNom}
                 onChange={(e) => setNouveauNom(e.target.value)}
-                placeholder="Nom du commercial à ajouter à la liste"
+                placeholder={tx("screens.components.prospection.provenanceFields.nomDuCommercialAAjouterA")}
                 disabled={disabled || creation}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -256,8 +257,7 @@ export function ProvenanceFields({
           </div>
           {erreurCreation && <p className="text-xs text-red-600">{erreurCreation}</p>}
           <p className="text-xs text-muted-foreground">
-            Le taux est figé sur la fiche de l&apos;étudiant : il s&apos;applique à chaque
-            règlement encaissé sur la ligne « Scolarité » de son barème.
+            {tx("screens.components.prospection.provenanceFields.leTauxEstFigeSurLa")}
           </p>
         </div>
       )}
@@ -265,12 +265,12 @@ export function ProvenanceFields({
       {draft.canal === "connaissance" && (
         <div>
           <label className="text-xs font-medium text-muted-foreground">
-            Nom de la personne qui a référé
+            {tx("screens.components.prospection.provenanceFields.nomDeLaPersonneQuiA")}
           </label>
           <Input
             value={draft.referent_nom}
             onChange={(e) => set({ referent_nom: e.target.value })}
-            placeholder="Nom et prénoms"
+            placeholder={tx("screens.common.nomEtPrenoms")}
             disabled={disabled}
           />
         </div>
@@ -278,15 +278,15 @@ export function ProvenanceFields({
 
       {draft.canal === "etudiant" && (
         <div>
-          <label className="text-xs font-medium text-muted-foreground">Étudiant référent</label>
+          <label className="text-xs font-medium text-muted-foreground">{tx("screens.components.prospection.provenanceFields.etudiantReferent")}</label>
           <SearchableSelect
             value={draft.referent_student_id}
             onChange={(value) => set({ referent_student_id: value })}
             options={students
               .filter((s) => s.id !== excludeStudentId)
               .map((s) => ({ value: s.id, label: s.nom }))}
-            placeholder="Sélectionner un étudiant"
-            searchPlaceholder="Rechercher un étudiant…"
+            placeholder={tx("screens.common.selectionnerUnEtudiant")}
+            searchPlaceholder={tx("screens.common.rechercherUnEtudiant3")}
             icon={<UserRound className="h-4 w-4 text-gray-400" />}
             disabled={disabled}
           />
@@ -299,7 +299,7 @@ export function ProvenanceFields({
       {draft.canal !== "" && canalDemandeDetail(draft.canal) && (
         <div>
           <label className="text-xs font-medium text-muted-foreground">
-            {PROVENANCE_DETAIL_LABELS[draft.canal] ?? "Précisez"}
+            {PROVENANCE_DETAIL_LABELS[draft.canal] ?? tx("screens.components.prospection.provenanceFields.precisez")}
             {draft.canal === "autre" && <span className="text-red-500"> *</span>}
           </label>
           <Input
@@ -307,8 +307,8 @@ export function ProvenanceFields({
             onChange={(e) => set({ media_detail: e.target.value })}
             placeholder={
               draft.canal === "autre_media"
-                ? "Ex. : Radio Côte d'Ivoire, RTI 1, Fraternité Matin…"
-                : "Facultatif"
+                ? tx("screens.components.prospection.provenanceFields.exRadioCoteDIvoireRti")
+                : tx("screens.common.facultatif")
             }
             disabled={disabled}
           />
@@ -317,11 +317,11 @@ export function ProvenanceFields({
 
       {withNote && draft.canal !== "" && (
         <div>
-          <label className="text-xs font-medium text-muted-foreground">Commentaire</label>
+          <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.commentaire")}</label>
           <Input
             value={draft.note}
             onChange={(e) => set({ note: e.target.value })}
-            placeholder="Facultatif"
+            placeholder={tx("screens.common.facultatif")}
             disabled={disabled}
           />
         </div>

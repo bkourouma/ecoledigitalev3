@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { OwnerTabs } from "@/components/owner/OwnerTabs";
 import { Presences } from "./Presences";
 import { Conduite } from "./Conduite";
@@ -19,8 +20,8 @@ export default function OwnerAssiduitePage() {
   return (
     <OwnerTabs
       tabs={[
-        { value: "presences", label: "Présences", content: <Presences /> },
-        { value: "conduite", label: "Conduite", content: <Conduite /> },
+        { value: "presences", label: tx("screens.common.presences"), content: <Presences /> },
+        { value: "conduite", label: tx("screens.common.conduite"), content: <Conduite /> },
       ]}
     />
   );

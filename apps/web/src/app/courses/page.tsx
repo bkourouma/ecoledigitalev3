@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -24,54 +25,54 @@ import { AntSelect } from "@/platform/ui/FormField";
 const coursesData = [
   {
     id: 1,
-    title: "Introduction à React",
-    description: "Apprenez les bases de React avec des exemples pratiques",
+    get title() { return tx("screens.courses.page.introductionAReact"); },
+    get description() { return tx("screens.courses.page.apprenezLesBasesDeReactAvec"); },
     instructor: "Marie Dupont",
     students: 124,
     duration: "8 semaines",
-    level: "Débutant",
+    get level() { return tx("screens.courses.page.debutant"); },
     rating: 4.8,
-    category: "Développement",
+    get category() { return tx("screens.courses.page.developpement"); },
     image: "/api/placeholder/300/200",
     progress: 65,
     status: "active"
   },
   {
     id: 2,
-    title: "Python pour la Data Science",
-    description: "Maîtrisez Python pour l'analyse de données",
+    get title() { return tx("screens.courses.page.pythonPourLaDataScience"); },
+    get description() { return tx("screens.courses.page.maitrisezPythonPourLAnalyseDe"); },
     instructor: "Pierre Martin",
     students: 89,
     duration: "12 semaines",
-    level: "Intermédiaire",
+    get level() { return tx("screens.courses.page.intermediaire"); },
     rating: 4.9,
-    category: "Data Science",
+    get category() { return tx("screens.courses.page.dataScience"); },
     image: "/api/placeholder/300/200",
     progress: 30,
     status: "active"
   },
   {
     id: 3,
-    title: "Design UX/UI Moderne",
-    description: "Créez des interfaces utilisateur exceptionnelles",
+    get title() { return tx("screens.courses.page.designUxUiModerne"); },
+    get description() { return tx("screens.courses.page.creezDesInterfacesUtilisateurExceptionnelles"); },
     instructor: "Sophie Leroy",
     students: 156,
     duration: "6 semaines",
-    level: "Intermédiaire",
+    get level() { return tx("screens.courses.page.intermediaire"); },
     rating: 4.7,
-    category: "Design",
+    get category() { return tx("screens.courses.page.design"); },
     image: "/api/placeholder/300/200",
     progress: 100,
     status: "completed"
   },
   {
     id: 4,
-    title: "Machine Learning Avancé",
-    description: "Plongez dans les algorithmes d'apprentissage automatique",
+    get title() { return tx("screens.courses.page.machineLearningAvance"); },
+    get description() { return tx("screens.courses.page.plongezDansLesAlgorithmesDApprentissage"); },
     instructor: "David Chen",
     students: 67,
     duration: "16 semaines",
-    level: "Avancé",
+    get level() { return tx("screens.courses.page.avance"); },
     rating: 4.9,
     category: "IA",
     image: "/api/placeholder/300/200",
@@ -80,36 +81,38 @@ const coursesData = [
   },
   {
     id: 5,
-    title: "Marketing Digital",
-    description: "Stratégies marketing pour l'ère numérique",
+    get title() { return tx("screens.courses.page.marketingDigital"); },
+    get description() { return tx("screens.courses.page.strategiesMarketingPourLEreNumerique"); },
     instructor: "Claire Bernard",
     students: 203,
     duration: "10 semaines",
-    level: "Débutant",
+    get level() { return tx("screens.courses.page.debutant"); },
     rating: 4.6,
-    category: "Marketing",
+    get category() { return tx("screens.courses.page.marketing"); },
     image: "/api/placeholder/300/200",
     progress: 45,
     status: "active"
   },
   {
     id: 6,
-    title: "Cybersécurité Fondamentale",
-    description: "Protégez vos systèmes contre les menaces",
+    get title() { return tx("screens.courses.page.cybersecuriteFondamentale"); },
+    get description() { return tx("screens.courses.page.protegezVosSystemesContreLesMenaces"); },
     instructor: "Thomas Moreau",
     students: 98,
     duration: "14 semaines",
-    level: "Intermédiaire",
+    get level() { return tx("screens.courses.page.intermediaire"); },
     rating: 4.8,
-    category: "Sécurité",
+    get category() { return tx("screens.courses.page.securite"); },
     image: "/api/placeholder/300/200",
     progress: 15,
     status: "active"
   }
 ];
 
-const categories = ["Tous", "Développement", "Data Science", "Design", "IA", "Marketing", "Sécurité"];
-const levels = ["Tous", "Débutant", "Intermédiaire", "Avancé"];
+// Listes évaluées au rendu (libellés traduits) ; « all » est l'identifiant du filtre « Tous ».
+const ALL = "all";
+const categories = () => [tx("screens.courses.page.developpement"), tx("screens.courses.page.dataScience"), tx("screens.courses.page.design"), "IA", tx("screens.courses.page.marketing"), tx("screens.courses.page.securite")];
+const levels = () => [tx("screens.courses.page.debutant"), tx("screens.courses.page.intermediaire"), tx("screens.courses.page.avance")];
 
 const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'list' }) => {
   const getStatusColor = (status: string) => {
@@ -123,10 +126,10 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'active': return 'En cours';
-      case 'completed': return 'Terminé';
-      case 'upcoming': return 'À venir';
-      default: return 'Inconnu';
+      case 'active': return tx("screens.common.enCours");
+      case 'completed': return tx("screens.common.termine");
+      case 'upcoming': return tx("screens.common.aVenir");
+      default: return tx("screens.common.inconnu");
     }
   };
 
@@ -152,7 +155,7 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
                     <div className="flex items-center space-x-4 mt-2 text-xs text-muted-foreground">
                       <span className="flex items-center">
                         <Users className="h-3 w-3 mr-1" />
-                        {course.students} étudiants
+                        {txn("screens.courses.page.etudiants", { students: course.students })}
                       </span>
                       <span className="flex items-center">
                         <Clock className="h-3 w-3 mr-1" />
@@ -170,8 +173,8 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
                       {getStatusLabel(course.status)}
                     </span>
                     <Button size="sm" className="hover-lift">
-                      {course.status === 'active' ? 'Continuer' : 
-                       course.status === 'completed' ? 'Revoir' : 'Commencer'}
+                      {course.status === 'active' ? tx("screens.common.continuer") : 
+                       course.status === 'completed' ? tx("screens.courses.page.revoir") : tx("screens.common.commencer")}
                     </Button>
                   </div>
                 </div>
@@ -179,7 +182,7 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
                 {course.progress > 0 && (
                   <div className="mt-3">
                     <div className="flex justify-between text-xs text-muted-foreground mb-1">
-                      <span>Progression</span>
+                      <span>{tx("screens.common.progression2")}</span>
                       <span>{course.progress}%</span>
                     </div>
                     <div className="w-full bg-muted rounded-full h-2">
@@ -217,7 +220,7 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
             <Button size="sm" variant="secondary" className="shadow-lg">
               <Play className="h-4 w-4 mr-2" />
-              Voir le cours
+              {tx("screens.common.voirLeCours")}
             </Button>
           </div>
         </div>
@@ -253,7 +256,7 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
             {course.progress > 0 && (
               <div>
                 <div className="flex justify-between text-xs text-muted-foreground mb-1">
-                  <span>Progression</span>
+                  <span>{tx("screens.common.progression2")}</span>
                   <span>{course.progress}%</span>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
@@ -266,8 +269,8 @@ const CourseCard = ({ course, viewMode }: { course: any; viewMode: 'grid' | 'lis
             )}
             
             <Button className="w-full hover-lift">
-              {course.status === 'active' ? 'Continuer le cours' : 
-               course.status === 'completed' ? 'Revoir le cours' : 'Commencer'}
+              {course.status === 'active' ? tx("screens.courses.page.continuerLeCours") : 
+               course.status === 'completed' ? tx("screens.courses.page.revoirLeCours") : tx("screens.common.commencer")}
             </Button>
           </div>
         </CardContent>
@@ -281,23 +284,23 @@ export default function CoursesPage() {
   const userRole = (session as any)?.roles?.[0] || 'student';
   
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Tous');
-  const [selectedLevel, setSelectedLevel] = useState('Tous');
+  const [selectedCategory, setSelectedCategory] = useState(ALL);
+  const [selectedLevel, setSelectedLevel] = useState(ALL);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const filteredCourses = coursesData.filter(course => {
     const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          course.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === 'Tous' || course.category === selectedCategory;
-    const matchesLevel = selectedLevel === 'Tous' || course.level === selectedLevel;
+    const matchesCategory = selectedCategory === ALL || course.category === selectedCategory;
+    const matchesLevel = selectedLevel === ALL || course.level === selectedLevel;
     
     return matchesSearch && matchesCategory && matchesLevel;
   });
 
   const pageTitle = {
-    admin: "Gestion des Cours",
-    student: "Mes Cours",
-    parent: "Cours de mon Enfant"
+    admin: tx("screens.common.gestionDesCours"),
+    student: tx("screens.common.mesCours"),
+    parent: tx("screens.courses.page.coursDeMonEnfant")
   };
 
   return (
@@ -313,7 +316,7 @@ export default function CoursesPage() {
             {pageTitle[userRole as keyof typeof pageTitle]}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Explorez et suivez vos cours en ligne
+            {tx("screens.courses.page.explorezEtSuivezVosCoursEn")}
           </p>
         </motion.div>
 
@@ -332,7 +335,7 @@ export default function CoursesPage() {
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <input
                     type="text"
-                    placeholder="Rechercher un cours..."
+                    placeholder={tx("screens.common.rechercherUnCours")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full pl-9 pr-4 py-2 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-role-primary/20 focus:border-role-primary/50 transition-all duration-200"
@@ -346,7 +349,8 @@ export default function CoursesPage() {
                     onChange={(e) => setSelectedCategory(e.target.value)}
                     className="px-3 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-role-primary/20"
                   >
-                    {categories.map(category => (
+                    <option value={ALL}>{tx("screens.common.toutesLesCategories")}</option>
+                    {categories().map(category => (
                       <option key={category} value={category}>{category}</option>
                     ))}
                   </AntSelect>
@@ -356,7 +360,8 @@ export default function CoursesPage() {
                     onChange={(e) => setSelectedLevel(e.target.value)}
                     className="px-3 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-role-primary/20"
                   >
-                    {levels.map(level => (
+                    <option value={ALL}>{tx("screens.courses.page.tousLesNiveaux")}</option>
+                    {levels().map(level => (
                       <option key={level} value={level}>{level}</option>
                     ))}
                   </AntSelect>
@@ -445,10 +450,10 @@ export default function CoursesPage() {
           >
             <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-muted-foreground mb-2">
-              Aucun cours trouvé
+              {tx("screens.common.aucunCoursTrouve")}
             </h3>
             <p className="text-muted-foreground">
-              Essayez de modifier vos critères de recherche ou de filtrage
+              {tx("screens.courses.page.essayezDeModifierVosCriteresDe")}
             </p>
           </motion.div>
         )}

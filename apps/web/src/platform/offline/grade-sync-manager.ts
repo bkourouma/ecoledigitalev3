@@ -13,6 +13,7 @@
  *  - jamais de mélange d'identités : tout est filtré par propriétaire `tenant:utilisateur` (voir `grade-drafts.ts`).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { ApiError } from "@/platform/api/errors";
 import { classify, type SyncFailure } from "./outbox-manager";
 import {
@@ -293,7 +294,7 @@ export class GradeSyncManager {
 
   private async ensure(): Promise<GradeDrafts> {
     await this.init();
-    if (!this.drafts) throw new Error("Brouillons de notes indisponibles.");
+    if (!this.drafts) throw new Error(tx("screens.platform.offline.gradeSyncManager.brouillonsDeNotesIndisponibles"));
     return this.drafts;
   }
 

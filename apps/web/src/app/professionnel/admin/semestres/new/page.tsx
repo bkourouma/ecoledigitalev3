@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -34,7 +35,7 @@ interface SemestreBlock {
 }
 
 const newBlock = (n: number): SemestreBlock => ({
-  libelle: `Semestre ${n}`,
+  libelle: tx("screens.professionnel.admin.semestres.new.page.semestre", { n }),
   selected: {},
 });
 
@@ -97,7 +98,7 @@ export default function NewProfessionalSemestrePage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!filiereId) return setError("Veuillez sélectionner une classe.");
+    if (!filiereId) return setError(tx("screens.common.veuillezSelectionnerUneClasse"));
 
     const payloadSemestres = blocks
       .map((b) => ({ libelle: b.libelle.trim(), ue_ids: selectedIdsOf(b) }))
@@ -105,25 +106,25 @@ export default function NewProfessionalSemestrePage() {
 
     if (payloadSemestres.length === 0) {
       return setError(
-        "Chaque semestre doit avoir un libellé et au moins une UE sélectionnée."
+        tx("screens.professionnel.admin.semestres.new.page.chaqueSemestreDoitAvoirUnLibelle")
       );
     }
     if (payloadSemestres.length < blocks.length) {
       return setError(
-        "Un ou plusieurs semestres sont incomplets (libellé ou UE manquant). Complétez-les ou retirez-les."
+        tx("screens.professionnel.admin.semestres.new.page.unOuPlusieursSemestresSontIncomplets")
       );
     }
     // Doublons de libellé dans le lot.
     const labels = payloadSemestres.map((s) => s.libelle.toLowerCase());
     if (new Set(labels).size !== labels.length) {
-      return setError("Deux semestres portent le même libellé.");
+      return setError(tx("screens.professionnel.admin.semestres.new.page.deuxSemestresPortentLeMemeLibelle"));
     }
 
     try {
       await createMut.mutateAsync({ filiere_id: filiereId, semestres: payloadSemestres });
       router.push(LIST_URL);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création des semestres.");
+      setError(err?.message ?? tx("screens.professionnel.admin.semestres.new.page.erreurLorsDeLaCreationDes"));
     }
   }
 
@@ -135,15 +136,14 @@ export default function NewProfessionalSemestrePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouveaux semestres
+            {tx("screens.professionnel.admin.semestres.new.page.nouveauxSemestres")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Choisissez une classe, puis composez chaque semestre avec ses UE. Vous pouvez en
-            créer plusieurs à la fois.
+            {tx("screens.professionnel.admin.semestres.new.page.choisissezUneClassePuisComposezChaque")}
           </p>
         </div>
       </div>
@@ -160,17 +160,17 @@ export default function NewProfessionalSemestrePage() {
         {/* Filière */}
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Classe</CardTitle>
+            <CardTitle>{tx("screens.common.classe")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Classe</label>
+              <label className="text-sm font-medium">{tx("screens.common.classe")}</label>
               <SearchableSelect
                 value={filiereId}
                 onChange={selectFiliere}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
                 placeholder={
-                  programmesQuery.isLoading ? "Chargement…" : "Sélectionner une classe"
+                  programmesQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.selectionnerUneClasse")
                 }
                 options={filieres.map((f) => ({
                   value: f.id,
@@ -187,21 +187,20 @@ export default function NewProfessionalSemestrePage() {
             {ueQuery.isLoading ? (
               <Card className="shadow-lg">
                 <CardContent className="flex items-center gap-2 text-sm text-muted-foreground py-6">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Chargement des UE…
+                  <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargementDesUe")}
                 </CardContent>
               </Card>
             ) : ueQuery.isError ? (
               <Card className="shadow-lg">
                 <CardContent className="flex items-center gap-2 text-sm text-red-600 py-6">
                   <AlertCircle className="h-4 w-4" />
-                  {(ueQuery.error as Error)?.message ?? "Impossible de charger les UE."}
+                  {(ueQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesUe")}
                 </CardContent>
               </Card>
             ) : ues.length === 0 ? (
               <Card className="shadow-lg">
                 <CardContent className="text-sm text-muted-foreground py-6">
-                  Aucune UE pour cette classe. Créez d'abord des UE (menu UE) avant de composer
-                  un semestre.
+                  {tx("screens.professionnel.admin.semestres.new.page.aucuneUePourCetteClasseCreez")}
                 </CardContent>
               </Card>
             ) : (
@@ -215,10 +214,10 @@ export default function NewProfessionalSemestrePage() {
                   <Card key={index} className="shadow-lg">
                     <CardHeader>
                       <div className="flex items-center justify-between gap-3">
-                        <CardTitle className="text-base">Semestre {index + 1}</CardTitle>
+                        <CardTitle className="text-base">{txn("screens.professionnel.admin.semestres.new.page.semestre2", { value: index + 1 })}</CardTitle>
                         <div className="flex items-center gap-3">
                           <span className="text-sm text-muted-foreground">
-                            {selectedIds.length} UE · {totalUv} crédit{totalUv > 1 ? "s" : ""}
+                            {txn("screens.professionnel.admin.semestres.new.page.ueCredit", { selectedIdsLength: selectedIds.length, totalUv, value: totalUv > 1 ? "s" : "" })}
                           </span>
                           {blocks.length > 1 && (
                             <Button
@@ -228,7 +227,7 @@ export default function NewProfessionalSemestrePage() {
                               onClick={() => removeBlock(index)}
                               disabled={saving}
                             >
-                              <Trash2 className="h-4 w-4 mr-1" /> Retirer
+                              <Trash2 className="h-4 w-4 mr-1" /> {tx("screens.common.retirer")}
                             </Button>
                           )}
                         </div>
@@ -236,11 +235,11 @@ export default function NewProfessionalSemestrePage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="space-y-1.5 md:max-w-sm">
-                        <label className="text-sm font-medium">Libellé</label>
+                        <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                         <Input
                           value={block.libelle}
                           onChange={(e) => updateBlock(index, { libelle: e.target.value })}
-                          placeholder="Ex. : Semestre 1"
+                          placeholder={tx("screens.common.exSemestre1")}
                         />
                       </div>
 
@@ -254,12 +253,12 @@ export default function NewProfessionalSemestrePage() {
                                   className="h-4 w-4 accent-indigo-600 cursor-pointer"
                                   checked={allChecked}
                                   onChange={() => toggleAll(index)}
-                                  aria-label="Tout sélectionner"
+                                  aria-label={tx("screens.common.toutSelectionner")}
                                 />
                               </th>
-                              <th className="py-2 pr-3">Code</th>
+                              <th className="py-2 pr-3">{tx("screens.common.code")}</th>
                               <th className="py-2 pr-3">UE</th>
-                              <th className="py-2 pr-3">Crédits</th>
+                              <th className="py-2 pr-3">{tx("screens.common.credits2")}</th>
                               <th className="py-2 pr-3">ECUE</th>
                             </tr>
                           </thead>
@@ -277,7 +276,7 @@ export default function NewProfessionalSemestrePage() {
                                     checked={!!block.selected[u.id]}
                                     onChange={() => toggleUe(index, u.id)}
                                     onClick={(e) => e.stopPropagation()}
-                                    aria-label={`Sélectionner ${u.libelle}`}
+                                    aria-label={tx("screens.common.selectionner2", { libelle: u.libelle })}
                                   />
                                 </td>
                                 <td className="py-2 pr-3 font-mono text-xs">{u.code}</td>
@@ -298,7 +297,7 @@ export default function NewProfessionalSemestrePage() {
             {ues.length > 0 && (
               <div>
                 <Button type="button" variant="outline" onClick={addBlock} disabled={saving}>
-                  <Plus className="h-4 w-4 mr-2" /> Ajouter un semestre
+                  <Plus className="h-4 w-4 mr-2" /> {tx("screens.professionnel.admin.semestres.new.page.ajouterUnSemestre")}
                 </Button>
               </div>
             )}
@@ -312,18 +311,18 @@ export default function NewProfessionalSemestrePage() {
             onClick={() => router.push(LIST_URL)}
             disabled={saving}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button type="submit" disabled={saving}>
             {saving ? (
               <span className="flex items-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement…
+                {tx("screens.common.enregistrement2")}
               </span>
             ) : blocks.length > 1 ? (
-              `Créer les ${blocks.length} semestres`
+              tx("screens.professionnel.admin.semestres.new.page.creerLesSemestres", { blocksLength: blocks.length })
             ) : (
-              "Créer le semestre"
+              tx("screens.professionnel.admin.semestres.new.page.creerLeSemestre")
             )}
           </Button>
         </div>

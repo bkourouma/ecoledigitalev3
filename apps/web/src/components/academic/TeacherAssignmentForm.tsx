@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -29,19 +30,19 @@ import DatePickerFr from "@/components/DatePickerFr";
 
 const teacherAssignmentFormSchema = z
   .object({
-    classId: z.string().min(1, "La classe est requise"),
-    courseId: z.string().min(1, "Le cours est requis"),
-    teacherId: z.string().min(1, "L'enseignant est requis"),
+    classId: z.string().min(1, tx("screens.common.laClasseEstRequise")),
+    courseId: z.string().min(1, tx("screens.common.leCoursEstRequis")),
+    teacherId: z.string().min(1, tx("screens.components.academic.teacherAssignmentForm.lEnseignantEstRequis")),
     contractType: z.enum(["salarie", "vacataire"], {
-      required_error: "Le type de contrat est requis",
+      required_error: tx("screens.components.academic.teacherAssignmentForm.leTypeDeContratEstRequis"),
     }),
-    datebut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-    datefin: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-    courseAmount: z.number().min(0, "Le montant doit être positif").optional().or(z.literal("")),
+    datebut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+    datefin: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+    courseAmount: z.number().min(0, tx("screens.components.academic.teacherAssignmentForm.leMontantDoitEtrePositif")).optional().or(z.literal("")),
     status: z.enum(["active", "paused", "ended", "cancelled"]).optional(),
   })
   .refine((data) => data.datefin >= data.datebut, {
-    message: "La date de fin doit être le même jour ou après la date de début",
+    message: tx("screens.components.academic.teacherAssignmentForm.laDateDeFinDoitEtre"),
     path: ["datefin"],
   });
 
@@ -163,14 +164,14 @@ export function TeacherAssignmentForm({
         if (data.datebut < lo || data.datebut > hi) {
           form.setError("datebut", {
             type: "manual",
-            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString(formatLocale())} et ${new Date(hi + "T12:00:00").toLocaleDateString(formatLocale())}.`,
+            message: tx("screens.components.academic.teacherAssignmentForm.laDateDoitEtreEntreEt", { value: new Date(lo + "T12:00:00").toLocaleDateString(formatLocale()), value2: new Date(hi + "T12:00:00").toLocaleDateString(formatLocale()) }),
           });
           return;
         }
         if (data.datefin < lo || data.datefin > hi) {
           form.setError("datefin", {
             type: "manual",
-            message: `La date doit être entre ${new Date(lo + "T12:00:00").toLocaleDateString(formatLocale())} et ${new Date(hi + "T12:00:00").toLocaleDateString(formatLocale())} (fin d'année académique).`,
+            message: tx("screens.components.academic.teacherAssignmentForm.laDateDoitEtreEntreEt2", { value: new Date(lo + "T12:00:00").toLocaleDateString(formatLocale()), value2: new Date(hi + "T12:00:00").toLocaleDateString(formatLocale()) }),
           });
           return;
         }
@@ -189,7 +190,7 @@ export function TeacherAssignmentForm({
       await onSubmit(cleanData);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -202,7 +203,7 @@ export function TeacherAssignmentForm({
             name="classId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Classe *</FormLabel>
+                <FormLabel>{tx("screens.common.classe2")}</FormLabel>
                 <Select onValueChange={(value) => {
                   field.onChange(value);
                   setSelectedClassId(value);
@@ -210,7 +211,7 @@ export function TeacherAssignmentForm({
                 }} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner une classe" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUneClasse")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -222,7 +223,7 @@ export function TeacherAssignmentForm({
                       ))
                     ) : (
                       <SelectItem value="no-class" disabled>
-                        Aucune classe disponible
+                        {tx("screens.common.aucuneClasseDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -237,11 +238,11 @@ export function TeacherAssignmentForm({
             name="courseId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Cours *</FormLabel>
+                <FormLabel>{tx("screens.common.cours3")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value} disabled={!selectedClassId}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={selectedClassId ? "Sélectionner un cours" : "Sélectionnez d'abord une classe"} />
+                      <SelectValue placeholder={selectedClassId ? tx("screens.common.selectionnerUnCours") : tx("screens.common.selectionnezDAbordUneClasse")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -253,7 +254,7 @@ export function TeacherAssignmentForm({
                       ))
                     ) : (
                       <SelectItem value="no-course" disabled>
-                        {selectedClassId ? "Aucun cours disponible" : "Sélectionnez d'abord une classe"}
+                        {selectedClassId ? tx("screens.common.aucunCoursDisponible") : tx("screens.common.selectionnezDAbordUneClasse")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -269,11 +270,11 @@ export function TeacherAssignmentForm({
           name="teacherId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Enseignant *</FormLabel>
+              <FormLabel>{tx("screens.common.enseignant3")}</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un enseignant" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnEnseignant")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -285,7 +286,7 @@ export function TeacherAssignmentForm({
                     ))
                   ) : (
                     <SelectItem value="no-teacher" disabled>
-                      Aucun enseignant disponible
+                      {tx("screens.common.aucunEnseignantDisponible")}
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -300,16 +301,16 @@ export function TeacherAssignmentForm({
           name="contractType"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type de contrat *</FormLabel>
+              <FormLabel>{tx("screens.common.typeDeContrat")}</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un type" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="salarie">Salarié</SelectItem>
-                  <SelectItem value="vacataire">Vacataire</SelectItem>
+                  <SelectItem value="salarie">{tx("screens.common.salarie")}</SelectItem>
+                  <SelectItem value="vacataire">{tx("screens.common.vacataire")}</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -320,7 +321,7 @@ export function TeacherAssignmentForm({
         <div className="space-y-2">
           {ayBounds.min && ayBounds.max && (
             <FormDescription className="text-sm">
-              Période autorisée pour cette classe (année académique) :{" "}
+              {tx("screens.components.academic.teacherAssignmentForm.periodeAutoriseePourCetteClasseAnnee")}{" "}
               {new Date(ayBounds.min + "T12:00:00").toLocaleDateString(formatLocale())} —{" "}
               {new Date(ayBounds.max + "T12:00:00").toLocaleDateString(formatLocale())}
             </FormDescription>
@@ -331,7 +332,7 @@ export function TeacherAssignmentForm({
               name="datebut"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Date début *</FormLabel>
+                  <FormLabel>{tx("screens.components.academic.teacherAssignmentForm.dateDebut")}</FormLabel>
                   <FormControl>
                     <DatePickerFr
                       value={field.value}
@@ -350,7 +351,7 @@ export function TeacherAssignmentForm({
               name="datefin"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Date fin *</FormLabel>
+                  <FormLabel>{tx("screens.components.academic.teacherAssignmentForm.dateFin")}</FormLabel>
                   <FormControl>
                     <DatePickerFr
                       value={field.value}
@@ -372,12 +373,12 @@ export function TeacherAssignmentForm({
             name="courseAmount"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Montant total du cours (FCFA) *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.teacherAssignmentForm.montantTotalDuCoursFcfa")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
                     min="0"
-                    placeholder="Ex: 250000"
+                    placeholder={tx("screens.components.academic.teacherAssignmentForm.ex250000")}
                     {...field}
                     value={field.value || ""}
                     onChange={(e) => {
@@ -398,18 +399,18 @@ export function TeacherAssignmentForm({
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Statut</FormLabel>
+                <FormLabel>{tx("screens.common.statut")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un statut" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="active">Actif</SelectItem>
-                    <SelectItem value="paused">En pause</SelectItem>
-                    <SelectItem value="ended">Terminé</SelectItem>
-                    <SelectItem value="cancelled">Annulé</SelectItem>
+                    <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                    <SelectItem value="paused">{tx("screens.common.enPause")}</SelectItem>
+                    <SelectItem value="ended">{tx("screens.common.termine")}</SelectItem>
+                    <SelectItem value="cancelled">{tx("screens.common.annule")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -426,7 +427,7 @@ export function TeacherAssignmentForm({
             disabled={isLoading}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50"
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -434,7 +435,7 @@ export function TeacherAssignmentForm({
             className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 flex items-center gap-2"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isEdit ? "Modifier" : "Créer"}
+            {isEdit ? tx("screens.common.modifier") : tx("screens.common.creer")}
           </button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -182,27 +183,27 @@ export default function RemunerationSeancesPage() {
 
     return [
       {
-        label: "Séances à traiter",
+        label: tx("screens.professionnel.admin.remuneration.seances.page.seancesATraiter"),
         value: String(total),
-        hint: `${items.length} affichée(s) sur cette page`,
+        hint: tx("screens.professionnel.admin.remuneration.seances.page.afficheeSSurCettePage", { itemsLength: items.length }),
         icon: <Users className="h-5 w-5" />,
       },
       {
-        label: "À valider",
+        label: tx("screens.professionnel.admin.remuneration.seances.page.aValider"),
         value: String(total),
-        hint: "toutes séances, pas encore validées",
+        hint: tx("screens.professionnel.admin.remuneration.seances.page.toutesSeancesPasEncoreValidees"),
         icon: <Clock className="h-5 w-5" />,
       },
       {
-        label: "Prêtes à valider",
+        label: tx("screens.professionnel.admin.remuneration.seances.page.pretesAValider"),
         value: s ? String(s.pretes) : "—",
-        hint: "aucun autre motif de blocage",
+        hint: tx("screens.professionnel.admin.remuneration.seances.page.aucunAutreMotifDeBlocage"),
         icon: <CheckCircle2 className="h-5 w-5" />,
       },
       {
-        label: "Heures à valider",
+        label: tx("screens.professionnel.admin.remuneration.seances.page.heuresAValider"),
         value: s ? fmtHeures(s.heures_pretes) : "—",
-        hint: "si vous validez les lignes prêtes",
+        hint: tx("screens.professionnel.admin.remuneration.seances.page.siVousValidezLesLignesPretes"),
         icon: <CalendarCheck className="h-5 w-5" />,
       },
     ];
@@ -262,7 +263,7 @@ export default function RemunerationSeancesPage() {
           // Il n'existe pas (encore) d'écran listant les séances validées : l'ancien
           // message renvoyait vers un « historique » où elles n'apparaissent pas.
           // Elles ne redeviennent visibles qu'au calcul du bulletin de la période.
-          text: `${result.updated} séance(s) validée(s). Elles seront prises en compte au prochain bulletin de paiement de leur période.`,
+          text: tx("screens.professionnel.admin.remuneration.seances.page.seanceSValideeSEllesSeront", { updated: result.updated }),
         });
       } else {
         // Le lot est partiel : annoncer un succès global masquerait les rejets.
@@ -275,7 +276,7 @@ export default function RemunerationSeancesPage() {
           .join(", ");
         setFeedback({
           kind: "warn",
-          text: `${result.updated} traitée(s), ${result.rejected.length} refusée(s) : ${detail}.`,
+          text: tx("screens.professionnel.admin.remuneration.seances.page.traiteeSRefuseeS", { updated: result.updated, rejectedLength: result.rejected.length, detail }),
         });
       }
     } catch (error) {
@@ -303,7 +304,7 @@ export default function RemunerationSeancesPage() {
     const valeur = trimmed === "" ? null : Number(trimmed);
 
     if (valeur !== null && (!Number.isFinite(valeur) || valeur <= 0)) {
-      setFeedback({ kind: "warn", text: "Le volume horaire doit être un nombre positif." });
+      setFeedback({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.seances.page.leVolumeHoraireDoitEtreUn") });
       return;
     }
     const identiqueAuPlanifie =
@@ -419,7 +420,7 @@ export default function RemunerationSeancesPage() {
     if (!form.filiere_id || !form.ue_session_id || !form.ecue_id || !form.enseignant_id || !form.date) {
       setFeedback({
         kind: "warn",
-        text: "Filière, session, ECUE, enseignant et date sont requis.",
+        text: tx("screens.professionnel.admin.remuneration.seances.page.filiereSessionEcueEnseignantEtDate"),
       });
       return;
     }
@@ -427,18 +428,18 @@ export default function RemunerationSeancesPage() {
     // saisie manuelle — hors emploi du temps — c'est souvent le seul repère qui
     // dit de quoi il s'agit.
     if (!form.libelle.trim()) {
-      setFeedback({ kind: "warn", text: "Le libellé de la séance est requis." });
+      setFeedback({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.seances.page.leLibelleDeLaSeanceEst") });
       return;
     }
     if (!aHoraires && !aVolume) {
       setFeedback({
         kind: "warn",
-        text: "Renseignez des horaires complets ou un volume horaire : sans durée, la séance ne peut pas être payée.",
+        text: tx("screens.professionnel.admin.remuneration.seances.page.renseignezDesHorairesCompletsOuUn"),
       });
       return;
     }
     if (aHoraires && form.heure_fin <= form.heure_debut) {
-      setFeedback({ kind: "warn", text: "L'heure de fin doit suivre l'heure de début." });
+      setFeedback({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.seances.page.lHeureDeFinDoitSuivre") });
       return;
     }
 
@@ -457,7 +458,7 @@ export default function RemunerationSeancesPage() {
       setShowForm(false);
       setFeedback({
         kind: "ok",
-        text: "Séance ajoutée et marquée réalisée. Elle reste à valider pour être payée.",
+        text: tx("screens.professionnel.admin.remuneration.seances.page.seanceAjouteeEtMarqueeRealiseeElle"),
       });
     } catch (error) {
       setFeedback({ kind: "warn", text: (error as Error).message });
@@ -470,7 +471,7 @@ export default function RemunerationSeancesPage() {
     if (!m.enseignant_id) {
       setFeedback({
         kind: "warn",
-        text: "Ce créneau n'a pas d'enseignant dans l'emploi du temps : complétez-le avant de l'ajouter.",
+        text: tx("screens.professionnel.admin.remuneration.seances.page.ceCreneauNAPasD"),
       });
       return;
     }
@@ -485,7 +486,7 @@ export default function RemunerationSeancesPage() {
       });
       setFeedback({
         kind: "ok",
-        text: "Séance ajoutée et marquée réalisée. Elle reste à valider pour être payée.",
+        text: tx("screens.professionnel.admin.remuneration.seances.page.seanceAjouteeEtMarqueeRealiseeElle"),
       });
     } catch (error) {
       setFeedback({ kind: "warn", text: (error as Error).message });
@@ -501,11 +502,10 @@ export default function RemunerationSeancesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <CalendarCheck className="h-7 w-7 text-indigo-500" />
-            Validation des séances
+            {tx("screens.common.validationDesSeances")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Marquez les séances réellement effectuées, puis validez celles qui sont payables. Une
-            séance planifiée, annulée ou non validée ne produit aucun montant lors du calcul.
+            {tx("screens.professionnel.admin.remuneration.seances.page.marquezLesSeancesReellementEffectueesPuis")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -519,8 +519,7 @@ export default function RemunerationSeancesPage() {
       </div>
 
       <p className="text-sm text-muted-foreground -mt-3">
-        Séances non encore validées : ce qui reste à décider. Une fois validées, elles passent
-        dans l'historique.
+        {tx("screens.professionnel.admin.remuneration.seances.page.seancesNonEncoreValideesCeQui")}
       </p>
 
       {/* Chevauchements : à traiter avant validation, sinon double paiement. */}
@@ -529,11 +528,9 @@ export default function RemunerationSeancesPage() {
           <CardContent className="py-4 flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
             <div className="text-sm text-amber-200">
-              <p className="font-semibold">{overlaps.length} créneau(x) payé(s) deux fois</p>
+              <p className="font-semibold">{txn("screens.professionnel.admin.remuneration.seances.page.creneauXPayeSDeuxFois", { overlapsLength: overlaps.length })}</p>
               <p className="mt-1">
-                Ces séances sont <strong>validées</strong> et se recoupent : le calcul paiera deux
-                fois le même temps. Dévalidez-en une depuis l'historique, ou corrigez son volume
-                horaire.
+                {tx("screens.professionnel.admin.remuneration.seances.page.cesSeancesSont")} <strong>{tx("screens.professionnel.admin.remuneration.seances.page.validees")}</strong> {tx("screens.professionnel.admin.remuneration.seances.page.etSeRecoupentLeCalculPaiera")}
               </p>
               <ul className="mt-2 space-y-0.5">
                 {overlaps.slice(0, 5).map((o: any, idx: number) => (
@@ -549,7 +546,7 @@ export default function RemunerationSeancesPage() {
                   </li>
                 ))}
                 {overlaps.length > 5 && (
-                  <li className="text-xs opacity-80">…et {overlaps.length - 5} autre(s).</li>
+                  <li className="text-xs opacity-80">{txn("screens.professionnel.admin.remuneration.seances.page.etAutreS", { value: overlaps.length - 5 })}</li>
                 )}
               </ul>
             </div>
@@ -567,18 +564,16 @@ export default function RemunerationSeancesPage() {
               <ListPlus className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-indigo-200 text-sm">
-                  {manquantes.length} séance(s) attendue(s) à l'emploi du temps mais non
-                  enregistrée(s)
+                  {txn("screens.professionnel.admin.remuneration.seances.page.seanceSAttendueSAL", { manquantesLength: manquantes.length })}
                 </p>
                 <p className="text-sm text-indigo-200 mt-1">
-                  Ces créneaux étaient planifiés sur la période et aucun enseignant n'a créé la
-                  séance correspondante. Ajoutez-les pour qu'elles puissent être payées.
+                  {tx("screens.professionnel.admin.remuneration.seances.page.cesCreneauxEtaientPlanifiesSurLa")}
                 </p>
                 <button
                   onClick={() => setShowManquantes((v) => !v)}
                   className="mt-2 text-sm font-medium text-indigo-300 underline underline-offset-2"
                 >
-                  {showManquantes ? "Masquer la liste" : "Voir la liste"}
+                  {showManquantes ? tx("screens.professionnel.admin.remuneration.seances.page.masquerLaListe") : tx("screens.professionnel.admin.remuneration.seances.page.voirLaListe")}
                 </button>
 
                 {showManquantes && (
@@ -586,12 +581,12 @@ export default function RemunerationSeancesPage() {
                     <table className="w-full text-sm">
                       <thead className="bg-indigo-500/15 text-indigo-200">
                         <tr>
-                          <th className="px-3 py-2 text-left font-medium">Date</th>
-                          <th className="px-3 py-2 text-left font-medium">Horaires</th>
-                          <th className="px-3 py-2 text-left font-medium">Volume</th>
-                          <th className="px-3 py-2 text-left font-medium">Enseignant</th>
+                          <th className="px-3 py-2 text-left font-medium">{tx("screens.common.date")}</th>
+                          <th className="px-3 py-2 text-left font-medium">{tx("screens.common.horaires")}</th>
+                          <th className="px-3 py-2 text-left font-medium">{tx("screens.professionnel.admin.remuneration.seances.page.volume")}</th>
+                          <th className="px-3 py-2 text-left font-medium">{tx("screens.common.enseignant")}</th>
                           <th className="px-3 py-2 text-left font-medium">ECUE</th>
-                          <th className="px-3 py-2 text-left font-medium">Cohorte</th>
+                          <th className="px-3 py-2 text-left font-medium">{tx("screens.common.cohorte")}</th>
                           <th className="px-3 py-2 w-10"></th>
                         </tr>
                       </thead>
@@ -620,7 +615,7 @@ export default function RemunerationSeancesPage() {
                                 className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white disabled:opacity-40"
                               >
                                 <Plus className="h-3 w-3" />
-                                Ajouter
+                                {tx("screens.common.ajouter")}
                               </button>
                             </td>
                           </tr>
@@ -629,8 +624,7 @@ export default function RemunerationSeancesPage() {
                     </table>
                     {manquantes.length > 50 && (
                       <p className="px-3 py-2 text-xs text-muted-foreground">
-                        50 premières affichées sur {manquantes.length}. Réduisez l'intervalle de
-                        dates pour traiter le reste.
+                        {txn("screens.professionnel.admin.remuneration.seances.page.n50PremieresAfficheesSurReduisezL", { manquantesLength: manquantes.length })}
                       </p>
                     )}
                   </div>
@@ -654,21 +648,21 @@ export default function RemunerationSeancesPage() {
       <Card className="shadow-sm">
         <CardContent className="p-4">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Enseignant</span>
+            <span className="text-muted-foreground">{tx("screens.common.enseignant")}</span>
             <SearchableSelect
               value={filtres.enseignantId}
               onChange={(v) => majFiltres({ enseignantId: v })}
               icon={<UserRound className="h-4 w-4 text-muted-foreground" />}
               placeholder={
                 enseignantsATraiterQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : enseignantsATraiter.length === 0
-                    ? "Aucun enseignant en attente"
-                    : "Tous les enseignants en attente"
+                    ? tx("screens.professionnel.admin.remuneration.seances.page.aucunEnseignantEnAttente")
+                    : tx("screens.professionnel.admin.remuneration.seances.page.tousLesEnseignantsEnAttente")
               }
-              searchPlaceholder="Rechercher un enseignant…"
+              searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
               options={[
-                { value: "", label: "Tous les enseignants en attente" },
+                { value: "", label: tx("screens.professionnel.admin.remuneration.seances.page.tousLesEnseignantsEnAttente") },
                 // Le compte évite d'ouvrir un enseignant pour découvrir
                 // qu'il n'a qu'une ligne.
                 ...enseignantsATraiter.map((t) => ({
@@ -678,7 +672,7 @@ export default function RemunerationSeancesPage() {
               ]}
             />
             <span className="text-xs text-muted-foreground">
-              Seuls les enseignants ayant au moins une séance réalisée non validée sont proposés.
+              {tx("screens.professionnel.admin.remuneration.seances.page.seulsLesEnseignantsAyantAuMoins")}
             </span>
           </label>
         </CardContent>
@@ -692,7 +686,7 @@ export default function RemunerationSeancesPage() {
           className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-white text-sm font-medium disabled:opacity-40"
         >
           <CheckCircle2 className="h-4 w-4" />
-          Valider ({selected.size})
+          {txn("screens.professionnel.admin.remuneration.seances.page.valider", { size: selected.size })}
         </button>
         <button
           onClick={() => {
@@ -702,14 +696,14 @@ export default function RemunerationSeancesPage() {
           className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-2 text-sm font-medium text-indigo-300"
         >
           <Plus className="h-4 w-4" />
-          Ajouter une séance
+          {tx("screens.professionnel.admin.remuneration.seances.page.ajouterUneSeance")}
         </button>
         <button
           onClick={() => seancesQuery.refetch()}
           className="inline-flex items-center gap-2 rounded-lg border border-input px-3 py-2 text-sm"
         >
           <RefreshCcw className="h-4 w-4" />
-          Actualiser
+          {tx("screens.common.actualiser")}
         </button>
         {feedback && (
           <span
@@ -726,16 +720,15 @@ export default function RemunerationSeancesPage() {
         <Card className="border-indigo-500/40">
           <CardContent className="p-5 space-y-4">
             <div>
-              <h2 className="font-semibold text-lg">Ajouter une séance</h2>
+              <h2 className="font-semibold text-lg">{tx("screens.professionnel.admin.remuneration.seances.page.ajouterUneSeance")}</h2>
               <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                Pour une séance qui n'était pas à l'emploi du temps. Si elle y figurait, utilisez
-                plutôt la liste des séances attendues ci-dessus : elle pré-remplit tout.
+                {tx("screens.professionnel.admin.remuneration.seances.page.pourUneSeanceQuiNEtait")}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <label className="flex flex-col gap-1 text-sm md:col-span-2">
-                <span className="text-muted-foreground">Filière *</span>
+                <span className="text-muted-foreground">{tx("screens.common.filiere3")}</span>
                 <SearchableSelect
                   value={form.filiere_id}
                   // Changer de filière invalide tout ce qui en dépend : la
@@ -750,14 +743,14 @@ export default function RemunerationSeancesPage() {
                       enseignant_id: "",
                     }))
                   }
-                  placeholder={cohortesLoading ? "Chargement…" : "Choisir une filière"}
-                  searchPlaceholder="Rechercher une filière…"
+                  placeholder={cohortesLoading ? tx("screens.common.chargement") : tx("screens.common.choisirUneFiliere")}
+                  searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
                   options={filieresDuFormulaire}
                 />
               </label>
 
               <label className="flex flex-col gap-1 text-sm md:col-span-2">
-                <span className="text-muted-foreground">Session *</span>
+                <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.session")}</span>
                 <SearchableSelect
                   value={form.ue_session_id}
                   onChange={(v) =>
@@ -765,22 +758,21 @@ export default function RemunerationSeancesPage() {
                   }
                   placeholder={
                     !form.filiere_id
-                      ? "Choisir une filière d'abord"
+                      ? tx("screens.professionnel.admin.remuneration.seances.page.choisirUneFiliereDAbord")
                       : sessionsDuFormulaire.length === 0
-                        ? "Aucune session en cours pour cette filière"
-                        : "Choisir une session"
+                        ? tx("screens.professionnel.admin.remuneration.seances.page.aucuneSessionEnCoursPourCette")
+                        : tx("screens.professionnel.admin.remuneration.seances.page.choisirUneSession")
                   }
-                  searchPlaceholder="Rechercher une session…"
+                  searchPlaceholder={tx("screens.professionnel.admin.remuneration.seances.page.rechercherUneSession")}
                   options={sessionsDuFormulaire}
                 />
                 <span className="text-xs text-muted-foreground">
-                  Seules les sessions en cours sont proposées : une session terminée ne peut plus
-                  recevoir de séance.
+                  {tx("screens.professionnel.admin.remuneration.seances.page.seulesLesSessionsEnCoursSont")}
                 </span>
               </label>
 
               <label className="flex flex-col gap-1 text-sm">
-                <span className="text-muted-foreground">Date *</span>
+                <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.date")}</span>
                 <input
                   type="date"
                   value={form.date}
@@ -790,18 +782,18 @@ export default function RemunerationSeancesPage() {
               </label>
 
               <label className="flex flex-col gap-1 text-sm md:col-span-2">
-                <span className="text-muted-foreground">ECUE *</span>
+                <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.ecue")}</span>
                 <SearchableSelect
                   value={form.ecue_id}
                   onChange={choisirEcue}
                   placeholder={
                     !form.ue_session_id
-                      ? "Choisir une cohorte d'abord"
+                      ? tx("screens.professionnel.admin.remuneration.seances.page.choisirUneCohorteDAbord")
                       : ecuesQuery.isLoading
-                        ? "Chargement…"
-                        : "Choisir une ECUE"
+                        ? tx("screens.common.chargement")
+                        : tx("screens.common.choisirUneEcue")
                   }
-                  searchPlaceholder="Rechercher une ECUE…"
+                  searchPlaceholder={tx("screens.common.rechercherUneEcue")}
                   options={(ecuesDeLaCohorte as any[]).map((e: any) => ({
                     value: e.ecue_id,
                     label: `${e.ecue_code} — ${e.ecue_libelle}`,
@@ -810,26 +802,25 @@ export default function RemunerationSeancesPage() {
               </label>
 
               <label className="flex flex-col gap-1 text-sm">
-                <span className="text-muted-foreground">Enseignant *</span>
+                <span className="text-muted-foreground">{tx("screens.common.enseignant3")}</span>
                 <SearchableSelect
                   value={form.enseignant_id}
                   onChange={(v) => setForm((f) => ({ ...f, enseignant_id: v }))}
-                  placeholder="Choisir un enseignant"
-                  searchPlaceholder="Rechercher…"
+                  placeholder={tx("screens.professionnel.admin.remuneration.seances.page.choisirUnEnseignant")}
+                  searchPlaceholder={tx("screens.common.rechercher3")}
                   options={enseignants.map((t) => ({ value: t.id, label: t.nom }))}
                 />
               </label>
             </div>
 
             <div className="rounded-lg border border-border bg-muted/40 p-4">
-              <p className="text-sm font-medium mb-1">Durée de la séance</p>
+              <p className="text-sm font-medium mb-1">{tx("screens.professionnel.admin.remuneration.seances.page.dureeDeLaSeance")}</p>
               <p className="text-sm text-muted-foreground mb-3">
-                Renseignez les horaires <strong>ou</strong> directement le volume horaire. Sans
-                l'un des deux, la séance ne pourra pas être payée.
+                {tx("screens.professionnel.admin.remuneration.seances.page.renseignezLesHoraires")} <strong>{tx("screens.professionnel.admin.remuneration.seances.page.ou")}</strong> {tx("screens.professionnel.admin.remuneration.seances.page.directementLeVolumeHoraireSansL")}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <label className="flex flex-col gap-1 text-sm">
-                  <span className="text-muted-foreground">Heure de début</span>
+                  <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.heureDeDebut")}</span>
                   <input
                     type="time"
                     value={form.heure_debut}
@@ -838,7 +829,7 @@ export default function RemunerationSeancesPage() {
                   />
                 </label>
                 <label className="flex flex-col gap-1 text-sm">
-                  <span className="text-muted-foreground">Heure de fin</span>
+                  <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.heureDeFin")}</span>
                   <input
                     type="time"
                     value={form.heure_fin}
@@ -848,16 +839,16 @@ export default function RemunerationSeancesPage() {
                 </label>
                 <label className="flex flex-col gap-1 text-sm">
                   <span className="text-muted-foreground">
-                    Volume horaire{" "}
+                    {tx("screens.professionnel.admin.remuneration.seances.page.volumeHoraire")}{" "}
                     {form.heure_debut && form.heure_fin && (
-                      <span className="text-muted-foreground">(sinon déduit des horaires)</span>
+                      <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.sinonDeduitDesHoraires")}</span>
                     )}
                   </span>
                   <input
                     type="number"
                     step="0.25"
                     min="0"
-                    placeholder="ex. 3"
+                    placeholder={tx("screens.professionnel.admin.remuneration.seances.page.ex3")}
                     value={form.duree_payee}
                     onChange={(e) => setForm((f) => ({ ...f, duree_payee: e.target.value }))}
                     className={champ}
@@ -867,12 +858,12 @@ export default function RemunerationSeancesPage() {
             </div>
 
             <label className="flex flex-col gap-1 text-sm">
-              <span className="text-muted-foreground">Libellé de la séance *</span>
+              <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.page.libelleDeLaSeance")}</span>
               <input
                 type="text"
                 value={form.libelle}
                 onChange={(e) => setForm((f) => ({ ...f, libelle: e.target.value }))}
-                placeholder="ex. Rattrapage du 12 juillet"
+                placeholder={tx("screens.professionnel.admin.remuneration.seances.page.exRattrapageDu12Juillet")}
                 className={champ}
               />
             </label>
@@ -883,7 +874,7 @@ export default function RemunerationSeancesPage() {
                 disabled={createSeanceMutation.isPending}
                 className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
               >
-                Enregistrer
+                {tx("screens.common.enregistrer")}
               </button>
               <button
                 onClick={() => {
@@ -892,11 +883,10 @@ export default function RemunerationSeancesPage() {
                 }}
                 className="rounded-lg border border-input px-4 py-2 text-sm"
               >
-                Annuler
+                {tx("screens.common.annuler")}
               </button>
               <span className="text-sm text-muted-foreground">
-                La séance sera marquée « réalisée » et « ajoutée en comptabilité ». Elle reste à
-                valider pour entrer dans un paiement.
+                {tx("screens.professionnel.admin.remuneration.seances.page.laSeanceSeraMarqueeRealiseeEt")}
               </span>
             </div>
           </CardContent>
@@ -916,13 +906,13 @@ export default function RemunerationSeancesPage() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(seancesQuery.error as Error)?.message ?? "Impossible de charger les séances."}</p>
+            <p>{(seancesQuery.error as Error)?.message ?? tx("screens.professionnel.admin.remuneration.seances.page.impossibleDeChargerLesSeances")}</p>
           </CardContent>
         </Card>
       ) : items.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucune séance à traiter sur ce périmètre : tout est validé.
+            {tx("screens.professionnel.admin.remuneration.seances.page.aucuneSeanceATraiterSurCe")}
           </CardContent>
         </Card>
       ) : (
@@ -945,20 +935,20 @@ export default function RemunerationSeancesPage() {
                       className="h-4 w-4 align-middle"
                     />
                   </th>
-                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">Date</th>
-                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">Horaires</th>
-                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">Volume</th>
+                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.date")}</th>
+                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.horaires")}</th>
+                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.professionnel.admin.remuneration.seances.page.volume")}</th>
                   <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">
-                    Enseignant
+                    {tx("screens.common.enseignant")}
                   </th>
                   {/* ECUE, Libellé, Filière, Session, Semestre et Présences
                       sont sortis du tableau : six colonnes de contexte pour
                       quatre colonnes de décision rendaient chaque ligne
                       illisible. Elles vivent maintenant sur la fiche, accessible
                       par le bouton de fin de ligne. */}
-                  <th className="px-2 py-2.5 text-left font-medium">Séance</th>
-                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">Statut</th>
-                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">Paie</th>
+                  <th className="px-2 py-2.5 text-left font-medium">{tx("screens.common.seance")}</th>
+                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.statut")}</th>
+                  <th className="px-2 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.professionnel.admin.remuneration.seances.page.paie")}</th>
                   <th className="px-2 py-2.5 w-10"></th>
                 </tr>
               </thead>
@@ -974,7 +964,7 @@ export default function RemunerationSeancesPage() {
                           onChange={() => toggle(s.id)}
                           disabled={locked}
                           title={
-                            locked ? "Séance rattachée à un paiement approuvé ou payé" : undefined
+                            locked ? tx("screens.professionnel.admin.remuneration.seances.page.seanceRattacheeAUnPaiementApprouve") : undefined
                           }
                           className="h-4 w-4 disabled:opacity-30 mt-1"
                         />
@@ -1003,8 +993,8 @@ export default function RemunerationSeancesPage() {
                             }}
                             title={
                               locked
-                                ? "Séance payée : volume non modifiable"
-                                : "Volume retenu pour la paie. Videz le champ pour revenir aux horaires."
+                                ? tx("screens.professionnel.admin.remuneration.seances.page.seancePayeeVolumeNonModifiable")
+                                : tx("screens.professionnel.admin.remuneration.seances.page.volumeRetenuPourLaPaieVidez")
                             }
                             className="w-16 rounded-md border border-input bg-background text-foreground px-2 py-1 text-sm text-right font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60 disabled:bg-muted disabled:cursor-not-allowed"
                           />
@@ -1015,12 +1005,12 @@ export default function RemunerationSeancesPage() {
                             className="text-[11px] text-amber-500 mt-0.5 whitespace-nowrap"
                             title={
                               s.duree_payee_par_nom
-                                ? `Modifié par ${s.duree_payee_par_nom}`
-                                : "Volume modifié"
+                                ? tx("screens.professionnel.admin.remuneration.seances.page.modifiePar", { duree_payee_par_nom: s.duree_payee_par_nom })
+                                : tx("screens.professionnel.admin.remuneration.seances.page.volumeModifie")
                             }
                           >
-                            modifié
-                            {s.duree_planifiee != null && ` · prévu ${fmtHeures(s.duree_planifiee)}`}
+                            {tx("screens.professionnel.admin.remuneration.seances.page.modifie")}
+                            {s.duree_planifiee != null && (" " + tx("screens.professionnel.admin.remuneration.seances.page.prevu", { duree_planifiee: fmtHeures(s.duree_planifiee) }))}
                           </div>
                         )}
                       </td>
@@ -1033,9 +1023,9 @@ export default function RemunerationSeancesPage() {
                         {s.saisie_comptable && (
                           <div
                             className="text-[11px] text-indigo-400 whitespace-nowrap"
-                            title="Séance ajoutée depuis l'écran de paie"
+                            title={tx("screens.professionnel.admin.remuneration.seances.page.seanceAjouteeDepuisLEcranDe")}
                           >
-                            ajoutée en compta.
+                            {tx("screens.professionnel.admin.remuneration.seances.page.ajouteeEnCompta")}
                           </div>
                         )}
                       </td>
@@ -1090,7 +1080,7 @@ export default function RemunerationSeancesPage() {
                         {locked ? (
                           <span className="inline-flex items-center gap-1 text-xs text-muted-foreground whitespace-nowrap">
                             <Lock className="h-3.5 w-3.5" />
-                            Payée
+                            {tx("screens.common.payee")}
                           </span>
                         ) : (
                           // Le motif, pas seulement l'absence : c'est ce qui
@@ -1104,7 +1094,7 @@ export default function RemunerationSeancesPage() {
                       <td className="px-2 py-2 align-top">
                         <Link
                           href={`/professionnel/admin/remuneration/seances/${s.id}`}
-                          title="Voir la fiche complète de la séance"
+                          title={tx("screens.professionnel.admin.remuneration.seances.page.voirLaFicheCompleteDeLa")}
                           className="inline-flex items-center justify-center rounded-md border border-input p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted"
                         >
                           <Eye className="h-4 w-4" />

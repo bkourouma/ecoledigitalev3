@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
@@ -171,7 +172,7 @@ export default function ProfessionalInscriptionsPage() {
       const key = s.semestre_id ?? "__sans_semestre";
       let g = groups.get(key);
       if (!g) {
-        g = { label: s.semestre_libelle ?? "Hors semestre", items: [] };
+        g = { label: s.semestre_libelle ?? tx("screens.common.horsSemestre"), items: [] };
         groups.set(key, g);
       }
       g.items.push(s);
@@ -230,7 +231,7 @@ export default function ProfessionalInscriptionsPage() {
     () =>
       studentIds.map((id) => {
         const trouve = students.find((s) => s.id === id);
-        return { id, nom: trouve ? studentName(trouve) : "Étudiant" };
+        return { id, nom: trouve ? studentName(trouve) : tx("screens.common.etudiant") };
       }),
     [studentIds, students]
   );
@@ -244,8 +245,8 @@ export default function ProfessionalInscriptionsPage() {
   async function handleSubmit() {
     setError(null);
     setResult(null);
-    if (sessionIds.length === 0) return setError("Sélectionnez au moins une session.");
-    if (studentIds.length === 0) return setError("Sélectionnez au moins un étudiant.");
+    if (sessionIds.length === 0) return setError(tx("screens.professionnel.admin.inscriptions.page.selectionnezAuMoinsUneSession"));
+    if (studentIds.length === 0) return setError(tx("screens.professionnel.admin.inscriptions.page.selectionnezAuMoinsUnEtudiant"));
 
     // La provenance est facultative, mais si elle est commencée elle doit être
     // complète : on le dit AVANT d'inscrire, pour ne pas laisser des
@@ -265,7 +266,7 @@ export default function ProfessionalInscriptionsPage() {
           // faire passer pour un échec.
           provenanceResultat = {
             enregistrees: 0,
-            erreurs: [{ student_id: "", message: err?.message ?? "Provenance non enregistrée." }],
+            erreurs: [{ student_id: "", message: err?.message ?? tx("screens.professionnel.admin.inscriptions.page.provenanceNonEnregistree") }],
           };
         }
       }
@@ -277,7 +278,7 @@ export default function ProfessionalInscriptionsPage() {
       setProvenance(emptyProvenanceLot());
       void studentsQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement des inscriptions.");
+      setError(err?.message ?? tx("screens.professionnel.admin.inscriptions.page.erreurLorsDeLEnregistrementDes"));
     }
   }
 
@@ -287,11 +288,10 @@ export default function ProfessionalInscriptionsPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <UserPlus className="h-7 w-7 text-indigo-500" />
-          Inscriptions
+          {tx("screens.common.inscriptions")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Inscrivez un ou plusieurs étudiants dans une ou plusieurs sessions en une fois, même
-          sans paiement.
+          {tx("screens.professionnel.admin.inscriptions.page.inscrivezUnOuPlusieursEtudiantsDans")}
         </p>
       </div>
 
@@ -307,12 +307,10 @@ export default function ProfessionalInscriptionsPage() {
           <CardContent className="py-4 space-y-2">
             <div className="flex items-center gap-2 text-green-700 font-medium">
               <CheckCircle2 className="h-5 w-5" />
-              {result.created} inscription{result.created > 1 ? "s" : ""} créée
-              {result.created > 1 ? "s" : ""}
+              {txn("screens.professionnel.admin.inscriptions.page.inscriptionCreee", { created: result.created, value: result.created > 1 ? "s" : "" })}
               {result.skipped > 0 && (
                 <span className="text-amber-600 font-normal">
-                  · {result.skipped} déjà inscrit{result.skipped > 1 ? "s" : ""} (ignoré
-                  {result.skipped > 1 ? "s" : ""})
+                  {txn("screens.professionnel.admin.inscriptions.page.dejaInscritIgnore", { skipped: result.skipped, value: result.skipped > 1 ? "s" : "" })}
                 </span>
               )}
             </div>
@@ -320,15 +318,12 @@ export default function ProfessionalInscriptionsPage() {
               <div className="text-sm">
                 {result.provenance.enregistrees > 0 && (
                   <span className="text-green-700">
-                    {result.provenance.enregistrees} provenance
-                    {result.provenance.enregistrees > 1 ? "s" : ""} enregistrée
-                    {result.provenance.enregistrees > 1 ? "s" : ""}
+                    {txn("screens.professionnel.admin.inscriptions.page.provenanceEnregistree", { enregistrees: result.provenance.enregistrees, value: result.provenance.enregistrees > 1 ? "s" : "" })}
                   </span>
                 )}
                 {result.provenance.erreurs?.length > 0 && (
                   <span className="text-amber-700">
-                    {result.provenance.enregistrees > 0 ? " · " : ""}
-                    Provenance non enregistrée :{" "}
+                    {txn("screens.professionnel.admin.inscriptions.page.provenanceNonEnregistree2", { value: result.provenance.enregistrees > 0 ? " · " : "" })}{" "}
                     {result.provenance.erreurs
                       .slice(0, 2)
                       .map((e: any) => e.message)
@@ -341,7 +336,7 @@ export default function ProfessionalInscriptionsPage() {
               <div className="text-sm text-red-700 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
                 <span>
-                  {result.errors.length} échec(s) :{" "}
+                  {txn("screens.professionnel.admin.inscriptions.page.echecS", { errorsLength: result.errors.length })}{" "}
                   {result.errors
                     .slice(0, 3)
                     .map((e: any) => e.message)
@@ -354,7 +349,7 @@ export default function ProfessionalInscriptionsPage() {
               <div className="pt-2 border-t">
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2 flex items-center gap-1.5">
                   <Hash className="h-3.5 w-3.5" />
-                  Matricules de la classe
+                  {tx("screens.professionnel.admin.inscriptions.page.matriculesDeLaClasse")}
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
                   {result.matricules.map((m: any) => (
@@ -379,7 +374,7 @@ export default function ProfessionalInscriptionsPage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="text-base">
-              Nom de classe {sessionIds.length > 0 && `(${sessionIds.length})`}
+              {txn("screens.professionnel.admin.inscriptions.page.nomDeClasse", { value: sessionIds.length > 0 && `(${sessionIds.length})` })}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -389,18 +384,18 @@ export default function ProfessionalInscriptionsPage() {
               value={nomKey}
               onChange={(v) => setNomKey(v)}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
-              placeholder="Sélectionner un nom de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.selectionnerUnNomDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
             <div className="max-h-80 overflow-y-auto rounded-md border divide-y">
               {nomKey === "" ? (
                 <p className="px-3 py-3 text-sm text-muted-foreground">
-                  Sélectionnez un nom de classe pour afficher ses sessions.
+                  {tx("screens.professionnel.admin.inscriptions.page.selectionnezUnNomDeClassePour")}
                 </p>
               ) : sessionGroups.length === 0 ? (
                 <p className="px-3 py-3 text-sm text-muted-foreground">
-                  {sessionsQuery.isLoading ? "Chargement…" : "Aucune session"}
+                  {sessionsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.aucuneSession")}
                 </p>
               ) : (
                 sessionGroups.map((group) => {
@@ -452,7 +447,7 @@ export default function ProfessionalInscriptionsPage() {
                             <span>
                               <span className="font-medium">{s.ue_libelle ?? s.libelle}</span>
                               <span className="block text-xs text-muted-foreground">
-                                Du {fmtDate(s.date_debut)} au {fmtDate(s.date_fin)}
+                                {txn("screens.professionnel.admin.inscriptions.page.duAu", { date_debut: fmtDate(s.date_debut), date_fin: fmtDate(s.date_fin) })}
                               </span>
                             </span>
                           </label>
@@ -471,7 +466,7 @@ export default function ProfessionalInscriptionsPage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="text-base">
-              Étudiants {studentIds.length > 0 && `(${studentIds.length})`}
+              {txn("screens.professionnel.admin.inscriptions.page.etudiants", { value: studentIds.length > 0 && `(${studentIds.length})` })}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -481,7 +476,7 @@ export default function ProfessionalInscriptionsPage() {
                 <Input
                   value={studentSearch}
                   onChange={(e) => setStudentSearch(e.target.value)}
-                  placeholder="Nom ou matricule…"
+                  placeholder={tx("screens.common.nomOuMatricule")}
                   className="pl-9"
                 />
               </div>
@@ -491,7 +486,7 @@ export default function ProfessionalInscriptionsPage() {
                   className="text-xs text-indigo-600 hover:underline whitespace-nowrap"
                   onClick={() => setStudentIds([])}
                 >
-                  Tout désélectionner
+                  {tx("screens.professionnel.admin.inscriptions.page.toutDeselectionner")}
                 </button>
               )}
             </div>
@@ -499,10 +494,10 @@ export default function ProfessionalInscriptionsPage() {
               {filteredStudents.length === 0 ? (
                 <p className="px-3 py-3 text-sm text-muted-foreground">
                   {studentsQuery.isLoading
-                    ? "Chargement…"
+                    ? tx("screens.common.chargement")
                     : studentSearch.trim()
-                      ? "Aucun étudiant ne correspond à cette recherche."
-                      : "Aucun étudiant inscriptible : tous ont déjà une inscription en cours."}
+                      ? tx("screens.professionnel.admin.inscriptions.page.aucunEtudiantNeCorrespondACette")
+                      : tx("screens.professionnel.admin.inscriptions.page.aucunEtudiantInscriptibleTousOntDeja")}
                 </p>
               ) : (
                 <>
@@ -528,7 +523,7 @@ export default function ProfessionalInscriptionsPage() {
                   })}
                   {filteredStudents.length > STUDENT_VISIBLE_CAP && (
                     <p className="px-3 py-2 text-xs text-muted-foreground">
-                      {filteredStudents.length - STUDENT_VISIBLE_CAP} de plus… affinez la recherche.
+                      {txn("screens.professionnel.admin.inscriptions.page.dePlusAffinezLaRecherche", { value: filteredStudents.length - STUDENT_VISIBLE_CAP })}
                     </p>
                   )}
                 </>
@@ -568,15 +563,12 @@ export default function ProfessionalInscriptionsPage() {
           ) : (
             <>
               <span className="font-medium">
-                {result.created} inscription{result.created > 1 ? "s" : ""} créée
-                {result.created > 1 ? "s" : ""}
+                {txn("screens.professionnel.admin.inscriptions.page.inscriptionCreee", { created: result.created, value: result.created > 1 ? "s" : "" })}
               </span>
               {result.skipped > 0
-                ? ` · ${result.skipped} déjà inscrit${result.skipped > 1 ? "s" : ""} (ignoré${
-                    result.skipped > 1 ? "s" : ""
-                  })`
+                ? (" " + tx("screens.professionnel.admin.inscriptions.page.dejaInscritIgnore", { skipped: result.skipped, value: result.skipped > 1 ? "s" : "" }))
                 : ""}
-              {" — le détail figure en haut de page."}
+              {" "}{tx("screens.professionnel.admin.inscriptions.page.leDetailFigureEnHautDe")}
             </>
           )}
         </div>
@@ -586,9 +578,9 @@ export default function ProfessionalInscriptionsPage() {
       <Card className="shadow-lg">
         <CardContent className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-sm">
-            <span className="font-medium text-foreground">{studentIds.length}</span> étudiant(s) ×{" "}
-            <span className="font-medium text-foreground">{sessionIds.length}</span> session(s) ={" "}
-            <span className="font-semibold text-indigo-600">{total}</span> inscription(s)
+            <span className="font-medium text-foreground">{studentIds.length}</span> {tx("screens.professionnel.admin.inscriptions.page.etudiantS")}{" "}
+            <span className="font-medium text-foreground">{sessionIds.length}</span> {tx("screens.professionnel.admin.inscriptions.page.sessionS")}{" "}
+            <span className="font-semibold text-indigo-600">{total}</span> {tx("screens.professionnel.admin.inscriptions.page.inscriptionS")}
           </p>
           <Button
             onClick={handleSubmit}
@@ -600,7 +592,7 @@ export default function ProfessionalInscriptionsPage() {
             ) : (
               <UserPlus className="h-4 w-4 mr-2" />
             )}
-            Enregistrer les inscriptions
+            {tx("screens.professionnel.admin.inscriptions.page.enregistrerLesInscriptions")}
           </Button>
         </CardContent>
       </Card>

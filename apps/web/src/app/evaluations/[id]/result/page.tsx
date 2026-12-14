@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Badge } from "@ecoledigitale/ui";
 import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -24,8 +25,8 @@ export default function EvaluationResultPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Chargement...</h2>
-          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Chargement des résultats</p>
+          <h2 className="text-2xl font-bold mb-2">{tx("screens.common.chargement2")}</h2>
+          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.evaluations.pId.result.page.chargementDesResultats")}</p>
         </div>
       </div>
     );
@@ -42,10 +43,10 @@ export default function EvaluationResultPage() {
   };
 
   const getScoreBadge = (percentage: number) => {
-    if (percentage >= 80) return { variant: "default" as const, label: "Excellent" };
-    if (percentage >= 60) return { variant: "secondary" as const, label: "Bien" };
-    if (percentage >= 40) return { variant: "outline" as const, label: "Passable" };
-    return { variant: "destructive" as const, label: "Insuffisant" };
+    if (percentage >= 80) return { variant: "default" as const, label: tx("screens.common.excellent") };
+    if (percentage >= 60) return { variant: "secondary" as const, label: tx("screens.common.bien") };
+    if (percentage >= 40) return { variant: "outline" as const, label: tx("screens.evaluations.pId.result.page.passable") };
+    return { variant: "destructive" as const, label: tx("screens.common.insuffisant") };
   };
 
   const canRetake = submission.attempt_number < assignment.max_attempts;
@@ -97,12 +98,12 @@ export default function EvaluationResultPage() {
         <Link href="/evaluations">
           <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         </Link>
         <div>
           <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{assignment.title}</h2>
-          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">Résultats de l'évaluation</p>
+          <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{tx("screens.evaluations.pId.result.page.resultatsDeLEvaluation")}</p>
         </div>
       </div>
 
@@ -111,12 +112,12 @@ export default function EvaluationResultPage() {
         <Alert>
           <Clock className="h-4 w-4" />
           <AlertDescription>
-            Les résultats ne sont pas encore disponibles. 
+            {tx("screens.evaluations.pId.result.page.lesResultatsNeSontPasEncore")} 
             {assignment.show_results_mode === 'after_end' && 
-              ` Ils seront affichés après la fin de l'évaluation le ${format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr })}.`
+              (" " + tx("screens.evaluations.pId.result.page.ilsSerontAffichesApresLaFin", { format: format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr }) }))
             }
             {assignment.show_results_mode === 'after_correction' && 
-              " Ils seront affichés après correction par l'enseignant."
+              (" " + tx("screens.evaluations.pId.result.page.ilsSerontAffichesApresCorrectionPar"))
             }
           </AlertDescription>
         </Alert>
@@ -128,7 +129,7 @@ export default function EvaluationResultPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-5 w-5" />
-              Votre résultat
+              {tx("screens.evaluations.pId.result.page.votreResultat")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -149,17 +150,17 @@ export default function EvaluationResultPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                 <div>
-                  <p className="font-medium">Tentative</p>
+                  <p className="font-medium">{tx("screens.common.tentative")}</p>
                   <p className="text-muted-foreground">{submission.attempt_number} / {assignment.max_attempts}</p>
                 </div>
                 {submission.time_spent_seconds && (
                   <div>
-                    <p className="font-medium">Temps passé</p>
+                    <p className="font-medium">{tx("screens.common.tempsPasse")}</p>
                     <p className="text-muted-foreground">{formatTime(submission.time_spent_seconds)}</p>
                   </div>
                 )}
                 <div>
-                  <p className="font-medium">Soumis le</p>
+                  <p className="font-medium">{tx("screens.common.soumisLe")}</p>
                   <p className="text-muted-foreground">
                     {submission.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}
                   </p>
@@ -174,7 +175,7 @@ export default function EvaluationResultPage() {
       {showResults && questions.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Détail des réponses</CardTitle>
+            <CardTitle>{tx("screens.evaluations.pId.result.page.detailDesReponses")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -188,7 +189,7 @@ export default function EvaluationResultPage() {
                   <div key={question.id} className="border rounded-lg p-4">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">Question {index + 1}</span>
+                        <span className="font-medium">{txn("screens.common.question", { value: index + 1 })}</span>
                         {isCorrect ? (
                           <CheckCircle className="h-4 w-4 text-green-600" />
                         ) : (
@@ -196,7 +197,7 @@ export default function EvaluationResultPage() {
                         )}
                       </div>
                       <span className="text-sm text-muted-foreground">
-                        {question.points} point{question.points > 1 ? 's' : ''}
+                        {txn("screens.common.point", { points: question.points, value: question.points > 1 ? 's' : '' })}
                       </span>
                     </div>
 
@@ -235,7 +236,7 @@ export default function EvaluationResultPage() {
                                 </span>
                                 {isUserAnswer && (
                                   <Badge variant="outline" className="ml-auto">
-                                    Votre réponse
+                                    {tx("screens.common.votreReponse")}
                                   </Badge>
                                 )}
                               </div>
@@ -256,9 +257,9 @@ export default function EvaluationResultPage() {
                           <div className="flex items-center gap-2">
                             {question.correct_answer === true && <CheckCircle className="h-4 w-4 text-green-600" />}
                             {answer === true && question.correct_answer !== true && <XCircle className="h-4 w-4 text-red-600" />}
-                            <span>Vrai</span>
+                            <span>{tx("screens.common.vrai")}</span>
                             {answer === true && (
-                              <Badge variant="outline" className="ml-auto">Votre réponse</Badge>
+                              <Badge variant="outline" className="ml-auto">{tx("screens.common.votreReponse")}</Badge>
                             )}
                           </div>
                         </div>
@@ -270,9 +271,9 @@ export default function EvaluationResultPage() {
                           <div className="flex items-center gap-2">
                             {question.correct_answer === false && <CheckCircle className="h-4 w-4 text-green-600" />}
                             {answer === false && question.correct_answer !== false && <XCircle className="h-4 w-4 text-red-600" />}
-                            <span>Faux</span>
+                            <span>{tx("screens.common.faux")}</span>
                             {answer === false && (
-                              <Badge variant="outline" className="ml-auto">Votre réponse</Badge>
+                              <Badge variant="outline" className="ml-auto">{tx("screens.common.votreReponse")}</Badge>
                             )}
                           </div>
                         </div>
@@ -283,13 +284,13 @@ export default function EvaluationResultPage() {
                     {(question.type === 'short_text' || question.type === 'fill_blank') && (
                       <div className="space-y-2">
                         <div>
-                          <p className="text-sm font-medium">Votre réponse:</p>
+                          <p className="text-sm font-medium">{tx("screens.evaluations.pId.result.page.votreReponse")}</p>
                           <div className="bg-gray-50 p-2 rounded border">
-                            {answer || <span className="text-muted-foreground">Aucune réponse</span>}
+                            {answer || <span className="text-muted-foreground">{tx("screens.common.aucuneReponse")}</span>}
                           </div>
                         </div>
                         <div>
-                          <p className="text-sm font-medium">Réponse attendue:</p>
+                          <p className="text-sm font-medium">{tx("screens.common.reponseAttendue")}</p>
                           <div className="bg-green-50 p-2 rounded border border-green-200">
                             {String(question.correct_answer)}
                           </div>
@@ -308,7 +309,7 @@ export default function EvaluationResultPage() {
       {submission.feedback && (
         <Card>
           <CardHeader>
-            <CardTitle>Commentaires de l'enseignant</CardTitle>
+            <CardTitle>{tx("screens.common.commentairesDeLEnseignant")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="bg-muted p-4 rounded-md">
@@ -321,14 +322,14 @@ export default function EvaluationResultPage() {
       {/* Actions */}
       <div className="flex justify-end gap-4">
         <Link href="/evaluations">
-          <Button variant="outline">Retour à la liste</Button>
+          <Button variant="outline">{tx("screens.common.retourALaListe")}</Button>
         </Link>
         
         {canRetake && showResults && (
           <Link href={`/evaluations/${assignmentId}`}>
             <Button>
               <RotateCcw className="h-4 w-4 mr-2" />
-              Nouvelle tentative
+              {tx("screens.evaluations.pId.result.page.nouvelleTentative")}
             </Button>
           </Link>
         )}

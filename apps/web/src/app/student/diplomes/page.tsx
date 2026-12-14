@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
 import { Award, CheckCircle2, Loader2, AlertCircle, Download } from "lucide-react";
@@ -29,10 +30,10 @@ export default function StudentDiplomasPage() {
     <div className="space-y-8 max-w-5xl mx-auto p-6">
       <div>
         <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Mes diplômes
+          {tx("screens.common.mesDiplomes")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Consultation en lecture seule de vos diplômes professionnels et de leur progression.
+          {tx("screens.student.diplomes.page.consultationEnLectureSeuleDeVos")}
         </p>
       </div>
 
@@ -40,7 +41,7 @@ export default function StudentDiplomasPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-4">Chargement des diplômes…</p>
+            <p className="text-gray-600 mt-4">{tx("screens.common.chargementDesDiplomes")}</p>
           </CardContent>
         </Card>
       )}
@@ -50,7 +51,7 @@ export default function StudentDiplomasPage() {
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-4">
-              {(diplomasQuery.error as Error)?.message ?? "Impossible de charger les diplômes."}
+              {(diplomasQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesDiplomes")}
             </p>
           </CardContent>
         </Card>
@@ -61,7 +62,7 @@ export default function StudentDiplomasPage() {
           <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
             <Award className="h-10 w-10 text-green-600" />
             <p className="text-muted-foreground">
-              Aucun diplôme disponible dans vos programmes.
+              {tx("screens.student.diplomes.page.aucunDiplomeDisponibleDansVosProgrammes")}
             </p>
           </CardContent>
         </Card>
@@ -69,7 +70,7 @@ export default function StudentDiplomasPage() {
 
       {obtenus.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">Diplômes obtenus</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{tx("screens.common.diplomesObtenus")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {obtenus.map((d) => (
               <StudentDiplomaCard key={d.diploma.id} summary={d} obtained />
@@ -80,7 +81,7 @@ export default function StudentDiplomasPage() {
 
       {enCours.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">En cours</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{tx("screens.common.enCours")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {enCours.map((d) => (
               <StudentDiplomaCard key={d.diploma.id} summary={d} />
@@ -116,7 +117,7 @@ function StudentDiplomaCard({
     const win = window.open("", "_blank");
     if (!win) {
       setErreur(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setBusy(false);
       return;
@@ -155,7 +156,7 @@ function StudentDiplomaCard({
       await openDiplomePdf(input, win);
     } catch (e: any) {
       if (win && !win.closed) win.close();
-      setErreur(e?.message ?? "Impossible de produire le diplôme.");
+      setErreur(e?.message ?? tx("screens.student.diplomes.page.impossibleDeProduireLeDiplome"));
     } finally {
       setBusy(false);
     }
@@ -172,7 +173,7 @@ function StudentDiplomaCard({
           {obtained ? (
             <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded bg-green-100 text-green-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Obtenu
+              {tx("screens.common.obtenu")}
             </span>
           ) : (
             <span className="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-600">
@@ -189,11 +190,11 @@ function StudentDiplomaCard({
             />
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            {pct}% — cible {d.uv_required} UV
+            {txn("screens.common.cibleUv", { pct, uv_required: d.uv_required })}
           </p>
         </div>
         {obtained && summary.reference && (
-          <p className="text-xs text-gray-500">Référence : {summary.reference}</p>
+          <p className="text-xs text-gray-500">{txn("screens.common.reference2", { reference: summary.reference })}</p>
         )}
         {obtained && (
           <div className="pt-1">
@@ -209,7 +210,7 @@ function StudentDiplomaCard({
               ) : (
                 <Download className="h-4 w-4 mr-2" />
               )}
-              Télécharger mon diplôme
+              {tx("screens.student.diplomes.page.telechargerMonDiplome")}
             </Button>
             {erreur ? <p className="text-xs text-red-600 mt-2">{erreur}</p> : null}
           </div>

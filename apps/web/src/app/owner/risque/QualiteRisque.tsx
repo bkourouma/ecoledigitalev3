@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Phone, TrendingDown } from "lucide-react";
@@ -212,12 +213,12 @@ export function QualiteRisque() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-base text-red-800">Analyse du risque indisponible</CardTitle>
+          <CardTitle className="text-base text-red-800">{tx("screens.owner.risque.qualiteRisque.analyseDuRisqueIndisponible")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-red-700">
-          <p>{error instanceof Error ? error.message : "Chargement impossible."}</p>
+          <p>{error instanceof Error ? error.message : tx("screens.common.chargementImpossible")}</p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Réessayer
+            {tx("screens.common.reessayer")}
           </Button>
         </CardContent>
       </Card>
@@ -227,9 +228,9 @@ export function QualiteRisque() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Points de vigilance"
-        question="Qui risque de décrocher, et qu'est-ce qui n'est pas saisi ?"
-        precision="Score de décrochage, avancement de la saisie par enseignant, et poids réel de l'assiduité sur les résultats."
+        title={tx("screens.common.pointsDeVigilance")}
+        question={tx("screens.owner.risque.qualiteRisque.quiRisqueDeDecrocherEtQu")}
+        precision={tx("screens.owner.risque.qualiteRisque.scoreDeDecrochageAvancementDeLa")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/risque",
@@ -248,27 +249,27 @@ export function QualiteRisque() {
       {/* Indicateurs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
-          label="À rappeler"
+          label={tx("screens.owner.risque.qualiteRisque.aRappeler")}
           value={isLoading && !data ? "…" : String(k?.aRisque ?? 0)}
           tone={(k?.aRisque ?? 0) > 0 ? VIZ_STATUS.critical : VIZ_STATUS.good}
-          hint={`Score ≥ ${k?.seuilRisque ?? 70} sur 100`}
+          hint={tx("screens.owner.risque.qualiteRisque.scoreSur100", { value: k?.seuilRisque ?? 70 })}
         />
         <Stat
-          label="À surveiller"
+          label={tx("screens.common.aSurveiller")}
           value={isLoading && !data ? "…" : String(k?.aSurveiller ?? 0)}
           tone={(k?.aSurveiller ?? 0) > 0 ? VIZ_STATUS.warning : undefined}
-          hint="Score entre 40 et 69"
+          hint={tx("screens.owner.risque.qualiteRisque.scoreEntre40Et69")}
         />
         <Stat
-          label="Enseignants en retard de saisie"
+          label={tx("screens.owner.risque.qualiteRisque.enseignantsEnRetardDeSaisie")}
           value={isLoading && !data ? "…" : String(k?.enseignantsEnRetardSaisie ?? 0)}
           tone={(k?.enseignantsEnRetardSaisie ?? 0) > 0 ? VIZ_STATUS.warning : VIZ_STATUS.good}
-          hint="Bloquent la génération des bulletins"
+          hint={tx("screens.owner.risque.qualiteRisque.bloquentLaGenerationDesBulletins")}
         />
         <Stat
-          label="Étudiants suivis"
+          label={tx("screens.common.etudiantsSuivis")}
           value={isLoading && !data ? "…" : String(k?.etudiantsSuivis ?? 0)}
-          hint="Inscrits sur une cohorte non annulée"
+          hint={tx("screens.owner.risque.qualiteRisque.inscritsSurUneCohorteNonAnnulee")}
         />
       </div>
 
@@ -278,9 +279,7 @@ export function QualiteRisque() {
       */}
       {data && !k?.supportsMesurables && (
         <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Le signal «&nbsp;supports de cours non consultés&nbsp;» n&apos;est pas mesurable sur cet
-          établissement : aucun support déposé, ou aucune consultation jamais enregistrée. Il est
-          retiré du score et son poids réparti sur les autres signaux.
+          {tx("screens.owner.risque.qualiteRisque.leSignalSupportsDeCoursNon")}
         </div>
       )}
 
@@ -291,12 +290,12 @@ export function QualiteRisque() {
             <TrendingDown className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <p className="font-medium">
-                {chutes.length} filière(s) décrochent de plus de 10 points sur la dernière semaine.
+                {txn("screens.owner.risque.qualiteRisque.filiereSDecrochentDePlusDe", { chutesLength: chutes.length })}
               </p>
               <ul className="mt-1 space-y-0.5">
                 {chutes.map((p) => (
                   <li key={p.filiereId}>
-                    {p.filiereName} — {p.taux7j} % cette semaine contre {p.taux30j} % sur le mois
+                    {txn("screens.owner.risque.qualiteRisque.cetteSemaineContreSurLeMois", { filiereName: p.filiereName, taux7j: p.taux7j, taux30j: p.taux30j })}
                   </li>
                 ))}
               </ul>
@@ -310,23 +309,23 @@ export function QualiteRisque() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Phone className="h-4 w-4" />
-            Étudiants à rappeler
+            {tx("screens.owner.risque.qualiteRisque.etudiantsARappeler")}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Classés par score de décrochage. Le motif dominant dit de quoi parler au téléphone.
+            {tx("screens.owner.risque.qualiteRisque.classesParScoreDeDecrochageLe")}
           </p>
         </CardHeader>
         <CardContent className="space-y-3 overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-16 text-right">Score</TableHead>
-                <TableHead>Étudiant</TableHead>
-                <TableHead>Motif dominant</TableHead>
-                <TableHead>Contact</TableHead>
-                <TableHead className="text-right">Absences</TableHead>
-                <TableHead className="text-right">Moyenne</TableHead>
-                <TableHead className="text-right">Reste dû</TableHead>
+                <TableHead className="w-16 text-right">{tx("screens.common.score")}</TableHead>
+                <TableHead>{tx("screens.common.etudiant")}</TableHead>
+                <TableHead>{tx("screens.owner.risque.qualiteRisque.motifDominant")}</TableHead>
+                <TableHead>{tx("screens.common.contact")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.absences")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.moyenne")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.resteDu")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -334,8 +333,8 @@ export function QualiteRisque() {
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
                     {isLoading
-                      ? "Chargement…"
-                      : "Aucun étudiant au-dessus du seuil de vigilance. "}
+                      ? tx("screens.common.chargement")
+                      : (tx("screens.owner.risque.qualiteRisque.aucunEtudiantAuDessusDuSeuil") + " ")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -361,7 +360,7 @@ export function QualiteRisque() {
                       {/* Un score sur 2 signaux n'a pas la même valeur qu'un score sur 4. */}
                       {s.signauxMesures.length < 4 && (
                         <div className="text-xs text-muted-foreground">
-                          {s.signauxMesures.length} signal(aux) sur 4 mesurés
+                          {txn("screens.owner.risque.qualiteRisque.signalAuxSur4Mesures", { signauxMesuresLength: s.signauxMesures.length })}
                         </div>
                       )}
                     </TableCell>
@@ -371,7 +370,7 @@ export function QualiteRisque() {
                           {s.telephone}
                         </a>
                       ) : (
-                        <span className="text-muted-foreground">pas de téléphone</span>
+                        <span className="text-muted-foreground">{tx("screens.owner.risque.qualiteRisque.pasDeTelephone")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -381,7 +380,7 @@ export function QualiteRisque() {
                           <span className="text-muted-foreground"> / {s.heuresTotal} h</span>
                         </>
                       ) : (
-                        <span className="text-xs text-muted-foreground">non mesuré</span>
+                        <span className="text-xs text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -396,7 +395,7 @@ export function QualiteRisque() {
                       )}
                       {s.nbEliminees > 0 && (
                         <div className="text-xs" style={{ color: VIZ_STATUS.critical }}>
-                          {s.nbEliminees} éliminatoire(s)
+                          {txn("screens.owner.risque.qualiteRisque.eliminatoireS", { nbEliminees: s.nbEliminees })}
                         </div>
                       )}
                     </TableCell>
@@ -406,7 +405,7 @@ export function QualiteRisque() {
                           {new Intl.NumberFormat(formatLocale()).format(s.resteDu)}
                           {s.joursRetardPaiement !== null && (
                             <div className="text-xs text-muted-foreground">
-                              {s.joursRetardPaiement} j de retard
+                              {txn("screens.owner.risque.qualiteRisque.jDeRetard", { joursRetardPaiement: s.joursRetardPaiement })}
                             </div>
                           )}
                         </>
@@ -423,8 +422,7 @@ export function QualiteRisque() {
           {/* Aucune troncature silencieuse. */}
           {aRappeler.length + aSurveiller.length > listeAffichee.length && (
             <Button variant="outline" size="sm" onClick={() => setShowAll(true)}>
-              Afficher les {aRappeler.length + aSurveiller.length - listeAffichee.length} étudiants
-              restants
+              {txn("screens.owner.risque.qualiteRisque.afficherLesEtudiantsRestants", { value: aRappeler.length + aSurveiller.length - listeAffichee.length })}
             </Button>
           )}
         </CardContent>
@@ -433,28 +431,27 @@ export function QualiteRisque() {
       {/* Avancement de la saisie */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Avancement de la saisie, par enseignant</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.risque.qualiteRisque.avancementDeLaSaisieParEnseignant")}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Notes d&apos;examen attendues sur les cohortes closes, et appels effectués sur les 30
-            derniers jours. Les plus en retard d&apos;abord.
+            {tx("screens.owner.risque.qualiteRisque.notesDExamenAttenduesSurLes")}
           </p>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead className="text-right">Notes saisies</TableHead>
-                <TableHead className="text-right">Taux de saisie</TableHead>
-                <TableHead className="text-right">Séances pointées</TableHead>
-                <TableHead className="text-right">Taux d&apos;appels</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.notesSaisies")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.risque.qualiteRisque.tauxDeSaisie")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.risque.qualiteRisque.seancesPointees")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.risque.qualiteRisque.tauxDAppels")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {!data || data.enseignants.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-sm text-muted-foreground">
-                    {isLoading ? "Chargement…" : "Aucun enseignant affecté sur le périmètre."}
+                    {isLoading ? tx("screens.common.chargement") : tx("screens.owner.risque.qualiteRisque.aucunEnseignantAffecteSurLePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -467,7 +464,7 @@ export function QualiteRisque() {
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {e.tauxSaisie === null ? (
-                        <span className="text-xs text-muted-foreground">rien attendu</span>
+                        <span className="text-xs text-muted-foreground">{tx("screens.owner.risque.qualiteRisque.rienAttendu")}</span>
                       ) : (
                         <span
                           style={{
@@ -485,7 +482,7 @@ export function QualiteRisque() {
                           <span className="text-muted-foreground"> / {e.seances30j}</span>
                         </>
                       ) : (
-                        <span className="text-xs text-muted-foreground">aucune séance</span>
+                        <span className="text-xs text-muted-foreground">{tx("screens.owner.risque.qualiteRisque.aucuneSeance")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -511,11 +508,11 @@ export function QualiteRisque() {
 
       {/* Corrélation assiduité / résultats */}
       <ChartCard
-        title="Assiduité et résultats"
-        subtitle="Un point par étudiant : heures d'absence en abscisse, moyenne en ordonnée."
-        footnote="Sert à défendre la politique d'assiduité avec un chiffre plutôt qu'un discours."
+        title={tx("screens.owner.risque.qualiteRisque.assiduiteEtResultats")}
+        subtitle={tx("screens.owner.risque.qualiteRisque.unPointParEtudiantHeuresD")}
+        footnote={tx("screens.owner.risque.qualiteRisque.sertADefendreLaPolitiqueD")}
         isEmpty={!data || data.correlation.length === 0}
-        emptyLabel="Pas encore assez de pointages et de notes pour tracer la relation."
+        emptyLabel={tx("screens.owner.risque.qualiteRisque.pasEncoreAssezDePointagesEt")}
       >
         <ResponsiveContainer width="100%" height={280}>
           <ScatterChart margin={{ top: 8, right: 16, bottom: 24, left: 8 }}>
@@ -545,7 +542,7 @@ export function QualiteRisque() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
+          {txn("screens.common.donneesAu", { value: new Date(data.computedAt).toLocaleString(formatLocale()) })}
         </p>
       )}
     </div>

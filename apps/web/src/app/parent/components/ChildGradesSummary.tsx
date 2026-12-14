@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -20,13 +21,13 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-emerald-600" />
-            Résumé des Notes
+            {tx("screens.parent.components.childGradesSummary.resumeDesNotes")}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement du résumé des notes">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.childGradesSummary.chargementDuResumeDesNotes")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -40,13 +41,13 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-emerald-600" />
-            Résumé des Notes
+            {tx("screens.parent.components.childGradesSummary.resumeDesNotes")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -61,15 +62,15 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-emerald-600" />
-            Résumé des Notes
+            {tx("screens.parent.components.childGradesSummary.resumeDesNotes")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
             <FileText className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune note disponible</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucuneNoteDisponible")}</h3>
             <p className="text-gray-600">
-              Aucune note n'a encore été attribuée à cet enfant.
+              {tx("screens.parent.components.childGradesSummary.aucuneNoteNAEncoreEte")}
             </p>
           </div>
         </CardContent>
@@ -106,15 +107,15 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <GraduationCap className="h-5 w-5 text-emerald-600" />
-          Résumé des Notes
+          {tx("screens.parent.components.childGradesSummary.resumeDesNotes")}
         </CardTitle>
         <CardDescription>
-          Statistiques académiques globales (toutes les années)
+          {tx("screens.parent.components.childGradesSummary.statistiquesAcademiquesGlobalesToutesLesAnne")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Key Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="region" aria-label="Métriques clés des notes">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="region" aria-label={tx("screens.parent.components.childGradesSummary.metriquesClesDesNotes")}>
           {/* Average Grade */}
           <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg p-4 border border-emerald-200">
             <div className="flex items-center justify-between mb-2">
@@ -122,7 +123,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
                 <TrendingUp className="h-5 w-5 text-emerald-700" />
               </div>
             </div>
-            <p className="text-sm font-medium text-gray-600 mb-1">Moyenne Générale</p>
+            <p className="text-sm font-medium text-gray-600 mb-1">{tx("screens.common.moyenneGenerale2")}</p>
             <p className={`text-2xl font-bold ${getAverageColor(averageGrade)}`}>
               {averageGrade.toFixed(2)}/20
             </p>
@@ -135,7 +136,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
                 <FileText className="h-5 w-5 text-blue-700" />
               </div>
             </div>
-            <p className="text-sm font-medium text-gray-600 mb-1">Total Devoirs</p>
+            <p className="text-sm font-medium text-gray-600 mb-1">{tx("screens.parent.components.childGradesSummary.totalDevoirs")}</p>
             <p className="text-2xl font-bold text-blue-600">{totalAssignments}</p>
           </div>
 
@@ -146,7 +147,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
                 <GraduationCap className="h-5 w-5 text-purple-700" />
               </div>
             </div>
-            <p className="text-sm font-medium text-gray-600 mb-1">Devoirs Notés</p>
+            <p className="text-sm font-medium text-gray-600 mb-1">{tx("screens.parent.components.childGradesSummary.devoirsNotes")}</p>
             <p className="text-2xl font-bold text-purple-600">{gradedAssignments}</p>
           </div>
 
@@ -157,7 +158,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
                 <Award className="h-5 w-5 text-amber-700" />
               </div>
             </div>
-            <p className="text-sm font-medium text-gray-600 mb-1">Meilleure Note</p>
+            <p className="text-sm font-medium text-gray-600 mb-1">{tx("screens.parent.components.childGradesSummary.meilleureNote")}</p>
             <p className="text-2xl font-bold text-amber-600">{bestScore.toFixed(2)}/20</p>
           </div>
         </div>
@@ -166,7 +167,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <BarChart3 className="h-5 w-5 text-emerald-600" />
-            <h3 className="text-lg font-semibold text-white">Distribution des Notes</h3>
+            <h3 className="text-lg font-semibold text-white">{tx("screens.parent.components.childGradesSummary.distributionDesNotes")}</h3>
           </div>
 
           <div className="space-y-3">
@@ -175,7 +176,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <span className="text-sm font-medium text-muted-foreground">Excellent (≥ 16)</span>
+                  <span className="text-sm font-medium text-muted-foreground">{tx("screens.parent.components.childGradesSummary.excellent16")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600">{gradeDistribution.excellent}</span>
@@ -197,7 +198,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                  <span className="text-sm font-medium text-muted-foreground">Bien (14-15)</span>
+                  <span className="text-sm font-medium text-muted-foreground">{tx("screens.parent.components.childGradesSummary.bien1415")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600">{gradeDistribution.good}</span>
@@ -219,7 +220,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-orange-500"></div>
-                  <span className="text-sm font-medium text-muted-foreground">Moyen (12-13)</span>
+                  <span className="text-sm font-medium text-muted-foreground">{tx("screens.parent.components.childGradesSummary.moyen1213")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600">{gradeDistribution.average}</span>
@@ -241,7 +242,7 @@ export function ChildGradesSummary({ gradesSummary, isLoading, error }: ChildGra
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <span className="text-sm font-medium text-muted-foreground">En dessous de la moyenne (&lt; 12)</span>
+                  <span className="text-sm font-medium text-muted-foreground">{tx("screens.parent.components.childGradesSummary.enDessousDeLaMoyenne12")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-600">{gradeDistribution.belowAverage}</span>

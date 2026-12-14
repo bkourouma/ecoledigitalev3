@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft } from "lucide-react";
@@ -34,23 +35,23 @@ export default function NewTeacherPaymentConfigPage() {
           onClick={() => router.push("/payments/teacher-configs")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle Configuration de Paiement
+            {tx("screens.payments.teacherConfigs.new.page.nouvelleConfigurationDePaiement")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une nouvelle configuration de paiement pour un enseignant
+            {tx("screens.payments.teacherConfigs.new.page.creezUneNouvelleConfigurationDePaiement")}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de la configuration</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLaConfiguration")}</CardTitle>
           <CardDescription>
-            Remplissez les informations pour créer une nouvelle configuration de paiement
+            {tx("screens.payments.teacherConfigs.new.page.remplissezLesInformationsPourCreerUne")}
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -76,9 +77,9 @@ export function CourseMaterials({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Matériels de Cours</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{tx("screens.common.materielsDeCours")}</h2>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Accédez aux documents et ressources des cours de vos enfants
+            {tx("screens.parent.components.homework.courseMaterials.accedezAuxDocumentsEtRessourcesDes")}
           </p>
         </div>
       </div>
@@ -89,23 +90,23 @@ export function CourseMaterials({
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Filter className="h-5 w-5" />
-              Filtres
+              {tx("screens.common.filtres")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {children && children.length > 0 && (
                 <div>
-                  <Label htmlFor="child-filter">Enfant</Label>
+                  <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
                   <Select
                     value={selectedChildId || 'all'}
                     onValueChange={(value) => onChildChange?.(value === 'all' ? undefined : value)}
                   >
-                    <SelectTrigger id="child-filter" className="w-full" aria-label="Filtrer par enfant">
-                      <SelectValue placeholder="Tous les enfants" />
+                    <SelectTrigger id="child-filter" className="w-full" aria-label={tx("screens.common.filtrerParEnfant")}>
+                      <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Tous les enfants</SelectItem>
+                      <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                       {children.map((child, index) => (
                         <SelectItem key={`materials-child-${index}`} value={child.id}>
                           {child.name}
@@ -118,16 +119,16 @@ export function CourseMaterials({
 
               {courses && courses.length > 0 && (
                 <div>
-                  <Label htmlFor="course-filter">Cours</Label>
+                  <Label htmlFor="course-filter">{tx("screens.common.cours")}</Label>
                   <Select
                     value={selectedCourseId || 'all'}
                     onValueChange={(value) => onCourseChange?.(value === 'all' ? undefined : value)}
                   >
-                    <SelectTrigger id="course-filter" className="w-full" aria-label="Filtrer par cours">
-                      <SelectValue placeholder="Tous les cours" />
+                    <SelectTrigger id="course-filter" className="w-full" aria-label={tx("screens.common.filtrerParCours")}>
+                      <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Tous les cours</SelectItem>
+                      <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                       {courses.map((course, index) => (
                         <SelectItem key={`materials-course-${index}`} value={course.id}>
                           {course.name}
@@ -148,7 +149,7 @@ export function CourseMaterials({
           <CardContent className="pt-6">
             <div className="text-center">
               <FileText className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-              <p className="text-red-600 font-medium">Erreur de chargement</p>
+              <p className="text-red-600 font-medium">{tx("screens.common.erreurDeChargement")}</p>
               <p className="text-sm text-red-500 mt-2">{error.message}</p>
             </div>
           </CardContent>
@@ -161,16 +162,16 @@ export function CourseMaterials({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-5 w-5 text-purple-600" />
-              Matériels de Cours
+              {tx("screens.common.materielsDeCours")}
             </CardTitle>
             <CardDescription>
-              Accédez aux documents et ressources des cours de vos enfants
+              {tx("screens.parent.components.homework.courseMaterials.accedezAuxDocumentsEtRessourcesDes")}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des matériels de cours">
+            <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.homework.courseMaterials.chargementDesMaterielsDeCours")}>
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500" aria-hidden="true"></div>
-              <span className="sr-only">Chargement en cours...</span>
+              <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
             </div>
           </CardContent>
         </Card>
@@ -179,18 +180,18 @@ export function CourseMaterials({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-5 w-5 text-purple-600" />
-              Matériels de Cours
+              {tx("screens.common.materielsDeCours")}
             </CardTitle>
             <CardDescription>
-              Accédez aux documents et ressources des cours de vos enfants
+              {tx("screens.parent.components.homework.courseMaterials.accedezAuxDocumentsEtRessourcesDes")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-center py-8" role="status" aria-live="polite">
               <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" aria-hidden="true" />
-              <p className="text-gray-600 font-medium">Aucun matériel disponible</p>
+              <p className="text-gray-600 font-medium">{tx("screens.common.aucunMaterielDisponible")}</p>
               <p className="text-sm text-gray-500 mt-2">
-                Les matériels de cours apparaîtront ici une fois qu'ils seront ajoutés
+                {tx("screens.parent.components.homework.courseMaterials.lesMaterielsDeCoursApparaitrontIci")}
               </p>
             </div>
           </CardContent>
@@ -227,7 +228,7 @@ export function CourseMaterials({
                             <div className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" aria-hidden="true" />
                               <span>
-                                Ajouté {formatDistanceToNow(new Date(material.uploadedAt), { addSuffix: true, locale: fr })}
+                                {tx("screens.parent.components.homework.courseMaterials.ajoute")} {formatDistanceToNow(new Date(material.uploadedAt), { addSuffix: true, locale: fr })}
                               </span>
                             </div>
                           )}
@@ -248,10 +249,10 @@ export function CourseMaterials({
                       variant="outline"
                       size="sm"
                       className="flex items-center gap-2"
-                      aria-label={`Télécharger ${material.title}`}
+                      aria-label={tx("screens.parent.components.homework.courseMaterials.telecharger", { materialTitle: material.title })}
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
-                      Télécharger
+                      {tx("screens.common.telecharger")}
                     </Button>
                   </div>
                 </div>

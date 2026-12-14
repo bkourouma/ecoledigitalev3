@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -61,7 +62,7 @@ export default function FilieresPage() {
   const exportOptions = useMemo(
     () => ({
       recherche: searchQuery.trim() || undefined,
-      domaine: domaineFilter === "all" ? "Tous les domaines" : domaineFilter,
+      domaine: domaineFilter === "all" ? tx("screens.academic.programmes.page.tousLesDomaines") : domaineFilter,
     }),
     [searchQuery, domaineFilter]
   );
@@ -80,15 +81,14 @@ export default function FilieresPage() {
 
   const handleDelete = async (filiere: Filiere) => {
     const confirmMessage =
-      `Êtes-vous sûr de vouloir supprimer la filière "${filiere.name}" ?` +
-      `\n\nCette action est irréversible.`;
+      tx("screens.academic.programmes.page.etesVousSurDeVouloirSupprimer", { filiereName: filiere.name });
 
     if (!window.confirm(confirmMessage)) return;
 
     try {
       await deleteMutation.mutateAsync(filiere.id);
     } catch (err: any) {
-      alert(err?.message ?? "Erreur lors de la suppression de la filière.");
+      alert(err?.message ?? tx("screens.academic.programmes.page.erreurLorsDeLaSuppressionDe"));
     }
   };
 
@@ -96,15 +96,15 @@ export default function FilieresPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-bold">Filières</h2>
+          <h2 className="text-2xl font-bold">{tx("screens.common.filieres")}</h2>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les filières de l&apos;établissement
+            {tx("screens.academic.programmes.page.gerezLesFilieresDeLEtablissement")}
           </p>
         </div>
         <Card className="shadow-lg">
           <CardContent className="flex items-center gap-3 py-10 text-red-600">
             <AlertCircle className="h-6 w-6" />
-            <p>Impossible de charger les filières. Vérifiez votre connexion.</p>
+            <p>{tx("screens.academic.programmes.page.impossibleDeChargerLesFilieresVerifiez")}</p>
           </CardContent>
         </Card>
       </div>
@@ -117,11 +117,10 @@ export default function FilieresPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Filières
+            {tx("screens.common.filieres")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Le domaine d&apos;étude, indépendant du cycle. Les classes se gèrent dans
-            le menu Classes.
+            {tx("screens.academic.programmes.page.leDomaineDEtudeIndependantDu")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -135,7 +134,7 @@ export default function FilieresPage() {
             className="bg-gradient-to-r from-pink-500 to-orange-600 hover:from-pink-600 hover:to-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle filière
+            {tx("screens.common.nouvelleFiliere")}
           </Button>
         </div>
       </div>
@@ -146,7 +145,7 @@ export default function FilieresPage() {
           <div className="bg-gradient-to-br from-pink-500 to-rose-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total filières</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.academic.programmes.page.totalFilieres")}</p>
                 <p className="text-3xl font-bold mt-1">{filieres.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -158,7 +157,7 @@ export default function FilieresPage() {
           <div className="bg-gradient-to-br from-purple-500 to-indigo-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Domaines</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.academic.programmes.page.domaines")}</p>
                 <p className="text-3xl font-bold mt-1">{domaines.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -176,7 +175,7 @@ export default function FilieresPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom ou domaine..."
+                placeholder={tx("screens.academic.programmes.page.rechercherParNomOuDomaine")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-pink-500 focus:ring-pink-500"
@@ -195,10 +194,10 @@ export default function FilieresPage() {
               <SearchableSelect
                 value={domaineFilter}
                 onChange={setDomaineFilter}
-                placeholder="Filtrer par domaine"
-                searchPlaceholder="Rechercher un domaine…"
+                placeholder={tx("screens.academic.programmes.page.filtrerParDomaine")}
+                searchPlaceholder={tx("screens.academic.programmes.page.rechercherUnDomaine")}
                 options={[
-                  { value: "all", label: "Tous les domaines" },
+                  { value: "all", label: tx("screens.academic.programmes.page.tousLesDomaines") },
                   ...domaines.map((d) => ({ value: d, label: d })),
                 ]}
               />
@@ -207,7 +206,7 @@ export default function FilieresPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filtered.length}</span>
               <span className="ml-1">
-                {filtered.length === 1 ? "filière trouvée" : "filières trouvées"}
+                {filtered.length === 1 ? tx("screens.academic.programmes.page.filiereTrouvee") : tx("screens.academic.programmes.page.filieresTrouvees")}
               </span>
             </div>
           </div>
@@ -222,7 +221,7 @@ export default function FilieresPage() {
               <div className="bg-gradient-to-br from-pink-100 to-orange-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-pink-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des filières...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.common.chargementDesFilieres")}</p>
             </div>
           </CardContent>
         </Card>
@@ -244,7 +243,7 @@ export default function FilieresPage() {
                 <div className="space-y-2 mb-4">
                   {filiere.domaine && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Domaine:</span> {filiere.domaine}
+                      <span className="font-medium">{tx("screens.academic.programmes.page.domaine")}</span> {filiere.domaine}
                     </p>
                   )}
                 </div>
@@ -258,7 +257,7 @@ export default function FilieresPage() {
                       e.stopPropagation();
                       handleView(filiere);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -270,7 +269,7 @@ export default function FilieresPage() {
                       e.stopPropagation();
                       handleEdit(filiere);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -283,7 +282,7 @@ export default function FilieresPage() {
                       handleDelete(filiere);
                     }}
                     disabled={deleteMutation.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -313,13 +312,13 @@ export default function FilieresPage() {
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {filieres.length === 0
-                    ? "Aucune filière"
-                    : "Aucune filière ne correspond à votre recherche"}
+                    ? tx("screens.academic.programmes.page.aucuneFiliere")
+                    : tx("screens.academic.programmes.page.aucuneFiliereNeCorrespondAVotre")}
                 </h3>
                 <p className="text-gray-600 text-lg">
                   {filieres.length === 0
-                    ? "Commencez par créer votre première filière."
-                    : "Modifiez vos critères de recherche."}
+                    ? tx("screens.academic.programmes.page.commencezParCreerVotrePremiereFiliere")
+                    : tx("screens.academic.programmes.page.modifiezVosCriteresDeRecherche")}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
@@ -332,7 +331,7 @@ export default function FilieresPage() {
                     }}
                   >
                     <X className="h-4 w-4 mr-2" />
-                    Effacer les filtres
+                    {tx("screens.common.effacerLesFiltres")}
                   </Button>
                 )}
                 <Button
@@ -340,7 +339,7 @@ export default function FilieresPage() {
                   className="bg-gradient-to-r from-pink-500 to-orange-600 hover:from-pink-600 hover:to-orange-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle filière
+                  {tx("screens.common.nouvelleFiliere")}
                 </Button>
               </div>
             </div>

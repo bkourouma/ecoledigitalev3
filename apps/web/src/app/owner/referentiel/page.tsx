@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -24,5 +25,5 @@ export default function OwnerReferentielRedirect() {
     router.replace(`/owner/structure${qs ? `?${qs}` : ""}`);
   }, [router, searchParams]);
 
-  return <div className="text-muted-foreground">Redirection vers « Cycles, filières &amp; classes »…</div>;
+  return <div className="text-muted-foreground">{tx("screens.owner.referentiel.page.redirectionVersCyclesFilieresClasses")}</div>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
@@ -54,33 +55,33 @@ import { SearchableSelect } from "@/components/SearchableSelect";
  */
 
 const MODE_LABELS: Record<string, string> = {
-  especes: "Espèces",
-  mobile_money: "Mobile Money",
-  virement: "Virement bancaire",
-  carte: "Carte bancaire",
-  autre: "Autre",
+  get especes() { return tx("screens.common.especes"); },
+  get mobile_money() { return tx("screens.common.mobileMoney"); },
+  get virement() { return tx("screens.common.virementBancaire"); },
+  get carte() { return tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.carteBancaire"); },
+  get autre() { return tx("screens.common.autre"); },
 };
 
 const STATUT_PAIEMENT: Record<string, { label: string; cls: string }> = {
-  confirme: { label: "Confirmé", cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
-  en_attente: { label: "En attente", cls: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-  echoue: { label: "Échoué", cls: "bg-red-500/15 text-red-400 border-red-500/30" },
-  annule: { label: "Annulé", cls: "bg-muted text-muted-foreground border-border" },
+  confirme: { get label() { return tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.confirme"); }, cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
+  en_attente: { get label() { return tx("screens.common.enAttente2"); }, cls: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
+  echoue: { get label() { return tx("screens.common.echoue"); }, cls: "bg-red-500/15 text-red-400 border-red-500/30" },
+  annule: { get label() { return tx("screens.common.annule"); }, cls: "bg-muted text-muted-foreground border-border" },
 };
 
 const STATUT_INSCRIPTION: Record<string, string> = {
-  en_attente: "En attente",
-  active: "Active",
-  confirme: "Confirmée",
-  confirmee: "Confirmée",
-  terminee: "Terminée",
+  get en_attente() { return tx("screens.common.enAttente2"); },
+  get active() { return tx("screens.common.active"); },
+  get confirme() { return tx("screens.common.confirmee"); },
+  get confirmee() { return tx("screens.common.confirmee"); },
+  get terminee() { return tx("screens.common.terminee"); },
 };
 
 /** États de règlement de l'écran admin, repris à l'identique. */
 const ETATS: Record<string, { label: string; cls: string }> = {
-  non_regle: { label: "Non réglé", cls: "bg-red-500/15 text-red-400 border-red-500/30" },
-  partiel: { label: "Partiellement réglé", cls: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-  solde: { label: "Soldé", cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
+  non_regle: { get label() { return tx("screens.common.nonRegle"); }, cls: "bg-red-500/15 text-red-400 border-red-500/30" },
+  partiel: { get label() { return tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.partiellementRegle"); }, cls: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
+  solde: { get label() { return tx("screens.common.solde"); }, cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
 };
 
 /** Même tolérance que l'écran admin : au demi-franc près, c'est réglé. */
@@ -109,7 +110,7 @@ function libelleSession(e: any): string {
   if (code && lib.endsWith(code)) {
     return lib.slice(0, lib.length - code.length).replace(/[\s—–-]+$/u, "").trim() || lib;
   }
-  return lib || "Session";
+  return lib || tx("screens.common.session");
 }
 
 const PAGE_SIZES = [10, 20, 50];
@@ -141,7 +142,7 @@ function PiedPagination({
   return (
     <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <span>Lignes par page</span>
+        <span>{tx("screens.common.lignesParPage")}</span>
         <Select value={String(taille)} onValueChange={(v) => onTaille(Number(v))}>
           <SelectTrigger className="h-8 w-[4.5rem]">
             <SelectValue />
@@ -155,7 +156,7 @@ function PiedPagination({
           </SelectContent>
         </Select>
         <span>
-          {premierIndex + 1}–{premierIndex + nbAffiches} sur {total}
+          {txn("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.sur", { value: premierIndex + 1, value2: premierIndex + nbAffiches, total })}
         </span>
       </div>
       <div className="flex items-center gap-2">
@@ -167,10 +168,10 @@ function PiedPagination({
           onClick={() => onPage(page - 1)}
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
-          Précédent
+          {tx("screens.common.precedent")}
         </Button>
         <span className="text-sm text-muted-foreground whitespace-nowrap">
-          Page {page} / {nbPages}
+          {txn("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.page", { page, nbPages })}
         </span>
         <Button
           variant="outline"
@@ -179,7 +180,7 @@ function PiedPagination({
           disabled={page >= nbPages}
           onClick={() => onPage(page + 1)}
         >
-          Suivant
+          {tx("screens.common.suivant")}
           <ChevronRight className="h-4 w-4 ml-1" />
         </Button>
       </div>
@@ -352,7 +353,7 @@ export function ProfessionalPaymentsTracking() {
             <Layers className="h-8 w-8 text-muted-foreground" />
           </div>
           <p className="text-muted-foreground max-w-md">
-            Aucune inscription au Module Professionnel pour le moment.
+            {tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.aucuneInscriptionAuModuleProfessionnelPour")}
           </p>
         </CardContent>
       </Card>
@@ -367,24 +368,24 @@ export function ProfessionalPaymentsTracking() {
       {/* Totaux — mêmes notions que la page Paiements de l'administration. */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Total
-          label="Total dû"
+          label={tx("screens.common.totalDu")}
           valeur={fmtMontant(totaux.du)}
-          hint={`${inscriptions.length} UE inscrite(s)`}
+          hint={tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.ueInscriteS", { inscriptionsLength: inscriptions.length })}
           icone={<DollarSign className="h-6 w-6 text-sky-400" />}
           fond="bg-sky-500/15"
         />
         <Total
-          label="Total versé"
+          label={tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.totalVerse")}
           valeur={fmtMontant(totaux.verse)}
-          hint={`${nbConfirmes} versement(s) confirmé(s)`}
+          hint={tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.versementSConfirmeS", { nbConfirmes })}
           icone={<CheckCircle2 className="h-6 w-6 text-emerald-400" />}
           fond="bg-emerald-500/15"
           couleur="text-emerald-400"
         />
         <Total
-          label="Reste à payer"
+          label={tx("screens.common.resteAPayer")}
           valeur={fmtMontant(totaux.reste)}
-          hint={totaux.reste === 0 ? "Tout est réglé" : "à régler auprès de la scolarité"}
+          hint={totaux.reste === 0 ? tx("screens.common.toutEstRegle") : tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.aReglerAupresDeLaScolarite")}
           icone={<Clock className="h-6 w-6 text-amber-400" />}
           fond="bg-amber-500/15"
           couleur="text-amber-400"
@@ -395,8 +396,8 @@ export function ProfessionalPaymentsTracking() {
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
           <Layers className="h-4 w-4 text-emerald-400 shrink-0" />
-          <span className="font-semibold">Mes unités d&apos;enseignement</span>
-          <span className="text-xs text-muted-foreground">· ce qui compose le montant dû</span>
+          <span className="font-semibold">{tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.mesUnitesDEnseignement")}</span>
+          <span className="text-xs text-muted-foreground">{tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.ceQuiComposeLeMontantDu")}</span>
           <span
             className={`ml-auto inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${etat.cls}`}
           >
@@ -409,7 +410,7 @@ export function ProfessionalPaymentsTracking() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {/* L'année ouvre la cascade : elle occupe sa propre ligne. */}
               <div className="md:col-span-2">
-                <label className="text-sm font-medium">Année scolaire</label>
+                <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={annee}
@@ -421,14 +422,14 @@ export function ProfessionalPaymentsTracking() {
                       setUePage(1);
                     }}
                     icon={<CalendarRange className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Toutes les années"
-                    searchPlaceholder="Rechercher une année…"
-                    options={[{ value: "all", label: "Toutes les années" }, ...anneeOptions]}
+                    placeholder={tx("screens.common.toutesLesAnnees")}
+                    searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+                    options={[{ value: "all", label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Nom de classe</label>
+                <label className="text-sm font-medium">{tx("screens.common.nomDeClasse")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={classeNom}
@@ -438,17 +439,17 @@ export function ProfessionalPaymentsTracking() {
                       setUePage(1);
                     }}
                     icon={<Layers className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Tous les noms de classe"
-                    searchPlaceholder="Rechercher un nom de classe…"
+                    placeholder={tx("screens.common.tousLesNomsDeClasse")}
+                    searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                     options={[
-                      { value: "all", label: "Tous les noms de classe" },
+                      { value: "all", label: tx("screens.common.tousLesNomsDeClasse") },
                       ...classeOptions,
                     ]}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Semestre</label>
+                <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={semestreId}
@@ -457,10 +458,10 @@ export function ProfessionalPaymentsTracking() {
                       setUePage(1);
                     }}
                     icon={<CalendarRange className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Tous les semestres"
-                    searchPlaceholder="Rechercher un semestre…"
+                    placeholder={tx("screens.common.tousLesSemestres")}
+                    searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
                     options={[
-                      { value: "all", label: "Tous les semestres" },
+                      { value: "all", label: tx("screens.common.tousLesSemestres") },
                       ...semestreOptions,
                     ]}
                   />
@@ -469,9 +470,7 @@ export function ProfessionalPaymentsTracking() {
             </div>
             {inscriptionsVisibles.length !== inscriptions.length && (
               <p className="mt-3 text-xs text-muted-foreground">
-                {inscriptionsVisibles.length} UE affichée(s) sur {inscriptions.length}.
-                Les totaux ci-dessus restent calculés sur l&apos;ensemble de vos
-                inscriptions.
+                {txn("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.ueAfficheeSSurLesTotaux", { inscriptionsVisiblesLength: inscriptionsVisibles.length, inscriptionsLength: inscriptions.length })}
               </p>
             )}
           </div>
@@ -480,8 +479,8 @@ export function ProfessionalPaymentsTracking() {
           {classes.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">
               {inscriptions.length === 0
-                ? "Aucune inscription en cours."
-                : "Aucune inscription pour les filtres sélectionnés."}
+                ? tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.aucuneInscriptionEnCours")
+                : tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.aucuneInscriptionPourLesFiltresSelectionnes")}
             </p>
           ) : (
             classes.map((c) => (
@@ -558,26 +557,26 @@ export function ProfessionalPaymentsTracking() {
       <Card className="overflow-hidden">
         <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
           <Receipt className="h-4 w-4 text-emerald-400 shrink-0" />
-          <span className="font-semibold">Mes versements</span>
+          <span className="font-semibold">{tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.mesVersements")}</span>
           <span className="text-xs text-muted-foreground">
-            · du plus récent au plus ancien, tels qu&apos;enregistrés par la scolarité
+            {tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.duPlusRecentAuPlusAncien")}
           </span>
         </div>
         <CardContent className="p-0 overflow-auto">
           {versements.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">
-              Aucun versement enregistré pour le moment.
+              {tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.aucunVersementEnregistrePourLeMoment")}
             </p>
           ) : (
             <table className="min-w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-muted/50 border-b border-border text-left text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-3 py-3 font-medium">Commande</th>
-                  <th className="px-3 py-3 font-medium">Mode</th>
-                  <th className="px-3 py-3 font-medium">Référence</th>
-                  <th className="px-3 py-3 font-medium text-center">Statut</th>
-                  <th className="px-4 py-3 font-medium text-right">Montant</th>
+                  <th className="px-4 py-3 font-medium">{tx("screens.common.date")}</th>
+                  <th className="px-3 py-3 font-medium">{tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.commande")}</th>
+                  <th className="px-3 py-3 font-medium">{tx("screens.common.mode")}</th>
+                  <th className="px-3 py-3 font-medium">{tx("screens.common.reference")}</th>
+                  <th className="px-3 py-3 font-medium text-center">{tx("screens.common.statut")}</th>
+                  <th className="px-4 py-3 font-medium text-right">{tx("screens.common.montant")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -631,9 +630,7 @@ export function ProfessionalPaymentsTracking() {
       </Card>
 
       <p className="text-xs text-muted-foreground">
-        Ce suivi reflète ce que la scolarité a enregistré. Un versement remis en main propre
-        n&apos;apparaît qu&apos;une fois saisi ; en cas d&apos;écart, rapprochez-vous du service de
-        scolarité.
+        {tx("screens.gDashboard.studentPayments.components.professionalPaymentsTracking.ceSuiviRefleteCeQueLa")}
       </p>
     </div>
   );

@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from 'react';
 import { WidgetType } from '@ecoledigitale/contracts';
 
@@ -38,13 +39,13 @@ export function useWidgetData(
       const response = await fetch(url);
       
       if (!response.ok) {
-        throw new Error(`Erreur HTTP: ${response.status}`);
+        throw new Error(tx("screens.hooks.useWidgetData.erreurHttp", { status: response.status }));
       }
 
       const result = await response.json();
       setData(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur de chargement');
+      setError(err instanceof Error ? err.message : tx("screens.common.erreurDeChargement"));
     } finally {
       setLoading(false);
     }

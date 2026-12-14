@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -67,7 +68,7 @@ export function useCreateTeacherMessage() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to create message' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useTeacherMessages.failedToCreateMessage") }));
         throw new Error(error.message || 'Failed to create message');
       }
 
@@ -123,7 +124,7 @@ export function useTeacherMessages(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useTeacherMessages.failedToFetchMessages") }));
         throw new Error(error.message || 'Failed to fetch messages');
       }
 
@@ -198,7 +199,7 @@ export function useAdminMessagesForTeacher(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch admin messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchAdminMessages") }));
         throw new Error(error.message || 'Failed to fetch admin messages');
       }
 
@@ -232,7 +233,7 @@ export function useTeacherBulkToParents() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Échec envoi groupé');
+        throw new Error(err.message || tx("screens.common.echecEnvoiGroupe"));
       }
       return res.json();
     },
@@ -256,7 +257,7 @@ export function useTeacherMessageToEstablishment() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Échec envoi');
+        throw new Error(err.message || tx("screens.common.echecEnvoi"));
       }
       return res.json();
     },
@@ -285,7 +286,7 @@ export function useTeacherMessagesToStudents() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Échec envoi aux élèves');
+        throw new Error(err.message || tx("screens.lib.hooks.useTeacherMessages.echecEnvoiAuxEleves"));
       }
       return res.json();
     },

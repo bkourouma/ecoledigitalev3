@@ -5,6 +5,7 @@
  * côte à côte — formulaire (`LoginFlow`) et comptes de test (liste défilante) —, empilées sur mobile. Sans panneau
  * (production, ou aucun compte), seul le formulaire est rendu, exactement comme avant.
  */
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import type { TechnicalAccount } from "@/lib/technical-accounts";
 import { resolveBrowserTenant } from "@/platform/tenant/browser";
@@ -39,7 +40,7 @@ export function LoginWithTechnicalAccounts() {
           <AuthEmbeddedProvider value={true}>
             <LoginFlow prefill={prefill} />
           </AuthEmbeddedProvider>
-          <aside aria-label="Comptes de test" className="relative">
+          <aside aria-label={tx("screens.platform.auth.ui.loginWithTechnicalAccounts.comptesDeTest")} className="relative">
             <div className="h-[34rem] lg:absolute lg:inset-0 lg:h-auto">
               <TechnicalAccountsPanel accounts={accounts} onPick={pick} className="h-full" />
             </div>

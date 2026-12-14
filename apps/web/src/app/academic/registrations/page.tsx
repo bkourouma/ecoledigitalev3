@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
@@ -39,9 +40,9 @@ import { AntSelect } from "@/platform/ui/FormField";
 type Tab = "requests" | "credentials";
 
 const STATUS_META: Record<RegistrationStatus, { label: string; className: string }> = {
-  pending: { label: "En attente", className: "bg-amber-500/15 text-amber-300" },
-  approved: { label: "Validée", className: "bg-emerald-500/15 text-emerald-300" },
-  rejected: { label: "Rejetée", className: "bg-red-500/15 text-red-300" },
+  pending: { get label() { return tx("screens.common.enAttente2"); }, className: "bg-amber-500/15 text-amber-300" },
+  approved: { get label() { return tx("screens.common.validee"); }, className: "bg-emerald-500/15 text-emerald-300" },
+  rejected: { get label() { return tx("screens.common.rejetee"); }, className: "bg-red-500/15 text-red-300" },
 };
 
 const SELECT_CLASS =
@@ -78,24 +79,23 @@ export default function RegistrationsPage() {
     <div className="space-y-8 max-w-7xl mx-auto">
       <div>
         <h1 className="font-bold bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Inscriptions en ligne
+          {tx("screens.academic.registrations.page.inscriptionsEnLigne")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Validez les demandes d&apos;inscription et envoyez les identifiants aux étudiants et
-          parents.
+          {tx("screens.academic.registrations.page.validezLesDemandesDInscriptionEt")}
         </p>
       </div>
 
       <div className="flex gap-2 border-b border-border">
         <TabButton active={tab === "requests"} onClick={() => setTab("requests")} icon={Clock}>
-          Demandes d&apos;inscription
+          {tx("screens.academic.registrations.page.demandesDInscription")}
         </TabButton>
         <TabButton
           active={tab === "credentials"}
           onClick={() => setTab("credentials")}
           icon={Mail}
         >
-          Envoi des identifiants
+          {tx("screens.academic.registrations.page.envoiDesIdentifiants")}
         </TabButton>
       </div>
 
@@ -163,7 +163,7 @@ function RequestsTab() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom ou email..."
+                placeholder={tx("screens.academic.registrations.page.rechercherParNomOuEmail")}
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -180,10 +180,10 @@ function RequestsTab() {
               }}
               className={SELECT_CLASS}
             >
-              <option value="pending">En attente</option>
-              <option value="approved">Validées</option>
-              <option value="rejected">Rejetées</option>
-              <option value="all">Toutes</option>
+              <option value="pending">{tx("screens.common.enAttente2")}</option>
+              <option value="approved">{tx("screens.common.validees")}</option>
+              <option value="rejected">{tx("screens.academic.registrations.page.rejetees")}</option>
+              <option value="all">{tx("screens.common.toutes")}</option>
             </AntSelect>
             <AntSelect
               value={accountType}
@@ -193,9 +193,9 @@ function RequestsTab() {
               }}
               className={SELECT_CLASS}
             >
-              <option value="all">Tous les types</option>
-              <option value="student">Étudiants</option>
-              <option value="parent">Parents</option>
+              <option value="all">{tx("screens.common.tousLesTypes")}</option>
+              <option value="student">{tx("screens.common.etudiants")}</option>
+              <option value="parent">{tx("screens.common.parents")}</option>
             </AntSelect>
           </div>
         </CardContent>
@@ -204,7 +204,7 @@ function RequestsTab() {
       {isLoading && (
         <div className="flex items-center justify-center py-16 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin mr-2" />
-          Chargement des demandes...
+          {tx("screens.academic.registrations.page.chargementDesDemandes")}
         </div>
       )}
 
@@ -213,7 +213,7 @@ function RequestsTab() {
           <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
             <AlertCircle className="h-10 w-10 text-red-400" />
             <p className="text-muted-foreground">
-              Impossible de charger les demandes d&apos;inscription.
+              {tx("screens.academic.registrations.page.impossibleDeChargerLesDemandesD")}
             </p>
           </CardContent>
         </Card>
@@ -225,7 +225,7 @@ function RequestsTab() {
             <div className="bg-muted rounded-full w-16 h-16 flex items-center justify-center">
               <Clock className="h-8 w-8 text-muted-foreground" />
             </div>
-            <p className="text-muted-foreground text-lg">Aucune demande pour ce filtre.</p>
+            <p className="text-muted-foreground text-lg">{tx("screens.academic.registrations.page.aucuneDemandePourCeFiltre")}</p>
           </CardContent>
         </Card>
       )}
@@ -248,8 +248,7 @@ function RequestsTab() {
       {data && data.totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {data.page} sur {data.totalPages} ({data.total} demande
-            {data.total !== 1 ? "s" : ""})
+            {txn("screens.academic.registrations.page.pageSurDemande", { page: data.page, totalPages: data.totalPages, data: data.total, value: data.total !== 1 ? "s" : "" })}
           </p>
           <div className="flex gap-2">
             <Button
@@ -257,14 +256,14 @@ function RequestsTab() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
             >
-              Précédent
+              {tx("screens.common.precedent")}
             </Button>
             <Button
               variant="outline"
               onClick={() => setPage((p) => Math.min(data.totalPages, p + 1))}
               disabled={page === data.totalPages}
             >
-              Suivant
+              {tx("screens.common.suivant")}
             </Button>
           </div>
         </div>
@@ -321,10 +320,10 @@ function RequestRow({
               </span>
               <span className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
                 {isFamily
-                  ? `Famille · ${children.length} enfant${children.length > 1 ? "s" : ""}`
+                  ? tx("screens.academic.registrations.page.familleEnfant", { childrenLength: children.length, value: children.length > 1 ? "s" : "" })
                   : request.accountType === "parent"
-                    ? "Parent"
-                    : "Étudiant"}
+                    ? tx("screens.common.parent")
+                    : tx("screens.common.etudiant")}
               </span>
             </div>
             <p className="text-sm text-muted-foreground truncate">
@@ -332,12 +331,12 @@ function RequestRow({
               {request.phone ? ` · ${request.phone}` : ""}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Demande du {formatDate(request.createdAt)}
+              {txn("screens.academic.registrations.page.demandeDu", { createdAt: formatDate(request.createdAt) })}
             </p>
           </div>
 
           <div className="flex gap-2 shrink-0">
-            <Button variant="outline" size="sm" onClick={onView} title="Détails">
+            <Button variant="outline" size="sm" onClick={onView} title={tx("screens.common.details")}>
               <Eye className="h-4 w-4" />
             </Button>
             {request.status === "pending" && (
@@ -348,7 +347,7 @@ function RequestRow({
                   className="bg-emerald-600 hover:bg-emerald-700 text-white"
                 >
                   <Check className="h-4 w-4 mr-1" />
-                  Valider
+                  {tx("screens.common.valider")}
                 </Button>
                 <Button
                   size="sm"
@@ -356,7 +355,7 @@ function RequestRow({
                   className="bg-red-600 hover:bg-red-700 text-white"
                 >
                   <X className="h-4 w-4 mr-1" />
-                  Rejeter
+                  {tx("screens.academic.registrations.page.rejeter")}
                 </Button>
               </>
             )}
@@ -426,32 +425,32 @@ function DetailModal({
   const d = request.details || {};
   const children = getChildren(request);
   return (
-    <Modal title="Détails de la demande" onClose={onClose}>
+    <Modal title={tx("screens.academic.registrations.page.detailsDeLaDemande")} onClose={onClose}>
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Prénom" value={request.firstName} />
-        <Field label="Nom" value={request.lastName} />
+        <Field label={tx("screens.common.prenom2")} value={request.firstName} />
+        <Field label={tx("screens.common.nom2")} value={request.lastName} />
         <Field label="Email" value={request.email} />
-        <Field label="Téléphone" value={request.phone} />
-        <Field label="Date de naissance" value={formatDate(request.dateOfBirth)} />
-        <Field label="Genre" value={request.gender} />
-        <Field label="Adresse" value={request.address} />
+        <Field label={tx("screens.common.telephone")} value={request.phone} />
+        <Field label={tx("screens.common.dateDeNaissance")} value={formatDate(request.dateOfBirth)} />
+        <Field label={tx("screens.common.genre")} value={request.gender} />
+        <Field label={tx("screens.common.adresse")} value={request.address} />
         <Field
-          label="Type de compte"
-          value={request.accountType === "parent" ? "Parent" : "Étudiant"}
+          label={tx("screens.common.typeDeCompte")}
+          value={request.accountType === "parent" ? tx("screens.common.parent") : tx("screens.common.etudiant")}
         />
         {request.accountType === "student" ? (
           <>
-            <Field label="Lieu de naissance" value={d.placeOfBirth} />
-            <Field label="Nationalité" value={d.nationality} />
-            <Field label="Niveau souhaité" value={d.currentYear} />
-            <Field label="Nom du père" value={d.fatherName} />
-            <Field label="Nom de la mère" value={d.motherName} />
+            <Field label={tx("screens.common.lieuDeNaissance")} value={d.placeOfBirth} />
+            <Field label={tx("screens.common.nationalite")} value={d.nationality} />
+            <Field label={tx("screens.academic.registrations.page.niveauSouhaite")} value={d.currentYear} />
+            <Field label={tx("screens.academic.registrations.page.nomDuPere")} value={d.fatherName} />
+            <Field label={tx("screens.academic.registrations.page.nomDeLaMere")} value={d.motherName} />
           </>
         ) : (
           <>
-            <Field label="Lien de parenté" value={d.relationship} />
-            <Field label="Matricule de l'enfant" value={d.childMatricule} />
-            <Field label="Profession" value={d.profession} />
+            <Field label={tx("screens.common.lienDeParente")} value={d.relationship} />
+            <Field label={tx("screens.academic.registrations.page.matriculeDeLEnfant")} value={d.childMatricule} />
+            <Field label={tx("screens.common.profession")} value={d.profession} />
           </>
         )}
       </div>
@@ -459,7 +458,7 @@ function DetailModal({
       {children.length > 0 && (
         <div className="mt-5">
           <p className="text-xs font-medium text-muted-foreground mb-2">
-            Enfant(s) à inscrire ({children.length})
+            {txn("screens.academic.registrations.page.enfantSAInscrire", { childrenLength: children.length })}
           </p>
           <div className="space-y-2">
             {children.map((child, index) => (
@@ -478,7 +477,7 @@ function DetailModal({
                     child.dateOfBirth ? formatDate(child.dateOfBirth) : null,
                   ]
                     .filter(Boolean)
-                    .join(" · ") || "Aucune information complémentaire"}
+                    .join(" · ") || tx("screens.academic.registrations.page.aucuneInformationComplementaire")}
                 </p>
               </div>
             ))}
@@ -488,13 +487,13 @@ function DetailModal({
 
       {request.status === "rejected" && request.rejectionReason && (
         <div className="mt-4 rounded-lg bg-red-500/10 border border-red-500/30 p-3">
-          <p className="text-xs font-medium text-red-300">Motif du rejet</p>
+          <p className="text-xs font-medium text-red-300">{tx("screens.academic.registrations.page.motifDuRejet")}</p>
           <p className="text-sm text-foreground">{request.rejectionReason}</p>
         </div>
       )}
       <div className="mt-6 flex justify-end">
         <Button variant="outline" onClick={onClose}>
-          Fermer
+          {tx("screens.common.fermer")}
         </Button>
       </div>
     </Modal>
@@ -516,7 +515,7 @@ function CopyableValue({ label, value }: { label: string; value: string }) {
           setTimeout(() => setCopied(false), 1500);
         }}
         className="text-muted-foreground hover:text-foreground"
-        title="Copier"
+        title={tx("screens.common.copier")}
       >
         {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
       </button>
@@ -556,37 +555,37 @@ function ApproveModal({
   if (result) {
     const resultChildren = result.children ?? [];
     return (
-      <Modal title="Inscription validée" onClose={onClose}>
+      <Modal title={tx("screens.academic.registrations.page.inscriptionValidee")} onClose={onClose}>
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-emerald-400">
             <CheckCircle2 className="h-5 w-5" />
             <p className="font-medium">
               {resultChildren.length > 0
-                ? `Le compte parent et ${resultChildren.length} compte(s) enfant(s) ont été créés.`
-                : "Le compte a été créé avec succès."}
+                ? tx("screens.academic.registrations.page.leCompteParentEtCompteS", { resultChildrenLength: resultChildren.length })
+                : tx("screens.academic.registrations.page.leCompteAEteCreeAvec")}
             </p>
           </div>
           <p className="text-sm text-muted-foreground">
             {result.emailSent
-              ? "Les identifiants ont été envoyés par email au demandeur."
-              : "L'email n'a pas pu être envoyé. Communiquez les identifiants ci-dessous manuellement."}
+              ? tx("screens.academic.registrations.page.lesIdentifiantsOntEteEnvoyesPar")
+              : tx("screens.academic.registrations.page.lEmailNAPasPu")}
           </p>
 
           <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">
-              {isFamily ? "Compte parent" : "Compte"}
+              {isFamily ? tx("screens.academic.registrations.page.compteParent") : tx("screens.common.compte")}
             </p>
             {result.matricule && (
-              <CopyableValue label="Matricule" value={result.matricule} />
+              <CopyableValue label={tx("screens.common.matricule2")} value={result.matricule} />
             )}
-            <CopyableValue label="Email de connexion" value={result.email} />
-            <CopyableValue label="Mot de passe" value={result.password} />
+            <CopyableValue label={tx("screens.academic.registrations.page.emailDeConnexion")} value={result.email} />
+            <CopyableValue label={tx("screens.common.motDePasse")} value={result.password} />
           </div>
 
           {resultChildren.length > 0 && (
             <div className="space-y-3">
               <p className="text-xs font-medium text-muted-foreground">
-                Comptes enfants ({resultChildren.length})
+                {txn("screens.academic.registrations.page.comptesEnfants", { resultChildrenLength: resultChildren.length })}
               </p>
               {resultChildren.map((child, index) => (
                 <div
@@ -596,18 +595,18 @@ function ApproveModal({
                   <p className="text-sm font-medium text-foreground">
                     {child.name} · {child.matricule}
                   </p>
-                  <CopyableValue label="Email de connexion" value={child.email} />
-                  <CopyableValue label="Mot de passe" value={child.password} />
+                  <CopyableValue label={tx("screens.academic.registrations.page.emailDeConnexion")} value={child.email} />
+                  <CopyableValue label={tx("screens.common.motDePasse")} value={child.password} />
                 </div>
               ))}
             </div>
           )}
 
           {!result.emailSent && result.emailError && (
-            <p className="text-xs text-amber-300">Email : {result.emailError}</p>
+            <p className="text-xs text-amber-300">{txn("screens.academic.registrations.page.email", { emailError: result.emailError })}</p>
           )}
           <div className="flex justify-end">
-            <Button onClick={onClose}>Terminer</Button>
+            <Button onClick={onClose}>{tx("screens.academic.registrations.page.terminer")}</Button>
           </div>
         </div>
       </Modal>
@@ -615,31 +614,26 @@ function ApproveModal({
   }
 
   return (
-    <Modal title="Valider l'inscription" onClose={onClose}>
+    <Modal title={tx("screens.academic.registrations.page.validerLInscription")} onClose={onClose}>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">
           {isFamily ? (
             <>
-              Vous êtes sur le point de créer le compte parent de{" "}
+              {tx("screens.academic.registrations.page.vousEtesSurLePointDe")}{" "}
               <strong className="text-foreground">
                 {request.firstName} {request.lastName}
-              </strong>{" "}
-              ({request.email}) ainsi que{" "}
+              </strong>{" "}{txn("screens.academic.registrations.page.ainsiQue", { email: request.email })}{" "}
               <strong className="text-foreground">
-                {children.length} compte{children.length > 1 ? "s" : ""} enfant
-                {children.length > 1 ? "s" : ""}
+                {txn("screens.academic.registrations.page.compteEnfant", { childrenLength: children.length, value: children.length > 1 ? "s" : "" })}
               </strong>
-              , tous liés entre eux. Les mots de passe seront générés et envoyés par email
-              au parent.
+              {tx("screens.academic.registrations.page.tousLiesEntreEuxLesMots")}
             </>
           ) : (
             <>
-              Vous êtes sur le point de créer un compte {isStudent ? "étudiant" : "parent"}{" "}
-              pour{" "}
+              {txn("screens.academic.registrations.page.vousEtesSurLePointDe2", { value: isStudent ? tx("screens.academic.registrations.page.etudiant") : tx("screens.academic.registrations.page.parent") })}{" "}
               <strong className="text-foreground">
                 {request.firstName} {request.lastName}
-              </strong>{" "}
-              ({request.email}). Un mot de passe sera généré et envoyé par email.
+              </strong>{" "}{txn("screens.academic.registrations.page.unMotDePasseSeraGenere", { email: request.email })}
             </>
           )}
         </p>
@@ -647,7 +641,7 @@ function ApproveModal({
         {isFamily && (
           <div className="rounded-lg border border-border bg-muted/40 p-3">
             <p className="text-xs font-medium text-muted-foreground mb-1">
-              Enfant(s) à créer
+              {tx("screens.academic.registrations.page.enfantSACreer")}
             </p>
             <ul className="text-sm text-foreground list-disc list-inside">
               {children.map((child, index) => (
@@ -661,26 +655,25 @@ function ApproveModal({
 
         {involvesStudents && (
           <div>
-            <label className="text-sm font-medium text-foreground">Année académique</label>
+            <label className="text-sm font-medium text-foreground">{tx("screens.common.anneeAcademique2")}</label>
             <div className="mt-1 flex h-11 items-center rounded-md border border-border bg-muted px-3 text-sm">
               {yearLoading ? (
-                <span className="text-muted-foreground">Chargement…</span>
+                <span className="text-muted-foreground">{tx("screens.common.chargement")}</span>
               ) : activeYearName ? (
                 <span className="font-medium text-foreground">{activeYearName}</span>
               ) : (
-                <span className="text-amber-300">Aucune année académique active</span>
+                <span className="text-amber-300">{tx("screens.common.aucuneAnneeAcademiqueActive")}</span>
               )}
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              {isFamily ? "Les enfants seront rattachés" : "L'étudiant sera rattaché"} à
-              l&apos;année académique active.
+              {txn("screens.academic.registrations.page.aLAnneeAcademiqueActive", { value: isFamily ? tx("screens.academic.registrations.page.lesEnfantsSerontRattaches") : tx("screens.academic.registrations.page.lEtudiantSeraRattache") })}
             </p>
           </div>
         )}
 
         <div>
           <label className="text-sm font-medium text-foreground">
-            Note interne (optionnel)
+            {tx("screens.academic.registrations.page.noteInterneOptionnel")}
           </label>
           <textarea
             value={notes}
@@ -692,13 +685,13 @@ function ApproveModal({
 
         {approve.isError && (
           <div className="rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-300">
-            {(approve.error as Error)?.message || "Échec de la validation."}
+            {(approve.error as Error)?.message || tx("screens.academic.registrations.page.echecDeLaValidation")}
           </div>
         )}
 
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={approve.isPending}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             onClick={handleApprove}
@@ -708,12 +701,12 @@ function ApproveModal({
             {approve.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-                Validation...
+                {tx("screens.common.validation2")}
               </>
             ) : (
               <>
                 <Check className="h-4 w-4 mr-1" />
-                Valider et créer {isFamily ? "les comptes" : "le compte"}
+                {txn("screens.academic.registrations.page.validerEtCreer", { value: isFamily ? tx("screens.academic.registrations.page.lesComptes") : tx("screens.academic.registrations.page.leCompte") })}
               </>
             )}
           </Button>
@@ -743,35 +736,35 @@ function RejectModal({
   };
 
   return (
-    <Modal title="Rejeter la demande" onClose={onClose}>
+    <Modal title={tx("screens.academic.registrations.page.rejeterLaDemande")} onClose={onClose}>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">
-          Rejeter la demande de{" "}
+          {tx("screens.academic.registrations.page.rejeterLaDemandeDe")}{" "}
           <strong className="text-foreground">
             {request.firstName} {request.lastName}
           </strong>
-          . Le demandeur sera informé par email.
+          {tx("screens.academic.registrations.page.leDemandeurSeraInformeParEmail")}
         </p>
         <div>
-          <label className="text-sm font-medium text-foreground">Motif (optionnel)</label>
+          <label className="text-sm font-medium text-foreground">{tx("screens.academic.registrations.page.motifOptionnel")}</label>
           <textarea
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             rows={3}
-            placeholder="Expliquez la raison du rejet..."
+            placeholder={tx("screens.academic.registrations.page.expliquezLaRaisonDuRejet")}
             className={TEXTAREA_CLASS}
           />
         </div>
 
         {reject.isError && (
           <div className="rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-300">
-            {(reject.error as Error)?.message || "Échec du rejet."}
+            {(reject.error as Error)?.message || tx("screens.academic.registrations.page.echecDuRejet")}
           </div>
         )}
 
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={reject.isPending}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             onClick={handleReject}
@@ -781,10 +774,10 @@ function RejectModal({
             {reject.isPending ? (
               <>
                 <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-                Rejet...
+                {tx("screens.academic.registrations.page.rejet")}
               </>
             ) : (
-              "Confirmer le rejet"
+              tx("screens.academic.registrations.page.confirmerLeRejet")
             )}
           </Button>
         </div>
@@ -846,7 +839,7 @@ function CredentialsTab() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom ou email..."
+                placeholder={tx("screens.academic.registrations.page.rechercherParNomOuEmail")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10 h-11"
@@ -857,9 +850,9 @@ function CredentialsTab() {
               onChange={(e) => setTypeFilter(e.target.value as AccountType | "all")}
               className={SELECT_CLASS}
             >
-              <option value="all">Tous les comptes</option>
-              <option value="student">Étudiants</option>
-              <option value="parent">Parents</option>
+              <option value="all">{tx("screens.academic.registrations.page.tousLesComptes")}</option>
+              <option value="student">{tx("screens.common.etudiants")}</option>
+              <option value="parent">{tx("screens.common.parents")}</option>
             </AntSelect>
             <Button
               onClick={() => send(Array.from(selected))}
@@ -871,7 +864,7 @@ function CredentialsTab() {
               ) : (
                 <Send className="h-4 w-4 mr-2" />
               )}
-              Envoyer la sélection ({selected.size})
+              {txn("screens.academic.registrations.page.envoyerLaSelection", { size: selected.size })}
             </Button>
           </div>
         </CardContent>
@@ -879,7 +872,7 @@ function CredentialsTab() {
 
       {sendCredentials.isError && (
         <div className="rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-300">
-          {(sendCredentials.error as Error)?.message || "Échec de l'envoi."}
+          {(sendCredentials.error as Error)?.message || tx("screens.academic.registrations.page.echecDeLEnvoi")}
         </div>
       )}
 
@@ -888,9 +881,7 @@ function CredentialsTab() {
           <div className="flex items-center gap-2 text-blue-300">
             <CheckCircle2 className="h-5 w-5" />
             <p className="font-medium">
-              {sendResult.sent} email{sendResult.sent !== 1 ? "s" : ""} envoyé
-              {sendResult.sent !== 1 ? "s" : ""}
-              {sendResult.failed > 0 ? `, ${sendResult.failed} échec(s)` : ""}.
+              {txn("screens.academic.registrations.page.emailEnvoye", { sent: sendResult.sent, value: sendResult.sent !== 1 ? "s" : "", value2: sendResult.failed > 0 ? tx("screens.academic.registrations.page.echecS", { failed: sendResult.failed }) : "" })}
             </p>
             <button
               onClick={() => setSendResult(null)}
@@ -901,7 +892,7 @@ function CredentialsTab() {
           </div>
           {sendResult.results.some((r) => r.passwordReset) && (
             <p className="text-xs text-blue-300/80 mt-1">
-              Un nouveau mot de passe a été généré pour les comptes qui n&apos;en avaient pas.
+              {tx("screens.academic.registrations.page.unNouveauMotDePasseA")}
             </p>
           )}
         </div>
@@ -910,7 +901,7 @@ function CredentialsTab() {
       {isLoading && (
         <div className="flex items-center justify-center py-16 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin mr-2" />
-          Chargement des comptes...
+          {tx("screens.academic.registrations.page.chargementDesComptes")}
         </div>
       )}
 
@@ -918,7 +909,7 @@ function CredentialsTab() {
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
             <AlertCircle className="h-10 w-10 text-red-400" />
-            <p className="text-muted-foreground">Impossible de charger les comptes.</p>
+            <p className="text-muted-foreground">{tx("screens.academic.registrations.page.impossibleDeChargerLesComptes")}</p>
           </CardContent>
         </Card>
       )}
@@ -929,7 +920,7 @@ function CredentialsTab() {
             <div className="bg-muted rounded-full w-16 h-16 flex items-center justify-center">
               <UserPlus className="h-8 w-8 text-muted-foreground" />
             </div>
-            <p className="text-muted-foreground text-lg">Aucun compte trouvé.</p>
+            <p className="text-muted-foreground text-lg">{tx("screens.academic.registrations.page.aucunCompteTrouve")}</p>
           </CardContent>
         </Card>
       )}
@@ -945,8 +936,7 @@ function CredentialsTab() {
                 className="h-4 w-4 accent-blue-600"
               />
               <span className="text-sm font-medium text-muted-foreground">
-                {accounts.length} compte{accounts.length !== 1 ? "s" : ""}
-                {selected.size > 0 ? ` · ${selected.size} sélectionné(s)` : ""}
+                {txn("screens.academic.registrations.page.compte", { accountsLength: accounts.length, value: accounts.length !== 1 ? "s" : "", value2: selected.size > 0 ? (" " + tx("screens.academic.registrations.page.selectionneS", { size: selected.size })) : "" })}
               </span>
             </div>
             <div className="divide-y divide-border">
@@ -997,12 +987,12 @@ function CredentialsTab() {
                       >
                         {sent.status === "sent" ? (
                           <>
-                            <CheckCircle2 className="h-3.5 w-3.5" /> Envoyé
+                            <CheckCircle2 className="h-3.5 w-3.5" /> {tx("screens.academic.registrations.page.envoye")}
                           </>
                         ) : (
                           <>
                             <XCircle className="h-3.5 w-3.5" />
-                            {sent.status === "no_email" ? "Pas d'email" : "Échec"}
+                            {sent.status === "no_email" ? tx("screens.academic.registrations.page.pasDEmail") : tx("screens.common.echec")}
                           </>
                         )}
                       </span>
@@ -1015,7 +1005,7 @@ function CredentialsTab() {
                       disabled={sendCredentials.isPending}
                     >
                       <Mail className="h-4 w-4 mr-1" />
-                      Envoyer
+                      {tx("screens.common.envoyer")}
                     </Button>
                   </div>
                 );

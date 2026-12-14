@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Loader2, Award, GaugeCircle, GraduationCap, RefreshCcw, FileCheck2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,9 +39,9 @@ import type { OwnerUeCategorie } from "@ecoledigitale/contracts";
 
 
 const CATEGORIE_LABELS: Record<OwnerUeCategorie, string> = {
-  fondamentale: "Fondamentale",
-  specialite: "Spécialité",
-  culture_generale: "Culture générale",
+  get fondamentale() { return tx("screens.common.fondamentale"); },
+  get specialite() { return tx("screens.common.specialite"); },
+  get culture_generale() { return tx("screens.common.cultureGenerale"); },
 };
 
 export function ResultatsProfessionnel() {
@@ -264,7 +265,7 @@ export function ResultatsProfessionnel() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement du pilotage pédagogique…
+        {tx("screens.owner.pedagogie.resultatsProfessionnel.chargementDuPilotagePedagogique")}
       </div>
     );
   }
@@ -273,10 +274,10 @@ export function ResultatsProfessionnel() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -287,9 +288,9 @@ export function ResultatsProfessionnel() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Notes & bulletins — Professionnel"
-        question="Est-ce que mes étudiants valident leurs UE ?"
-        precision="Module professionnel (LMD). Les indicateurs sont agrégés en base : ils portent sur l'ensemble du périmètre, jamais sur une page affichée."
+        title={tx("screens.owner.pedagogie.resultatsProfessionnel.notesBulletinsProfessionnel")}
+        question={tx("screens.owner.pedagogie.resultatsProfessionnel.estCeQueMesEtudiantsValident")}
+        precision={tx("screens.owner.pedagogie.resultatsProfessionnel.moduleProfessionnelLmdLesIndicateursSont")}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/pedagogie/export",
@@ -306,15 +307,15 @@ export function ResultatsProfessionnel() {
       */}
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-[200px] space-y-1.5">
-          <Label className="text-xs text-muted-foreground">Statut des sessions</Label>
+          <Label className="text-xs text-muted-foreground">{tx("screens.owner.pedagogie.resultatsProfessionnel.statutDesSessions")}</Label>
           <Select value={statut} onValueChange={(v) => setStatut(v as typeof statut)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="tous">Toutes</SelectItem>
-              <SelectItem value="en_cours">En cours</SelectItem>
-              <SelectItem value="termine">Terminées</SelectItem>
+              <SelectItem value="tous">{tx("screens.common.toutes")}</SelectItem>
+              <SelectItem value="en_cours">{tx("screens.common.enCours")}</SelectItem>
+              <SelectItem value="termine">{tx("screens.common.terminees")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -323,51 +324,48 @@ export function ResultatsProfessionnel() {
       {noBulletins ? (
         <Card className="border-amber-200/80 bg-amber-50/40 dark:bg-amber-950/20">
           <CardContent className="py-6 text-sm">
-            Aucun bulletin sur ce périmètre. Les taux de réussite, de rattrapage et de
-            crédits sont calculés à partir des bulletins générés — tant qu&apos;aucun
-            bulletin n&apos;existe, ces indicateurs restent vides. Les statistiques par
-            ECUE ci-dessous, elles, s&apos;appuient sur les résultats saisis.
+            {tx("screens.owner.pedagogie.resultatsProfessionnel.aucunBulletinSurCePerimetreLes")}
           </CardContent>
         </Card>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          label="Taux de réussite"
+          label={tx("screens.common.tauxDeReussite")}
           value={formatPct(data.kpis.successRate)}
           hint={`${data.kpis.bulletinCount} bulletins`}
           icon={Award}
         />
         <StatCard
-          label="Moyenne générale"
+          label={tx("screens.common.moyenneGenerale")}
           value={`${data.kpis.averageGrade.toFixed(2)} / 20`}
-          hint="Moyenne des moyennes de session"
+          hint={tx("screens.owner.pedagogie.resultatsProfessionnel.moyenneDesMoyennesDeSession")}
           icon={GraduationCap}
         />
         <StatCard
-          label="Crédits validés"
+          label={tx("screens.common.creditsValides")}
           value={formatPct(data.kpis.creditsRate)}
-          hint={`${data.kpis.creditsValidated} / ${data.kpis.creditsTotal} crédits`}
+          hint={tx("screens.owner.pedagogie.resultatsProfessionnel.credits", { creditsValidated: data.kpis.creditsValidated, creditsTotal: data.kpis.creditsTotal })}
           icon={GaugeCircle}
         />
         <StatCard
-          label="Taux de rattrapage"
+          label={tx("screens.owner.pedagogie.resultatsProfessionnel.tauxDeRattrapage")}
           value={formatPct(data.kpis.retakeRate)}
-          hint="Décision « rattrapage »"
+          hint={tx("screens.owner.pedagogie.resultatsProfessionnel.decisionRattrapage")}
           icon={RefreshCcw}
           deltaPolarity="lower-is-better"
         />
         <StatCard
-          label="Bulletins définitifs"
+          label={tx("screens.owner.pedagogie.resultatsProfessionnel.bulletinsDefinitifs")}
           value={formatPct(data.kpis.finalBulletinRate)}
-          hint="Reste en provisoire au-delà"
+          hint={tx("screens.owner.pedagogie.resultatsProfessionnel.resteEnProvisoireAuDela")}
           icon={FileCheck2}
         />
       </div>
 
       <BarChartCard
-        title="Décisions par filière"
-        subtitle="Un semestre est validé quand toutes ses UE le sont — la règle appliquée par le service de bulletins, et non le seuil de 20 crédits."
+        title={tx("screens.owner.pedagogie.resultatsProfessionnel.decisionsParFiliere")}
+        subtitle={tx("screens.owner.pedagogie.resultatsProfessionnel.unSemestreEstValideQuandToutes")}
         data={data.decisionsByFiliere.map((d) => ({
           filiere: d.filiereName,
           admis: d.admis,
@@ -378,15 +376,15 @@ export function ResultatsProfessionnel() {
         stacked
         height={320}
         series={[
-          { key: "admis", label: "Admis", color: VIZ_STATUS.good },
-          { key: "rattrapage", label: "Rattrapage", color: VIZ_STATUS.warning },
-          { key: "ajourne", label: "Ajourné", color: VIZ_STATUS.critical },
+          { key: "admis", label: tx("screens.common.admis"), color: VIZ_STATUS.good },
+          { key: "rattrapage", label: tx("screens.common.rattrapage"), color: VIZ_STATUS.warning },
+          { key: "ajourne", label: tx("screens.common.ajourne"), color: VIZ_STATUS.critical },
         ]}
       />
 
       <LineChartCard
-        title="Évolution de la moyenne par semestre"
-        subtitle="Une série par filière. Les semestres sont ordonnés par libellé : la table des semestres ne porte aucune colonne d'ordre."
+        title={tx("screens.owner.pedagogie.resultatsProfessionnel.evolutionDeLaMoyenneParSemestre")}
+        subtitle={tx("screens.owner.pedagogie.resultatsProfessionnel.uneSerieParFiliereLesSemestres")}
         data={semestreSeries.rows}
         categoryKey="semestre"
         series={semestreSeries.series}
@@ -395,7 +393,7 @@ export function ResultatsProfessionnel() {
         valueFormatter={(v) => `${v.toFixed(2)} / 20`}
         footnote={
           filiereOrder.length > VIZ_MAX_SERIES
-            ? `Seules les ${VIZ_MAX_SERIES} premières filières sont tracées — au-delà, les couleurs ne resteraient pas distinguables. Filtrez pour comparer les autres.`
+            ? tx("screens.owner.pedagogie.resultatsProfessionnel.seulesLesPremieresFilieresSontTracees", { vizMaxSeries: VIZ_MAX_SERIES })
             : undefined
         }
       />
@@ -403,22 +401,22 @@ export function ResultatsProfessionnel() {
       <div className="grid gap-6 lg:grid-cols-2">
         <BarChartCard
           className="lg:col-span-2"
-          title="ECUE les plus échouées"
-          subtitle={`Part de résultats non validés. Les ECUE de moins de 5 résultats notés sont écartées, ainsi que la « Conduite ». Une ECUE sans note d'examen est en cours, pas échouée : elle n'entre pas au dénominateur.`}
+          title={tx("screens.owner.pedagogie.resultatsProfessionnel.ecueLesPlusEchouees")}
+          subtitle={tx("screens.owner.pedagogie.resultatsProfessionnel.partDeResultatsNonValidesLes")}
           data={failedRows}
           categoryKey="label"
           orientation="horizontal"
           stacked
           height={Math.max(240, failedRows.length * 28 + 60)}
           series={[
-            { key: "echecs", label: "Échecs (note < 10)", color: VIZ_STATUS.serious },
-            { key: "eliminatoires", label: "Éliminatoires (note < 5)", color: VIZ_STATUS.critical },
+            { key: "echecs", label: tx("screens.owner.pedagogie.resultatsProfessionnel.echecsNote10"), color: VIZ_STATUS.serious },
+            { key: "eliminatoires", label: tx("screens.owner.pedagogie.resultatsProfessionnel.eliminatoiresNote5"), color: VIZ_STATUS.critical },
           ]}
         />
 
         <ChartCard
-          title="Poids de la session 2"
-          subtitle="Part des validations d'ECUE obtenues au rattrapage."
+          title={tx("screens.owner.pedagogie.resultatsProfessionnel.poidsDeLaSession2")}
+          subtitle={tx("screens.owner.pedagogie.resultatsProfessionnel.partDesValidationsDEcueObtenues")}
           isEmpty={data.session2.validatedTotal === 0}
         >
           <div className="flex items-baseline gap-3">
@@ -426,7 +424,7 @@ export function ResultatsProfessionnel() {
               {formatPct(data.session2.rate)}
             </span>
             <span className="text-sm text-muted-foreground">
-              {data.session2.validatedSession2} sur {data.session2.validatedTotal} validations
+              {txn("screens.owner.pedagogie.resultatsProfessionnel.surValidations", { validatedSession2: data.session2.validatedSession2, validatedTotal: data.session2.validatedTotal })}
             </span>
           </div>
           <div className="mt-3 h-2.5 w-full rounded-full bg-muted overflow-hidden">
@@ -441,22 +439,20 @@ export function ResultatsProfessionnel() {
         </ChartCard>
 
         <BarChartCard
-          title="Distribution des moyennes"
-          subtitle="Répartition des moyennes de session. Les seuils métier sont 5 (éliminatoire) et 10 (validation)."
+          title={tx("screens.owner.pedagogie.resultatsProfessionnel.distributionDesMoyennes")}
+          subtitle={tx("screens.owner.pedagogie.resultatsProfessionnel.repartitionDesMoyennesDeSessionLes")}
           data={distributionRows}
           categoryKey="tranche"
           height={260}
-          series={[{ key: "effectif", label: "Étudiants", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "effectif", label: tx("screens.common.etudiants"), color: VIZ_SEQUENTIAL[2] }]}
         />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Santé par UE</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.pedagogie.resultatsProfessionnel.santeParUe")}</CardTitle>
           <p className="text-xs text-muted-foreground font-normal">
-            Triée par taux de validation croissant : les UE les plus en difficulté
-            remontent en tête. La pondération des ECUE suit leurs crédits — ni le
-            coefficient de liaison, ni le nombre d&apos;UV de l&apos;UE.
+            {tx("screens.owner.pedagogie.resultatsProfessionnel.trieeParTauxDeValidationCroissant")}
           </p>
         </CardHeader>
         <CardContent>
@@ -464,20 +460,20 @@ export function ResultatsProfessionnel() {
             <TableHeader>
               <TableRow>
                 <TableHead>UE</TableHead>
-                <TableHead>Filière</TableHead>
-                <TableHead>Catégorie</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">Moyenne</TableHead>
-                <TableHead className="text-right">Validation</TableHead>
-                <TableHead className="text-right">Éliminatoires</TableHead>
-                <TableHead className="text-right">Session 2</TableHead>
+                <TableHead>{tx("screens.common.filiere")}</TableHead>
+                <TableHead>{tx("screens.common.categorie")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.moyenne")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.validation")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.pedagogie.resultatsProfessionnel.eliminatoires")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.session2")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.ueHealth.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={8} className="text-muted-foreground text-sm">
-                    Aucun résultat d&apos;UE sur ce périmètre.
+                    {tx("screens.owner.pedagogie.resultatsProfessionnel.aucunResultatDUeSurCe")}
                   </TableCell>
                 </TableRow>
               ) : (

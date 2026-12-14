@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input } from "@ecoledigitale/ui";
@@ -46,7 +47,7 @@ export default function ClassroomsPage() {
   };
 
   const handleDelete = async (classroom: Classroom) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer la salle "${classroom.name}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.classrooms.page.etesVousSurDeVouloirSupprimer", { classroomName: classroom.name });
 
     if (window.confirm(confirmMessage)) {
       try {
@@ -55,8 +56,8 @@ export default function ClassroomsPage() {
         console.log("Classroom deleted successfully");
       } catch (error: any) {
         console.error("Error deleting classroom:", error);
-        const errorMessage = error?.message || "Erreur inconnue lors de la suppression";
-        alert(`Erreur lors de la suppression de la salle: ${errorMessage}\n\nVeuillez vérifier que le serveur API est démarré et réessayer.`);
+        const errorMessage = error?.message || tx("screens.common.erreurInconnueLorsDeLaSuppression");
+        alert(tx("screens.academic.classrooms.page.erreurLorsDeLaSuppressionDe", { errorMessage }));
       }
     }
   };
@@ -67,9 +68,9 @@ export default function ClassroomsPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Salles de classe</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.sallesDeClasse")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les salles de classe et leurs réservations
+              {tx("screens.academic.classrooms.page.gerezLesSallesDeClasseEt")}
             </p>
           </div>
         </div>
@@ -81,13 +82,13 @@ export default function ClassroomsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les salles de classe. Vérifiez votre connexion.
+                  {tx("screens.academic.classrooms.page.impossibleDeChargerLesSallesDe")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -102,10 +103,10 @@ export default function ClassroomsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Salles de classe
+            {tx("screens.common.sallesDeClasse")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les salles de classe et leurs réservations
+            {tx("screens.academic.classrooms.page.gerezLesSallesDeClasseEt")}
             </p>
           </div>
         <div className="flex gap-2">
@@ -119,7 +120,7 @@ export default function ClassroomsPage() {
             className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle salle
+            {tx("screens.academic.classrooms.page.nouvelleSalle")}
           </Button>
         </div>
       </div>
@@ -131,7 +132,7 @@ export default function ClassroomsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total salles
+                  {tx("screens.academic.classrooms.page.totalSalles")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{classrooms.length}</p>
               </div>
@@ -151,7 +152,7 @@ export default function ClassroomsPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, code ou bâtiment..."
+                placeholder={tx("screens.academic.classrooms.page.rechercherParNomCodeOuBatiment")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-indigo-500 focus:ring-indigo-500"
@@ -170,7 +171,7 @@ export default function ClassroomsPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredClassrooms.length}</span>
               <span className="ml-1">
-                {filteredClassrooms.length === 1 ? 'salle trouvée' : 'salles trouvées'}
+                {filteredClassrooms.length === 1 ? tx("screens.academic.classrooms.page.salleTrouvee") : tx("screens.academic.classrooms.page.sallesTrouvees")}
               </span>
             </div>
           </div>
@@ -185,7 +186,7 @@ export default function ClassroomsPage() {
               <div className="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des salles...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.classrooms.page.chargementDesSalles")}</p>
             </div>
           </CardContent>
         </Card>
@@ -207,7 +208,7 @@ export default function ClassroomsPage() {
 
                   <div className="space-y-2 mb-4">
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Code:</span> {classroom.code}
+                      <span className="font-medium">{tx("screens.common.code2")}</span> {classroom.code}
                     </p>
                   </div>
 
@@ -220,7 +221,7 @@ export default function ClassroomsPage() {
                         e.stopPropagation();
                         handleEdit(classroom);
                       }}
-                          title="Modifier"
+                          title={tx("screens.common.modifier")}
                         >
                       <Edit className="w-4 h-4" />
                         </Button>
@@ -233,7 +234,7 @@ export default function ClassroomsPage() {
                         handleDelete(classroom);
                       }}
                       disabled={deleteClassroomMutation.isPending}
-                          title="Supprimer"
+                          title={tx("screens.common.supprimer")}
                         >
                       {deleteClassroomMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -262,9 +263,9 @@ export default function ClassroomsPage() {
                 <Building className="h-10 w-10 text-indigo-600" />
                         </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucune salle trouvée</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.academic.classrooms.page.aucuneSalleTrouvee")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre première salle de classe
+                  {tx("screens.academic.classrooms.page.commencezParCreerVotrePremiereSalle")}
                 </p>
               </div>
               <Button
@@ -272,7 +273,7 @@ export default function ClassroomsPage() {
                 className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer une salle
+                {tx("screens.academic.classrooms.page.creerUneSalle")}
               </Button>
                     </div>
                   </CardContent>
@@ -288,9 +289,9 @@ export default function ClassroomsPage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucune salle ne correspond à vos critères de recherche
+                  {tx("screens.academic.classrooms.page.aucuneSalleNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -300,14 +301,14 @@ export default function ClassroomsPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer la recherche
+                  {tx("screens.common.effacerLaRecherche")}
                 </Button>
                 <Button
                   onClick={handleCreateNew}
                   className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle salle
+                  {tx("screens.academic.classrooms.page.nouvelleSalle")}
                 </Button>
               </div>
             </div>

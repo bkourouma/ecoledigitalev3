@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, ExternalLink, Zap } from 'lucide-react';
@@ -27,7 +28,7 @@ export default function AssignmentDownloadAllMethods({
 
   const handleDownload = async (method: string) => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -65,7 +66,7 @@ export default function AssignmentDownloadAllMethods({
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
           success = true;
-          toast.success('Téléchargement direct réussi !');
+          toast.success(tx("screens.common.telechargementDirectReussi"));
         }
         
       } else if (method === 'nextapi') {
@@ -86,7 +87,7 @@ export default function AssignmentDownloadAllMethods({
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
           success = true;
-          toast.success('Téléchargement via Next API réussi !');
+          toast.success(tx("screens.common.telechargementViaNextApiReussi"));
         }
         
       } else if (method === 'window') {
@@ -94,16 +95,16 @@ export default function AssignmentDownloadAllMethods({
         const fullUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
         window.open(fullUrl, '_blank');
         success = true;
-        toast.success('Ouverture dans un nouvel onglet');
+        toast.success(tx("screens.common.ouvertureDansUnNouvelOnglet"));
       }
       
       if (!success) {
-        throw new Error(`Méthode ${method} a échoué`);
+        throw new Error(tx("screens.components.assignments.assignmentDownloadAllMethods.methodeAEchoue", { method }));
       }
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur avec ${method}: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.components.assignments.assignmentDownloadAllMethods.erreurAvec", { method, value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
       setMethod('');
@@ -125,7 +126,7 @@ export default function AssignmentDownloadAllMethods({
           ) : (
             <Download className="w-4 h-4 mr-2" />
           )}
-          Direct
+          {tx("screens.common.direct")}
         </Button>
         
         <Button
@@ -140,7 +141,7 @@ export default function AssignmentDownloadAllMethods({
           ) : (
             <Zap className="w-4 h-4 mr-2" />
           )}
-          Next API
+          {tx("screens.components.assignments.assignmentDownloadAllMethods.nextApi")}
         </Button>
         
         <Button
@@ -155,19 +156,19 @@ export default function AssignmentDownloadAllMethods({
           ) : (
             <ExternalLink className="w-4 h-4 mr-2" />
           )}
-          Window
+          {tx("screens.common.window")}
         </Button>
       </div>
       
       {fileUrl && (
         <div className="text-xs text-gray-500 break-all bg-gray-50 p-2 rounded">
-          <strong>URL du fichier:</strong><br />
+          <strong>{tx("screens.components.assignments.assignmentDownloadAllMethods.urlDuFichier")}</strong><br />
           {fileUrl}
         </div>
       )}
       
       <div className="text-xs text-gray-400">
-        💡 Essayez les 3 méthodes pour identifier celle qui fonctionne
+        {tx("screens.components.assignments.assignmentDownloadAllMethods.essayezLes3MethodesPourIdentifier")}
       </div>
     </div>
   );

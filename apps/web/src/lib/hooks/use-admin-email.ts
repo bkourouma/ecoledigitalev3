@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -63,7 +64,7 @@ export function useEmailRecipients() {
     queryKey: ['admin-email-recipients'],
     queryFn: async () => {
       const response = await fetch(`${BASE}/recipients`, { headers: createApiHeaders(session) });
-      if (!response.ok) await readError(response, 'Impossible de charger les destinataires');
+      if (!response.ok) await readError(response, tx("screens.lib.hooks.useAdminEmail.impossibleDeChargerLesDestinataires"));
       const payload = await response.json();
       return payload.data as RecipientDirectory;
     },
@@ -105,7 +106,7 @@ export function useSendAdminEmail() {
       delete headers['Content-Type'];
 
       const response = await fetch(`${BASE}/send`, { method: 'POST', headers, body: form });
-      if (!response.ok) await readError(response, "Échec de l'envoi");
+      if (!response.ok) await readError(response, tx("screens.common.echecDeLEnvoi"));
       const payload = await response.json();
       return payload.data as SendEmailResult;
     },
@@ -128,7 +129,7 @@ export function useAdminEmailHistory(page = 1, limit = 20) {
       const response = await fetch(`${BASE}/history?page=${page}&limit=${limit}`, {
         headers: createApiHeaders(session),
       });
-      if (!response.ok) await readError(response, "Impossible de charger l'historique");
+      if (!response.ok) await readError(response, tx("screens.lib.hooks.useAdminEmail.impossibleDeChargerLHistorique"));
       const payload = await response.json();
       return payload.data;
     },
@@ -147,7 +148,7 @@ export function useAdminEmailDetail(messageId: string | null) {
       const response = await fetch(`${BASE}/history/${messageId}`, {
         headers: createApiHeaders(session),
       });
-      if (!response.ok) await readError(response, "Impossible de charger le détail de l'envoi");
+      if (!response.ok) await readError(response, tx("screens.lib.hooks.useAdminEmail.impossibleDeChargerLeDetailDe"));
       const payload = await response.json();
       return payload.data;
     },
@@ -156,15 +157,15 @@ export function useAdminEmailDetail(messageId: string | null) {
 }
 
 export const RECIPIENT_TYPE_LABELS: Record<RecipientType, string> = {
-  parent: 'Parents',
-  teacher: 'Enseignants',
-  student: 'Étudiants',
+  get parent() { return tx("screens.common.parents"); },
+  get teacher() { return tx("screens.common.enseignants"); },
+  get student() { return tx("screens.common.etudiants"); },
 };
 
 export const RECIPIENT_TYPE_SINGULAR: Record<RecipientType, string> = {
-  parent: 'Parent',
-  teacher: 'Enseignant',
-  student: 'Étudiant',
+  get parent() { return tx("screens.common.parent"); },
+  get teacher() { return tx("screens.common.enseignant"); },
+  get student() { return tx("screens.common.etudiant"); },
 };
 
 /** Taille lisible d'une pièce jointe. */
@@ -210,7 +211,7 @@ export function useAdminEmailInbox(page = 1, limit = 20, from?: RecipientType) {
       const params = new URLSearchParams({ page: String(page), limit: String(limit) });
       if (from) params.set('from', from);
       const response = await fetch(`${BASE}/inbox?${params}`, { headers: createApiHeaders(session) });
-      if (!response.ok) await readError(response, 'Impossible de charger la boîte de réception');
+      if (!response.ok) await readError(response, tx("screens.lib.hooks.useAdminEmail.impossibleDeChargerLaBoiteDe"));
       const payload = await response.json();
       return payload.data;
     },

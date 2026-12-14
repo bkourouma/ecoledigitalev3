@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
@@ -47,10 +48,10 @@ import { useFiltresScolaires } from "@/components/FiltresScolaires";
  */
 
 const MODE_LABEL: Record<string, string> = {
-  especes: "Espèces",
-  mobile_money: "Mobile Money",
-  virement: "Virement bancaire",
-  autre: "Autre",
+  get especes() { return tx("screens.common.especes"); },
+  get mobile_money() { return tx("screens.common.mobileMoney"); },
+  get virement() { return tx("screens.common.virementBancaire"); },
+  get autre() { return tx("screens.common.autre"); },
 };
 
 function fmtFCFA(v?: number | null): string {
@@ -103,13 +104,12 @@ export default function ParentDocumentsPage() {
               <FileText className="h-8 w-8 text-emerald-400" />
             </div>
             <div>
-              <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Bulletins & Reçus</h1>
+              <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.bulletinsRecus")}</h1>
               <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                Relevés de notes et reçus de paiement officiels de votre enfant,
-                en consultation.
+                {tx("screens.parent.documents.page.relevesDeNotesEtRecusDe")}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                Pour obtenir un exemplaire, adressez-vous au service de scolarité.
+                {tx("screens.common.pourObtenirUnExemplaireAdressezVous")}
               </p>
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function ParentDocumentsPage() {
               <Select value={childId} onValueChange={setChildId}>
                 <SelectTrigger>
                   <Users className="h-4 w-4 mr-2 text-muted-foreground" />
-                  <SelectValue placeholder="Choisir un enfant" />
+                  <SelectValue placeholder={tx("screens.common.choisirUnEnfant")} />
                 </SelectTrigger>
                 <SelectContent>
                   {children.map((c) => (
@@ -143,22 +143,22 @@ export default function ParentDocumentsPage() {
             <CardContent className="p-6 text-center">
               <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
               <p className="text-muted-foreground mb-4">
-                {(childrenQuery.error as Error)?.message ?? "Impossible de charger vos enfants."}
+                {(childrenQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerVosEnfants")}
               </p>
-              <Button onClick={() => childrenQuery.refetch()}>Réessayer</Button>
+              <Button onClick={() => childrenQuery.refetch()}>{tx("screens.common.reessayer")}</Button>
             </CardContent>
           </Card>
         ) : children.length === 0 ? (
           <Card>
             <CardContent className="py-16 text-center text-muted-foreground">
-              Aucun enfant n'est rattaché à votre compte.
+              {tx("screens.common.aucunEnfantNEstRattacheA")}
             </CardContent>
           </Card>
         ) : (
           <>
             {selectedChild && children.length > 1 && (
               <p className="mb-4 text-sm text-muted-foreground">
-                Documents de{" "}
+                {tx("screens.parent.documents.page.documentsDe")}{" "}
                 <span className="font-semibold text-foreground">{childName(selectedChild)}</span>
               </p>
             )}
@@ -168,11 +168,11 @@ export default function ParentDocumentsPage() {
               <nav className="flex gap-2">
                 <TabButton active={tab === "bulletins"} onClick={() => setTab("bulletins")}>
                   <FileSpreadsheet className="h-4 w-4" />
-                  Bulletins
+                  {tx("screens.common.bulletins")}
                 </TabButton>
                 <TabButton active={tab === "recus"} onClick={() => setTab("recus")}>
                   <Receipt className="h-4 w-4" />
-                  Reçus de paiement
+                  {tx("screens.common.recusDePaiement2")}
                 </TabButton>
               </nav>
             </div>
@@ -253,7 +253,7 @@ function VisionneusePdf({
           className="bg-white/10 text-white hover:bg-white/20"
         >
           <X className="h-4 w-4 mr-1.5" />
-          Fermer
+          {tx("screens.common.fermer")}
         </Button>
       </div>
       <iframe
@@ -322,7 +322,7 @@ function BulletinsTab({ childId }: { childId: string }) {
         <CardContent className="flex items-center gap-3 py-8 text-red-300">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="text-sm">
-            {(semestresQuery.error as Error)?.message ?? "Impossible de charger les bulletins."}
+            {(semestresQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesBulletins")}
           </p>
         </CardContent>
       </Card>
@@ -332,7 +332,7 @@ function BulletinsTab({ childId }: { childId: string }) {
     return (
       <Card>
         <CardContent className="py-16 text-center text-muted-foreground">
-          Aucun bulletin disponible pour le moment.
+          {tx("screens.common.aucunBulletinDisponiblePourLeMoment")}
         </CardContent>
       </Card>
     );
@@ -344,7 +344,7 @@ function BulletinsTab({ childId }: { childId: string }) {
       {visibles.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucun bulletin pour les filtres sélectionnés.
+            {tx("screens.common.aucunBulletinPourLesFiltresSelectionnes")}
           </CardContent>
         </Card>
       ) : (
@@ -389,7 +389,7 @@ function BulletinRow({
           </div>
           <div className="min-w-0">
             <p className="font-semibold text-foreground">
-              Relevé de notes — {semestreLabelShort(semestre.libelle)}
+              {txn("screens.common.releveDeNotes", { libelle: semestreLabelShort(semestre.libelle) })}
             </p>
             <p className="text-xs text-muted-foreground truncate">
               {/* L'année scolaire situe la période, puis le nom de classe
@@ -407,7 +407,7 @@ function BulletinRow({
           {query.isLoading ? (
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           ) : query.isError ? (
-            <span className="text-sm text-red-400">Indisponible</span>
+            <span className="text-sm text-red-400">{tx("screens.common.indisponible")}</span>
           ) : (
             <>
               <Button
@@ -417,7 +417,7 @@ function BulletinRow({
                   bulletin &&
                   visionneuse.ouvrir(
                     semestre.id,
-                    `Relevé de notes — ${semestreLabelShort(semestre.libelle)}`,
+                    tx("screens.common.releveDeNotes", { libelle: semestreLabelShort(semestre.libelle) }),
                     () => allBulletinsPdfObjectUrl([bulletin])
                   )
                 }
@@ -428,7 +428,7 @@ function BulletinRow({
                 ) : (
                   <ExternalLink className="h-4 w-4 mr-1.5" />
                 )}
-                Voir
+                {tx("screens.common.voir")}
               </Button>
             </>
           )}
@@ -572,7 +572,7 @@ function ReceiptsTab({ childId }: { childId: string }) {
         <CardContent className="flex items-center gap-3 py-8 text-red-300">
           <AlertCircle className="h-5 w-5 shrink-0" />
           <p className="text-sm">
-            {(query.error as Error)?.message ?? "Impossible de charger les reçus."}
+            {(query.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesRecus")}
           </p>
         </CardContent>
       </Card>
@@ -582,7 +582,7 @@ function ReceiptsTab({ childId }: { childId: string }) {
     return (
       <Card>
         <CardContent className="py-16 text-center text-muted-foreground">
-          Aucun reçu de paiement pour le moment.
+          {tx("screens.common.aucunRecuDePaiementPourLe")}
         </CardContent>
       </Card>
     );
@@ -591,12 +591,12 @@ function ReceiptsTab({ childId }: { childId: string }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard icon={<Wallet className="h-5 w-5 text-emerald-400" />} label="Total payé" value={fmtFCFA(totalPaye)} />
-        <StatCard icon={<Receipt className="h-5 w-5 text-sky-400" />} label="Total dû" value={fmtFCFA(totalDu)} />
+        <StatCard icon={<Wallet className="h-5 w-5 text-emerald-400" />} label={tx("screens.common.totalPaye2")} value={fmtFCFA(totalPaye)} />
+        <StatCard icon={<Receipt className="h-5 w-5 text-sky-400" />} label={tx("screens.common.totalDu")} value={fmtFCFA(totalDu)} />
         <StatCard
           icon={reste <= 0 ? <CheckCircle2 className="h-5 w-5 text-emerald-400" /> : <Wallet className="h-5 w-5 text-amber-400" />}
-          label="Reste à payer"
-          value={reste <= 0 ? "Soldé" : fmtFCFA(reste)}
+          label={tx("screens.common.resteAPayer")}
+          value={reste <= 0 ? tx("screens.common.solde") : fmtFCFA(reste)}
         />
       </div>
 
@@ -608,12 +608,12 @@ function ReceiptsTab({ childId }: { childId: string }) {
             <table className="min-w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">Date</th>
-                  <th className="px-3 py-2.5 text-left font-medium whitespace-nowrap">N° reçu</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Objet (UE)</th>
-                  <th className="px-3 py-2.5 text-left font-medium">Mode</th>
-                  <th className="px-3 py-2.5 text-right font-medium whitespace-nowrap">Montant</th>
-                  <th className="px-3 py-2.5 text-center font-medium">Reçu</th>
+                  <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.date")}</th>
+                  <th className="px-3 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.nRecu")}</th>
+                  <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.objetUe")}</th>
+                  <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.mode")}</th>
+                  <th className="px-3 py-2.5 text-right font-medium whitespace-nowrap">{tx("screens.common.montant")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium">{tx("screens.common.recu")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -642,12 +642,12 @@ function ReceiptsTab({ childId }: { childId: string }) {
                           onClick={() =>
                             visionneuse.ouvrir(
                               t.key,
-                              `Reçu ${t.receipt_number}`,
+                              tx("screens.common.recu2", { receipt_number: t.receipt_number }),
                               () => receiptPdfObjectUrl(toReceiptData(t, totalDu))
                             )
                           }
                           disabled={visionneuse.chargement === t.key}
-                          title="Voir le reçu"
+                          title={tx("screens.common.voirLeRecu")}
                         >
                           {visionneuse.chargement === t.key ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -663,7 +663,7 @@ function ReceiptsTab({ childId }: { childId: string }) {
             </table>
             {visibles.length === 0 && (
               <p className="py-12 text-center text-sm text-muted-foreground">
-                Aucun reçu pour les filtres sélectionnés.
+                {tx("screens.common.aucunRecuPourLesFiltresSelectionnes")}
               </p>
             )}
           </div>

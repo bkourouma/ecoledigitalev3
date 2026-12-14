@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,26 +69,26 @@ export function ReportCards({
   const getGradeBadge = useCallback((grade: number) => {
     if (grade >= 16) {
       return (
-        <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200" aria-label={`Note: ${grade}/20 - Excellent`}>
-          Excellent
+        <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200" aria-label={tx("screens.parent.components.documents.reportCards.note20Excellent", { grade })}>
+          {tx("screens.common.excellent")}
         </Badge>
       );
     } else if (grade >= 14) {
       return (
-        <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200" aria-label={`Note: ${grade}/20 - Très bien`}>
-          Très bien
+        <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200" aria-label={tx("screens.parent.components.documents.reportCards.note20TresBien", { grade })}>
+          {tx("screens.common.tresBien")}
         </Badge>
       );
     } else if (grade >= 12) {
       return (
-        <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200" aria-label={`Note: ${grade}/20 - Bien`}>
-          Bien
+        <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200" aria-label={tx("screens.parent.components.documents.reportCards.note20Bien", { grade })}>
+          {tx("screens.common.bien")}
         </Badge>
       );
     } else {
       return (
-        <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200" aria-label={`Note: ${grade}/20 - Insuffisant`}>
-          Insuffisant
+        <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200" aria-label={tx("screens.parent.components.documents.reportCards.note20Insuffisant", { grade })}>
+          {tx("screens.common.insuffisant")}
         </Badge>
       );
     }
@@ -144,10 +145,10 @@ export function ReportCards({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-400" />
-            Bulletins Scolaires
+            {tx("screens.parent.components.documents.reportCards.bulletinsScolaires")}
           </CardTitle>
           <CardDescription>
-            Liste des bulletins scolaires de vos enfants
+            {tx("screens.parent.components.documents.reportCards.listeDesBulletinsScolairesDeVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -168,22 +169,22 @@ export function ReportCards({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-400" />
-            Bulletins Scolaires
+            {tx("screens.parent.components.documents.reportCards.bulletinsScolaires")}
           </CardTitle>
           <CardDescription>
-            Liste des bulletins scolaires de vos enfants
+            {tx("screens.parent.components.documents.reportCards.listeDesBulletinsScolairesDeVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="mb-4 h-12 w-12 text-destructive" />
-            <h3 className="mb-2 text-lg font-semibold text-destructive">Erreur lors du chargement</h3>
+            <h3 className="mb-2 text-lg font-semibold text-destructive">{tx("screens.common.erreurLorsDuChargement2")}</h3>
             <p className="mb-4 text-sm text-muted-foreground">
-              {error instanceof Error ? error.message : 'Une erreur est survenue lors du chargement des bulletins.'}
+              {error instanceof Error ? error.message : tx("screens.parent.components.documents.reportCards.uneErreurEstSurvenueLorsDu")}
             </p>
             <Button onClick={() => refetch()} variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -198,10 +199,10 @@ export function ReportCards({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-400" />
-            Bulletins Scolaires
+            {tx("screens.parent.components.documents.reportCards.bulletinsScolaires")}
           </CardTitle>
           <CardDescription>
-            Liste des bulletins scolaires de vos enfants
+            {tx("screens.parent.components.documents.reportCards.listeDesBulletinsScolairesDeVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -209,23 +210,23 @@ export function ReportCards({
           <div className="mb-6 rounded-lg border border-border bg-muted/40 p-4">
             <div className="mb-4 flex items-center gap-2">
               <Filter className="h-4 w-4 text-muted-foreground" />
-              <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+              <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Child filter */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-foreground">
-                  Enfant
+                  {tx("screens.common.enfant2")}
                 </label>
                 <Select
                   value={localFilters.childId || 'all'}
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.filter(child => child.id).map((child, index) => (
                       <SelectItem key={`report-cards-child-${index}`} value={child.id}>
                         {child.name}
@@ -238,17 +239,17 @@ export function ReportCards({
               {/* Academic year filter */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-foreground">
-                  Année Académique
+                  {tx("screens.common.anneeAcademique")}
                 </label>
                 <Select
                   value={localFilters.academicYearId || 'all'}
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.filter(year => year.id).map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -261,19 +262,19 @@ export function ReportCards({
               {/* Semester filter */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-foreground">
-                  Semestre
+                  {tx("screens.common.semestre")}
                 </label>
                 <Select
                   value={localFilters.semester?.toString() || 'all'}
                   onValueChange={(value) => handleFilterChange('semester', value === 'all' ? undefined : parseInt(value))}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les semestres" />
+                    <SelectValue placeholder={tx("screens.common.tousLesSemestres")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les semestres</SelectItem>
-                    <SelectItem value="1">Semestre 1</SelectItem>
-                    <SelectItem value="2">Semestre 2</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesSemestres")}</SelectItem>
+                    <SelectItem value="1">{tx("screens.common.semestre1")}</SelectItem>
+                    <SelectItem value="2">{tx("screens.common.semestre2")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -281,7 +282,7 @@ export function ReportCards({
             {(localFilters.childId || localFilters.academicYearId || localFilters.semester) && (
               <div className="mt-4">
                 <Button onClick={handleResetFilters} variant="outline" size="sm">
-                  Réinitialiser les filtres
+                  {tx("screens.common.reinitialiserLesFiltres")}
                 </Button>
               </div>
             )}
@@ -290,9 +291,9 @@ export function ReportCards({
           {/* Empty state */}
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <FileText className="mb-4 h-12 w-12 text-muted-foreground/50" />
-            <h3 className="mb-2 text-lg font-semibold text-foreground">Aucun bulletin disponible</h3>
+            <h3 className="mb-2 text-lg font-semibold text-foreground">{tx("screens.parent.components.documents.reportCards.aucunBulletinDisponible")}</h3>
             <p className="text-sm text-muted-foreground">
-              Aucun bulletin scolaire n'a été trouvé pour les critères sélectionnés.
+              {tx("screens.parent.components.documents.reportCards.aucunBulletinScolaireNAEte")}
             </p>
           </div>
         </CardContent>
@@ -305,10 +306,10 @@ export function ReportCards({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileText className="h-5 w-5 text-emerald-400" />
-          Bulletins Scolaires
+          {tx("screens.parent.components.documents.reportCards.bulletinsScolaires")}
         </CardTitle>
         <CardDescription>
-          Liste des bulletins scolaires de vos enfants
+          {tx("screens.parent.components.documents.reportCards.listeDesBulletinsScolairesDeVos")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -316,23 +317,23 @@ export function ReportCards({
         <div className="mb-6 rounded-lg border border-border bg-muted/40 p-4">
           <div className="mb-4 flex items-center gap-2">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+            <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {/* Child filter */}
             <div>
               <label className="mb-2 block text-sm font-medium text-foreground">
-                Enfant
+                {tx("screens.common.enfant2")}
               </label>
               <Select
                 value={localFilters.childId || 'all'}
                 onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les enfants" />
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.filter(child => child.id).map((child, index) => (
                     <SelectItem key={`report-cards-child-${index}`} value={child.id}>
                       {child.name}
@@ -345,17 +346,17 @@ export function ReportCards({
             {/* Academic year filter */}
             <div>
               <label className="mb-2 block text-sm font-medium text-foreground">
-                Année Académique
+                {tx("screens.common.anneeAcademique")}
               </label>
               <Select
                 value={localFilters.academicYearId || 'all'}
                 onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Toutes les années" />
+                  <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Toutes les années</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                   {academicYears.filter(year => year.id).map((year) => (
                     <SelectItem key={year.id} value={year.id}>
                       {year.name}
@@ -368,19 +369,19 @@ export function ReportCards({
             {/* Semester filter */}
             <div>
               <label className="mb-2 block text-sm font-medium text-foreground">
-                Semestre
+                {tx("screens.common.semestre")}
               </label>
               <Select
                 value={localFilters.semester?.toString() || 'all'}
                 onValueChange={(value) => handleFilterChange('semester', value === 'all' ? undefined : parseInt(value))}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les semestres" />
+                  <SelectValue placeholder={tx("screens.common.tousLesSemestres")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les semestres</SelectItem>
-                  <SelectItem value="1">Semestre 1</SelectItem>
-                  <SelectItem value="2">Semestre 2</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesSemestres")}</SelectItem>
+                  <SelectItem value="1">{tx("screens.common.semestre1")}</SelectItem>
+                  <SelectItem value="2">{tx("screens.common.semestre2")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -388,7 +389,7 @@ export function ReportCards({
           {(localFilters.childId || localFilters.academicYearId || localFilters.semester) && (
             <div className="mt-4">
               <Button onClick={handleResetFilters} variant="outline" size="sm">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           )}
@@ -412,7 +413,7 @@ export function ReportCards({
                       </div>
                       <div className="flex items-center gap-2">
                         <FileText className="h-4 w-4 shrink-0 text-muted-foreground/70" />
-                        <span>Semestre {reportCard.semester}</span>
+                        <span>{txn("screens.common.semestre3", { semester: reportCard.semester })}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 shrink-0 text-muted-foreground/70" />
@@ -422,7 +423,7 @@ export function ReportCards({
                   </div>
                   <div className="flex flex-col items-start gap-3 md:flex-row md:items-center">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-medium text-muted-foreground">Moyenne:</span>
+                      <span className="text-sm font-medium text-muted-foreground">{tx("screens.parent.components.documents.reportCards.moyenne")}</span>
                       {getGradeBadge(reportCard.overallGrade)}
                       <span className="text-lg font-semibold text-foreground">
                         {reportCard.overallGrade.toFixed(2)}/20
@@ -436,7 +437,7 @@ export function ReportCards({
                           size="sm"
                         >
                           <Download className="h-4 w-4 mr-2" />
-                          Télécharger
+                          {tx("screens.common.telecharger")}
                         </Button>
                       )}
                       {reportCard.viewable && (
@@ -446,7 +447,7 @@ export function ReportCards({
                           size="sm"
                         >
                           <Eye className="h-4 w-4 mr-2" />
-                          Voir
+                          {tx("screens.common.voir")}
                         </Button>
                       )}
                     </div>

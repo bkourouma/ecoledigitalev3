@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
@@ -57,7 +58,7 @@ export default function AdminRolesPage() {
     return (
       <div className="flex items-center justify-center py-24 gap-2 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement…
+        {tx("screens.common.chargement")}
       </div>
     );
   }
@@ -69,10 +70,10 @@ export default function AdminRolesPage() {
       <div className="p-6">
         <Card className="max-w-lg border-red-200 bg-red-50">
           <CardHeader>
-            <CardTitle className="text-red-800 text-base">Accès refusé</CardTitle>
+            <CardTitle className="text-red-800 text-base">{tx("screens.common.accesRefuse")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-red-700">
-            Cette page est réservée aux administrateurs de l&apos;établissement.
+            {tx("screens.common.cettePageEstReserveeAuxAdministrateurs")}
           </CardContent>
         </Card>
       </div>
@@ -119,25 +120,25 @@ export default function AdminRolesPage() {
 
     const name = form.name.trim();
     if (name.length < 2) {
-      setFormError("Le nom du rôle doit contenir au moins 2 caractères.");
+      setFormError(tx("screens.gDashboard.admin.roles.page.leNomDuRoleDoitContenir"));
       return;
     }
     if (form.menuKeys.length === 0) {
-      setFormError("Sélectionnez au moins un menu pour ce rôle.");
+      setFormError(tx("screens.gDashboard.admin.roles.page.selectionnezAuMoinsUnMenuPour"));
       return;
     }
 
     try {
       if (editingId) {
         await updateRole.mutateAsync({ id: editingId, name, menuKeys: form.menuKeys });
-        setNotice(`Rôle « ${name} » mis à jour.`);
+        setNotice(tx("screens.gDashboard.admin.roles.page.roleMisAJour", { name }));
       } else {
         await createRole.mutateAsync({ name, menuKeys: form.menuKeys });
-        setNotice(`Rôle « ${name} » créé.`);
+        setNotice(tx("screens.gDashboard.admin.roles.page.roleCree", { name }));
       }
       resetForm();
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "Enregistrement impossible.");
+      setFormError(error instanceof Error ? error.message : tx("screens.common.enregistrementImpossible"));
     }
   }
 
@@ -146,16 +147,16 @@ export default function AdminRolesPage() {
     setNotice(null);
     if (
       typeof window !== "undefined" &&
-      !window.confirm(`Supprimer définitivement le rôle « ${role.name} » ?`)
+      !window.confirm(tx("screens.gDashboard.admin.roles.page.supprimerDefinitivementLeRole", { roleName: role.name }))
     ) {
       return;
     }
     try {
       await deleteRole.mutateAsync(role.id);
       if (editingId === role.id) resetForm();
-      setNotice(`Rôle « ${role.name} » supprimé.`);
+      setNotice(tx("screens.gDashboard.admin.roles.page.roleSupprime", { roleName: role.name }));
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "Suppression impossible.");
+      setFormError(error instanceof Error ? error.message : tx("screens.common.suppressionImpossible2"));
     }
   }
 
@@ -167,10 +168,9 @@ export default function AdminRolesPage() {
       <div className="flex items-center gap-3">
         <Shield className="h-6 w-6 text-blue-600" />
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Rôles &amp; permissions</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{tx("screens.gDashboard.admin.roles.page.rolesPermissions")}</h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Créez des rôles et cochez les menus du sidebar Administration auxquels ils donnent
-            accès.
+            {tx("screens.gDashboard.admin.roles.page.creezDesRolesEtCochezLes")}
           </p>
         </div>
       </div>
@@ -187,20 +187,20 @@ export default function AdminRolesPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">
-            {editingId ? "Modifier le rôle" : "Créer un rôle"}
+            {editingId ? tx("screens.gDashboard.admin.roles.page.modifierLeRole") : tx("screens.gDashboard.admin.roles.page.creerUnRole")}
           </CardTitle>
           <CardDescription>
-            Les menus non cochés seront masqués pour les utilisateurs portant ce rôle.
+            {tx("screens.gDashboard.admin.roles.page.lesMenusNonCochesSerontMasques")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="role-name">Nom du rôle *</Label>
+              <Label htmlFor="role-name">{tx("screens.gDashboard.admin.roles.page.nomDuRole")}</Label>
               <Input
                 id="role-name"
                 value={form.name}
-                placeholder="Comptable, Scolarité, Surveillant général…"
+                placeholder={tx("screens.gDashboard.admin.roles.page.comptableScolariteSurveillantGeneral")}
                 onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
               />
             </div>
@@ -208,16 +208,16 @@ export default function AdminRolesPage() {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <Label>Menus autorisés *</Label>
+              <Label>{tx("screens.gDashboard.admin.roles.page.menusAutorises")}</Label>
               <span className="text-xs text-muted-foreground">
-                {form.menuKeys.length} menu(s) sélectionné(s)
+                {txn("screens.gDashboard.admin.roles.page.menuSSelectionneS", { menuKeysLength: form.menuKeys.length })}
               </span>
             </div>
 
             {catalogQ.isLoading ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Chargement du catalogue des menus…
+                {tx("screens.gDashboard.admin.roles.page.chargementDuCatalogueDesMenus")}
               </div>
             ) : (
               <div className="grid gap-4 lg:grid-cols-2">
@@ -279,12 +279,12 @@ export default function AdminRolesPage() {
               ) : (
                 <Plus className="h-4 w-4 mr-2" />
               )}
-              {editingId ? "Enregistrer les modifications" : "Créer le rôle"}
+              {editingId ? tx("screens.common.enregistrerLesModifications") : tx("screens.gDashboard.admin.roles.page.creerLeRole")}
             </Button>
             {editingId ? (
               <Button type="button" variant="outline" onClick={resetForm}>
                 <X className="h-4 w-4 mr-2" />
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
             ) : null}
           </div>
@@ -296,25 +296,25 @@ export default function AdminRolesPage() {
       {/* ----------------------------------------------------------------- */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Rôles existants</CardTitle>
+          <CardTitle className="text-base">{tx("screens.gDashboard.admin.roles.page.rolesExistants")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           {rolesQ.isLoading ? (
             <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Chargement des rôles…
+              {tx("screens.gDashboard.admin.roles.page.chargementDesRoles")}
             </div>
           ) : roles.length === 0 ? (
             <p className="py-6 text-sm text-muted-foreground">
-              Aucun rôle pour le moment. Créez-en un ci-dessus.
+              {tx("screens.gDashboard.admin.roles.page.aucunRolePourLeMomentCreez")}
             </p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Rôle</TableHead>
-                  <TableHead>Menus autorisés</TableHead>
-                  <TableHead className="w-[110px]">Utilisateurs</TableHead>
+                  <TableHead>{tx("screens.common.role")}</TableHead>
+                  <TableHead>{tx("screens.gDashboard.admin.roles.page.menusAutorises2")}</TableHead>
+                  <TableHead className="w-[110px]">{tx("screens.common.utilisateurs")}</TableHead>
                   <TableHead className="w-[190px]" />
                 </TableRow>
               </TableHeader>
@@ -325,12 +325,12 @@ export default function AdminRolesPage() {
                       <div className="font-medium">{role.name}</div>
                       {!role.isActive ? (
                         <Badge variant="outline" className="mt-1 text-xs">
-                          désactivé
+                          {tx("screens.gDashboard.admin.roles.page.desactive")}
                         </Badge>
                       ) : null}
                     </TableCell>
                     <TableCell>
-                      <span className="text-sm">{role.menuKeys.length} menu(s)</span>
+                      <span className="text-sm">{txn("screens.gDashboard.admin.roles.page.menuS", { menuKeysLength: role.menuKeys.length })}</span>
                     </TableCell>
                     <TableCell>
                       <span className="text-sm">{role.userCount}</span>
@@ -344,7 +344,7 @@ export default function AdminRolesPage() {
                           onClick={() => startEdit(role)}
                         >
                           <Pencil className="h-4 w-4 mr-1" />
-                          Modifier
+                          {tx("screens.common.modifier")}
                         </Button>
                         <Button
                           type="button"

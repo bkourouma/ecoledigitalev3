@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
@@ -22,9 +23,9 @@ function groupStatut(g: any): { label: string; cls: string } {
   const confirmed = g.enrollments.filter(
     (e: any) => e.statut === "confirmee" || e.statut === "terminee"
   ).length;
-  if (confirmed === 0) return { label: "En attente paiement", cls: "bg-amber-100 text-amber-700" };
-  if (confirmed === total) return { label: "Confirmée", cls: "bg-green-100 text-green-700" };
-  return { label: `${confirmed}/${total} confirmées`, cls: "bg-blue-100 text-blue-700" };
+  if (confirmed === 0) return { label: tx("screens.common.enAttentePaiement"), cls: "bg-amber-100 text-amber-700" };
+  if (confirmed === total) return { label: tx("screens.common.confirmee"), cls: "bg-green-100 text-green-700" };
+  return { label: tx("screens.professionnel.admin.inscrits.page.confirmees", { confirmed, total }), cls: "bg-blue-100 text-blue-700" };
 }
 /**
  * Année scolaire (pivot septembre) dérivée de la date de début de la session,
@@ -145,10 +146,10 @@ export default function ProfessionalInscritsPage() {
   /** Périmètre exporté : exactement les cartes affichées, filtres compris. */
   const exportOptions = useMemo(
     () => ({
-      annee: annee === "all" ? "Toutes les années" : annee,
+      annee: annee === "all" ? tx("screens.common.toutesLesAnnees") : annee,
       nomClasse:
         nomKey === "all"
-          ? "Tous les noms de classe"
+          ? tx("screens.common.tousLesNomsDeClasse")
           : (nomOptions.find((o) => o.value === nomKey)?.label ?? nomKey),
       recherche: search.trim() || undefined,
       statutOf: (g: any) => groupStatut(g).label,
@@ -174,10 +175,10 @@ export default function ProfessionalInscritsPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Users className="h-7 w-7 text-indigo-500" />
-            Étudiants inscrits
+            {tx("screens.common.etudiantsInscrits")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Toutes les inscriptions aux sessions du Module Professionnel.
+            {tx("screens.professionnel.admin.inscrits.page.toutesLesInscriptionsAuxSessionsDu")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -198,7 +199,7 @@ export default function ProfessionalInscritsPage() {
 
       {query.isError && (
         <div className="rounded-md border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-700">
-          {(query.error as Error)?.message ?? "Erreur lors du chargement des inscriptions."}
+          {(query.error as Error)?.message ?? tx("screens.professionnel.admin.inscrits.page.erreurLorsDuChargementDesInscriptions")}
         </div>
       )}
 
@@ -209,26 +210,26 @@ export default function ProfessionalInscritsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                Année scolaire
+                {tx("screens.common.anneeScolaire")}
               </label>
               <SearchableSelect
                 value={annee}
                 onChange={setAnnee}
                 icon={<Calendar className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par année scolaire"
-                searchPlaceholder="Rechercher une année…"
-                options={[{ value: "all", label: "Toutes les années" }, ...anneeOptions]}
+                placeholder={tx("screens.common.filtrerParAnneeScolaire")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+                options={[{ value: "all", label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Nom de classe</label>
+              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">{tx("screens.common.nomDeClasse")}</label>
               <SearchableSelect
                 value={nomKey}
                 onChange={setNomKey}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par nom de classe"
-                searchPlaceholder="Rechercher un nom de classe…"
-                options={[{ value: "all", label: "Tous les noms de classe" }, ...nomOptions]}
+                placeholder={tx("screens.professionnel.admin.inscrits.page.filtrerParNomDeClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
+                options={[{ value: "all", label: tx("screens.common.tousLesNomsDeClasse") }, ...nomOptions]}
               />
             </div>
           </div>
@@ -236,14 +237,14 @@ export default function ProfessionalInscritsPage() {
           {/* La recherche occupe sa propre ligne, pleine largeur, sous les deux sélecteurs. */}
           <div>
             <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-              Rechercher un étudiant
+              {tx("screens.common.rechercherUnEtudiant2")}
             </label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Nom ou matricule…"
+                placeholder={tx("screens.common.nomOuMatricule")}
                 className="pl-9"
               />
             </div>
@@ -258,11 +259,11 @@ export default function ProfessionalInscritsPage() {
             <div className="rounded-full bg-indigo-50 p-4">
               <Users className="h-8 w-8 text-indigo-500" />
             </div>
-            <h3 className="text-lg font-semibold">Aucune inscription</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.professionnel.admin.inscrits.page.aucuneInscription")}</h3>
             <p className="text-muted-foreground max-w-md">
               {items.length === 0
-                ? "Aucun étudiant n'est encore inscrit à une session."
-                : "Aucune inscription ne correspond à votre recherche."}
+                ? tx("screens.professionnel.admin.inscrits.page.aucunEtudiantNEstEncoreInscrit")
+                : tx("screens.professionnel.admin.inscrits.page.aucuneInscriptionNeCorrespondAVotre")}
             </p>
           </CardContent>
         </Card>
@@ -310,10 +311,10 @@ export default function ProfessionalInscritsPage() {
                       `/professionnel/admin/inscrits/etudiant/${g.student_id}/${g.filiere_id}`
                     )
                   }
-                  title="Voir le détail de la classe"
+                  title={tx("screens.professionnel.admin.inscrits.page.voirLeDetailDeLaClasse")}
                 >
                   <Eye className="h-4 w-4 mr-2" />
-                  Détails
+                  {tx("screens.common.details")}
                 </Button>
               </div>
 

@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -82,7 +83,7 @@ async function resetParentPassword(id: string): Promise<{
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || error.error || "Impossible de réinitialiser le mot de passe");
+    throw new Error(error.message || error.error || tx("screens.common.impossibleDeReinitialiserLeMotDe"));
   }
 
   return response.json();
@@ -106,7 +107,7 @@ async function fetchParents(query?: { search?: string; page?: number; limit?: nu
   });
   
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Failed to fetch parents' }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchParents") }));
     throw new Error(error.message || 'Failed to fetch parents');
   }
   
@@ -127,7 +128,7 @@ async function createParent(data: CreateParentData): Promise<{ success: boolean;
   });
   
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Failed to create parent' }));
+    const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToCreateParent") }));
     throw new Error(error.message || 'Failed to create parent');
   }
   
@@ -148,7 +149,7 @@ async function assignStudentToParent(studentId: string, data: AssignStudentToPar
   });
   
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Failed to assign student to parent' }));
+    const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToAssignStudentToParent") }));
     throw new Error(error.message || 'Failed to assign student to parent');
   }
   
@@ -167,7 +168,7 @@ async function fetchStudentParents(studentId: string): Promise<{ success: boolea
   });
   
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Failed to fetch student parents' }));
+    const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToFetchStudentParents") }));
     throw new Error(error.message || 'Failed to fetch student parents');
   }
   
@@ -187,7 +188,7 @@ async function unassignStudentFromParent(studentId: string, parentId: string): P
   });
   
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Failed to unassign student from parent' }));
+    const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToUnassignStudentFromParent") }));
     throw new Error(error.message || 'Failed to unassign student from parent');
   }
 }
@@ -213,7 +214,7 @@ export function useParents(query?: { search?: string; page?: number; limit?: num
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch parents' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchParents") }));
         throw new Error(error.message || 'Failed to fetch parents');
       }
       
@@ -242,14 +243,14 @@ export function useParent(id: string) {
         });
       } catch (fetchError: any) {
         console.error('[useParent] Fetch error:', fetchError);
-        const errorMessage = fetchError?.message || 'Failed to connect to server';
+        const errorMessage = fetchError?.message || tx("screens.lib.hooks.useParents.failedToConnectToServer");
         throw new Error(errorMessage);
       }
       
       console.log('[useParent] Response status:', response.status);
       
       if (!response.ok) {
-        let errorMessage = 'Failed to fetch parent';
+        let errorMessage = tx("screens.lib.hooks.useParents.failedToFetchParent");
         try {
           const errorText = await response.text();
           console.error('[useParent] Error response text:', errorText);
@@ -265,7 +266,7 @@ export function useParent(id: string) {
           }
         } catch (parseError) {
           console.error('[useParent] Error parsing error response:', parseError);
-          errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.http", { status: response.status, statusText: response.statusText });
         }
         
         throw new Error(errorMessage);
@@ -303,7 +304,7 @@ export function useCreateParent() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to create parent' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToCreateParent") }));
         throw new Error(error.message || 'Failed to create parent');
       }
       
@@ -330,12 +331,12 @@ export function useUpdateParent() {
       });
       
       if (!response.ok) {
-        let errorMessage = 'Failed to update parent';
+        let errorMessage = tx("screens.lib.hooks.useParents.failedToUpdateParent");
         try {
           const error = await response.json();
           errorMessage = error.message || error.error || errorMessage;
         } catch {
-          errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.http", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -377,26 +378,26 @@ export function useDeleteParent() {
       });
       
       if (!response.ok) {
-        let errorMessage = 'Impossible de supprimer le parent';
+        let errorMessage = tx("screens.lib.hooks.useParents.impossibleDeSupprimerLeParent");
         try {
           const error = await response.json();
           const backendMessage = error.message || error.error || '';
           
           // Provide user-friendly messages for specific errors
           if (response.status === 404) {
-            errorMessage = "Parent introuvable dans l'établissement actif. La liste va être actualisée.";
+            errorMessage = tx("screens.lib.hooks.useParents.parentIntrouvableDansLEtablissementActif");
           } else if (response.status === 409) {
             if (backendMessage.includes('students') || backendMessage.includes('étudiants') || backendMessage.includes('enfants')) {
-              errorMessage = "Impossible de supprimer le parent car il est associé à des étudiants.\n\nVeuillez d'abord retirer tous les étudiants du parent avant de le supprimer.";
+              errorMessage = tx("screens.lib.hooks.useParents.impossibleDeSupprimerLeParentCar");
             } else {
-              errorMessage = backendMessage || "Le parent ne peut pas être supprimé car il contient des éléments associés.";
+              errorMessage = backendMessage || tx("screens.lib.hooks.useParents.leParentNePeutPasEtre");
             }
           } else {
             errorMessage = backendMessage || errorMessage;
           }
         } catch {
           // If response is not JSON, use status text
-          errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -453,7 +454,7 @@ export function useAssignStudentToParent() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to assign student to parent' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToAssignStudentToParent") }));
         throw new Error(error.message || 'Failed to assign student to parent');
       }
       
@@ -479,7 +480,7 @@ export function useStudentParents(studentId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch student parents' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToFetchStudentParents") }));
         throw new Error(error.message || 'Failed to fetch student parents');
       }
       
@@ -504,7 +505,7 @@ export function useUnassignStudentFromParent() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to unassign student from parent' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParents.failedToUnassignStudentFromParent") }));
         throw new Error(error.message || 'Failed to unassign student from parent');
       }
     },
@@ -544,12 +545,12 @@ export function useParentChildren(parentId: string) {
       });
 
       if (!response.ok) {
-        let errorMessage = 'Failed to fetch parent children';
+        let errorMessage = tx("screens.lib.hooks.useParents.failedToFetchParentChildren");
         try {
           const error = await response.json();
           errorMessage = error.message || error.error || errorMessage;
         } catch {
-          errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.http", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }

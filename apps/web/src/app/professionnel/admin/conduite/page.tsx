@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
@@ -94,7 +95,7 @@ export default function AdminConduitePage() {
     label: string
   ) {
     if (!value || options.some((o) => o.value === value)) return options;
-    return [...options, { value, label: label || "Sélection en cours" }];
+    return [...options, { value, label: label || tx("screens.professionnel.admin.conduite.page.selectionEnCours") }];
   }
 
   const filiereOptions = withSelection(
@@ -181,17 +182,16 @@ export default function AdminConduitePage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-amber-500 to-orange-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Star className="h-7 w-7 text-amber-500" />
-            Saisie des conduites
+            {tx("screens.professionnel.admin.conduite.page.saisieDesConduites")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Une note de conduite /20 par étudiant et par semestre, attribuée au vu des présences
-            des sessions en cours. La saisie est enregistrée dès que le curseur quitte le champ.
+            {tx("screens.professionnel.admin.conduite.page.uneNoteDeConduite20Par")}
           </p>
         </div>
         <Link href="/professionnel/admin/notes">
           <Button variant="outline">
             <ClipboardList className="h-4 w-4 mr-2" />
-            Notes
+            {tx("screens.common.notes")}
           </Button>
         </Link>
       </div>
@@ -217,12 +217,12 @@ export default function AdminConduitePage() {
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               placeholder={
                 filieresQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : filiereOptions.length === 0
-                  ? "Aucune classe à finaliser"
-                  : "Classe"
+                  ? tx("screens.professionnel.admin.conduite.page.aucuneClasseAFinaliser")
+                  : tx("screens.common.classe")
               }
-              searchPlaceholder="Rechercher une classe…"
+              searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
               options={filiereOptions}
             />
             <SearchableSelect
@@ -234,21 +234,20 @@ export default function AdminConduitePage() {
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !filiereId
-                  ? "Choisissez d'abord une classe"
+                  ? tx("screens.professionnel.admin.conduite.page.choisissezDAbordUneClasse")
                   : semestresQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : semestreOptions.length === 0
-                  ? "Aucun semestre à finaliser"
-                  : "Semestre"
+                  ? tx("screens.professionnel.admin.conduite.page.aucunSemestreAFinaliser")
+                  : tx("screens.common.semestre")
               }
-              searchPlaceholder="Rechercher un semestre…"
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={semestreOptions}
             />
           </div>
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <PlayCircle className="h-3.5 w-3.5 text-emerald-500" />
-            Sont proposés les semestres encore en cours et ceux dont il reste au moins une conduite
-            à saisir, même sessions terminées. Un semestre sans session créée n'apparaît pas.
+            {tx("screens.professionnel.admin.conduite.page.sontProposesLesSemestresEncoreEn")}
           </p>
         </CardContent>
       </Card>
@@ -262,8 +261,8 @@ export default function AdminConduitePage() {
             </div>
             <p className="text-muted-foreground max-w-md">
               {filiereId && !semestresQuery.isLoading && semestreOptions.length === 0
-                ? "Rien à finaliser pour cette classe : ses semestres sont terminés et toutes les conduites sont saisies."
-                : "Choisissez une classe puis un semestre pour saisir les notes de conduite."}
+                ? tx("screens.professionnel.admin.conduite.page.rienAFinaliserPourCetteClasse")
+                : tx("screens.professionnel.admin.conduite.page.choisissezUneClassePuisUnSemestre")}
             </p>
           </CardContent>
         </Card>
@@ -278,7 +277,7 @@ export default function AdminConduitePage() {
             <p>
               {(conduiteQuery.error as Error)?.message ??
                 (historyQuery.error as Error)?.message ??
-                "Impossible de charger les données de conduite."}
+                tx("screens.professionnel.admin.conduite.page.impossibleDeChargerLesDonneesDe")}
             </p>
           </CardContent>
         </Card>
@@ -289,8 +288,7 @@ export default function AdminConduitePage() {
               <AlertTriangle className="h-8 w-8 text-amber-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Ce semestre n'a pas d'UE « Conduite » : impossible d'y rattacher une note. Ajoutez
-              l'UE de conduite au semestre, puis revenez sur cette page.
+              {tx("screens.professionnel.admin.conduite.page.ceSemestreNAPasD")}
             </p>
           </CardContent>
         </Card>
@@ -301,8 +299,7 @@ export default function AdminConduitePage() {
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
-                Sessions terminées pour ce semestre — il reste affiché tant que toutes les
-                conduites ne sont pas saisies. Le récapitulatif porte sur l'ensemble de ses séances.
+                {tx("screens.professionnel.admin.conduite.page.sessionsTermineesPourCeSemestreIl")}
               </span>
             </div>
           )}
@@ -310,27 +307,27 @@ export default function AdminConduitePage() {
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Étudiants"
+              label={tx("screens.common.etudiants")}
               value={stats.total}
-              hint="cohorte du semestre"
+              hint={tx("screens.professionnel.admin.conduite.page.cohorteDuSemestre")}
               color="from-indigo-500 to-blue-600"
             />
             <StatCard
-              label="Conduites saisies"
+              label={tx("screens.professionnel.admin.conduite.page.conduitesSaisies")}
               value={`${stats.saisies}/${stats.total}`}
-              hint="notes déjà enregistrées"
+              hint={tx("screens.professionnel.admin.conduite.page.notesDejaEnregistrees")}
               color="from-emerald-500 to-green-600"
             />
             <StatCard
-              label="Manquantes"
+              label={tx("screens.professionnel.admin.conduite.page.manquantes")}
               value={stats.manquantes}
-              hint="à saisir avant le calcul"
+              hint={tx("screens.professionnel.admin.conduite.page.aSaisirAvantLeCalcul")}
               color="from-red-500 to-rose-600"
             />
             <StatCard
-              label="Moyenne conduite"
+              label={tx("screens.professionnel.admin.conduite.page.moyenneConduite")}
               value={stats.moyenne == null ? "—" : stats.moyenne.toFixed(2).replace(".", ",")}
-              hint="sur les notes saisies"
+              hint={tx("screens.professionnel.admin.conduite.page.surLesNotesSaisies")}
               color="from-amber-500 to-orange-600"
             />
           </div>
@@ -341,7 +338,7 @@ export default function AdminConduitePage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un étudiant…"
+              placeholder={tx("screens.common.rechercherUnEtudiant3")}
               className="pl-9"
             />
           </div>
@@ -350,36 +347,35 @@ export default function AdminConduitePage() {
           <Card className="shadow-sm overflow-hidden">
             <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
               <UserRound className="h-4 w-4 text-amber-500 shrink-0" />
-              <span className="font-semibold">Récapitulatif par étudiant</span>
+              <span className="font-semibold">{tx("screens.common.recapitulatifParEtudiant")}</span>
               <span className="text-xs text-muted-foreground">
-                · heures d'absence calculées sur la durée réelle des séances · saisie enregistrée
-                à la sortie du champ
+                {tx("screens.professionnel.admin.conduite.page.heuresDAbsenceCalculeesSurLa")}
               </span>
             </div>
             <CardContent className="p-0 overflow-auto max-h-[70vh]">
               {filteredRows.length === 0 ? (
                 <p className="py-10 text-center text-muted-foreground text-sm">
-                  Aucun étudiant inscrit pour cette sélection.
+                  {tx("screens.professionnel.admin.conduite.page.aucunEtudiantInscritPourCetteSelection")}
                 </p>
               ) : (
                 <table className="min-w-full text-sm border-collapse">
                   <thead>
                     <tr className="bg-muted/50 border-b border-border text-left text-muted-foreground">
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Étudiant</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Pointages</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Présent</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Absent</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Retard</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Excusé</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.common.etudiant")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.pointages")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.present")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.absent")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.retard")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.excuse")}</th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">
-                        Heures d'absence
+                        {tx("screens.common.heuresDAbsence")}
                       </th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium text-right">
-                        Taux de présence
+                        {tx("screens.common.tauxDePresence")}
                       </th>
                       <th className="sticky top-0 z-10 bg-amber-500/20 px-4 py-3 font-medium text-center border-l border-border whitespace-nowrap">
                         <span className="inline-flex items-center gap-1">
-                          <Star className="h-4 w-4 text-amber-500" /> Conduite (/20)
+                          <Star className="h-4 w-4 text-amber-500" /> {tx("screens.common.conduite20")}
                         </span>
                       </th>
                     </tr>
@@ -422,7 +418,7 @@ export default function AdminConduitePage() {
                             }`}
                             title={
                               s.heures_excusees > 0
-                                ? `+ ${fmtHeures(s.heures_excusees)} excusées`
+                                ? tx("screens.common.excusees", { heures_excusees: fmtHeures(s.heures_excusees) })
                                 : undefined
                             }
                           >
@@ -464,12 +460,10 @@ export default function AdminConduitePage() {
           </Card>
 
           <p className="text-xs text-muted-foreground">
-            La note saisie ici est celle qui s'affiche, en lecture seule, dans la colonne
-            « Conduite (/20) » de la page{" "}
+            {tx("screens.professionnel.admin.conduite.page.laNoteSaisieIciEstCelle")}{" "}
             <Link href="/professionnel/admin/notes" className="underline">
-              Notes
-            </Link>{" "}
-            et qui entre dans le calcul des moyennes du semestre.
+              {tx("screens.common.notes")}
+            </Link>{" "}{tx("screens.professionnel.admin.conduite.page.etQuiEntreDansLeCalcul")}
           </p>
         </>
       )}
@@ -519,14 +513,14 @@ function ConduiteInput({
         await del.mutateAsync(student.note_id);
         flashSaved();
       } catch (e: any) {
-        onError(e?.message ?? "Erreur lors de la suppression de la conduite.");
+        onError(e?.message ?? tx("screens.professionnel.admin.conduite.page.erreurLorsDeLaSuppressionDe"));
       }
       return;
     }
 
     const v = parseFloat(raw.replace(",", "."));
     if (isNaN(v) || v < 0 || v > 20) {
-      onError("La note de conduite doit être comprise entre 0 et 20.");
+      onError(tx("screens.professionnel.admin.conduite.page.laNoteDeConduiteDoitEtre"));
       setVal(student.note != null ? String(student.note) : "");
       return;
     }
@@ -544,7 +538,7 @@ function ConduiteInput({
       });
       flashSaved();
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de l'enregistrement de la conduite.");
+      onError(e?.message ?? tx("screens.professionnel.admin.conduite.page.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -576,11 +570,11 @@ function ConduiteInput({
               setVal("");
               flashSaved();
             } catch (e: any) {
-              onError(e?.message ?? "Erreur lors de la suppression de la conduite.");
+              onError(e?.message ?? tx("screens.professionnel.admin.conduite.page.erreurLorsDeLaSuppressionDe"));
             }
           }}
           className="text-gray-400 hover:text-red-600"
-          title="Supprimer la note de conduite"
+          title={tx("screens.professionnel.admin.conduite.page.supprimerLaNoteDeConduite")}
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>

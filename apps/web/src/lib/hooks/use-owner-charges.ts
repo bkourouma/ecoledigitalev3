@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import {
   keepPreviousData,
   useMutation,
@@ -66,7 +67,7 @@ export function useOwnerCharges(filters: ChargesFilters) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Chargement impossible");
+        throw new Error((err as { message?: string }).message || tx("screens.common.chargementImpossible2"));
       }
       return res.json();
     },
@@ -93,7 +94,7 @@ export function useOwnerChargeCategories() {
       const res = await fetch("/api/v1/owner/charges/categories", {
         headers: createApiHeaders(session),
       });
-      if (!res.ok) throw new Error("Chargement des catégories impossible");
+      if (!res.ok) throw new Error(tx("screens.lib.hooks.useOwnerCharges.chargementDesCategoriesImpossible"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",
@@ -137,7 +138,7 @@ export function useCreateOwnerCharge() {
         headers: { ...createApiHeaders(session), "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) await erreurDe(res, "Enregistrement impossible");
+      if (!res.ok) await erreurDe(res, tx("screens.common.enregistrementImpossible2"));
       return (await res.json()).charge;
     },
     onSuccess: invalider,
@@ -155,7 +156,7 @@ export function useUpdateOwnerCharge() {
         headers: { ...createApiHeaders(session), "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) await erreurDe(res, "Mise à jour impossible");
+      if (!res.ok) await erreurDe(res, tx("screens.lib.hooks.useOwnerCharges.miseAJourImpossible"));
       return (await res.json()).charge;
     },
     onSuccess: invalider,
@@ -172,7 +173,7 @@ export function useDeleteOwnerCharge() {
         method: "DELETE",
         headers: createApiHeaders(session),
       });
-      if (!res.ok) await erreurDe(res, "Suppression impossible");
+      if (!res.ok) await erreurDe(res, tx("screens.common.suppressionImpossible"));
     },
     onSuccess: invalider,
   });
@@ -203,7 +204,7 @@ export function useOwnerChargeCohortes(programmeId: string | null) {
         `/api/v1/owner/charges/cohortes?programmeId=${encodeURIComponent(programmeId ?? "")}`,
         { headers: createApiHeaders(session) }
       );
-      if (!res.ok) throw new Error("Chargement des cohortes impossible");
+      if (!res.ok) throw new Error(tx("screens.lib.hooks.useOwnerCharges.chargementDesCohortesImpossible"));
       return res.json();
     },
     // Sans classe choisie, il n'y a rien à demander : le champ est encore vide.

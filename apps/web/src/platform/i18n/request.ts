@@ -5,6 +5,7 @@
  */
 
 import { getRequestConfig } from "next-intl/server";
+import "./catalogs.server";
 import { DEFAULT_TIME_ZONE } from "./config";
 import { getMessages } from "./messages";
 import { getRequestLocale } from "./server";

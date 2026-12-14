@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import { useSession } from "next-auth/react";
@@ -174,7 +175,7 @@ async function fetchAssignments(query: AssignmentQuery = {}, session?: any): Pro
   if (!response.ok) {
     const errorText = await response.text();
     console.error("❌ Failed to fetch assignments:", errorText);
-    let errorMessage = "Failed to fetch assignments";
+    let errorMessage = tx("screens.lib.hooks.useEvaluations.failedToFetchAssignments");
     try {
       const errorJson = JSON.parse(errorText);
       errorMessage = errorJson.error || errorJson.message || errorMessage;
@@ -236,7 +237,7 @@ async function createAssignment(data: CreateAssignment & { userId?: string }): P
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     throw new Error(error.message || `HTTP ${response.status}: Failed to create assignment`);
   }
 

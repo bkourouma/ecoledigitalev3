@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { AlertTriangle, Info, Users } from "lucide-react";
@@ -221,12 +222,12 @@ function Rentabilite() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-base text-red-800">Analyse économique indisponible</CardTitle>
+          <CardTitle className="text-base text-red-800">{tx("screens.owner.economie.page.analyseEconomiqueIndisponible")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-red-700">
-          <p>{error instanceof Error ? error.message : "Chargement impossible."}</p>
+          <p>{error instanceof Error ? error.message : tx("screens.common.chargementImpossible")}</p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Réessayer
+            {tx("screens.common.reessayer")}
           </Button>
         </CardContent>
       </Card>
@@ -236,13 +237,11 @@ function Rentabilite() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Rentabilité"
-        question="Est-ce que je gagne de l'argent, et sur quelle filière ?"
-        precision={`Marge brute pédagogique par filière, valeur par famille et rétention. ${
-          anneeScolaire
-            ? `Classes ouvertes en ${anneeScolaire}.`
-            : "Toutes années cumulées depuis l'ouverture."
-        }`}
+        title={tx("screens.common.rentabilite")}
+        question={tx("screens.owner.economie.page.estCeQueJeGagneDe")}
+        precision={tx("screens.owner.economie.page.margeBrutePedagogiqueParFiliereValeur", { value: anneeScolaire
+            ? tx("screens.owner.economie.page.classesOuvertesEn", { anneeScolaire })
+            : tx("screens.owner.economie.page.toutesAnneesCumuleesDepuisLOuverture") })}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/economie",
@@ -261,13 +260,13 @@ function Rentabilite() {
         <Card>
           <CardHeader className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle className="text-base">Compte de résultat</CardTitle>
+              <CardTitle className="text-base">{tx("screens.owner.economie.page.compteDeResultat")}</CardTitle>
               <p className="mt-1 text-sm text-muted-foreground">
                 {data.compteDeResultat.libelle}
                 {data.compteDeResultat.debut
-                  ? ` · du ${jourFr(data.compteDeResultat.debut)} au ${jourFr(
+                  ? (" " + tx("screens.owner.economie.page.duAu", { debut: jourFr(data.compteDeResultat.debut), fin: jourFr(
                       data.compteDeResultat.fin
-                    )}`
+                    ) }))
                   : ""}
               </p>
             </div>
@@ -280,7 +279,7 @@ function Rentabilite() {
                   variant={baseExercice === base ? "default" : "ghost"}
                   onClick={() => setBaseExercice(base)}
                 >
-                  {base === "scolaire" ? "Exercice scolaire" : "Année civile"}
+                  {base === "scolaire" ? tx("screens.owner.economie.page.exerciceScolaire") : tx("screens.owner.economie.page.anneeCivile")}
                 </Button>
               ))}
             </div>
@@ -289,9 +288,9 @@ function Rentabilite() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Poste</TableHead>
-                  <TableHead className="text-right">Engagement</TableHead>
-                  <TableHead className="text-right">Caisse</TableHead>
+                  <TableHead>{tx("screens.common.poste")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.economie.page.engagement")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.economie.page.caisse")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -308,14 +307,14 @@ function Rentabilite() {
                         un zéro se lirait « cette charge n'existe pas ». */}
                     <TableCell className="text-right tabular-nums">
                       {l.engagement === null ? (
-                        <span className="text-xs italic text-muted-foreground">non mesuré</span>
+                        <span className="text-xs italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                       ) : (
                         formatFcfa(l.engagement)
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {l.caisse === null ? (
-                        <span className="text-xs italic text-muted-foreground">non mesuré</span>
+                        <span className="text-xs italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                       ) : (
                         formatFcfa(l.caisse)
                       )}
@@ -325,8 +324,8 @@ function Rentabilite() {
                 <TableRow className="border-t-2">
                   <TableCell className="font-semibold">
                     {data.compteDeResultat.resultat.interpretable
-                      ? "Résultat de l'exercice"
-                      : "Résultat — non calculable"}
+                      ? tx("screens.owner.economie.page.resultatDeLExercice")
+                      : tx("screens.owner.economie.page.resultatNonCalculable")}
                   </TableCell>
                   <TableCell className="text-right font-semibold tabular-nums">
                     {data.compteDeResultat.resultat.engagement === null
@@ -344,9 +343,7 @@ function Rentabilite() {
 
             {!data.compteDeResultat.resultat.interpretable && (
               <p className="text-sm text-muted-foreground">
-                Le résultat n&apos;est pas calculé tant qu&apos;une ligne de charge n&apos;est pas
-                mesurée : l&apos;additionner comme si elle valait zéro annoncerait un bénéfice qui
-                n&apos;existe pas.
+                {tx("screens.owner.economie.page.leResultatNEstPasCalcule")}
               </p>
             )}
 
@@ -355,19 +352,19 @@ function Rentabilite() {
               {(
                 [
                   [
-                    "Créances clients",
+                    tx("screens.owner.economie.page.creancesClients"),
                     data.compteDeResultat.soldes.creancesClients,
-                    "Facturé, non encaissé",
+                    tx("screens.owner.economie.page.factureNonEncaisse"),
                   ],
                   [
-                    "Salaires dus",
+                    tx("screens.owner.economie.page.salairesDus"),
                     data.compteDeResultat.soldes.salairesDus,
-                    "Paie approuvée, non versée",
+                    tx("screens.owner.economie.page.paieApprouveeNonVersee"),
                   ],
                   [
-                    "Dettes fournisseurs",
+                    tx("screens.owner.economie.page.dettesFournisseurs"),
                     data.compteDeResultat.soldes.dettesFournisseurs,
-                    "Charges engagées, non décaissées",
+                    tx("screens.owner.economie.page.chargesEngageesNonDecaissees"),
                   ],
                 ] as Array<[string, number | null, string]>
               ).map(([label, valeur, hint]) => (
@@ -377,7 +374,7 @@ function Rentabilite() {
                   </div>
                   <div className="mt-1 text-lg font-semibold tabular-nums">
                     {valeur === null ? (
-                      <span className="text-sm italic text-muted-foreground">non mesuré</span>
+                      <span className="text-sm italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                     ) : (
                       formatFcfa(valeur)
                     )}
@@ -400,16 +397,14 @@ function Rentabilite() {
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <div className="space-y-1">
               <p className="font-medium">
-                Les montants ci-dessous sont un chiffre d&apos;affaires, pas une marge.
+                {tx("screens.owner.economie.page.lesMontantsCiDessousSontUn")}
               </p>
               <p>
-                Aucun coût enseignant n&apos;est enregistré
+                {tx("screens.owner.economie.page.aucunCoutEnseignantNEstEnregistre")}
                 {cov?.chargesSaisies
                   ? ""
-                  : " et aucune charge (loyer, énergie, fournitures) n'est saisie"}
-                . Un taux proche de 100 % ne traduit donc pas une rentabilité, mais l&apos;absence
-                de dépenses en base. Saisissez les charges pour que cet écran devienne un vrai
-                résultat d&apos;exploitation.
+                  : (" " + tx("screens.owner.economie.page.etAucuneChargeLoyerEnergieFournitures"))}
+                {tx("screens.owner.economie.page.unTauxProcheDe100Ne")}
               </p>
             </div>
           </CardContent>
@@ -420,9 +415,7 @@ function Rentabilite() {
         <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Marge <strong>brute pédagogique</strong> : elle déduit le coût enseignant, mais aucune
-            charge d&apos;établissement n&apos;est saisie. Ce n&apos;est pas un résultat
-            d&apos;exploitation.
+            {tx("screens.owner.economie.page.marge")} <strong>{tx("screens.owner.economie.page.brutePedagogique")}</strong> {tx("screens.owner.economie.page.elleDeduitLeCoutEnseignantMais")}
           </span>
         </div>
       )}
@@ -430,33 +423,33 @@ function Rentabilite() {
       {/* Indicateurs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
-          label="Encaissé"
+          label={tx("screens.common.encaisse")}
           value={isLoading && !data ? "…" : formatFcfa(k?.encaisseTotal ?? 0)}
-          hint={anneeScolaire ? `Classes ouvertes en ${anneeScolaire}` : "Toutes années cumulées"}
+          hint={anneeScolaire ? tx("screens.owner.economie.page.classesOuvertesEn2", { anneeScolaire }) : tx("screens.owner.economie.page.toutesAnneesCumulees")}
         />
         <Stat
-          label="Coût enseignant"
+          label={tx("screens.owner.economie.page.coutEnseignant")}
           value={isLoading && !data ? "…" : formatFcfa(k?.coutTotal ?? 0)}
           hint={
             cov?.chargesSaisies
-              ? "Salaires versés et charges affectées"
-              : "Salaires versés — aucune autre charge saisie"
+              ? tx("screens.owner.economie.page.salairesVersesEtChargesAffectees")
+              : tx("screens.owner.economie.page.salairesVersesAucuneAutreChargeSaisie")
           }
         />
         <Stat
-          label={interpretable ? "Marge brute pédagogique" : "Encaissé moins coûts connus"}
+          label={interpretable ? tx("screens.owner.economie.page.margeBrutePedagogique") : tx("screens.owner.economie.page.encaisseMoinsCoutsConnus")}
           value={isLoading && !data ? "…" : formatFcfa(k?.margeBruteTotale ?? 0)}
           tone={(k?.margeBruteTotale ?? 0) < 0 ? VIZ_STATUS.critical : undefined}
           hint={
             interpretable
-              ? `${k?.tauxMargeBrute ?? 0} % de l'encaissé`
-              : "Aucun coût enregistré : lecture impossible"
+              ? tx("screens.owner.economie.page.deLEncaisse", { value: k?.tauxMargeBrute ?? 0 })
+              : tx("screens.owner.economie.page.aucunCoutEnregistreLectureImpossible")
           }
         />
         <Stat
-          label="Familles suivies"
+          label={tx("screens.owner.economie.page.famillesSuivies")}
           value={isLoading && !data ? "…" : String(k?.famillesSuivies ?? 0)}
-          hint={`dont ${k?.fratries ?? 0} fratrie(s) — base d'une remise fratrie`}
+          hint={tx("screens.owner.economie.page.dontFratrieSBaseDUne", { value: k?.fratries ?? 0 })}
         />
       </div>
 
@@ -464,34 +457,32 @@ function Rentabilite() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">
-            {interpretable ? "Marge brute pédagogique par filière" : "Encaissé par filière"}
+            {interpretable ? tx("screens.owner.economie.page.margeBrutePedagogiqueParFiliere") : tx("screens.owner.economie.page.encaisseParFiliere")}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Encaissé réparti au prorata des inscriptions. Les charges d&apos;établissement
-            (loyer, énergie) ne sont jamais réparties automatiquement : une clé inventée
-            fabriquerait des marges sans signification comptable.
+            {tx("screens.owner.economie.page.encaisseRepartiAuProrataDesInscriptions")}
           </p>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Filière</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">Encaissé</TableHead>
-                <TableHead className="text-right">Coût enseignant</TableHead>
-                <TableHead className="text-right">Charges affectées</TableHead>
+                <TableHead>{tx("screens.common.filiere")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.economie.page.coutEnseignant")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.economie.page.chargesAffectees")}</TableHead>
                 <TableHead className="text-right">
-                  {interpretable ? "Marge brute" : "Reste"}
+                  {interpretable ? tx("screens.owner.economie.page.margeBrute") : tx("screens.common.reste")}
                 </TableHead>
-                <TableHead className="text-right">Par étudiant</TableHead>
+                <TableHead className="text-right">{tx("screens.common.parEtudiant")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {!data || data.marges.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    {isLoading ? "Chargement…" : "Aucune filière avec de l'activité sur le périmètre."}
+                    {isLoading ? tx("screens.common.chargement") : tx("screens.owner.economie.page.aucuneFiliereAvecDeLActivite")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -506,14 +497,14 @@ function Rentabilite() {
                       {m.coutEnseignant > 0 ? (
                         formatFcfa(m.coutEnseignant)
                       ) : (
-                        <span className="text-xs text-muted-foreground">non saisi</span>
+                        <span className="text-xs text-muted-foreground">{tx("screens.owner.economie.page.nonSaisi")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {m.chargesAffectees > 0 ? (
                         formatFcfa(m.chargesAffectees)
                       ) : (
-                        <span className="text-xs text-muted-foreground">non saisi</span>
+                        <span className="text-xs text-muted-foreground">{tx("screens.owner.economie.page.nonSaisi")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums font-medium">
@@ -538,27 +529,26 @@ function Rentabilite() {
       {/* Rétention */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Rétention inter-semestres</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.economie.page.retentionInterSemestres")}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Part des étudiants qui se réinscrivent sur une cohorte démarrant après la fin de la
-            précédente. Le meilleur prédicteur du chiffre d&apos;affaires de l&apos;an prochain.
+            {tx("screens.owner.economie.page.partDesEtudiantsQuiSeReinscrivent")}
           </p>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Filière</TableHead>
-                <TableHead className="text-right">Cohorte</TableHead>
-                <TableHead className="text-right">Poursuivent</TableHead>
-                <TableHead className="text-right">Taux de rétention</TableHead>
+                <TableHead>{tx("screens.common.filiere")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.cohorte")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.economie.page.poursuivent")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.economie.page.tauxDeRetention")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {!data || data.retention.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={4} className="text-sm text-muted-foreground">
-                    {isLoading ? "Chargement…" : "Pas encore de parcours sur plusieurs semestres."}
+                    {isLoading ? tx("screens.common.chargement") : tx("screens.owner.economie.page.pasEncoreDeParcoursSurPlusieurs")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -598,30 +588,28 @@ function Rentabilite() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Users className="h-4 w-4" />
-            Valeur par famille
+            {tx("screens.owner.economie.page.valeurParFamille")}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            L&apos;unité économique est le foyer, pas l&apos;élève : une fratrie qui part, ce sont
-            plusieurs scolarités perdues le même jour. Montants <strong>réalisés</strong>, pas
-            projetés.
+            {tx("screens.owner.economie.page.lUniteEconomiqueEstLeFoyer")} <strong>{tx("screens.owner.economie.page.realises")}</strong>{tx("screens.owner.economie.page.pasProjetes")}
           </p>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Famille</TableHead>
-                <TableHead className="text-right">Enfants</TableHead>
-                <TableHead className="text-right">Encaissé</TableHead>
-                <TableHead className="text-right">Ancienneté</TableHead>
-                <TableHead className="text-right">Revenu annuel moyen</TableHead>
+                <TableHead>{tx("screens.owner.economie.page.famille")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.enfants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.anciennete")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.economie.page.revenuAnnuelMoyen")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {!data || data.familles.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-sm text-muted-foreground">
-                    {isLoading ? "Chargement…" : "Aucune famille rattachée à un élève payant."}
+                    {isLoading ? tx("screens.common.chargement") : tx("screens.owner.economie.page.aucuneFamilleRattacheeAUnEleve")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -632,9 +620,9 @@ function Rentabilite() {
                       {fam.enfants > 1 && (
                         <span
                           className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs"
-                          title="Cible d'une remise fratrie"
+                          title={tx("screens.owner.economie.page.cibleDUneRemiseFratrie")}
                         >
-                          fratrie
+                          {tx("screens.owner.economie.page.fratrie")}
                         </span>
                       )}
                     </TableCell>
@@ -643,7 +631,7 @@ function Rentabilite() {
                       {formatFcfa(fam.encaisseTotal)}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {fam.anneesPresence === null ? "—" : `${fam.anneesPresence} an(s)`}
+                      {fam.anneesPresence === null ? "—" : tx("screens.owner.economie.page.anS", { anneesPresence: fam.anneesPresence })}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
                       {fam.revenuAnnuelMoyen === null ? "—" : formatFcfa(fam.revenuAnnuelMoyen)}
@@ -655,8 +643,7 @@ function Rentabilite() {
           </Table>
           {data && data.familles.length > 25 && (
             <p className="mt-3 text-xs text-muted-foreground">
-              25 familles affichées sur {data.familles.length}. L&apos;export contient la liste
-              complète.
+              {txn("screens.owner.economie.page.n25FamillesAfficheesSurLExport", { famillesLength: data.familles.length })}
             </p>
           )}
         </CardContent>
@@ -664,13 +651,11 @@ function Rentabilite() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
+          {txn("screens.common.donneesAu", { value: new Date(data.computedAt).toLocaleString(formatLocale()) })}
           {cov?.historiqueStatutsDepuis && (
             <>
-              {" "}
-              Historique des statuts élève constitué depuis le{" "}
-              {new Date(cov.historiqueStatutsDepuis).toLocaleDateString(formatLocale())} : les départs
-              antérieurs à cette date ne sont pas datables.
+              {" "}{tx("screens.owner.economie.page.historiqueDesStatutsEleveConstitueDepuis")}{" "}
+              {new Date(cov.historiqueStatutsDepuis).toLocaleDateString(formatLocale())} {tx("screens.owner.economie.page.lesDepartsAnterieursACetteDate")}
             </>
           )}
         </p>
@@ -695,8 +680,8 @@ export default function OwnerEconomiePage() {
   return (
     <OwnerTabs
       tabs={[
-        { value: "rentabilite", label: "Rentabilité", content: <Rentabilite /> },
-        { value: "charges", label: "Charges", content: <SaisieCharges /> },
+        { value: "rentabilite", label: tx("screens.common.rentabilite"), content: <Rentabilite /> },
+        { value: "charges", label: tx("screens.common.charges"), content: <SaisieCharges /> },
       ]}
     />
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -55,8 +56,8 @@ export function MessageChannelSelector({
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
       <div className="mb-3 flex items-center gap-2">
-        <span className="text-sm font-semibold text-slate-800">Canaux de diffusion</span>
-        <span className="text-xs text-slate-500">— le message reste consultable dans l&apos;application</span>
+        <span className="text-sm font-semibold text-slate-800">{tx("screens.components.messaging.messageChannelSelector.canauxDeDiffusion")}</span>
+        <span className="text-xs text-slate-500">{tx("screens.components.messaging.messageChannelSelector.leMessageResteConsultableDansL")}</span>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -64,8 +65,8 @@ export function MessageChannelSelector({
         <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
           <Bell className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           <div className="min-w-0">
-            <p className="text-sm font-medium text-emerald-900">Application</p>
-            <p className="mt-0.5 text-xs text-emerald-700">Toujours actif</p>
+            <p className="text-sm font-medium text-emerald-900">{tx("screens.components.messaging.messageChannelSelector.application")}</p>
+            <p className="mt-0.5 text-xs text-emerald-700">{tx("screens.components.messaging.messageChannelSelector.toujoursActif")}</p>
           </div>
         </div>
 
@@ -91,7 +92,7 @@ export function MessageChannelSelector({
               Email
             </span>
             <span className="mt-0.5 block text-xs font-normal text-slate-600">
-              Mise en page aux couleurs de l&apos;IPAM, avec logo.
+              {tx("screens.components.messaging.messageChannelSelector.miseEnPageAuxCouleursDe")}
             </span>
           </Label>
         </div>
@@ -101,8 +102,7 @@ export function MessageChannelSelector({
         <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
-            L&apos;envoi par email est indisponible : le serveur SMTP n&apos;est pas configuré
-            (variables <code className="font-mono">SMTP_HOST</code>,{' '}
+            {tx("screens.components.messaging.messageChannelSelector.lEnvoiParEmailEstIndisponible")} <code className="font-mono">SMTP_HOST</code>,{' '}
             <code className="font-mono">SMTP_USER</code>, <code className="font-mono">SMTP_PASSWORD</code>).
           </p>
         </div>
@@ -110,7 +110,7 @@ export function MessageChannelSelector({
 
       {channels.email && emailConfigured && templateLabel && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <span>Modèle appliqué :</span>
+          <span>{tx("screens.components.messaging.messageChannelSelector.modeleApplique")}</span>
           <Badge variant="secondary" className="bg-blue-100 text-blue-800">
             {templateLabel}
           </Badge>
@@ -121,14 +121,14 @@ export function MessageChannelSelector({
               className="inline-flex items-center gap-1 font-medium text-blue-700 underline-offset-2 hover:underline"
             >
               <Settings2 className="h-3 w-3" />
-              Personnaliser
+              {tx("screens.components.messaging.messageChannelSelector.personnaliser")}
             </button>
           )}
         </div>
       )}
 
       <p className="mt-3 text-xs text-slate-500">
-        Chaque relai est tracé dans le journal d&apos;envoi, qu&apos;il aboutisse ou non.
+        {tx("screens.components.messaging.messageChannelSelector.chaqueRelaiEstTraceDansLe")}
       </p>
     </div>
   );
@@ -166,11 +166,11 @@ export function MessageChannelsField(props: {
 
 /** Résumé lisible des statuts d'envoi email retournés par l'API. */
 export const EMAIL_STATUS_LABELS: Record<string, string> = {
-  sent: 'envoyé',
-  failed: 'en échec',
-  skipped: 'non demandé',
-  skipped_no_email: 'sans adresse email',
-  skipped_not_configured: 'SMTP non configuré',
+  get sent() { return tx("screens.components.messaging.messageChannelSelector.envoye"); },
+  get failed() { return tx("screens.components.messaging.messageChannelSelector.enEchec"); },
+  get skipped() { return tx("screens.components.messaging.messageChannelSelector.nonDemande"); },
+  get skipped_no_email() { return tx("screens.components.messaging.messageChannelSelector.sansAdresseEmail"); },
+  get skipped_not_configured() { return tx("screens.components.messaging.messageChannelSelector.smtpNonConfigure"); },
 };
 
 export function formatEmailSummary(summary?: Record<string, number> | null): string | null {

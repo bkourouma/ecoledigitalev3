@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import {
   Card,
   CardContent,
@@ -43,7 +44,7 @@ export function SearchResults({
     return (
       <Alert variant="destructive">
         <AlertDescription>
-          Erreur lors de la recherche: {error.message}
+          {txn("screens.components.rso.recherche.searchResults.erreurLorsDeLaRecherche", { message: error.message })}
         </AlertDescription>
       </Alert>
     );
@@ -54,8 +55,8 @@ export function SearchResults({
       <Card>
         <CardContent className="p-6 text-center text-muted-foreground">
           <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p>Aucun résultat trouvé</p>
-          <p className="text-sm mt-2">Essayez de modifier vos critères de recherche</p>
+          <p>{tx("screens.common.aucunResultatTrouve")}</p>
+          <p className="text-sm mt-2">{tx("screens.common.essayezDeModifierVosCriteresDe")}</p>
         </CardContent>
       </Card>
     );
@@ -69,12 +70,11 @@ export function SearchResults({
       {/* Results Summary */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {data.pagination.total} résultat{data.pagination.total > 1 ? "s" : ""} trouvé
-          {data.pagination.total > 1 ? "s" : ""}
+          {txn("screens.components.rso.recherche.searchResults.resultatTrouve", { pagination: data.pagination.total, value: data.pagination.total > 1 ? "s" : "" })}
         </p>
         {data.pagination.totalPages > 1 && (
           <p className="text-sm text-muted-foreground">
-            Page {data.pagination.page} sur {data.pagination.totalPages}
+            {txn("screens.common.pageSur", { page: data.pagination.page, totalPages: data.pagination.totalPages })}
           </p>
         )}
       </div>
@@ -112,14 +112,14 @@ export function SearchResults({
                     {result.pertinence > 0 && (
                       <div className="flex items-center gap-1">
                         <TrendingUp className="h-4 w-4" />
-                        {Math.round(result.pertinence * 100)}% de pertinence
+                        {txn("screens.components.rso.recherche.searchResults.dePertinence", { round: Math.round(result.pertinence * 100) })}
                       </div>
                     )}
                   </div>
                 </div>
                 <Link href={`${basePath}/${result.id}`}>
                   <Button variant="outline" size="sm">
-                    Voir
+                    {tx("screens.common.voir")}
                   </Button>
                 </Link>
               </div>
@@ -130,7 +130,7 @@ export function SearchResults({
                 dangerouslySetInnerHTML={{ __html: result.extrait }}
               />
               <div className="mt-2 text-xs text-muted-foreground">
-                Code: {result.codeActivite}
+                {txn("screens.components.rso.recherche.searchResults.code", { codeActivite: result.codeActivite })}
               </div>
             </CardContent>
           </Card>
@@ -146,10 +146,10 @@ export function SearchResults({
             disabled={data.pagination.page === 1}
             onClick={() => onPageChange?.(data.pagination.page - 1)}
           >
-            Précédent
+            {tx("screens.common.precedent")}
           </Button>
           <span className="text-sm text-muted-foreground">
-            Page {data.pagination.page} sur {data.pagination.totalPages}
+            {txn("screens.common.pageSur", { page: data.pagination.page, totalPages: data.pagination.totalPages })}
           </span>
           <Button
             variant="outline"
@@ -157,7 +157,7 @@ export function SearchResults({
             disabled={data.pagination.page >= data.pagination.totalPages}
             onClick={() => onPageChange?.(data.pagination.page + 1)}
           >
-            Suivant
+            {tx("screens.common.suivant")}
           </Button>
         </div>
       )}

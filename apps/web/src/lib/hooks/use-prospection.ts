@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from "@/lib/api-utils";
 import type {
@@ -38,7 +39,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }

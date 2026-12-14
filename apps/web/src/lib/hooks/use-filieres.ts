@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 import { getToken, getUserFromToken } from "@/lib/jwt-storage";
@@ -39,7 +40,7 @@ async function readError(response: Response, fallback: string) {
     const error = await response.json();
     return error.message || error.error || fallback;
   } catch {
-    return `Erreur ${response.status}: ${response.statusText}`;
+    return tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
   }
 }
 
@@ -49,7 +50,7 @@ async function fetchFilieres(): Promise<Filiere[]> {
   });
 
   if (!response.ok) {
-    throw new Error(await readError(response, "Impossible de charger les filieres"));
+    throw new Error(await readError(response, tx("screens.lib.hooks.useFilieres.impossibleDeChargerLesFilieres")));
   }
 
   const payload = await response.json();
@@ -62,7 +63,7 @@ async function fetchFiliere(id: string): Promise<Filiere> {
   });
 
   if (!response.ok) {
-    throw new Error(await readError(response, "Impossible de charger la filiere"));
+    throw new Error(await readError(response, tx("screens.lib.hooks.useFilieres.impossibleDeChargerLaFiliere")));
   }
 
   return response.json();
@@ -96,7 +97,7 @@ export function useCreateFiliere() {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response, "Impossible de creer la filiere"));
+        throw new Error(await readError(response, tx("screens.lib.hooks.useFilieres.impossibleDeCreerLaFiliere")));
       }
 
       return response.json() as Promise<Filiere>;
@@ -119,7 +120,7 @@ export function useUpdateFiliere() {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response, "Impossible de modifier la filiere"));
+        throw new Error(await readError(response, tx("screens.lib.hooks.useFilieres.impossibleDeModifierLaFiliere")));
       }
 
       return response.json() as Promise<Filiere>;
@@ -144,7 +145,7 @@ export function useDeleteFiliere() {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response, "Impossible de supprimer la filiere"));
+        throw new Error(await readError(response, tx("screens.lib.hooks.useFilieres.impossibleDeSupprimerLaFiliere")));
       }
     },
     onSuccess: () => {

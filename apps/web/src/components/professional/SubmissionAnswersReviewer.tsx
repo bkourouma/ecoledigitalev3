@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { Button, Input } from "@ecoledigitale/ui";
@@ -23,11 +24,11 @@ interface Props {
 }
 
 const TYPE_LABEL: Record<string, string> = {
-  mcq_single: "QCM unique",
-  mcq_multi: "QCM multiple",
-  true_false: "Vrai/Faux",
-  short_answer: "Réponse courte",
-  long_answer: "Réponse longue",
+  get mcq_single() { return tx("screens.common.qcmUnique"); },
+  get mcq_multi() { return tx("screens.common.qcmMultiple"); },
+  get true_false() { return tx("screens.common.vraiFaux"); },
+  get short_answer() { return tx("screens.common.reponseCourte"); },
+  get long_answer() { return tx("screens.common.reponseLongue"); },
 };
 
 /**
@@ -55,9 +56,9 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
       <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
         <div className="bg-background border border-border rounded-lg p-6 max-w-md">
           <p className="text-red-500 mb-3">
-            {(detailQuery.error as Error)?.message ?? "Soumission introuvable."}
+            {(detailQuery.error as Error)?.message ?? tx("screens.components.professional.submissionAnswersReviewer.soumissionIntrouvable")}
           </p>
-          <Button onClick={onClose}>Fermer</Button>
+          <Button onClick={onClose}>{tx("screens.common.fermer")}</Button>
         </div>
       </div>
     );
@@ -85,18 +86,18 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
   async function saveGrade(q: any) {
     setError(null);
     if (!q.answer_id) {
-      setError("L'étudiant n'a pas répondu à cette question.");
+      setError(tx("screens.components.professional.submissionAnswersReviewer.lEtudiantNAPasRepondu"));
       return;
     }
     const ed = getEdit(q);
     const pts = parseFloat(ed.points);
     if (Number.isNaN(pts)) {
-      setError("Veuillez saisir des points numériques.");
+      setError(tx("screens.components.professional.submissionAnswersReviewer.veuillezSaisirDesPointsNumeriques"));
       return;
     }
     const max = Number(q.points);
     if (pts < 0 || pts > max) {
-      setError(`Points hors plage (0 → ${max}).`);
+      setError(tx("screens.components.professional.submissionAnswersReviewer.pointsHorsPlage0", { max }));
       return;
     }
     try {
@@ -106,7 +107,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
         feedback: ed.feedback || undefined,
       });
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLEnregistrement2"));
     }
   }
 
@@ -157,7 +158,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
   const noteAffichee =
     submission.note != null
       ? `${submission.note} / ${submission.note_max ?? "?"}`
-      : `${totals.earned} / ${totals.max_questions} (en cours)`;
+      : tx("screens.components.professional.submissionAnswersReviewer.enCours", { earned: totals.earned, max_questions: totals.max_questions });
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
@@ -165,10 +166,10 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
             <h3 className="font-semibold">
-              Copie de {submission.first_name} {submission.last_name}
+              {txn("screens.components.professional.submissionAnswersReviewer.copieDe", { first_name: submission.first_name, last_name: submission.last_name })}
             </h3>
             <p className="text-xs text-muted-foreground">
-              {submission.titre} · soumise le{" "}
+              {txn("screens.components.professional.submissionAnswersReviewer.soumiseLe", { titre: submission.titre })}{" "}
               {submission.submitted_at
                 ? new Date(submission.submitted_at).toLocaleString(formatLocale())
                 : "—"}
@@ -176,7 +177,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <p className="text-[11px] text-muted-foreground">Note actuelle</p>
+              <p className="text-[11px] text-muted-foreground">{tx("screens.common.noteActuelle")}</p>
               <p className="font-semibold text-lg flex items-center gap-1.5">
                 <Award className="h-4 w-4 text-green-500" />
                 {noteAffichee}
@@ -213,27 +214,27 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                     </p>
                     <div className="flex flex-wrap gap-2 mt-1 text-[11px]">
                       <span className="text-muted-foreground">
-                        {TYPE_LABEL[q.type] ?? q.type} · {q.points} pt
+                        {txn("screens.components.professional.submissionAnswersReviewer.pt", { value: TYPE_LABEL[q.type] ?? q.type, points: q.points })}
                       </span>
                       {q.is_correct === true && (
                         <span className="text-green-500 flex items-center gap-1">
                           <CheckCircle2 className="h-3 w-3" />
-                          Auto-correction : OK
+                          {tx("screens.components.professional.submissionAnswersReviewer.autoCorrectionOk")}
                         </span>
                       )}
                       {q.is_correct === false && (
                         <span className="text-red-500 flex items-center gap-1">
                           <XCircle className="h-3 w-3" />
-                          Auto-correction : KO
+                          {tx("screens.components.professional.submissionAnswersReviewer.autoCorrectionKo")}
                         </span>
                       )}
                       {q.graded_manually && (
-                        <span className="text-blue-500">Corrigé manuellement</span>
+                        <span className="text-blue-500">{tx("screens.components.professional.submissionAnswersReviewer.corrigeManuellement")}</span>
                       )}
                       {noAnswer && (
                         <span className="text-amber-500 flex items-center gap-1">
                           <AlertCircle className="h-3 w-3" />
-                          Pas de réponse
+                          {tx("screens.components.professional.submissionAnswersReviewer.pasDeReponse")}
                         </span>
                       )}
                     </div>
@@ -248,7 +249,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                 {/* Réponse de l'étudiant */}
                 <div className="text-sm bg-background border border-border rounded-md p-2.5">
                   <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">
-                    Réponse de l'étudiant
+                    {tx("screens.components.professional.submissionAnswersReviewer.reponseDeLEtudiant")}
                   </p>
                   {q.type === "mcq_single" ||
                   q.type === "mcq_multi" ||
@@ -257,7 +258,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                   ) : (
                     <p className="whitespace-pre-line">
                       {q.answer_text || (
-                        <span className="text-muted-foreground italic">(vide)</span>
+                        <span className="text-muted-foreground italic">{tx("screens.components.professional.submissionAnswersReviewer.vide")}</span>
                       )}
                     </p>
                   )}
@@ -266,14 +267,14 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                 {/* Bonne réponse attendue (pour comparaison) */}
                 {(q.type !== "long_answer" || q.correct_answer) && (
                   <p className="text-xs">
-                    <span className="font-medium">Bonne réponse :</span>{" "}
+                    <span className="font-medium">{tx("screens.components.professional.submissionAnswersReviewer.bonneReponse")}</span>{" "}
                     <span className="text-green-500">{renderCorrectAnswer(q)}</span>
                   </p>
                 )}
 
                 {q.explanation && (
                   <p className="text-xs text-muted-foreground italic">
-                    Explication : {q.explanation}
+                    {txn("screens.components.professional.submissionAnswersReviewer.explication", { explanation: q.explanation })}
                   </p>
                 )}
 
@@ -282,7 +283,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                   <div className="mt-2 pt-2 border-t border-border/50 grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
                     <div className="md:col-span-2 space-y-0.5">
                       <label className="text-[11px] font-medium text-muted-foreground">
-                        Points (max {q.points})
+                        {txn("screens.components.professional.submissionAnswersReviewer.pointsMax", { points: q.points })}
                       </label>
                       <Input
                         type="number"
@@ -301,7 +302,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                     </div>
                     <div className="md:col-span-8 space-y-0.5">
                       <label className="text-[11px] font-medium text-muted-foreground">
-                        Commentaire (optionnel)
+                        {tx("screens.common.commentaireOptionnel")}
                       </label>
                       <Input
                         value={ed.feedback}
@@ -311,7 +312,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                             [q.answer_id]: { ...ed, feedback: e.target.value },
                           }))
                         }
-                        placeholder="Retour à l'étudiant…"
+                        placeholder={tx("screens.components.professional.submissionAnswersReviewer.retourALEtudiant")}
                         className="h-8"
                       />
                     </div>
@@ -327,7 +328,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                         ) : (
                           <Save className="h-3 w-3 mr-1.5" />
                         )}
-                        Noter
+                        {tx("screens.common.noter")}
                       </Button>
                     </div>
                   </div>
@@ -337,7 +338,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                 {!isManual && q.answer_id && (
                   <details className="mt-1">
                     <summary className="text-[11px] text-muted-foreground cursor-pointer hover:text-foreground">
-                      Forcer une autre note (manuelle)
+                      {tx("screens.components.professional.submissionAnswersReviewer.forcerUneAutreNoteManuelle")}
                     </summary>
                     <div className="mt-2 grid grid-cols-1 md:grid-cols-12 gap-2 items-end">
                       <div className="md:col-span-2 space-y-0.5">
@@ -354,7 +355,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                             }))
                           }
                           className="h-8"
-                          placeholder="Pts"
+                          placeholder={tx("screens.components.professional.submissionAnswersReviewer.pts")}
                         />
                       </div>
                       <div className="md:col-span-8 space-y-0.5">
@@ -366,7 +367,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                               [q.answer_id]: { ...ed, feedback: e.target.value },
                             }))
                           }
-                          placeholder="Commentaire (optionnel)"
+                          placeholder={tx("screens.common.commentaireOptionnel")}
                           className="h-8"
                         />
                       </div>
@@ -378,7 +379,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
                           disabled={gradeMut.isPending}
                           className="w-full"
                         >
-                          Forcer la note
+                          {tx("screens.components.professional.submissionAnswersReviewer.forcerLaNote")}
                         </Button>
                       </div>
                     </div>
@@ -387,7 +388,7 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
 
                 {q.feedback && (
                   <p className="text-xs text-blue-500 italic">
-                    📝 Votre commentaire : « {q.feedback} »
+                    {txn("screens.components.professional.submissionAnswersReviewer.votreCommentaire", { feedback: q.feedback })}
                   </p>
                 )}
               </div>
@@ -397,13 +398,13 @@ export function SubmissionAnswersReviewer({ submissionId, onClose }: Props) {
 
         <div className="flex justify-between gap-2 px-4 py-3 border-t border-border bg-muted/40">
           <div className="text-xs text-muted-foreground">
-            Statut soumission :{" "}
-            <span className="font-medium">{submission.statut}</span> · Total :{" "}
+            {tx("screens.components.professional.submissionAnswersReviewer.statutSoumission")}{" "}
+            <span className="font-medium">{submission.statut}</span> {tx("screens.components.professional.submissionAnswersReviewer.total")}{" "}
             <span className="font-mono">{totals.earned}</span> /{" "}
-            <span className="font-mono">{totals.max_questions}</span> pts cumulés
+            <span className="font-mono">{totals.max_questions}</span> {tx("screens.components.professional.submissionAnswersReviewer.ptsCumules")}
           </div>
           <Button variant="outline" onClick={onClose}>
-            Fermer
+            {tx("screens.common.fermer")}
           </Button>
         </div>
       </div>

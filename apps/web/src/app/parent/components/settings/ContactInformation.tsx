@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -58,7 +59,7 @@ export function ContactInformationComponent() {
     const errors: Record<string, string> = {};
 
     if (!formData.email || formData.email.trim() === '') {
-      errors.email = 'L\'email est requis';
+      errors.email = tx("screens.common.lEmailEstRequis");
     } else {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(formData.email)) {
@@ -70,7 +71,7 @@ export function ContactInformationComponent() {
     if (formData.phone && formData.phone.trim() !== '') {
       const phoneRegex = /^[\d\s\-\+\(\)]+$/;
       if (!phoneRegex.test(formData.phone)) {
-        errors.phone = 'Format de numéro de téléphone invalide';
+        errors.phone = tx("screens.common.formatDeNumeroDeTelephoneInvalide");
       }
     }
 
@@ -95,7 +96,7 @@ export function ContactInformationComponent() {
       setFormErrors({});
     } catch (error: any) {
       console.error('Error updating contact information:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors de la mise à jour des informations de contact' });
+      setFormErrors({ submit: error.message || tx("screens.parent.components.settings.contactInformation.uneErreurEstSurvenueLorsDe") });
     }
   };
 
@@ -109,10 +110,10 @@ export function ContactInformationComponent() {
   // Loading state
   if (isLoading) {
     return (
-      <Card role="region" aria-label="Chargement des informations de contact">
+      <Card role="region" aria-label={tx("screens.parent.components.settings.contactInformation.chargementDesInformationsDeContact")}>
         <CardHeader>
-          <CardTitle>Informations de contact</CardTitle>
-          <CardDescription>Vos coordonnées de contact</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.contactInformation.informationsDeContact")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.contactInformation.vosCoordonneesDeContact")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -128,24 +129,24 @@ export function ContactInformationComponent() {
   // Error state
   if (error) {
     return (
-      <Card role="alert" aria-live="polite" aria-label="Erreur de chargement des informations de contact">
+      <Card role="alert" aria-live="polite" aria-label={tx("screens.parent.components.settings.contactInformation.erreurDeChargementDesInformationsDe")}>
         <CardHeader>
-          <CardTitle>Informations de contact</CardTitle>
-          <CardDescription>Vos coordonnées de contact</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.contactInformation.informationsDeContact")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.contactInformation.vosCoordonneesDeContact")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => window.location.reload()}
               className="mt-4"
-              aria-label="Réessayer de charger les informations de contact"
+              aria-label={tx("screens.parent.components.settings.contactInformation.reessayerDeChargerLesInformationsDe")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -158,14 +159,14 @@ export function ContactInformationComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Informations de contact</CardTitle>
-          <CardDescription>Vos coordonnées de contact</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.contactInformation.informationsDeContact")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.contactInformation.vosCoordonneesDeContact")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
             <Mail className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune information de contact trouvée</h3>
-            <p className="text-gray-600 text-sm">Impossible de charger vos informations de contact.</p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.settings.contactInformation.aucuneInformationDeContactTrouvee")}</h3>
+            <p className="text-gray-600 text-sm">{tx("screens.parent.components.settings.contactInformation.impossibleDeChargerVosInformationsDe")}</p>
           </div>
         </CardContent>
       </Card>
@@ -177,8 +178,8 @@ export function ContactInformationComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Informations de contact</CardTitle>
-            <CardDescription>Vos coordonnées de contact</CardDescription>
+            <CardTitle>{tx("screens.parent.components.settings.contactInformation.informationsDeContact")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.settings.contactInformation.vosCoordonneesDeContact")}</CardDescription>
           </div>
           {!isEditing && (
             <Button
@@ -188,7 +189,7 @@ export function ContactInformationComponent() {
               className="flex items-center gap-2"
             >
               <Edit className="h-4 w-4" />
-              Modifier
+              {tx("screens.common.modifier")}
             </Button>
           )}
         </div>
@@ -204,7 +205,7 @@ export function ContactInformationComponent() {
             )}
 
             <div>
-              <Label htmlFor="email">Email *</Label>
+              <Label htmlFor="email">{tx("screens.common.email")}</Label>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-gray-400" />
                 <Input
@@ -222,7 +223,7 @@ export function ContactInformationComponent() {
             </div>
 
             <div>
-              <Label htmlFor="phone">Téléphone</Label>
+              <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gray-400" />
                 <Input
@@ -240,14 +241,14 @@ export function ContactInformationComponent() {
             </div>
 
             <div>
-              <Label htmlFor="address">Adresse</Label>
+              <Label htmlFor="address">{tx("screens.common.adresse")}</Label>
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-gray-400 mt-2.5" />
                 <Textarea
                   id="address"
                   value={formData.address || ''}
                   onChange={(e) => handleChange('address', e.target.value || null)}
-                  placeholder="Votre adresse complète"
+                  placeholder={tx("screens.common.votreAdresseComplete")}
                   rows={3}
                 />
               </div>
@@ -261,7 +262,7 @@ export function ContactInformationComponent() {
                 disabled={updateContact.isPending}
               >
                 <X className="h-4 w-4 mr-2" />
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button
                 type="submit"
@@ -271,12 +272,12 @@ export function ContactInformationComponent() {
                 {updateContact.isPending ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                    Enregistrement...
+                    {tx("screens.common.enregistrement")}
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    Enregistrer
+                    {tx("screens.common.enregistrer")}
                   </>
                 )}
               </Button>
@@ -297,7 +298,7 @@ export function ContactInformationComponent() {
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Téléphone</p>
+                    <p className="text-sm font-medium text-gray-500">{tx("screens.common.telephone")}</p>
                     <p className="text-base font-semibold text-gray-900">{contact.phone}</p>
                   </div>
                 </div>
@@ -308,7 +309,7 @@ export function ContactInformationComponent() {
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-gray-400 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Adresse</p>
+                  <p className="text-sm font-medium text-gray-500">{tx("screens.common.adresse")}</p>
                   <p className="text-base font-semibold text-gray-900 whitespace-pre-line">
                     {contact.address}
                   </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { StudentWithUser, StudentStatus } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
@@ -18,11 +19,11 @@ const statusConfig: Record<StudentStatus, {
   variant: "default" | "secondary" | "success" | "warning" | "destructive";
   icon: any;
 }> = {
-  active: { label: "Actif", variant: "success", icon: UserCheck },
-  graduated: { label: "Diplômé", variant: "secondary", icon: GraduationCap },
-  suspended: { label: "Suspendu", variant: "destructive", icon: UserX },
-  dropped: { label: "Abandonné", variant: "destructive", icon: UserX },
-  transfer: { label: "Transféré", variant: "secondary", icon: Users },
+  active: { get label() { return tx("screens.common.actif"); }, variant: "success", icon: UserCheck },
+  graduated: { get label() { return tx("screens.common.diplome"); }, variant: "secondary", icon: GraduationCap },
+  suspended: { get label() { return tx("screens.common.suspendu"); }, variant: "destructive", icon: UserX },
+  dropped: { get label() { return tx("screens.common.abandonne"); }, variant: "destructive", icon: UserX },
+  transfer: { get label() { return tx("screens.common.transfere"); }, variant: "secondary", icon: Users },
 };
 
 export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: StudentCardProps) {
@@ -63,7 +64,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
             </CardTitle>
             </div>
             <CardDescription className="text-sm text-muted-foreground font-mono">
-              Matricule: {student.studentNumber ?? (student as any).matricule ?? ""}
+              {txn("screens.components.academic.studentCard.matricule", { value: student.studentNumber ?? (student as any).matricule ?? "" })}
             </CardDescription>
           </div>
           <div className="flex gap-2">
@@ -72,7 +73,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
               {statusInfo.label}
             </Badge>
             <Badge variant="outline" className="font-mono">
-              Année {student.currentYear}
+              {txn("screens.common.annee4", { currentYear: student.currentYear })}
             </Badge>
           </div>
         </div>
@@ -94,14 +95,14 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
         {student.emergencyPhone && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Phone className="h-4 w-4 text-amber-600" />
-            <span className="font-mono">Urgence: {student.emergencyPhone}</span>
+            <span className="font-mono">{txn("screens.components.academic.studentCard.urgence", { emergencyPhone: student.emergencyPhone })}</span>
           </div>
         )}
 
         {student.dateOfBirth && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4 text-amber-600" />
-            <span>Né(e) le {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}</span>
+            <span>{txn("screens.common.neELe", { value: new Date(student.dateOfBirth).toLocaleDateString(formatLocale()) })}</span>
           </div>
         )}
 
@@ -115,7 +116,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
         {student.nationality && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <User className="h-4 w-4 text-sky-600" />
-            <span>Nationalité: {student.nationality}</span>
+            <span>{txn("screens.components.academic.studentCard.nationalite", { nationality: student.nationality })}</span>
           </div>
         )}
 
@@ -135,7 +136,7 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
         <div className="flex items-center justify-between pt-2 border-t">
           {student.createdAt && !isNaN(new Date(student.createdAt as any).getTime()) ? (
             <span className="text-xs text-muted-foreground">
-              Créé le {new Date(student.createdAt as any).toLocaleDateString(formatLocale())}
+              {txn("screens.common.creeLe2", { value: new Date(student.createdAt as any).toLocaleDateString(formatLocale()) })}
             </span>
           ) : null}
 
@@ -144,8 +145,8 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
               <Button
                 variant="ghost"
                 size="sm"
-                title="Voir"
-                aria-label="Voir"
+                title={tx("screens.common.voir")}
+                aria-label={tx("screens.common.voir")}
                 onClick={(e) => {
                   e.stopPropagation();
                   onView(student);
@@ -159,8 +160,8 @@ export function StudentCard({ student, onEdit, onView, onDelete, isDeleting }: S
               <Button
                 variant="ghost"
                 size="sm"
-                title="Éditer"
-                aria-label="Éditer"
+                title={tx("screens.components.academic.studentCard.editer")}
+                aria-label={tx("screens.components.academic.studentCard.editer")}
                 onClick={(e) => {
                   e.stopPropagation();
                   onEdit(student);

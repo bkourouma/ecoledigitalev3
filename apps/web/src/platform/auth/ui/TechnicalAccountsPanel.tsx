@@ -9,6 +9,7 @@
  *
  * Le panneau n'existe que si le serveur répond `enabled: true` (voir `technicalAccountsEnabled()`).
  */
+import { tx } from "@/platform/i18n/tx";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/platform/ui/FormField";
@@ -98,22 +99,22 @@ function MfaCode({ email }: { email: string }) {
       {state.kind === "code" ? (
         <>
           <span role="status" aria-live="polite" className="rounded-md bg-black/20 px-2 py-1 font-mono text-base tracking-[0.25em] text-foreground">
-            <span className="sr-only">{`Code MFA de ${email} : `}</span>
+            <span className="sr-only">{(tx("screens.platform.auth.ui.technicalAccountsPanel.codeMfaDe", { email }) + " ")}</span>
             {state.code}
           </span>
-          <span className="text-xs text-muted-foreground" data-testid="mfa-countdown">{`expire dans ${remaining} s`}</span>
-          <Button type="button" size="sm" variant="outline" className="ml-auto h-8 rounded-md px-3 text-xs" onClick={() => void copy(state.code)} aria-label={`Copier le code MFA actuel de ${email}`}>
-            {copied ? "Copié" : "Copier le code MFA actuel"}
+          <span className="text-xs text-muted-foreground" data-testid="mfa-countdown">{tx("screens.platform.auth.ui.technicalAccountsPanel.expireDansS", { remaining })}</span>
+          <Button type="button" size="sm" variant="outline" className="ml-auto h-8 rounded-md px-3 text-xs" onClick={() => void copy(state.code)} aria-label={tx("screens.platform.auth.ui.technicalAccountsPanel.copierLeCodeMfaActuelDe", { email })}>
+            {copied ? tx("screens.common.copie") : tx("screens.platform.auth.ui.technicalAccountsPanel.copierLeCodeMfaActuel")}
           </Button>
         </>
       ) : (
-        <Button type="button" size="sm" variant="outline" className="h-8 rounded-md px-3 text-xs" disabled={state.kind === "loading"} onClick={() => void load()} aria-label={`Afficher le code MFA de ${email}`}>
-          {state.kind === "loading" ? "Chargement…" : "Afficher le code MFA"}
+        <Button type="button" size="sm" variant="outline" className="h-8 rounded-md px-3 text-xs" disabled={state.kind === "loading"} onClick={() => void load()} aria-label={tx("screens.platform.auth.ui.technicalAccountsPanel.afficherLeCodeMfaDe", { email })}>
+          {state.kind === "loading" ? tx("screens.common.chargement") : tx("screens.platform.auth.ui.technicalAccountsPanel.afficherLeCodeMfa")}
         </Button>
       )}
       {state.kind === "error" ? (
         <span role="alert" className="text-xs text-red-400">
-          Code MFA indisponible.
+          {tx("screens.platform.auth.ui.technicalAccountsPanel.codeMfaIndisponible")}
         </span>
       ) : null}
     </div>
@@ -192,12 +193,12 @@ export function TechnicalAccountsPanel({
         </div>
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-2xl">Comptes par tenant</CardTitle>
+            <CardTitle className="text-2xl">{tx("screens.platform.auth.ui.technicalAccountsPanel.comptesParTenant")}</CardTitle>
             <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              Test uniquement
+              {tx("screens.platform.auth.ui.technicalAccountsPanel.testUniquement")}
             </span>
           </div>
-          <CardDescription className="leading-relaxed">{description ?? "Cliquez un compte pour remplir le formulaire de connexion."}</CardDescription>
+          <CardDescription className="leading-relaxed">{description ?? tx("screens.platform.auth.ui.technicalAccountsPanel.cliquezUnComptePourRemplirLe")}</CardDescription>
         </div>
       </div>
 
@@ -207,29 +208,28 @@ export function TechnicalAccountsPanel({
         {tenants.length > 1 ? (
           <div className="space-y-1.5">
             <label htmlFor="technical-accounts-tenant" className="text-sm font-medium">
-              Établissement
+              {tx("screens.common.etablissement")}
             </label>
             <NativeSelect
               id="technical-accounts-tenant"
               value={tenantFilter}
               onChange={setTenantFilter}
-              options={[{ value: ALL, label: "Tous les établissements" }, ...tenants.map((t) => ({ value: t, label: t }))]}
+              options={[{ value: ALL, label: tx("screens.platform.auth.ui.technicalAccountsPanel.tousLesEtablissements") }, ...tenants.map((t) => ({ value: t, label: t }))]}
             />
           </div>
         ) : null}
 
         {noPassword ? (
           <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-            Mot de passe non configuré : un clic remplit seulement l'e-mail. Définissez <code>TECHNICAL_ACCOUNT_PASSWORD</code>{" "}
-            dans <code>apps/web/.env.local</code> (et la même valeur côté API), puis redémarrez le serveur web.
+            {tx("screens.platform.auth.ui.technicalAccountsPanel.motDePasseNonConfigureUn")} <code>TECHNICAL_ACCOUNT_PASSWORD</code>{" "}{tx("screens.platform.auth.ui.technicalAccountsPanel.dans")} <code>apps/web/.env.local</code> {tx("screens.platform.auth.ui.technicalAccountsPanel.etLaMemeValeurCoteApi")}
           </p>
         ) : null}
 
-        {visibleCount === 0 && accounts.length > 0 ? <p className="text-sm text-muted-foreground">Aucun compte pour cet établissement.</p> : null}
+        {visibleCount === 0 && accounts.length > 0 ? <p className="text-sm text-muted-foreground">{tx("screens.platform.auth.ui.technicalAccountsPanel.aucunComptePourCetEtablissement")}</p> : null}
 
         <div className="custom-scrollbar -mr-2 min-h-0 flex-1 space-y-4 overflow-y-auto pr-2">
           {groups.map(([tenant, rows]) => (
-            <section key={tenant || "_"} aria-label={tenant ? `Comptes de ${tenant}` : "Comptes"} className="space-y-2">
+            <section key={tenant || "_"} aria-label={tenant ? tx("screens.platform.auth.ui.technicalAccountsPanel.comptesDe", { tenant }) : tx("screens.platform.auth.ui.technicalAccountsPanel.comptes")} className="space-y-2">
               {tenant ? (
                 <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {tenant}
@@ -248,7 +248,7 @@ export function TechnicalAccountsPanel({
                         type="button"
                         className="flex w-full items-center gap-3 rounded-2xl p-3 text-left"
                         onClick={() => onPick(account)}
-                        aria-label={`Remplir le formulaire avec ${account.label ?? account.role} (${account.email})`}
+                        aria-label={tx("screens.platform.auth.ui.technicalAccountsPanel.remplirLeFormulaireAvec", { value: account.label ?? account.role, email: account.email })}
                       >
                         <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${tone.avatar}`}>
                           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

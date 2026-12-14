@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,8 +16,7 @@ interface ChildScheduleProps {
   error?: Error | null;
 }
 
-const dayNames = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-const dayNamesShort = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const dayNames = (): string[] => [tx("screens.common.lundi"), tx("screens.common.mardi"), tx("screens.common.mercredi"), tx("screens.common.jeudi"), tx("screens.common.vendredi"), tx("screens.common.samedi"), tx("screens.common.dimanche")];
 
 export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }: ChildScheduleProps) {
   // Format week dates
@@ -82,7 +82,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
     const dayIndex = date.getDay();
     // Convert Sunday (0) to 6, Monday (1) to 0, etc.
     const adjustedIndex = dayIndex === 0 ? 6 : dayIndex - 1;
-    return dayNames[adjustedIndex];
+    return dayNames()[adjustedIndex];
   };
 
   // Get day number from date
@@ -111,13 +111,13 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Emploi du Temps Hebdomadaire
+            {tx("screens.parent.components.childSchedule.emploiDuTempsHebdomadaire")}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement du planning hebdomadaire">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.childSchedule.chargementDuPlanningHebdomadaire")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -131,13 +131,13 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Emploi du Temps Hebdomadaire
+            {tx("screens.parent.components.childSchedule.emploiDuTempsHebdomadaire")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -152,7 +152,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Emploi du Temps Hebdomadaire
+            {tx("screens.parent.components.childSchedule.emploiDuTempsHebdomadaire")}
           </CardTitle>
           <CardDescription>
             {formatWeekRange(weekStart, weekEnd)}
@@ -161,9 +161,9 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
         <CardContent>
           <div className="text-center py-12">
             <Calendar className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun cours prévu</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.childSchedule.aucunCoursPrevu")}</h3>
             <p className="text-gray-600">
-              Aucun cours n'est prévu pour cette semaine.
+              {tx("screens.parent.components.childSchedule.aucunCoursNEstPrevuPour")}
             </p>
           </div>
         </CardContent>
@@ -176,7 +176,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-emerald-600" />
-          Emploi du Temps Hebdomadaire
+          {tx("screens.parent.components.childSchedule.emploiDuTempsHebdomadaire")}
         </CardTitle>
         <CardDescription className="text-white">
           {formatWeekRange(weekStart, weekEnd)}
@@ -188,7 +188,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
           <div className="overflow-x-auto">
             <div className="min-w-full">
               {/* Days Header */}
-              <div className="grid grid-cols-7 gap-2 mb-4" role="rowgroup" aria-label="En-têtes des jours de la semaine">
+              <div className="grid grid-cols-7 gap-2 mb-4" role="rowgroup" aria-label={tx("screens.parent.components.childSchedule.enTetesDesJoursDeLa")}>
                 {weekDates.map((dateKey) => {
                   const dayName = getDayName(dateKey);
                   const dayNumber = getDayNumber(dateKey);
@@ -213,7 +213,7 @@ export function ChildSchedule({ schedule, weekStart, weekEnd, isLoading, error }
                         {dayNumber}
                       </div>
                       <div className={`text-xs mt-1 ${isToday ? 'text-emerald-700' : 'text-gray-600'}`}>
-                        {sessions.length} {sessions.length === 1 ? 'cours' : 'cours'}
+                        {sessions.length} {sessions.length === 1 ? tx("screens.parent.components.childSchedule.cours") : tx("screens.parent.components.childSchedule.cours")}
                       </div>
                     </div>
                   );

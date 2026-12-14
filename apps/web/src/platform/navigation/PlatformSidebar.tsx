@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -248,7 +249,7 @@ interface SidebarSection {
  * Sidebar générée depuis le menu de l'API. Petite, accessible (landmark `nav`, `aria-current`, focus visible, cibles
  * tactiles >= 40px) et pensée mobile-first : elle remplit son conteneur, le tiroir mobile est géré par la coque.
  */
-export function PlatformSidebar({ items, label = "Navigation principale", onNavigate, onClose, activePath, isLoading, grouping }: PlatformSidebarProps) {
+export function PlatformSidebar({ items, label = tx("screens.platform.navigation.platformSidebar.navigationPrincipale"), onNavigate, onClose, activePath, isLoading, grouping }: PlatformSidebarProps) {
   const currentPath = usePathname();
   const sorted = sortMenuItems(items);
   const activeKey = findActiveMenuKey(sorted, activePath ?? currentPath);
@@ -308,7 +309,7 @@ export function PlatformSidebar({ items, label = "Navigation principale", onNavi
             type="button"
             onClick={onClose}
             className={`inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-400 hover:bg-gray-800 hover:text-white md:hidden ${FOCUS}`}
-            aria-label="Fermer le menu"
+            aria-label={tx("screens.platform.navigation.platformSidebar.fermerLeMenu")}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

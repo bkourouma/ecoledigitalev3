@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -28,5 +29,5 @@ export default function OwnerRecouvrementProRedirect() {
     router.replace(`/owner/finances/tresorerie${qs ? `?${qs}` : ""}`);
   }, [router, searchParams]);
 
-  return <div className="text-muted-foreground">Redirection vers « Impayés »…</div>;
+  return <div className="text-muted-foreground">{tx("screens.owner.finances.professionnel.page.redirectionVersImpayes")}</div>;
 }

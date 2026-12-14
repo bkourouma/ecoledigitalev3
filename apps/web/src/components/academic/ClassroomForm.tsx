@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,8 +13,8 @@ const classroomTypeEnum = z.enum(['amphitheatre', 'salle_cours', 'laboratoire', 
 
 // Champs communs aux deux variantes du formulaire.
 const classroomBaseFields = {
-  name: z.string().min(1, "Le nom est requis").max(255),
-  code: z.string().min(1, "Le code est requis").max(50),
+  name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(255),
+  code: z.string().min(1, tx("screens.common.leCodeEstRequis")).max(50),
   floor: z.number().int().optional(),
   building: z.string().max(100).optional(),
   description: z.string().optional(),
@@ -26,7 +27,7 @@ const classroomBaseFields = {
 const classroomFormSchema = z.object({
   ...classroomBaseFields,
   type: classroomTypeEnum,
-  capacity: z.number().int().positive("La capacité doit être positive"),
+  capacity: z.number().int().positive(tx("screens.components.academic.classroomForm.laCapaciteDoitEtrePositive")),
 });
 
 // Formulaire simplifié (création rapide) : seuls le nom et le code sont requis.
@@ -35,7 +36,7 @@ const classroomFormSchema = z.object({
 const classroomSimplifiedSchema = z.object({
   ...classroomBaseFields,
   type: classroomTypeEnum.optional(),
-  capacity: z.number().int().positive("La capacité doit être positive").optional(),
+  capacity: z.number().int().positive(tx("screens.components.academic.classroomForm.laCapaciteDoitEtrePositive")).optional(),
 });
 
 type ClassroomFormData = z.infer<typeof classroomFormSchema>;
@@ -52,6 +53,7 @@ interface ClassroomFormProps {
   simplified?: boolean;
 }
 
+// i18n-ignore — valeurs enregistrées telles quelles ; leur affichage passe par EQUIPMENT_LABELS.
 const equipmentOptions = [
   "Tableau blanc",
   "Tableau noir",
@@ -74,6 +76,31 @@ const equipmentOptions = [
   "Outils d'atelier",
   "Mobilier spécialisé"
 ];
+
+// Les équipements sont ENREGISTRÉS sous leur nom français (donnée) ; seul leur affichage est traduit.
+const EQUIPMENT_LABELS: Record<string, string> = {
+  get "Tableau blanc"() { return tx("screens.components.academic.classroomForm.tableauBlanc"); },
+  get "Tableau noir"() { return tx("screens.components.academic.classroomForm.tableauNoir"); },
+  get "Projecteur"() { return tx("screens.components.academic.classroomForm.projecteur"); },
+  get "Écran de projection"() { return tx("screens.components.academic.classroomForm.ecranDeProjection"); },
+  get "Ordinateur"() { return tx("screens.components.academic.classroomForm.ordinateur"); },
+  get "Système audio"() { return tx("screens.components.academic.classroomForm.systemeAudio"); },
+  get "Microphone"() { return tx("screens.components.academic.classroomForm.microphone"); },
+  get "Caméra"() { return tx("screens.components.academic.classroomForm.camera"); },
+  get "Climatisation"() { return tx("screens.components.academic.classroomForm.climatisation"); },
+  get "Chauffage"() { return tx("screens.components.academic.classroomForm.chauffage"); },
+  get "Prises électriques"() { return tx("screens.components.academic.classroomForm.prisesElectriques"); },
+  get "Connexion Internet"() { return tx("screens.components.academic.classroomForm.connexionInternet"); },
+  get "WiFi"() { return tx("screens.components.academic.classroomForm.wifi"); },
+  get "Imprimante"() { return tx("screens.components.academic.classroomForm.imprimante"); },
+  get "Scanner"() { return tx("screens.components.academic.classroomForm.scanner"); },
+  get "Télévision"() { return tx("screens.components.academic.classroomForm.television"); },
+  get "Lecteur DVD/Blu-ray"() { return tx("screens.components.academic.classroomForm.lecteurDvdBluRay"); },
+  get "Équipement de laboratoire"() { return tx("screens.components.academic.classroomForm.equipementDeLaboratoire"); },
+  get "Outils d'atelier"() { return tx("screens.components.academic.classroomForm.outilsDAtelier"); },
+  get "Mobilier spécialisé"() { return tx("screens.components.academic.classroomForm.mobilierSpecialise"); },
+};
+const equipmentLabel = (equipment: string): string => EQUIPMENT_LABELS[equipment] ?? equipment;
 
 export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = false, simplified = false }: ClassroomFormProps) {
   const [selectedEquipment, setSelectedEquipment] = useState<string[]>(initialData?.equipment || []);
@@ -145,7 +172,7 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
 
       // Ensure at least the required fields are present
       if (!submitData.name || !submitData.code || !submitData.type || !submitData.capacity) {
-        throw new Error("Les champs requis sont manquants");
+        throw new Error(tx("screens.components.academic.classroomForm.lesChampsRequisSontManquants"));
       }
 
       await onSubmit(submitData);
@@ -160,11 +187,11 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
       {/* Basic Information */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="name">Nom de la salle *</Label>
+          <Label htmlFor="name">{tx("screens.components.academic.classroomForm.nomDeLaSalle")}</Label>
           <Input
             id="name"
             {...register("name")}
-            placeholder="ex: Salle A101"
+            placeholder={tx("screens.components.academic.classroomForm.exSalleA101")}
             className={errors.name ? "border-red-500" : ""}
           />
           {errors.name && (
@@ -173,11 +200,11 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="code">Code *</Label>
+          <Label htmlFor="code">{tx("screens.common.code4")}</Label>
           <Input
             id="code"
             {...register("code")}
-            placeholder="ex: A101"
+            placeholder={tx("screens.components.academic.classroomForm.exA101")}
             className={errors.code ? "border-red-500" : ""}
           />
           {errors.code && (
@@ -190,29 +217,29 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
       <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="type">Type de salle *</Label>
+          <Label htmlFor="type">{tx("screens.components.academic.classroomForm.typeDeSalle")}</Label>
           <Select
             value={watch("type")}
             onValueChange={(value: ClassroomType) => setValue("type", value)}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Sélectionner un type" />
+              <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="salle_cours">Salle de cours</SelectItem>
-              <SelectItem value="amphitheatre">Amphithéâtre</SelectItem>
-              <SelectItem value="laboratoire">Laboratoire</SelectItem>
-              <SelectItem value="salle_informatique">Salle informatique</SelectItem>
-              <SelectItem value="atelier">Atelier</SelectItem>
-              <SelectItem value="bibliotheque">Bibliothèque</SelectItem>
-              <SelectItem value="salle_reunion">Salle de réunion</SelectItem>
-              <SelectItem value="autre">Autre</SelectItem>
+              <SelectItem value="salle_cours">{tx("screens.common.salleDeCours")}</SelectItem>
+              <SelectItem value="amphitheatre">{tx("screens.common.amphitheatre")}</SelectItem>
+              <SelectItem value="laboratoire">{tx("screens.common.laboratoire")}</SelectItem>
+              <SelectItem value="salle_informatique">{tx("screens.common.salleInformatique")}</SelectItem>
+              <SelectItem value="atelier">{tx("screens.common.atelier")}</SelectItem>
+              <SelectItem value="bibliotheque">{tx("screens.common.bibliotheque")}</SelectItem>
+              <SelectItem value="salle_reunion">{tx("screens.common.salleDeReunion")}</SelectItem>
+              <SelectItem value="autre">{tx("screens.common.autre")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="capacity">Capacité *</Label>
+          <Label htmlFor="capacity">{tx("screens.components.academic.classroomForm.capacite")}</Label>
           <Input
             id="capacity"
             type="number"
@@ -230,16 +257,16 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
       {/* Location Information */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="building">Bâtiment</Label>
+          <Label htmlFor="building">{tx("screens.common.batiment")}</Label>
           <Input
             id="building"
             {...register("building")}
-            placeholder="ex: Bâtiment A"
+            placeholder={tx("screens.components.academic.classroomForm.exBatimentA")}
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="floor">Étage</Label>
+          <Label htmlFor="floor">{tx("screens.components.academic.classroomForm.etage")}</Label>
           <Input
             id="floor"
             type="number"
@@ -252,19 +279,19 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
       {/* Status */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label htmlFor="status">Statut</Label>
+          <Label htmlFor="status">{tx("screens.common.statut")}</Label>
           <Select
             value={watch("status")}
             onValueChange={(value: ClassroomStatus) => setValue("status", value)}
           >
             <SelectTrigger>
-              <SelectValue placeholder="Sélectionner un statut" />
+              <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="disponible">Disponible</SelectItem>
-              <SelectItem value="occupe">Occupée</SelectItem>
-              <SelectItem value="maintenance">En maintenance</SelectItem>
-              <SelectItem value="hors_service">Hors service</SelectItem>
+              <SelectItem value="disponible">{tx("screens.common.disponible")}</SelectItem>
+              <SelectItem value="occupe">{tx("screens.common.occupee")}</SelectItem>
+              <SelectItem value="maintenance">{tx("screens.common.enMaintenance")}</SelectItem>
+              <SelectItem value="hors_service">{tx("screens.common.horsService")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -278,25 +305,25 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
               onChange={(e) => setValue("isActive", e.target.checked)}
               className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
             />
-            <Label htmlFor="isActive">Salle active</Label>
+            <Label htmlFor="isActive">{tx("screens.components.academic.classroomForm.salleActive")}</Label>
           </div>
         </div>
       </div>
 
       {/* Description */}
       <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
+        <Label htmlFor="description">{tx("screens.common.description")}</Label>
         <Textarea
           id="description"
           {...register("description")}
-          placeholder="Description de la salle..."
+          placeholder={tx("screens.components.academic.classroomForm.descriptionDeLaSalle")}
           rows={3}
         />
       </div>
 
       {/* Equipment */}
       <div className="space-y-4">
-        <Label>Équipements disponibles</Label>
+        <Label>{tx("screens.components.academic.classroomForm.equipementsDisponibles")}</Label>
         
         {/* Predefined equipment options */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -310,7 +337,7 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
                 className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <Label htmlFor={equipment} className="text-sm">
-                {equipment}
+                {equipmentLabel(equipment)}
               </Label>
             </div>
           ))}
@@ -321,7 +348,7 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
           <Input
             value={newEquipment}
             onChange={(e) => setNewEquipment(e.target.value)}
-            placeholder="Ajouter un équipement personnalisé..."
+            placeholder={tx("screens.components.academic.classroomForm.ajouterUnEquipementPersonnalise")}
             onKeyPress={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
@@ -342,14 +369,14 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
         {/* Selected equipment display */}
         {selectedEquipment.length > 0 && (
           <div className="space-y-2">
-            <Label className="text-sm font-medium">Équipements sélectionnés:</Label>
+            <Label className="text-sm font-medium">{tx("screens.components.academic.classroomForm.equipementsSelectionnes")}</Label>
             <div className="flex flex-wrap gap-2">
               {selectedEquipment.map((equipment) => (
                 <div
                   key={equipment}
                   className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-md text-sm"
                 >
-                  <span>{equipment}</span>
+                  <span>{equipmentLabel(equipment)}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveEquipment(equipment)}
@@ -369,11 +396,11 @@ export function ClassroomForm({ initialData, onSubmit, onCancel, isLoading = fal
       {/* Form Actions */}
       <div className="flex justify-end gap-3 pt-6 border-t">
         <Button type="button" variant="outline" onClick={onCancel}>
-          Annuler
+          {tx("screens.common.annuler")}
         </Button>
         <Button type="submit" disabled={isLoading} className="bg-teal-600 hover:bg-teal-700">
           {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-          {initialData ? "Mettre à jour" : "Créer"}
+          {initialData ? tx("screens.common.mettreAJour") : tx("screens.common.creer")}
         </Button>
       </div>
     </form>

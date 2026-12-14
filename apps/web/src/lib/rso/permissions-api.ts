@@ -3,6 +3,7 @@
  * API client for viewing permissions
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { getRSOToken } from './auth';
 
 const API_BASE = '/api/v1/rso';
@@ -27,7 +28,7 @@ export interface PermissionsListResponse {
 export async function listPermissions(): Promise<PermissionsListResponse> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié');
+    throw new Error(tx("screens.common.nonAuthentifie"));
   }
 
   const response = await fetch(`${API_BASE}/permissions`, {
@@ -40,8 +41,8 @@ export async function listPermissions(): Promise<PermissionsListResponse> {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur lors de la récupération des permissions' }));
-    throw new Error(error.message || 'Erreur lors de la récupération des permissions');
+    const error = await response.json().catch(() => ({ message: tx("screens.lib.rso.permissionsApi.erreurLorsDeLaRecuperationDes") }));
+    throw new Error(error.message || tx("screens.lib.rso.permissionsApi.erreurLorsDeLaRecuperationDes"));
   }
 
   return response.json();

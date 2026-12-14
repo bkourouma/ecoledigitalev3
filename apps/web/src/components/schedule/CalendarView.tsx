@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -64,14 +65,14 @@ export function CalendarView({ sessions, viewMode, onSessionClick, onSessionDele
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'completed':
-        return <Badge className="bg-green-100 text-green-800 border-green-200 font-medium">Terminé</Badge>;
+        return <Badge className="bg-green-100 text-green-800 border-green-200 font-medium">{tx("screens.common.termine")}</Badge>;
       case 'cancelled':
-        return <Badge className="bg-red-100 text-red-800 border-red-200 font-medium">Annulé</Badge>;
+        return <Badge className="bg-red-100 text-red-800 border-red-200 font-medium">{tx("screens.common.annule")}</Badge>;
       case 'rescheduled':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 font-medium">Reporté</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 font-medium">{tx("screens.components.schedule.calendarView.reporte")}</Badge>;
       case 'scheduled':
       default:
-        return <Badge className="bg-purple-100 text-purple-800 border-purple-200 font-medium">Programmé</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800 border-purple-200 font-medium">{tx("screens.common.programme")}</Badge>;
     }
   };
 
@@ -103,9 +104,9 @@ export function CalendarView({ sessions, viewMode, onSessionClick, onSessionDele
       <Card>
         <CardContent className="p-8 text-center">
           <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 mb-2">Aucun cours programmé</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">{tx("screens.common.aucunCoursProgramme")}</h3>
           <p className="text-gray-600">
-            Il n'y a pas de cours programmés pour cette période.
+            {tx("screens.common.ilNYAPasDe")}
           </p>
         </CardContent>
       </Card>
@@ -127,7 +128,7 @@ export function CalendarView({ sessions, viewMode, onSessionClick, onSessionDele
                 <CalendarIcon className="h-5 w-5 mr-2" />
                 {formatDate(date)}
                 <Badge variant="outline" className="ml-2">
-                  {dateSessions.length} session{dateSessions.length > 1 ? 's' : ''}
+                  {txn("screens.components.schedule.calendarView.session", { dateSessionsLength: dateSessions.length, value: dateSessions.length > 1 ? 's' : '' })}
                 </Badge>
               </CardTitle>
             </CardHeader>
@@ -167,14 +168,14 @@ function SessionCard({ session, onClick, onDelete }: SessionCardProps) {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'completed':
-        return <Badge className="bg-green-100 text-green-800 border-green-200 font-medium">Terminé</Badge>;
+        return <Badge className="bg-green-100 text-green-800 border-green-200 font-medium">{tx("screens.common.termine")}</Badge>;
       case 'cancelled':
-        return <Badge className="bg-red-100 text-red-800 border-red-200 font-medium">Annulé</Badge>;
+        return <Badge className="bg-red-100 text-red-800 border-red-200 font-medium">{tx("screens.common.annule")}</Badge>;
       case 'rescheduled':
-        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 font-medium">Reporté</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 font-medium">{tx("screens.components.schedule.calendarView.reporte")}</Badge>;
       case 'scheduled':
       default:
-        return <Badge className="bg-purple-100 text-purple-800 border-purple-200 font-medium">Programmé</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800 border-purple-200 font-medium">{tx("screens.common.programme")}</Badge>;
     }
   };
 
@@ -236,7 +237,7 @@ function SessionCard({ session, onClick, onDelete }: SessionCardProps) {
           <button
             onClick={handleDelete}
             className="ml-2 p-1 text-red-600 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
-            aria-label="Delete session"
+            aria-label={tx("screens.components.schedule.calendarView.deleteSession")}
           >
             <Trash2 className="h-4 w-4" />
           </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -29,11 +30,11 @@ import { useTeacher, useUpdateTeacher } from "@/lib/hooks/use-teachers";
 
 // Form schema for updating teacher
 const teacherUpdateFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom ne peut pas dépasser 100 caractères"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom ne peut pas dépasser 100 caractères"),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.common.lePrenomNePeutPasDepasser")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomNePeutPasDepasser")),
   email: z.string().email("Email invalide").optional().or(z.literal("")),
-  phone: z.string().max(20, "Le numéro de téléphone ne peut pas dépasser 20 caractères").optional().or(z.literal("")),
-  employeeNumber: z.string().max(20, "Le numéro d'employé ne peut pas dépasser 20 caractères").optional().or(z.literal("")),
+  phone: z.string().max(20, tx("screens.common.leNumeroDeTelephoneNePeut")).optional().or(z.literal("")),
+  employeeNumber: z.string().max(20, tx("screens.common.leNumeroDEmployeNePeut")).optional().or(z.literal("")),
   contractType: z.enum(["permanent", "temporary", "freelance"] as const),
   status: z.enum(["active", "inactive", "suspended"] as const),
   hireDate: z.string().optional().or(z.literal("")),
@@ -149,13 +150,13 @@ export default function EditTeacherPage() {
                 <X className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Enseignant introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.enseignantIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  L'enseignant demandé n'existe pas ou vous n'avez pas les permissions pour le modifier.
+                  {tx("screens.academic.teachers.pId.edit.page.lEnseignantDemandeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/teachers")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -184,14 +185,14 @@ export default function EditTeacherPage() {
           onClick={() => router.back()}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'enseignant
+            {tx("screens.academic.teachers.pId.edit.page.modifierLEnseignant")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {teacher?.firstName} {teacher?.lastName}
+            {txn("screens.common.modifiezLesInformationsDe", { firstName: teacher?.firstName, lastName: teacher?.lastName })}
           </p>
         </div>
       </div>
@@ -200,30 +201,30 @@ export default function EditTeacherPage() {
         {/* Personal Information */}
         <Card>
           <CardHeader>
-            <CardTitle>Informations personnelles</CardTitle>
+            <CardTitle>{tx("screens.common.informationsPersonnelles")}</CardTitle>
             <CardDescription>
-              Informations de base sur l'enseignant
+              {tx("screens.common.informationsDeBaseSurLEnseignant")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName">Prénom *</Label>
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
                 <Input
                   id="firstName"
                   {...register("firstName")}
-                  placeholder="Prénom de l'enseignant"
+                  placeholder={tx("screens.common.prenomDeLEnseignant")}
                 />
                 {errors.firstName && (
                   <p className="text-sm text-red-600">{errors.firstName.message}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Nom *</Label>
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
                 <Input
                   id="lastName"
                   {...register("lastName")}
-                  placeholder="Nom de famille"
+                  placeholder={tx("screens.common.nomDeFamille")}
                 />
                 {errors.lastName && (
                   <p className="text-sm text-red-600">{errors.lastName.message}</p>
@@ -245,7 +246,7 @@ export default function EditTeacherPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Téléphone</Label>
+                <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
                 <Input
                   id="phone"
                   {...register("phone")}
@@ -258,7 +259,7 @@ export default function EditTeacherPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="employeeNumber">Numéro d'employé</Label>
+              <Label htmlFor="employeeNumber">{tx("screens.common.numeroDEmploye")}</Label>
               <Input
                 id="employeeNumber"
                 {...register("employeeNumber")}
@@ -274,26 +275,26 @@ export default function EditTeacherPage() {
         {/* Employment Information */}
         <Card>
           <CardHeader>
-            <CardTitle>Informations d'emploi</CardTitle>
+            <CardTitle>{tx("screens.common.informationsDEmploi")}</CardTitle>
             <CardDescription>
-              Détails du contrat et de l'emploi
+              {tx("screens.common.detailsDuContratEtDeL")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="contractType">Type de contrat *</Label>
+                <Label htmlFor="contractType">{tx("screens.common.typeDeContrat")}</Label>
                 <Select
                   value={watch("contractType")}
                   onValueChange={(value: ContractType) => setValue("contractType", value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un type" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="permanent">CDI (Permanent)</SelectItem>
-                    <SelectItem value="temporary">CDD (Temporaire)</SelectItem>
-                    <SelectItem value="freelance">Vacataire</SelectItem>
+                    <SelectItem value="permanent">{tx("screens.common.cdiPermanent")}</SelectItem>
+                    <SelectItem value="temporary">{tx("screens.common.cddTemporaire")}</SelectItem>
+                    <SelectItem value="freelance">{tx("screens.common.vacataire")}</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.contractType && (
@@ -301,18 +302,18 @@ export default function EditTeacherPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="status">Statut *</Label>
+                <Label htmlFor="status">{tx("screens.common.statut3")}</Label>
                 <Select
                   value={watch("status")}
                   onValueChange={(value: TeacherStatus) => setValue("status", value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un statut" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="active">Actif</SelectItem>
-                    <SelectItem value="inactive">Inactif</SelectItem>
-                    <SelectItem value="suspended">Suspendu</SelectItem>
+                    <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                    <SelectItem value="inactive">{tx("screens.common.inactif")}</SelectItem>
+                    <SelectItem value="suspended">{tx("screens.common.suspendu")}</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.status && (
@@ -320,7 +321,7 @@ export default function EditTeacherPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="hireDate">Date d'embauche</Label>
+                <Label htmlFor="hireDate">{tx("screens.common.dateDEmbauche")}</Label>
                 <DatePickerFr
                   id="hireDate"
                   value={watch("hireDate")}
@@ -338,20 +339,20 @@ export default function EditTeacherPage() {
         {/* Academic Profile */}
         <Card>
           <CardHeader>
-            <CardTitle>Profil académique</CardTitle>
+            <CardTitle>{tx("screens.common.profilAcademique")}</CardTitle>
             <CardDescription>
-              Spécialités, qualifications et informations académiques
+              {tx("screens.common.specialitesQualificationsEtInformationsAcade")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Specialties */}
             <div className="space-y-2">
-              <Label>Spécialités</Label>
+              <Label>{tx("screens.common.specialites")}</Label>
               <div className="flex gap-2">
                 <Input
                   value={newSpecialty}
                   onChange={(e) => setNewSpecialty(e.target.value)}
-                  placeholder="Ajouter une spécialité (ex: Mathématiques, Informatique...)"
+                  placeholder={tx("screens.common.ajouterUneSpecialiteExMathematiquesInformati")}
                   onKeyPress={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
@@ -388,12 +389,12 @@ export default function EditTeacherPage() {
 
             {/* Qualifications */}
             <div className="space-y-2">
-              <Label>Qualifications</Label>
+              <Label>{tx("screens.common.qualifications")}</Label>
               <div className="flex gap-2">
                 <Input
                   value={newQualification}
                   onChange={(e) => setNewQualification(e.target.value)}
-                  placeholder="Ajouter une qualification (ex: Master en Informatique, PhD...)"
+                  placeholder={tx("screens.common.ajouterUneQualificationExMasterEn")}
                   onKeyPress={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
@@ -430,11 +431,11 @@ export default function EditTeacherPage() {
 
             {/* Bio */}
             <div className="space-y-2">
-              <Label htmlFor="bio">Biographie / Présentation</Label>
+              <Label htmlFor="bio">{tx("screens.common.biographiePresentation")}</Label>
               <Textarea
                 id="bio"
                 {...register("bio")}
-                placeholder="Décrivez l'expérience, les compétences et le parcours de l'enseignant..."
+                placeholder={tx("screens.common.decrivezLExperienceLesCompetencesEt")}
                 rows={4}
               />
               {errors.bio && (
@@ -452,7 +453,7 @@ export default function EditTeacherPage() {
             onClick={() => router.back()}
             disabled={isSubmitting}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             type="submit"
@@ -462,12 +463,12 @@ export default function EditTeacherPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Mise à jour...
+                {tx("screens.common.miseAJour")}
               </>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Sauvegarder
+                {tx("screens.common.sauvegarder")}
               </>
             )}
           </Button>

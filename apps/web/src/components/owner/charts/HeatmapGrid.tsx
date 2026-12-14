@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { ChartCard } from "./ChartCard";
 
@@ -112,8 +113,8 @@ export function HeatmapGrid({
                       <td key={c.key} className="p-0">
                         <div
                           className="h-8 min-w-[34px] rounded-[3px] bg-muted/40"
-                          title="Aucune donnée"
-                          aria-label={`${r.label}, ${c.label} : aucune donnée`}
+                          title={tx("screens.common.aucuneDonnee")}
+                          aria-label={tx("screens.components.owner.charts.heatmapGrid.aucuneDonnee", { rLabel: r.label, cLabel: c.label })}
                         />
                       </td>
                     );
@@ -153,7 +154,7 @@ export function HeatmapGrid({
         </div>
         <span className="ml-2 inline-flex items-center gap-1">
           <span className="h-3 w-6 rounded-[2px] bg-muted/40" aria-hidden />
-          aucune donnée
+          {tx("screens.components.owner.charts.heatmapGrid.aucuneDonnee2")}
         </span>
       </div>
     </ChartCard>

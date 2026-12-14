@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -22,11 +23,10 @@ export function WhatsappSendCheckbox({ checked, onCheckedChange, id = 'send-what
       />
       <div className="space-y-1">
         <Label htmlFor={id} className="text-sm font-medium leading-none cursor-pointer">
-          Aussi par WhatsApp (WaSender)
+          {tx("screens.components.messaging.whatsappSendCheckbox.aussiParWhatsappWasender")}
         </Label>
         <p className="text-xs text-muted-foreground">
-          Une trace est conservée dans l&apos;application (journal d&apos;envoi), même si WhatsApp est utilisé.
-          Nécessite WASENDER_API_KEY et un numéro renseigné pour le destinataire.
+          {tx("screens.components.messaging.whatsappSendCheckbox.uneTraceEstConserveeDansL")}
         </p>
       </div>
     </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -47,7 +48,7 @@ export function useActiveAssignments(filters: AssignmentFilter = {}) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch active assignments' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentHomework.failedToFetchActiveAssignments") }));
         throw new Error(error.message || 'Failed to fetch active assignments');
       }
       
@@ -87,7 +88,7 @@ export function useUpcomingDeadlines(childId?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch upcoming deadlines' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentHomework.failedToFetchUpcomingDeadlines") }));
         throw new Error(error.message || 'Failed to fetch upcoming deadlines');
       }
       
@@ -137,7 +138,7 @@ export function useCompletedAssignments(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch completed assignments' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentHomework.failedToFetchCompletedAssignments") }));
         throw new Error(error.message || 'Failed to fetch completed assignments');
       }
       
@@ -203,7 +204,7 @@ export function useParentGrades(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch grades' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentHomework.failedToFetchGrades") }));
         throw new Error(error.message || 'Failed to fetch grades');
       }
       
@@ -258,7 +259,7 @@ export function useCourseMaterials(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch course materials' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchCourseMaterials") }));
         throw new Error(error.message || 'Failed to fetch course materials');
       }
       

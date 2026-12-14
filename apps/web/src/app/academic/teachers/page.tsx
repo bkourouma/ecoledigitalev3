@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -70,14 +71,14 @@ function TeachersPageContent() {
   };
 
   const handleDelete = async (teacher: Teacher) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer l'enseignant "${teacher.firstName} ${teacher.lastName}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.teachers.page.etesVousSurDeVouloirSupprimer", { firstName: teacher.firstName, lastName: teacher.lastName });
 
     if (window.confirm(confirmMessage)) {
       try {
         await deleteTeacherMutation.mutateAsync(teacher.id);
       } catch (error: any) {
         console.error("Error deleting teacher:", error);
-        alert(error?.message || "Erreur lors de la suppression de l'enseignant");
+        alert(error?.message || tx("screens.academic.teachers.page.erreurLorsDeLaSuppressionDe"));
       }
     }
   };
@@ -98,7 +99,7 @@ function TeachersPageContent() {
       await openTeachersPdf(filteredTeachers, win);
     } catch (error) {
       console.error("Failed to export to PDF:", error);
-      alert("Erreur lors de la génération du PDF");
+      alert(tx("screens.academic.teachers.page.erreurLorsDeLaGenerationDu"));
     } finally {
       setIsExportingPdf(false);
     }
@@ -111,7 +112,7 @@ function TeachersPageContent() {
       await downloadTeachersDocx(filteredTeachers);
     } catch (error) {
       console.error("Failed to export to Word:", error);
-      alert("Erreur lors de la génération du document Word");
+      alert(tx("screens.academic.teachers.page.erreurLorsDeLaGenerationDu2"));
     } finally {
       setIsExportingWord(false);
     }
@@ -119,9 +120,9 @@ function TeachersPageContent() {
 
   const getStatusLabel = (status: TeacherStatus) => {
     switch (status) {
-      case 'active': return 'Actif';
-      case 'inactive': return 'Inactif';
-      case 'suspended': return 'Suspendu';
+      case 'active': return tx("screens.common.actif");
+      case 'inactive': return tx("screens.common.inactif");
+      case 'suspended': return tx("screens.common.suspendu");
       default: return status;
     }
   };
@@ -130,7 +131,7 @@ function TeachersPageContent() {
     switch (contract) {
       case 'permanent': return 'CDI';
       case 'temporary': return 'CDD';
-      case 'freelance': return 'Vacataire';
+      case 'freelance': return tx("screens.common.vacataire");
       default: return contract;
     }
   };
@@ -140,9 +141,9 @@ function TeachersPageContent() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Enseignants et vacataires</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.teachers.page.enseignantsEtVacataires")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez votre équipe pédagogique et les intervenants
+              {tx("screens.academic.teachers.page.gerezVotreEquipePedagogiqueEtLes")}
             </p>
           </div>
         </div>
@@ -154,13 +155,13 @@ function TeachersPageContent() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les enseignants. Vérifiez votre connexion.
+                  {tx("screens.academic.teachers.page.impossibleDeChargerLesEnseignantsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -175,10 +176,10 @@ function TeachersPageContent() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Enseignants et vacataires
+            {tx("screens.academic.teachers.page.enseignantsEtVacataires")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez votre équipe pédagogique et les intervenants
+            {tx("screens.academic.teachers.page.gerezVotreEquipePedagogiqueEtLes")}
           </p>
         </div>
           <div className="flex gap-2">
@@ -206,14 +207,14 @@ function TeachersPageContent() {
               ) : (
                 <FileType className="h-4 w-4 mr-2" />
               )}
-              Word
+              {tx("screens.common.word")}
             </Button>
           <Button
             onClick={() => router.push("/academic/teachers/new")}
             className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvel enseignant
+            {tx("screens.common.nouvelEnseignant")}
           </Button>
         </div>
       </div>
@@ -225,7 +226,7 @@ function TeachersPageContent() {
             <div className="flex items-center justify-between">
                 <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total enseignants
+                  {tx("screens.common.totalEnseignants")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{teachers.length}</p>
               </div>
@@ -239,7 +240,7 @@ function TeachersPageContent() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Actifs
+                  {tx("screens.common.actifs")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {teachers.filter(t => t.status === 'active').length}
@@ -255,7 +256,7 @@ function TeachersPageContent() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Permanents (CDI)
+                  {tx("screens.academic.teachers.page.permanentsCdi")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {teachers.filter(t => t.contractType === 'permanent').length}
@@ -271,7 +272,7 @@ function TeachersPageContent() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Vacataires
+                  {tx("screens.academic.teachers.page.vacataires")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {teachers.filter(t => t.contractType === 'freelance').length}
@@ -293,7 +294,7 @@ function TeachersPageContent() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
             <Input
-                placeholder="Rechercher par nom, email, spécialité ou qualification..."
+                placeholder={tx("screens.academic.teachers.page.rechercherParNomEmailSpecialiteOu")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-orange-500 focus:ring-orange-500"
@@ -312,7 +313,7 @@ function TeachersPageContent() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredTeachers.length}</span>
               <span className="ml-1">
-                {filteredTeachers.length === 1 ? 'enseignant trouvé' : 'enseignants trouvés'}
+                {filteredTeachers.length === 1 ? tx("screens.academic.teachers.page.enseignantTrouve") : tx("screens.academic.teachers.page.enseignantsTrouves")}
               </span>
             </div>
           </div>
@@ -327,7 +328,7 @@ function TeachersPageContent() {
               <div className="bg-gradient-to-br from-orange-100 to-amber-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-orange-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des enseignants...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.common.chargementDesEnseignants")}</p>
             </div>
           </CardContent>
         </Card>
@@ -358,7 +359,7 @@ function TeachersPageContent() {
                     </p>
                   )}
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Contrat:</span> {getContractLabel(teacher.contractType)}
+                    <span className="font-medium">{tx("screens.academic.teachers.page.contrat")}</span> {getContractLabel(teacher.contractType)}
                   </p>
                   {teacher.email && (
                     <p className="text-white/90 text-sm flex items-center">
@@ -375,7 +376,7 @@ function TeachersPageContent() {
                   {teacher.hireDate && (
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      Embauché le {new Date(teacher.hireDate).toLocaleDateString(formatLocale())}
+                      {txn("screens.common.embaucheLe", { value: new Date(teacher.hireDate).toLocaleDateString(formatLocale()) })}
                     </p>
               )}
                   {teacher.specialties && teacher.specialties.length > 0 && (
@@ -396,7 +397,7 @@ function TeachersPageContent() {
                       e.stopPropagation();
                       handleView(teacher);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -408,7 +409,7 @@ function TeachersPageContent() {
                       e.stopPropagation();
                       handleEdit(teacher);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -421,7 +422,7 @@ function TeachersPageContent() {
                       handleDelete(teacher);
                     }}
                     disabled={deleteTeacherMutation.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteTeacherMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -446,7 +447,7 @@ function TeachersPageContent() {
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-sm text-gray-600">
-                <span className="whitespace-nowrap">Enseignants par page</span>
+                <span className="whitespace-nowrap">{tx("screens.academic.teachers.page.enseignantsParPage")}</span>
                 <Select
                   value={String(pageSize)}
                   onValueChange={(value) => setPageSize(Number(value))}
@@ -465,7 +466,7 @@ function TeachersPageContent() {
               </div>
 
               <div className="text-sm text-gray-600 whitespace-nowrap">
-                {firstShown}–{lastShown} sur {filteredTeachers.length}
+                {txn("screens.academic.teachers.page.sur", { firstShown, lastShown, filteredTeachersLength: filteredTeachers.length })}
               </div>
 
               <div className="flex items-center gap-2">
@@ -477,10 +478,10 @@ function TeachersPageContent() {
                   className="border-gray-300"
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-gray-600 whitespace-nowrap px-1">
-                  Page {currentPage} / {totalPages}
+                  {txn("screens.common.page2", { currentPage, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -489,7 +490,7 @@ function TeachersPageContent() {
                   disabled={currentPage >= totalPages}
                   className="border-gray-300"
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
@@ -507,9 +508,9 @@ function TeachersPageContent() {
                 <Users className="h-10 w-10 text-orange-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun enseignant trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunEnseignantTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre premier enseignant
+                  {tx("screens.academic.teachers.page.commencezParCreerVotrePremierEnseignant")}
                 </p>
               </div>
               <Button
@@ -517,7 +518,7 @@ function TeachersPageContent() {
                 className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer un enseignant
+                {tx("screens.academic.teachers.page.creerUnEnseignant")}
               </Button>
             </div>
         </CardContent>
@@ -533,9 +534,9 @@ function TeachersPageContent() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucun enseignant ne correspond à vos critères de recherche
+                  {tx("screens.academic.teachers.page.aucunEnseignantNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -545,14 +546,14 @@ function TeachersPageContent() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer la recherche
+                  {tx("screens.common.effacerLaRecherche")}
                 </Button>
                 <Button
                   onClick={() => router.push("/academic/teachers/new")}
                   className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvel enseignant
+                  {tx("screens.common.nouvelEnseignant")}
                 </Button>
               </div>
             </div>

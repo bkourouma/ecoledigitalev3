@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
@@ -126,16 +127,16 @@ export default function ChildSchedulePage() {
             <Link href="/parent/children">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </Link>
             <div className="flex-1">
               <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-                Emploi du Temps
+                {tx("screens.common.emploiDuTemps2")}
               </h1>
               {child && (
                 <p className="whitespace-nowrap text-gray-600 text-sm text-muted-foreground md:text-base">
-                  Planning hebdomadaire de {child.name}
+                  {txn("screens.parent.children.pChildId.schedule.page.planningHebdomadaireDe", { childName: child.name })}
                 </p>
               )}
             </div>
@@ -153,9 +154,9 @@ export default function ChildSchedulePage() {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center py-8">
-                <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+                <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
                 <p className="text-gray-600 text-sm mt-2">
-                  {childError.message || 'Impossible de charger les informations de l\'enfant'}
+                  {childError.message || tx("screens.parent.children.pChildId.schedule.page.impossibleDeChargerLesInformationsDe")}
                 </p>
               </div>
             </CardContent>
@@ -164,7 +165,7 @@ export default function ChildSchedulePage() {
           <Card>
             <CardContent className="pt-6">
               <div className="text-center py-8">
-                <p className="text-gray-600">Enfant non trouvé</p>
+                <p className="text-gray-600">{tx("screens.parent.children.pChildId.schedule.page.enfantNonTrouve")}</p>
               </div>
             </CardContent>
           </Card>
@@ -183,10 +184,10 @@ export default function ChildSchedulePage() {
                     size="sm"
                     onClick={goToPreviousWeek}
                     className="flex items-center gap-2 w-full sm:w-auto"
-                    aria-label="Aller à la semaine précédente"
+                    aria-label={tx("screens.parent.children.pChildId.schedule.page.allerALaSemainePrecedente")}
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    Semaine précédente
+                    {tx("screens.parent.children.pChildId.schedule.page.semainePrecedente")}
                   </Button>
 
                   <div className="flex items-center gap-4">
@@ -204,7 +205,7 @@ export default function ChildSchedulePage() {
                           onClick={goToCurrentWeek}
                           className="text-xs border-emerald-300 text-emerald-700 hover:bg-emerald-50"
                         >
-                          Retour à cette semaine
+                          {tx("screens.parent.children.pChildId.schedule.page.retourACetteSemaine")}
                         </Button>
                       )}
                     </div>
@@ -215,9 +216,9 @@ export default function ChildSchedulePage() {
                     size="sm"
                     onClick={goToNextWeek}
                     className="flex items-center gap-2 w-full sm:w-auto"
-                    aria-label="Aller à la semaine suivante"
+                    aria-label={tx("screens.parent.children.pChildId.schedule.page.allerALaSemaineSuivante")}
                   >
-                    Semaine suivante
+                    {tx("screens.parent.children.pChildId.schedule.page.semaineSuivante")}
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>

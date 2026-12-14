@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import {
   Card,
@@ -55,7 +56,7 @@ export function ClassSelector({
       <CardHeader>
         <CardTitle className="flex items-center text-foreground">
           <Users className="h-5 w-5 mr-2 text-foreground" />
-          Sélection de la Classe
+          {tx("screens.common.selectionDeLaClasse")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -67,7 +68,7 @@ export function ClassSelector({
               disabled={isLoading}
             >
               <SelectTrigger className="bg-background border-border text-foreground">
-                <SelectValue placeholder="Choisir une classe..." />
+                <SelectValue placeholder={tx("screens.components.schedule.classSelector.choisirUneClasse")} />
               </SelectTrigger>
               <SelectContent>
                 {safeClasses.map((cls) => (
@@ -95,15 +96,15 @@ export function ClassSelector({
           <div className="grid grid-cols-3 gap-4 pt-2 border-t border-border">
             <div className="text-center">
               <div className="text-lg font-bold text-primary">{stats.total_sessions}</div>
-              <div className="text-xs text-muted-foreground">Sessions</div>
+              <div className="text-xs text-muted-foreground">{tx("screens.common.sessions")}</div>
             </div>
             <div className="text-center">
               <div className="text-lg font-bold text-primary">{stats.total_courses}</div>
-              <div className="text-xs text-muted-foreground">Cours</div>
+              <div className="text-xs text-muted-foreground">{tx("screens.common.cours")}</div>
             </div>
             <div className="text-center">
               <div className="text-lg font-bold text-primary">{Math.round(stats.total_hours)}</div>
-              <div className="text-xs text-muted-foreground">Heures</div>
+              <div className="text-xs text-muted-foreground">{tx("screens.common.heures")}</div>
             </div>
           </div>
         )}
@@ -112,7 +113,7 @@ export function ClassSelector({
         {isLoading && (
           <div className="flex items-center justify-center py-4">
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-            <span className="ml-2 text-sm text-muted-foreground">Chargement...</span>
+            <span className="ml-2 text-sm text-muted-foreground">{tx("screens.common.chargement2")}</span>
           </div>
         )}
       </CardContent>

@@ -2,9 +2,11 @@
 import { render, screen } from "@testing-library/react";
 import { useTranslations } from "next-intl";
 import { describe, expect, it } from "vitest";
+import "./catalogs.server";
 import { DEFAULT_LOCALE, LOCALES, getDirection, isLocale, negotiateLocale, resolveLocale } from "./config";
 import { IntlProvider } from "./IntlProvider";
 import { getMessages, getRawMessages } from "./messages";
+import { variablesOf } from "./tx";
 
 function valueAt(obj: Record<string, unknown>, key: string): string {
   return String(key.split(".").reduce<unknown>((acc, part) => (acc as Record<string, unknown>)[part], obj));
@@ -52,10 +54,29 @@ describe("catalogues", () => {
         expect(refFlat.has(key), `${locale}: clé inconnue ${key}`).toBe(true);
         const value = valueAt(raw, key);
         expect(value.trim().length, `${locale}: ${key} vide`).toBeGreaterThan(0);
+        if (key.startsWith("screens.")) continue; // écrans historiques : règle propre, test suivant
         // Noms de variables ICU seulement : on écarte l'en-tête des branches plural (`=0 {…}`, `one {…}`) dont le texte est traduit.
         const vars = (s: string) =>
           [...new Set([...s.replace(/(=\d+|\b(?:zero|one|two|few|many|other))\s*\{/g, "[").matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]))].sort().join();
         expect(vars(value), `${locale}: variables de ${key}`).toBe(vars(refFlat.get(key)!));
+      }
+    }
+  });
+
+  it("écrans historiques (screens.*) : mêmes variables, sauf les accords français remplacés par un pluriel", () => {
+    const reference = getRawMessages("fr-CI") as unknown as Record<string, unknown>;
+    for (const locale of ["en", "es", "ar"] as const) {
+      const raw = getRawMessages(locale) as unknown as Record<string, unknown>;
+      for (const key of flatten({ screens: raw.screens })) {
+        const source = valueAt(reference, key);
+        const translated = variablesOf(valueAt(raw, key));
+        const expected = variablesOf(source);
+        expect(translated.filter((name) => !expected.includes(name)), `${locale}: variable inconnue dans ${key}`).toEqual([]);
+        // Seule variable qu'une traduction peut abandonner : la terminaison d'accord collée à un mot (« élève{value} »),
+        // que les autres langues expriment par `{n, plural, …}`.
+        const dropped = expected.filter((name) => !translated.includes(name));
+        const suffixes = dropped.filter((name) => new RegExp(`[A-Za-zÀ-ÿ]\\{${name}\\}`).test(source));
+        expect(dropped, `${locale}: variable perdue dans ${key}`).toEqual(suffixes);
       }
     }
   });

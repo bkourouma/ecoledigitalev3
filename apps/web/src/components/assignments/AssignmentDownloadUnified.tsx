@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, ExternalLink, FileText, AlertCircle } from 'lucide-react';
@@ -34,8 +35,8 @@ export default function AssignmentDownloadUnified({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
-      setError('Aucun fichier disponible');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
+      setError(tx("screens.components.assignments.assignmentDownloadUnified.aucunFichierDisponible"));
       return;
     }
 
@@ -86,7 +87,7 @@ export default function AssignmentDownloadUnified({
           
           // Verify it's a valid file
           if (blob.size === 0) {
-            throw new Error('Le fichier est vide');
+            throw new Error(tx("screens.components.assignments.assignmentDownloadUnified.leFichierEstVide"));
           }
           
           // Create download link
@@ -102,7 +103,7 @@ export default function AssignmentDownloadUnified({
           // Clean up
           window.URL.revokeObjectURL(url);
           
-          toast.success(`📄 ${fileName || 'Fichier'} téléchargé avec succès !`);
+          toast.success(tx("screens.components.assignments.assignmentDownloadUnified.telechargeAvecSucces", { value: fileName || tx("screens.common.fichier") }));
           console.log('✅ Download successful:', {
             fileName,
             size: blob.size,
@@ -112,20 +113,20 @@ export default function AssignmentDownloadUnified({
           console.log('❌ Serve-file download failed:', response.status, response.statusText);
           
           // Try to get error details
-          let errorMessage = 'Erreur lors du téléchargement';
+          let errorMessage = tx("screens.common.erreurLorsDuTelechargement");
           try {
             const errorData = await response.json();
             errorMessage = errorData.error || errorMessage;
             console.log('Serve-file error details:', errorData);
           } catch {
-            errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+            errorMessage = tx("screens.common.http", { status: response.status, statusText: response.statusText });
           }
 
           // Show specific error message to user
           if (response.status === 401) {
-            toast.error('Session expirée. Veuillez vous reconnecter.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.sessionExpireeVeuillezVousReconnecter"));
           } else if (response.status === 404) {
-            toast.error('Fichier non trouvé. Contactez votre enseignant.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.fichierNonTrouveContactezVotreEnseignant"));
           } else {
             toast.error(errorMessage);
           }
@@ -137,10 +138,10 @@ export default function AssignmentDownloadUnified({
           try {
             const fallbackUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
             window.open(fallbackUrl, '_blank');
-            toast.success('Ouverture du fichier dans un nouvel onglet');
+            toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
           } catch (fallbackError) {
             console.error('Final fallback also failed:', fallbackError);
-            toast.error('Impossible d\'ouvrir le fichier. Contactez le support technique.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.impossibleDOuvrirLeFichierContactez"));
           }
         }
       } else {
@@ -166,7 +167,7 @@ export default function AssignmentDownloadUnified({
           
           // Verify it's a valid file
           if (blob.size === 0) {
-            throw new Error('Le fichier est vide');
+            throw new Error(tx("screens.components.assignments.assignmentDownloadUnified.leFichierEstVide"));
           }
           
           // Create download link
@@ -182,7 +183,7 @@ export default function AssignmentDownloadUnified({
           // Clean up
           window.URL.revokeObjectURL(url);
           
-          toast.success(`📄 ${fileName || 'Fichier'} téléchargé avec succès !`);
+          toast.success(tx("screens.components.assignments.assignmentDownloadUnified.telechargeAvecSucces", { value: fileName || tx("screens.common.fichier") }));
           console.log('✅ Download successful:', {
             fileName,
             size: blob.size,
@@ -192,20 +193,20 @@ export default function AssignmentDownloadUnified({
           console.log('❌ Direct download failed:', response.status, response.statusText);
 
           // Try to get error details
-          let errorMessage = 'Erreur lors du téléchargement';
+          let errorMessage = tx("screens.common.erreurLorsDuTelechargement");
           try {
             const errorData = await response.json();
             errorMessage = errorData.error || errorMessage;
             console.log('Direct download error details:', errorData);
           } catch {
-            errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+            errorMessage = tx("screens.common.http", { status: response.status, statusText: response.statusText });
           }
 
           // Show specific error message to user
           if (response.status === 401) {
-            toast.error('Session expirée. Veuillez vous reconnecter.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.sessionExpireeVeuillezVousReconnecter"));
           } else if (response.status === 404) {
-            toast.error('Fichier non trouvé. Contactez votre enseignant.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.fichierNonTrouveContactezVotreEnseignant"));
           } else {
             toast.error(errorMessage);
           }
@@ -217,17 +218,17 @@ export default function AssignmentDownloadUnified({
           try {
             const fallbackUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
             window.open(fallbackUrl, '_blank');
-            toast.success('Ouverture du fichier dans un nouvel onglet');
+            toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
           } catch (fallbackError) {
             console.error('Final fallback also failed:', fallbackError);
-            toast.error('Impossible d\'ouvrir le fichier. Contactez le support technique.');
+            toast.error(tx("screens.components.assignments.assignmentDownloadUnified.impossibleDOuvrirLeFichierContactez"));
           }
         }
       }
       
     } catch (error) {
       console.error('❌ Download error:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement';
+      const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargement");
       setError(errorMessage);
       toast.error(errorMessage);
       
@@ -235,7 +236,7 @@ export default function AssignmentDownloadUnified({
       try {
         const fallbackUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
         window.open(fallbackUrl, '_blank');
-        toast.success('Ouverture du fichier dans un nouvel onglet (mode de secours)');
+        toast.success(tx("screens.components.assignments.assignmentDownloadUnified.ouvertureDuFichierDansUnNouvel"));
       } catch (fallbackError) {
         console.error('❌ Fallback also failed:', fallbackError);
       }
@@ -249,7 +250,7 @@ export default function AssignmentDownloadUnified({
       <Alert className="max-w-md">
         <AlertCircle className="h-4 w-4" />
         <AlertDescription>
-          Aucun document disponible pour ce devoir
+          {tx("screens.components.assignments.assignmentDownloadUnified.aucunDocumentDisponiblePourCeDevoir")}
         </AlertDescription>
       </Alert>
     );
@@ -269,7 +270,7 @@ export default function AssignmentDownloadUnified({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger PDF'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.common.telechargerPdf")}
       </Button>
       
       {showFileName && fileName && (

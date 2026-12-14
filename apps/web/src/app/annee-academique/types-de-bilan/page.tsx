@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { FormEvent, useMemo, useState } from "react";
 import {
   CheckCircle2,
@@ -74,7 +75,7 @@ export default function TypesDeBilanPage() {
     e.preventDefault();
 
     if (!form.name.trim()) {
-      toast.error("Le libelle est requis");
+      toast.error(tx("screens.anneeAcademique.typesDeBilan.page.leLibelleEstRequis"));
       return;
     }
 
@@ -86,33 +87,33 @@ export default function TypesDeBilanPage() {
             name: form.name.trim(),
           },
         });
-        toast.success("Type de bilan mis a jour");
+        toast.success(tx("screens.anneeAcademique.typesDeBilan.page.typeDeBilanMisAJour"));
       } else {
         await createBilanType.mutateAsync({
           name: form.name.trim(),
         });
-        toast.success("Type de bilan cree");
+        toast.success(tx("screens.anneeAcademique.typesDeBilan.page.typeDeBilanCree"));
       }
 
       resetForm();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Erreur lors de l'enregistrement");
+      toast.error(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLEnregistrement"));
     }
   }
 
   async function handleDelete(item: BilanType) {
-    if (!window.confirm(`Supprimer le type de bilan "${item.name}" ?`)) {
+    if (!window.confirm(tx("screens.anneeAcademique.typesDeBilan.page.supprimerLeTypeDeBilan", { itemName: item.name }))) {
       return;
     }
 
     try {
       await deleteBilanType.mutateAsync(item.id);
-      toast.success("Type de bilan supprime");
+      toast.success(tx("screens.anneeAcademique.typesDeBilan.page.typeDeBilanSupprime"));
       if (editingId === item.id) {
         resetForm();
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Erreur lors de la suppression");
+      toast.error(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSuppression2"));
     }
   }
 
@@ -123,20 +124,20 @@ export default function TypesDeBilanPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Types de Bilan
+            {tx("screens.anneeAcademique.typesDeBilan.page.typesDeBilan")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Centralisez les libelles de bilan utilises dans votre etablissement.
+            {tx("screens.anneeAcademique.typesDeBilan.page.centralisezLesLibellesDeBilanUtilises")}
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Badge variant="secondary" className="bg-indigo-100 text-indigo-800 border-indigo-200">
             <CheckCircle2 className="h-3 w-3 mr-1" />
-            Referentiel global
+            {tx("screens.anneeAcademique.typesDeBilan.page.referentielGlobal")}
           </Badge>
           <Badge variant="secondary" className="bg-violet-100 text-violet-800 border-violet-200">
             <Sparkles className="h-3 w-3 mr-1" />
-            Multi usage
+            {tx("screens.anneeAcademique.typesDeBilan.page.multiUsage")}
           </Badge>
         </div>
       </div>
@@ -145,7 +146,7 @@ export default function TypesDeBilanPage() {
         <div className="bg-gradient-to-br from-violet-500 to-indigo-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/80 text-sm font-medium">Total types</p>
+              <p className="text-white/80 text-sm font-medium">{tx("screens.anneeAcademique.typesDeBilan.page.totalTypes")}</p>
               <p className="text-3xl font-bold mt-1">{stats.total}</p>
             </div>
             <div className="bg-white/20 p-3 rounded-lg">
@@ -157,7 +158,7 @@ export default function TypesDeBilanPage() {
         <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/80 text-sm font-medium">Types enregistres</p>
+              <p className="text-white/80 text-sm font-medium">{tx("screens.anneeAcademique.typesDeBilan.page.typesEnregistres")}</p>
               <p className="text-3xl font-bold mt-1">{stats.filtered}</p>
             </div>
             <div className="bg-white/20 p-3 rounded-lg">
@@ -169,7 +170,7 @@ export default function TypesDeBilanPage() {
         <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/80 text-sm font-medium">Ajouts recents</p>
+              <p className="text-white/80 text-sm font-medium">{tx("screens.anneeAcademique.typesDeBilan.page.ajoutsRecents")}</p>
               <p className="text-3xl font-bold mt-1">{stats.recent}</p>
             </div>
             <div className="bg-white/20 p-3 rounded-lg">
@@ -184,17 +185,17 @@ export default function TypesDeBilanPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-slate-900">
               {editingId ? <Edit className="h-5 w-5 text-violet-600" /> : <Plus className="h-5 w-5 text-violet-600" />}
-              {editingId ? "Modifier un type" : "Nouveau type de bilan"}
+              {editingId ? tx("screens.anneeAcademique.typesDeBilan.page.modifierUnType") : tx("screens.anneeAcademique.typesDeBilan.page.nouveauTypeDeBilan")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-700">Libelle</label>
+                <label className="text-sm font-medium text-slate-700">{tx("screens.common.libelle")}</label>
                 <Input
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                  placeholder="Ex: Bilan semestriel"
+                  placeholder={tx("screens.anneeAcademique.typesDeBilan.page.exBilanSemestriel")}
                   className="h-11 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
                 />
               </div>
@@ -208,21 +209,21 @@ export default function TypesDeBilanPage() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Enregistrement...
+                      {tx("screens.common.enregistrement")}
                     </>
                   ) : editingId ? (
-                    "Mettre a jour"
+                    tx("screens.anneeAcademique.typesDeBilan.page.mettreAJour")
                   ) : (
                     <>
                       <Plus className="h-4 w-4 mr-2" />
-                      Ajouter
+                      {tx("screens.common.ajouter")}
                     </>
                   )}
                 </Button>
 
                 {editingId && (
                   <Button type="button" variant="outline" onClick={resetForm}>
-                    Annuler
+                    {tx("screens.common.annuler")}
                   </Button>
                 )}
               </div>
@@ -235,14 +236,14 @@ export default function TypesDeBilanPage() {
             <div className="flex justify-end">
               <div className="text-sm text-gray-600 whitespace-nowrap">
                 <span className="font-medium">{bilanTypes.length}</span>
-                <span className="ml-1">{bilanTypes.length === 1 ? "type trouve" : "types trouves"}</span>
+                <span className="ml-1">{bilanTypes.length === 1 ? tx("screens.anneeAcademique.typesDeBilan.page.typeTrouve") : tx("screens.anneeAcademique.typesDeBilan.page.typesTrouves")}</span>
               </div>
             </div>
 
             {isLoading ? (
               <div className="flex items-center justify-center py-16 text-gray-500">
                 <Loader2 className="h-5 w-5 mr-2 animate-spin" />
-                Chargement des types de bilan...
+                {tx("screens.anneeAcademique.typesDeBilan.page.chargementDesTypesDeBilan")}
               </div>
             ) : bilanTypes.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center space-y-4">
@@ -250,9 +251,9 @@ export default function TypesDeBilanPage() {
                   <ClipboardList className="h-10 w-10 text-violet-600" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Aucun type de bilan</h3>
+                  <h3 className="text-xl font-semibold text-gray-900">{tx("screens.anneeAcademique.typesDeBilan.page.aucunTypeDeBilan")}</h3>
                   <p className="text-gray-600 mt-2">
-                    Creez votre premier type pour commencer a structurer vos bilans.
+                    {tx("screens.anneeAcademique.typesDeBilan.page.creezVotrePremierTypePourCommencer")}
                   </p>
                 </div>
               </div>
@@ -277,7 +278,7 @@ export default function TypesDeBilanPage() {
                             size="sm"
                             className="bg-white/20 hover:bg-white/30 text-white border-white/20 hover:border-white/30 transition-all duration-200 p-2"
                             onClick={() => startEdit(item)}
-                            title="Modifier"
+                            title={tx("screens.common.modifier")}
                           >
                             <Edit className="w-4 h-4" />
                           </Button>
@@ -287,7 +288,7 @@ export default function TypesDeBilanPage() {
                             className="bg-red-500/20 hover:bg-red-500/40 text-white border-red-300/20 hover:border-red-300/40 transition-all duration-200 p-2"
                             onClick={() => handleDelete(item)}
                             disabled={deleteBilanType.isPending}
-                            title="Supprimer"
+                            title={tx("screens.common.supprimer")}
                           >
                             {deleteBilanType.isPending ? (
                               <Loader2 className="w-4 h-4 animate-spin" />

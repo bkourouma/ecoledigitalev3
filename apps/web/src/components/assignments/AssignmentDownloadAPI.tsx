@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -24,7 +25,7 @@ export default function AssignmentDownloadAPI({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -46,10 +47,10 @@ export default function AssignmentDownloadAPI({
       link.click();
       document.body.removeChild(link);
       
-      toast.success('Téléchargement démarré');
+      toast.success(tx("screens.components.assignments.assignmentDownloadAPI.telechargementDemarre"));
     } catch (error) {
       console.error('Download error:', error);
-      toast.error('Erreur lors du téléchargement du fichier');
+      toast.error(tx("screens.common.erreurLorsDuTelechargementDuFichier"));
     } finally {
       setIsDownloading(false);
     }
@@ -68,7 +69,7 @@ export default function AssignmentDownloadAPI({
       ) : (
         <Download className="w-4 h-4 mr-2" />
       )}
-      {isDownloading ? 'Téléchargement...' : 'Télécharger (API)'}
+      {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadAPI.telechargerApi")}
     </Button>
   );
 }

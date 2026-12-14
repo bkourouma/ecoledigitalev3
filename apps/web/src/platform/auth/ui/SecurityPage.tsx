@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import QRCode from "qrcode";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ export function SecurityPage() {
       setNext("");
       setConfirm("");
       if (failure) setError(failure);
-      else setNotice("Mot de passe modifié. Vos autres appareils ont été déconnectés.");
+      else setNotice(tx("screens.platform.auth.ui.securityPage.motDePasseModifieVosAutres"));
     });
   };
 
@@ -103,46 +104,46 @@ export function SecurityPage() {
       setDisableCode("");
       if (failure) setError(failure);
       else {
-        setNotice("Vérification en deux étapes désactivée. Vos autres appareils ont été déconnectés.");
+        setNotice(tx("screens.platform.auth.ui.securityPage.verificationEnDeuxEtapesDesactiveeVos"));
         setPanel("idle");
       }
     });
   };
 
-  if (status !== "authenticated") return <AuthShell title="Sécurité du compte">{null}</AuthShell>;
+  if (status !== "authenticated") return <AuthShell title={tx("screens.platform.auth.ui.securityPage.securiteDuCompte")}>{null}</AuthShell>;
 
   return (
-    <AuthShell title="Sécurité du compte" description="Mot de passe et vérification en deux étapes." wide>
+    <AuthShell title={tx("screens.platform.auth.ui.securityPage.securiteDuCompte")} description={tx("screens.platform.auth.ui.securityPage.motDePasseEtVerificationEn")} wide>
       {error ? <FormAlert>{error}</FormAlert> : null}
       {notice ? <FormAlert kind="success">{notice}</FormAlert> : null}
 
       <section aria-labelledby="sec-password" className="space-y-3 rounded-lg border p-4">
         <h2 id="sec-password" className="text-lg font-medium">
-          Mot de passe
+          {tx("screens.common.motDePasse")}
         </h2>
         <form onSubmit={changePassword} className="space-y-3" noValidate>
-          <TextField label="Mot de passe actuel" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
-          <TextField label="Nouveau mot de passe" type="password" autoComplete="new-password" hint="12 caractères minimum, différent de l'ancien." value={next} onChange={(e) => setNext(e.target.value)} required />
-          <TextField label="Confirmer le nouveau mot de passe" type="password" autoComplete="new-password" error={confirm && confirm !== next ? "Les mots de passe ne correspondent pas." : null} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+          <TextField label={tx("screens.platform.auth.ui.securityPage.motDePasseActuel")} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
+          <TextField label={tx("screens.common.nouveauMotDePasse")} type="password" autoComplete="new-password" hint={tx("screens.platform.auth.ui.securityPage.n12CaracteresMinimumDifferentDeL")} value={next} onChange={(e) => setNext(e.target.value)} required />
+          <TextField label={tx("screens.platform.auth.ui.securityPage.confirmerLeNouveauMotDePasse")} type="password" autoComplete="new-password" error={confirm && confirm !== next ? tx("screens.common.lesMotsDePasseNeCorrespondent") : null} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
           <Button type="submit" className="h-11 w-full sm:w-auto" disabled={busy || !current || !next || next !== confirm}>
-            Changer le mot de passe
+            {tx("screens.common.changerLeMotDePasse")}
           </Button>
         </form>
       </section>
 
       <section aria-labelledby="sec-mfa" className="space-y-3 rounded-lg border p-4">
         <h2 id="sec-mfa" className="text-lg font-medium">
-          Vérification en deux étapes
+          {tx("screens.common.verificationEnDeuxEtapes")}
         </h2>
         <p className="text-sm text-muted-foreground" data-testid="mfa-status">
-          {mfaEnabled ? "Activée : un code de votre application d'authentification est demandé à chaque connexion." : "Désactivée. Elle est obligatoire pour certains rôles (propriétaire, administrateur…)."}
+          {mfaEnabled ? tx("screens.platform.auth.ui.securityPage.activeeUnCodeDeVotreApplication") : tx("screens.platform.auth.ui.securityPage.desactiveeElleEstObligatoirePourCertains")}
         </p>
 
         {panel === "idle" && !mfaEnabled ? (
           <form onSubmit={beginEnrollment} className="space-y-3" noValidate>
-            <TextField label="Votre mot de passe (pour confirmer)" type="password" autoComplete="current-password" value={enrollPassword} onChange={(e) => setEnrollPassword(e.target.value)} required />
+            <TextField label={tx("screens.platform.auth.ui.securityPage.votreMotDePassePourConfirmer")} type="password" autoComplete="current-password" value={enrollPassword} onChange={(e) => setEnrollPassword(e.target.value)} required />
             <Button type="submit" className="h-11 w-full sm:w-auto" disabled={busy || !enrollPassword}>
-              Activer
+              {tx("screens.common.activer")}
             </Button>
           </form>
         ) : null}
@@ -151,23 +152,23 @@ export function SecurityPage() {
           <form onSubmit={confirmEnrollment} className="space-y-3" noValidate>
             <div className="flex flex-col items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={enrollment.qr} width={192} height={192} alt="QR code à scanner avec votre application d'authentification" className="rounded-md border bg-white p-2" />
+              <img src={enrollment.qr} width={192} height={192} alt={tx("screens.common.qrCodeAScannerAvecVotre")} className="rounded-md border bg-white p-2" />
               <details className="w-full text-sm">
-                <summary className="cursor-pointer py-1">Saisie manuelle de la clé</summary>
+                <summary className="cursor-pointer py-1">{tx("screens.common.saisieManuelleDeLaCle")}</summary>
                 <p className="mt-2 break-all rounded-md bg-muted p-2 font-mono text-xs">{enrollment.secret}</p>
               </details>
             </div>
-            <TextField label="Code à 6 chiffres" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
+            <TextField label={tx("screens.common.codeA6Chiffres")} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
             <Button type="submit" className="h-11 w-full sm:w-auto" disabled={busy || code.replace(/\s+/g, "").length !== 6}>
-              Confirmer l&apos;activation
+              {tx("screens.platform.auth.ui.securityPage.confirmerLActivation")}
             </Button>
           </form>
         ) : null}
 
         {panel === "codes" ? (
           <div className="space-y-3">
-            <FormAlert kind="success">Vérification en deux étapes activée. Conservez vos codes de secours : ils ne seront plus affichés.</FormAlert>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Codes de secours">
+            <FormAlert kind="success">{tx("screens.platform.auth.ui.securityPage.verificationEnDeuxEtapesActiveeConservez")}</FormAlert>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={tx("screens.common.codesDeSecours")}>
               {codes.map((c) => (
                 <li key={c} className="rounded-md border bg-muted px-3 py-2 text-center font-mono text-sm tracking-wider">
                   {c}
@@ -175,30 +176,30 @@ export function SecurityPage() {
               ))}
             </ul>
             <Button type="button" variant="outline" className="h-11" onClick={() => { setCodes([]); setPanel("idle"); }}>
-              J&apos;ai noté mes codes
+              {tx("screens.platform.auth.ui.securityPage.jAiNoteMesCodes")}
             </Button>
           </div>
         ) : null}
 
         {panel === "idle" && mfaEnabled ? (
           <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => setPanel("disable")}>
-            Désactiver…
+            {tx("screens.platform.auth.ui.securityPage.desactiver")}
           </Button>
         ) : null}
 
         {panel === "disable" ? (
           <form onSubmit={disable} className="space-y-3" noValidate>
-            <TextField label="Votre mot de passe" type="password" autoComplete="current-password" value={disablePassword} onChange={(e) => setDisablePassword(e.target.value)} required />
-            <TextField label={useRecovery ? "Code de secours" : "Code à 6 chiffres"} inputMode={useRecovery ? "text" : "numeric"} autoComplete="one-time-code" maxLength={useRecovery ? 16 : 7} value={disableCode} onChange={(e) => setDisableCode(e.target.value)} required />
+            <TextField label={tx("screens.platform.auth.ui.securityPage.votreMotDePasse")} type="password" autoComplete="current-password" value={disablePassword} onChange={(e) => setDisablePassword(e.target.value)} required />
+            <TextField label={useRecovery ? tx("screens.common.codeDeSecours") : tx("screens.common.codeA6Chiffres")} inputMode={useRecovery ? "text" : "numeric"} autoComplete="one-time-code" maxLength={useRecovery ? 16 : 7} value={disableCode} onChange={(e) => setDisableCode(e.target.value)} required />
             <div className="flex flex-wrap gap-2">
               <Button type="submit" variant="destructive" className="h-11" disabled={busy || !disablePassword || disableCode.trim().length < 6}>
-                Désactiver la vérification
+                {tx("screens.platform.auth.ui.securityPage.desactiverLaVerification")}
               </Button>
               <Button type="button" variant="outline" className="h-11" onClick={() => { setUseRecovery(!useRecovery); setDisableCode(""); }}>
-                {useRecovery ? "Utiliser mon application" : "Utiliser un code de secours"}
+                {useRecovery ? tx("screens.common.utiliserMonApplication") : tx("screens.common.utiliserUnCodeDeSecours")}
               </Button>
               <Button type="button" variant="ghost" className="h-11" onClick={() => setPanel("idle")}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
             </div>
           </form>

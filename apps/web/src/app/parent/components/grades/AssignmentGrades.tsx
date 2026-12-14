@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -87,28 +88,28 @@ export function AssignmentGrades({
   // Get grade badge color
   const getGradeBadge = (percentage: number) => {
     if (percentage >= 90) {
-      return <Badge className="bg-green-100 text-green-800 border-green-300">Excellent</Badge>;
+      return <Badge className="bg-green-100 text-green-800 border-green-300">{tx("screens.common.excellent")}</Badge>;
     } else if (percentage >= 80) {
-      return <Badge className="bg-blue-100 text-blue-800 border-blue-300">Très bien</Badge>;
+      return <Badge className="bg-blue-100 text-blue-800 border-blue-300">{tx("screens.common.tresBien")}</Badge>;
     } else if (percentage >= 70) {
-      return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">Bien</Badge>;
+      return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">{tx("screens.common.bien")}</Badge>;
     } else if (percentage >= 60) {
-      return <Badge className="bg-orange-100 text-orange-800 border-orange-300">Assez bien</Badge>;
+      return <Badge className="bg-orange-100 text-orange-800 border-orange-300">{tx("screens.common.assezBien")}</Badge>;
     } else {
-      return <Badge className="bg-red-100 text-red-800 border-red-300">Insuffisant</Badge>;
+      return <Badge className="bg-red-100 text-red-800 border-red-300">{tx("screens.common.insuffisant")}</Badge>;
     }
   };
 
   // Loading state with skeleton
   if (isLoading) {
     return (
-      <Card aria-label="Chargement des notes des devoirs">
+      <Card aria-label={tx("screens.parent.components.grades.assignmentGrades.chargementDesNotesDesDevoirs")}>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-            Notes des Devoirs
+            {tx("screens.parent.components.grades.assignmentGrades.notesDesDevoirs")}
           </CardTitle>
-          <CardDescription>Chargement des notes...</CardDescription>
+          <CardDescription>{tx("screens.common.chargementDesNotes")}</CardDescription>
         </CardHeader>
         <CardContent>
           {/* Filter skeletons */}
@@ -162,20 +163,20 @@ export function AssignmentGrades({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-            Notes des Devoirs
+            {tx("screens.parent.components.grades.assignmentGrades.notesDesDevoirs")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="h-12 w-12 text-red-600 mx-auto mb-4" aria-hidden="true" />
-            <p className="text-lg font-semibold text-red-600 mb-2">Erreur lors du chargement des notes</p>
-            <p className="text-sm text-gray-600 mb-4">{error.message || 'Une erreur est survenue lors du chargement des notes.'}</p>
+            <p className="text-lg font-semibold text-red-600 mb-2">{tx("screens.common.erreurLorsDuChargementDesNotes")}</p>
+            <p className="text-sm text-gray-600 mb-4">{error.message || tx("screens.common.uneErreurEstSurvenueLorsDu")}</p>
             <Button
               onClick={() => window.location.reload()}
               variant="outline"
-              aria-label="Réessayer de charger les notes"
+              aria-label={tx("screens.common.reessayerDeChargerLesNotes")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -190,14 +191,14 @@ export function AssignmentGrades({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5 text-emerald-600" />
-            Notes des Devoirs
+            {tx("screens.parent.components.grades.assignmentGrades.notesDesDevoirs")}
           </CardTitle>
-          <CardDescription>Aucune note disponible</CardDescription>
+          <CardDescription>{tx("screens.common.aucuneNoteDisponible")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8 text-gray-500">
             <Award className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-            <p>Aucune note de devoir disponible pour le moment.</p>
+            <p>{tx("screens.parent.components.grades.assignmentGrades.aucuneNoteDeDevoirDisponiblePour")}</p>
           </div>
         </CardContent>
       </Card>
@@ -209,10 +210,10 @@ export function AssignmentGrades({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Award className="h-5 w-5 text-emerald-600" />
-          Notes des Devoirs
+          {tx("screens.parent.components.grades.assignmentGrades.notesDesDevoirs")}
         </CardTitle>
         <CardDescription>
-          {pagination ? `${pagination.total} note${pagination.total > 1 ? 's' : ''} au total` : `${grades.length} note${grades.length > 1 ? 's' : ''}`}
+          {pagination ? tx("screens.parent.components.grades.assignmentGrades.noteAuTotal", { pagination: pagination.total, value: pagination.total > 1 ? 's' : '' }) : tx("screens.parent.components.grades.assignmentGrades.note", { gradesLength: grades.length, value: grades.length > 1 ? 's' : '' })}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -220,22 +221,22 @@ export function AssignmentGrades({
         <div className="mb-6 space-y-4">
           <div className="flex items-center gap-2">
             <Filter className="h-4 w-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Filtres</span>
+            <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {/* Child Filter */}
             {children && children.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="child-filter">Enfant</Label>
+                <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
                 <Select
                   value={selectedChildId || 'all'}
                   onValueChange={handleChildChange}
                 >
-                  <SelectTrigger id="child-filter" aria-label="Filtrer par enfant">
-                    <SelectValue placeholder="Tous les enfants" />
+                  <SelectTrigger id="child-filter" aria-label={tx("screens.common.filtrerParEnfant")}>
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`assignment-grades-child-${index}`} value={child.id}>
                         {child.name}
@@ -249,16 +250,16 @@ export function AssignmentGrades({
             {/* Course Filter */}
             {courses && courses.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="course-filter">Cours</Label>
+                <Label htmlFor="course-filter">{tx("screens.common.cours")}</Label>
                 <Select
                   value={selectedCourseId || 'all'}
                   onValueChange={handleCourseChange}
                 >
                   <SelectTrigger id="course-filter">
-                    <SelectValue placeholder="Tous les cours" />
+                    <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les cours</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                     {courses.map((course, index) => (
                       <SelectItem key={`assignment-grades-course-${index}`} value={course.id}>
                         {course.name}
@@ -271,7 +272,7 @@ export function AssignmentGrades({
 
             {/* Start Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="start-date">Date de début</Label>
+              <Label htmlFor="start-date">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="start-date"
                 type="date"
@@ -290,7 +291,7 @@ export function AssignmentGrades({
 
             {/* End Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="end-date">Date de fin</Label>
+              <Label htmlFor="end-date">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="end-date"
                 type="date"
@@ -310,14 +311,14 @@ export function AssignmentGrades({
         </div>
 
         {/* Grades List */}
-        <div className="space-y-4" role="list" aria-label="Liste des notes des devoirs">
+        <div className="space-y-4" role="list" aria-label={tx("screens.parent.components.grades.assignmentGrades.listeDesNotesDesDevoirs")}>
           {grades.map((grade, index) => (
             <div
               key={`assignment-grade-${index}`}
               className="border rounded-lg p-4 hover:bg-emerald-50/50 transition-colors focus-within:ring-2 focus-within:ring-emerald-500 focus-within:outline-none group"
               role="listitem"
               tabIndex={0}
-              aria-label={`Note: ${grade.assignmentName}, ${grade.grade} sur ${grade.maxPoints}`}
+              aria-label={tx("screens.parent.components.grades.assignmentGrades.noteSur", { assignmentName: grade.assignmentName, grade: grade.grade, maxPoints: grade.maxPoints })}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -340,12 +341,12 @@ export function AssignmentGrades({
                   <div className="flex items-center gap-4 text-sm text-gray-500 group-hover:text-gray-600">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
-                      <span>Soumis: {formatDate(grade.submittedAt)}</span>
+                      <span>{txn("screens.parent.components.grades.assignmentGrades.soumis", { submittedAt: formatDate(grade.submittedAt) })}</span>
                     </div>
                     {grade.gradedAt && (
                       <div className="flex items-center gap-1">
                         <Award className="h-4 w-4" />
-                        <span>Noté: {formatDate(grade.gradedAt)}</span>
+                        <span>{txn("screens.parent.components.grades.assignmentGrades.note2", { gradedAt: formatDate(grade.gradedAt) })}</span>
                       </div>
                     )}
                   </div>
@@ -371,9 +372,9 @@ export function AssignmentGrades({
 
         {/* Pagination */}
         {pagination && pagination.totalPages > 1 && (
-          <nav className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Navigation de pagination">
+          <nav className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label={tx("screens.parent.components.grades.assignmentGrades.navigationDePagination")}>
             <div className="text-sm text-gray-600" aria-live="polite">
-              Page {pagination.page} sur {pagination.totalPages}
+              {txn("screens.common.pageSur", { page: pagination.page, totalPages: pagination.totalPages })}
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -381,19 +382,19 @@ export function AssignmentGrades({
                 size="sm"
                 onClick={() => onPageChange?.(pagination.page - 1)}
                 disabled={pagination.page <= 1}
-                aria-label="Page précédente"
+                aria-label={tx("screens.common.pagePrecedente")}
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only sm:not-sr-only">Précédent</span>
+                <span className="sr-only sm:not-sr-only">{tx("screens.common.precedent")}</span>
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onPageChange?.(pagination.page + 1)}
                 disabled={pagination.page >= pagination.totalPages}
-                aria-label="Page suivante"
+                aria-label={tx("screens.common.pageSuivante")}
               >
-                <span className="sr-only sm:not-sr-only">Suivant</span>
+                <span className="sr-only sm:not-sr-only">{tx("screens.common.suivant")}</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>

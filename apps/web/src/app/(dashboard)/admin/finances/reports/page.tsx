@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { motion } from "framer-motion";
 import {
   Card,
@@ -22,29 +23,29 @@ import Link from "next/link";
 export default function FinancialReportsPage() {
   const reportTypes = [
     {
-      title: "Rapport de Revenus",
-      description: "Analyse détaillée des revenus par type de frais",
+      title: tx("screens.common.rapportDeRevenus"),
+      description: tx("screens.common.analyseDetailleeDesRevenusParType"),
       icon: DollarSign,
       href: "/admin/finances/reports/revenue",
       color: "bg-green-100 text-green-600",
     },
     {
-      title: "Rapport par Étudiant",
-      description: "État des paiements de chaque étudiant",
+      title: tx("screens.common.rapportParEtudiant"),
+      description: tx("screens.common.etatDesPaiementsDeChaqueEtudiant"),
       icon: Users,
       href: "/admin/finances/reports/students",
       color: "bg-blue-100 text-blue-600",
     },
     {
-      title: "Rapport par Classe",
-      description: "Performance de paiement par classe",
+      title: tx("screens.common.rapportParClasse"),
+      description: tx("screens.common.performanceDePaiementParClasse"),
       icon: TrendingUp,
       href: "/admin/finances/reports/classes",
       color: "bg-purple-100 text-purple-600",
     },
     {
-      title: "Rapport Mensuel",
-      description: "Évolution des paiements par mois",
+      title: tx("screens.common.rapportMensuel"),
+      description: tx("screens.common.evolutionDesPaiementsParMois"),
       icon: Calendar,
       href: "/admin/finances/reports/monthly",
       color: "bg-orange-100 text-orange-600",
@@ -61,19 +62,19 @@ export default function FinancialReportsPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">Rapports Financiers</h1>
+          <h1 className="font-bold text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.rapportsFinanciers")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Générez et consultez des rapports détaillés sur les finances étudiantes
+            {tx("screens.gDashboard.admin.finances.reports.page.generezEtConsultezDesRapportsDetailles")}
           </p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
-            Exporter Tout
+            {tx("screens.gDashboard.admin.finances.reports.page.exporterTout")}
           </Button>
           <Link href="/admin/finances">
             <Button size="sm">
-              Retour au Tableau de Bord
+              {tx("screens.common.retourAuTableauDeBord")}
             </Button>
           </Link>
         </div>
@@ -108,12 +109,12 @@ export default function FinancialReportsPage() {
               <CardContent>
                 <div className="flex justify-between items-center">
                   <p className="text-sm text-gray-600">
-                    Cliquez pour générer le rapport
+                    {tx("screens.gDashboard.admin.finances.reports.page.cliquezPourGenererLeRapport")}
                   </p>
                   <Link href={report.href}>
                     <Button size="sm" variant="outline">
                       <FileText className="h-4 w-4 mr-2" />
-                      Générer
+                      {tx("screens.common.generer")}
                     </Button>
                   </Link>
                 </div>
@@ -131,9 +132,9 @@ export default function FinancialReportsPage() {
       >
         <Card>
           <CardHeader>
-            <CardTitle>Actions Rapides</CardTitle>
+            <CardTitle>{tx("screens.common.actionsRapides")}</CardTitle>
             <CardDescription>
-              Accès rapide aux fonctionnalités les plus utilisées
+              {tx("screens.gDashboard.admin.finances.reports.page.accesRapideAuxFonctionnalitesLesPlus")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -141,18 +142,18 @@ export default function FinancialReportsPage() {
               <Link href="/admin/finances">
                 <Button variant="outline" className="w-full">
                   <TrendingUp className="h-4 w-4 mr-2" />
-                  Tableau de Bord
+                  {tx("screens.common.tableauDeBord")}
                 </Button>
               </Link>
               <Link href="/admin/finances/tuition-schedules">
                 <Button variant="outline" className="w-full">
                   <Calendar className="h-4 w-4 mr-2" />
-                  Échéanciers
+                  {tx("screens.common.echeanciers")}
                 </Button>
               </Link>
               <Button variant="outline" className="w-full">
                 <Download className="h-4 w-4 mr-2" />
-                Export Global
+                {tx("screens.gDashboard.admin.finances.reports.page.exportGlobal")}
               </Button>
             </div>
           </CardContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import * as React from "react";
 import { useParams, useRouter } from "next/navigation";
 import { LiveSessionRoom, type LiveSessionTokenResponse } from "@ecoledigitale/ui";
@@ -28,7 +29,7 @@ export default function LiveSessionPage() {
       throw new Error(body?.message ?? `HTTP ${res.status}`);
     }
     const json = await res.json();
-    if (!json?.data?.token) throw new Error("Token manquant dans la réponse");
+    if (!json?.data?.token) throw new Error(tx("screens.live.pId.page.tokenManquantDansLaReponse"));
     return json.data as LiveSessionTokenResponse;
   };
 
@@ -45,7 +46,7 @@ export default function LiveSessionPage() {
   };
 
   const onEndSession = async () => {
-    const ok = window.confirm("Terminer la séance pour tous les participants ?");
+    const ok = window.confirm(tx("screens.live.pId.page.terminerLaSeancePourTousLes"));
     if (!ok) return;
     isEndingSessionRef.current = true;
     try {
@@ -57,7 +58,7 @@ export default function LiveSessionPage() {
       router.back();
     } catch (err: any) {
       isEndingSessionRef.current = false;
-      window.alert(err?.message ?? "Impossible de terminer la séance");
+      window.alert(err?.message ?? tx("screens.live.pId.page.impossibleDeTerminerLaSeance"));
     }
   };
 
@@ -69,7 +70,7 @@ export default function LiveSessionPage() {
   return (
     <main className="fixed inset-0 z-50 overflow-hidden bg-neutral-950">
       <LiveSessionRoom
-        title="Cours en direct"
+        title={tx("screens.live.pId.page.coursEnDirect")}
         getToken={getToken}
         onLeave={onLeave}
         onMuteParticipant={onMute}

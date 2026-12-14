@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -80,13 +81,13 @@ export function SchoolAnnouncements({
     
     switch (priorityLevel) {
       case 'urgent':
-        return <Badge className="bg-red-100 text-red-800">Urgent</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.urgent")}</Badge>;
       case 'high':
-        return <Badge className="bg-orange-100 text-orange-800">Élevé</Badge>;
+        return <Badge className="bg-orange-100 text-orange-800">{tx("screens.common.eleve")}</Badge>;
       case 'normal':
-        return <Badge className="bg-blue-100 text-blue-800">Normal</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.normal")}</Badge>;
       case 'low':
-        return <Badge className="bg-green-100 text-green-800">Faible</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.faible")}</Badge>;
       default:
         return null;
     }
@@ -117,10 +118,10 @@ export function SchoolAnnouncements({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Megaphone className="h-5 w-5 text-emerald-600" />
-            Annonces de l'École
+            {tx("screens.common.annoncesDeLEcole")}
           </CardTitle>
           <CardDescription>
-            Annonces et communications de l'école
+            {tx("screens.parent.components.messages.schoolAnnouncements.annoncesEtCommunicationsDeLEcole")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -139,13 +140,13 @@ export function SchoolAnnouncements({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Megaphone className="h-5 w-5 text-emerald-600" />
-            Annonces de l'École
+            {tx("screens.common.annoncesDeLEcole")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium mb-2">Erreur lors du chargement des annonces</p>
+            <p className="text-red-600 font-medium mb-2">{tx("screens.common.erreurLorsDuChargementDesAnnonces")}</p>
             <p className="text-gray-600 text-sm">{error.message}</p>
           </div>
         </CardContent>
@@ -160,10 +161,10 @@ export function SchoolAnnouncements({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Megaphone className="h-5 w-5 text-emerald-600" />
-            Annonces de l'École
+            {tx("screens.common.annoncesDeLEcole")}
           </CardTitle>
           <CardDescription>
-            Annonces et communications de l'école
+            {tx("screens.parent.components.messages.schoolAnnouncements.annoncesEtCommunicationsDeLEcole")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -171,7 +172,7 @@ export function SchoolAnnouncements({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Select
@@ -179,12 +180,12 @@ export function SchoolAnnouncements({
                 onValueChange={(value) => handleFilterChange('readStatus', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Statut de lecture" />
+                  <SelectValue placeholder={tx("screens.common.statutDeLecture")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="read">Lu</SelectItem>
-                  <SelectItem value="unread">Non lu</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="read">{tx("screens.common.lu")}</SelectItem>
+                  <SelectItem value="unread">{tx("screens.common.nonLu")}</SelectItem>
                 </SelectContent>
               </Select>
               <Select
@@ -192,39 +193,39 @@ export function SchoolAnnouncements({
                 onValueChange={(value) => handleFilterChange('priorityLevel', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Niveau de priorité" />
+                  <SelectValue placeholder={tx("screens.parent.components.messages.schoolAnnouncements.niveauDePriorite")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="urgent">Urgent</SelectItem>
-                  <SelectItem value="high">Élevé</SelectItem>
-                  <SelectItem value="normal">Normal</SelectItem>
-                  <SelectItem value="low">Faible</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="urgent">{tx("screens.common.urgent")}</SelectItem>
+                  <SelectItem value="high">{tx("screens.common.eleve")}</SelectItem>
+                  <SelectItem value="normal">{tx("screens.common.normal")}</SelectItem>
+                  <SelectItem value="low">{tx("screens.common.faible")}</SelectItem>
                 </SelectContent>
               </Select>
               <Input
                 type="date"
-                placeholder="Date de début"
+                placeholder={tx("screens.common.dateDeDebut2")}
                 value={filters.startDate || ''}
                 onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
               />
               <Input
                 type="date"
-                placeholder="Date de fin"
+                placeholder={tx("screens.common.dateDeFin")}
                 value={filters.endDate || ''}
                 onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
               />
             </div>
             {(filters.readStatus || filters.priorityLevel || filters.startDate || filters.endDate) && (
               <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             )}
           </div>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Bell className="h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 font-medium mb-2">Aucune annonce</p>
-            <p className="text-gray-500 text-sm">Il n'y a pas encore d'annonces de l'école</p>
+            <p className="text-gray-600 font-medium mb-2">{tx("screens.common.aucuneAnnonce")}</p>
+            <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.schoolAnnouncements.ilNYAPasEncore")}</p>
           </div>
         </CardContent>
       </Card>
@@ -236,10 +237,10 @@ export function SchoolAnnouncements({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Megaphone className="h-5 w-5 text-emerald-600" />
-          Annonces de l'École
+          {tx("screens.common.annoncesDeLEcole")}
         </CardTitle>
         <CardDescription>
-          Annonces et communications de l'école
+          {tx("screens.parent.components.messages.schoolAnnouncements.annoncesEtCommunicationsDeLEcole")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -247,7 +248,7 @@ export function SchoolAnnouncements({
         <div className="mb-6 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Filtres</span>
+            <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <Select
@@ -255,12 +256,12 @@ export function SchoolAnnouncements({
               onValueChange={(value) => handleFilterChange('readStatus', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Statut de lecture" />
+                <SelectValue placeholder={tx("screens.common.statutDeLecture")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous</SelectItem>
-                <SelectItem value="read">Lu</SelectItem>
-                <SelectItem value="unread">Non lu</SelectItem>
+                <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                <SelectItem value="read">{tx("screens.common.lu")}</SelectItem>
+                <SelectItem value="unread">{tx("screens.common.nonLu")}</SelectItem>
               </SelectContent>
             </Select>
             <Select
@@ -268,32 +269,32 @@ export function SchoolAnnouncements({
               onValueChange={(value) => handleFilterChange('priorityLevel', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Niveau de priorité" />
+                <SelectValue placeholder={tx("screens.parent.components.messages.schoolAnnouncements.niveauDePriorite")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous</SelectItem>
-                <SelectItem value="urgent">Urgent</SelectItem>
-                <SelectItem value="high">Élevé</SelectItem>
-                <SelectItem value="normal">Normal</SelectItem>
-                <SelectItem value="low">Faible</SelectItem>
+                <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                <SelectItem value="urgent">{tx("screens.common.urgent")}</SelectItem>
+                <SelectItem value="high">{tx("screens.common.eleve")}</SelectItem>
+                <SelectItem value="normal">{tx("screens.common.normal")}</SelectItem>
+                <SelectItem value="low">{tx("screens.common.faible")}</SelectItem>
               </SelectContent>
             </Select>
             <Input
               type="date"
-              placeholder="Date de début"
+              placeholder={tx("screens.common.dateDeDebut2")}
               value={filters.startDate || ''}
               onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
             />
             <Input
               type="date"
-              placeholder="Date de fin"
+              placeholder={tx("screens.common.dateDeFin")}
               value={filters.endDate || ''}
               onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
             />
           </div>
           {(filters.readStatus || filters.priorityLevel || filters.startDate || filters.endDate) && (
             <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-              Réinitialiser les filtres
+              {tx("screens.common.reinitialiserLesFiltres")}
             </Button>
           )}
         </div>
@@ -315,7 +316,7 @@ export function SchoolAnnouncements({
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-gray-900">{announcement.title}</h3>
                     {!announcement.isRead && (
-                      <Badge className="bg-blue-100 text-blue-800">Nouveau</Badge>
+                      <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.nouveau")}</Badge>
                     )}
                     {getPriorityBadge(announcement.priorityLevel)}
                   </div>
@@ -340,7 +341,7 @@ export function SchoolAnnouncements({
         {pagination && pagination.totalPages > 1 && (
           <div className="flex items-center justify-between mt-6 pt-4 border-t">
             <div className="text-sm text-gray-600">
-              Page {pagination.page} sur {pagination.totalPages} ({pagination.total} annonces)
+              {txn("screens.common.pageSurAnnonces", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
             </div>
             <div className="flex gap-2">
               <Button
@@ -349,7 +350,7 @@ export function SchoolAnnouncements({
                 onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                 disabled={pagination.page === 1}
               >
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <Button
                 variant="outline"
@@ -357,7 +358,7 @@ export function SchoolAnnouncements({
                 onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                 disabled={pagination.page === pagination.totalPages}
               >
-                Suivant
+                {tx("screens.common.suivant")}
               </Button>
             </div>
           </div>
@@ -374,7 +375,7 @@ export function SchoolAnnouncements({
                     <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Par: {selectedAnnouncement.authorName}</span>
+                        <span>{txn("screens.common.par", { authorName: selectedAnnouncement.authorName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />

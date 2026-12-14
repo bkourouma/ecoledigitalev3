@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import {
   AlertDialog,
@@ -28,8 +29,8 @@ export function ConfirmationDialog({
   onOpenChange,
   title,
   description,
-  confirmText = 'Confirmer',
-  cancelText = 'Annuler',
+  confirmText = tx("screens.common.confirmer"),
+  cancelText = tx("screens.common.annuler"),
   onConfirm,
   variant = 'default',
   loading = false
@@ -80,7 +81,7 @@ export function ConfirmationDialog({
             {loading ? (
               <div className="flex items-center gap-2">
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                Traitement...
+                {tx("screens.common.traitement")}
               </div>
             ) : (
               confirmText
@@ -112,10 +113,10 @@ export function DeleteConfirmation({
     <ConfirmationDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Confirmer la suppression"
-      description={`Êtes-vous sûr de vouloir supprimer "${itemName}" ? Cette action est irréversible.`}
-      confirmText="Supprimer"
-      cancelText="Annuler"
+      title={tx("screens.common.confirmerLaSuppression")}
+      description={tx("screens.components.ui.confirmationDialog.etesVousSurDeVouloirSupprimer", { itemName })}
+      confirmText={tx("screens.common.supprimer")}
+      cancelText={tx("screens.common.annuler")}
       onConfirm={onConfirm}
       variant="destructive"
       loading={loading}
@@ -135,8 +136,8 @@ interface SubmitConfirmationProps {
 export function SubmitConfirmation({
   open,
   onOpenChange,
-  title = "Confirmer la soumission",
-  description = "Êtes-vous sûr de vouloir soumettre ce devoir ? Vous ne pourrez plus le modifier après soumission.",
+  title = tx("screens.common.confirmerLaSoumission"),
+  description = tx("screens.components.ui.confirmationDialog.etesVousSurDeVouloirSoumettre"),
   onConfirm,
   loading = false
 }: SubmitConfirmationProps) {
@@ -146,8 +147,8 @@ export function SubmitConfirmation({
       onOpenChange={onOpenChange}
       title={title}
       description={description}
-      confirmText="Soumettre"
-      cancelText="Annuler"
+      confirmText={tx("screens.common.soumettre")}
+      cancelText={tx("screens.common.annuler")}
       onConfirm={onConfirm}
       variant="success"
       loading={loading}

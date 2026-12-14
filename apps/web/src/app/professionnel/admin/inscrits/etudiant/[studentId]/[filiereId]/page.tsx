@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -47,8 +48,8 @@ function fmtPrice(v?: number | null): string {
   return `${Math.round(v).toLocaleString(formatLocale())} FCFA`;
 }
 function genderLabel(g?: string | null): string {
-  if (g === "feminin") return "Féminin";
-  if (g === "masculin") return "Masculin";
+  if (g === "feminin") return tx("screens.common.feminin");
+  if (g === "masculin") return tx("screens.common.masculin");
   return "—";
 }
 
@@ -113,9 +114,9 @@ export default function InscritsGroupePage() {
       (e) => e.statut === "confirmee" || e.statut === "terminee"
     ).length;
     if (total === 0) return { label: "—", cls: "bg-gray-100 text-gray-600" };
-    if (confirmees === 0) return { label: "En attente paiement", cls: "bg-amber-100 text-amber-700" };
-    if (confirmees === total) return { label: "Confirmée", cls: "bg-green-100 text-green-700" };
-    return { label: `${confirmees}/${total} confirmées`, cls: "bg-blue-100 text-blue-700" };
+    if (confirmees === 0) return { label: tx("screens.common.enAttentePaiement"), cls: "bg-amber-100 text-amber-700" };
+    if (confirmees === total) return { label: tx("screens.common.confirmee"), cls: "bg-green-100 text-green-700" };
+    return { label: tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.confirmees", { confirmees, total }), cls: "bg-blue-100 text-blue-700" };
   }, [enrollments]);
 
   if (query.isLoading) {
@@ -130,14 +131,14 @@ export default function InscritsGroupePage() {
     return (
       <div className="max-w-3xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
               {(query.error as Error)?.message ??
-                "Aucune inscription pour cet étudiant dans cette classe."}
+                tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.aucuneInscriptionPourCetEtudiantDans")}
             </p>
           </CardContent>
         </Card>
@@ -153,7 +154,7 @@ export default function InscritsGroupePage() {
       {/* En-tête */}
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <div className="min-w-0">
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 text-2xl leading-tight md:text-3xl">
@@ -180,24 +181,24 @@ export default function InscritsGroupePage() {
       {/* Étudiant */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de l&apos;étudiant</CardTitle>
-          <CardDescription>Données personnelles et scolaires.</CardDescription>
+          <CardTitle>{tx("screens.common.informationsDeLEtudiant")}</CardTitle>
+          <CardDescription>{tx("screens.common.donneesPersonnellesEtScolaires")}</CardDescription>
         </CardHeader>
         <CardContent>
           {studentQuery.isLoading ? (
             <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
-              <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
+              <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargement")}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Info label="Prénom" value={u.firstName ?? first.first_name} />
-              <Info label="Nom" value={u.lastName ?? first.last_name} />
+              <Info label={tx("screens.common.prenom2")} value={u.firstName ?? first.first_name} />
+              <Info label={tx("screens.common.nom2")} value={u.lastName ?? first.last_name} />
               <Info icon={Mail} label="E-mail" value={u.email ?? first.email} />
-              <Info icon={Phone} label="Téléphone" value={s?.phone ?? "—"} />
-              <Info label="Sexe" value={genderLabel(s?.gender)} />
-              <Info label="Nationalité" value={s?.nationality ?? "—"} />
-              <Info icon={Calendar} label="Date de naissance" value={fmtDate(s?.dateOfBirth)} />
-              <Info label="Matricule" value={first.matricule ?? s?.studentNumber ?? "—"} />
+              <Info icon={Phone} label={tx("screens.common.telephone")} value={s?.phone ?? "—"} />
+              <Info label={tx("screens.common.sexe2")} value={genderLabel(s?.gender)} />
+              <Info label={tx("screens.common.nationalite")} value={s?.nationality ?? "—"} />
+              <Info icon={Calendar} label={tx("screens.common.dateDeNaissance")} value={fmtDate(s?.dateOfBirth)} />
+              <Info label={tx("screens.common.matricule2")} value={first.matricule ?? s?.studentNumber ?? "—"} />
             </div>
           )}
         </CardContent>
@@ -206,26 +207,23 @@ export default function InscritsGroupePage() {
       {/* Récapitulatif */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Récapitulatif</CardTitle>
+          <CardTitle>{tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.recapitulatif")}</CardTitle>
           <CardDescription>
-            Cumul des UE de cette classe uniquement : les frais d'inscription et les frais
-            annexes n'y figurent pas. La situation complète (barème, payé, reste) se lit
-            dans Scolarité. Le montant payé est porté par la commande : une même commande
-            peut couvrir plusieurs UE.
+            {tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.cumulDesUeDeCetteClasse")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <Info icon={Layers} label="Classe" value={first.filiere_nom ?? "—"} />
-            <Info icon={BookOpen} label="UE inscrites" value={`${enrollments.length}`} />
-            <Info label="Dû (UE inscrites)" value={fmtPrice(totaux.du)} />
-            <Info icon={Wallet} label="Payé (UE inscrites)" value={fmtPrice(totaux.paye)} />
+            <Info icon={Layers} label={tx("screens.common.classe")} value={first.filiere_nom ?? "—"} />
+            <Info icon={BookOpen} label={tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.ueInscrites")} value={`${enrollments.length}`} />
+            <Info label={tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.duUeInscrites")} value={fmtPrice(totaux.du)} />
+            <Info icon={Wallet} label={tx("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.payeUeInscrites")} value={fmtPrice(totaux.paye)} />
           </div>
 
           {totaux.commandes.length > 0 && (
             <div className="border-t border-border pt-4 space-y-2">
               <p className="text-sm font-medium">
-                Commande{totaux.commandes.length > 1 ? "s" : ""} ({totaux.commandes.length})
+                {txn("screens.professionnel.admin.inscrits.etudiant.pStudentId.pFiliereId.page.commande", { value: totaux.commandes.length > 1 ? "s" : "", commandesLength: totaux.commandes.length })}
               </p>
               <div className="divide-y rounded-md border">
                 {totaux.commandes.map((c) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -16,7 +17,7 @@ export function useOwnerUsers() {
       const res = await fetch("/api/v1/owner/users", { headers });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Impossible de charger les utilisateurs");
+        throw new Error((err as { message?: string }).message || tx("screens.common.impossibleDeChargerLesUtilisateurs"));
       }
       return res.json();
     },
@@ -36,7 +37,7 @@ export function useOwnerAssignableRoles() {
       const res = await fetch("/api/v1/owner/roles/assignable", { headers });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Impossible de charger les rôles");
+        throw new Error((err as { message?: string }).message || tx("screens.common.impossibleDeChargerLesRoles"));
       }
       return res.json();
     },

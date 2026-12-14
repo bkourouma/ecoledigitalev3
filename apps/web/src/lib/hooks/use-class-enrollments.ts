@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
@@ -20,7 +21,7 @@ export function useClassEnrollments(classId: string) {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération des inscriptions de la classe');
+        throw new Error(tx("screens.lib.hooks.useClassEnrollments.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();

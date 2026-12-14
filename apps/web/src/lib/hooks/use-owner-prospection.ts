@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -47,7 +48,7 @@ export function useOwnerProspection(
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "Impossible de charger la prospection"
+          (err as { message?: string }).message || tx("screens.lib.hooks.useOwnerProspection.impossibleDeChargerLaProspection")
         );
       }
       return res.json();

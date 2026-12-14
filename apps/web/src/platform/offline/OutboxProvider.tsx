@@ -69,6 +69,7 @@ export function OutboxProvider({ children, manager: injected }: { children: Reac
 /** Le gestionnaire (actions) ; lève si le fournisseur est absent, pour ne jamais perdre silencieusement des pointages. */
 export function useOutboxManager(): OutboxManager {
   const manager = useContext(OutboxContext);
+  // i18n-ignore — erreur de programmation, destinée au développeur.
   if (!manager) throw new Error("OutboxProvider manquant : enveloppez l'écran d'appel dans <OutboxProvider>.");
   return manager;
 }

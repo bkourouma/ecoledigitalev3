@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,16 +25,16 @@ import { useAcademicYears } from "@/lib/hooks/use-academic-years";
 import { useCourses } from "@/lib/hooks/use-courses";
 
 const examScheduleFormSchema = z.object({
-  courseId: z.string().min(1, "Le cours est requis"),
-  academicYearId: z.string().min(1, "L'année académique est requise"),
-  name: z.string().min(1, "Le nom de l'examen est requis").max(255, "Le nom est trop long"),
+  courseId: z.string().min(1, tx("screens.common.leCoursEstRequis")),
+  academicYearId: z.string().min(1, tx("screens.common.lAnneeAcademiqueEstRequise")),
+  name: z.string().min(1, tx("screens.components.academic.examScheduleForm.leNomDeLExamenEst")).max(255, tx("screens.common.leNomEstTropLong")),
   type: z.enum(['midterm', 'final', 'quiz', 'assignment', 'other'], {
-    required_error: "Le type d'examen est requis",
+    required_error: tx("screens.components.academic.examScheduleForm.leTypeDExamenEstRequis"),
   }),
-  examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
+  examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
   examTime: z.string().regex(/^\d{2}:\d{2}$/, "Format d'heure invalide (HH:MM)").optional().or(z.literal('')),
-  duration: z.number().int().min(1, "La durée doit être supérieure à 0").optional().or(z.literal('')),
-  location: z.string().max(255, "Le lieu est trop long").optional(),
+  duration: z.number().int().min(1, tx("screens.common.laDureeDoitEtreSuperieureA")).optional().or(z.literal('')),
+  location: z.string().max(255, tx("screens.components.academic.examScheduleForm.leLieuEstTropLong")).optional(),
 });
 
 type ExamScheduleFormData = z.infer<typeof examScheduleFormSchema>;
@@ -95,7 +96,7 @@ export function ExamScheduleForm({
       await onSubmit(data);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -109,11 +110,11 @@ export function ExamScheduleForm({
             name="courseId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Cours *</FormLabel>
+                <FormLabel>{tx("screens.common.cours3")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un cours" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUnCours")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -125,7 +126,7 @@ export function ExamScheduleForm({
                       ))
                     ) : (
                       <SelectItem value="no-course" disabled>
-                        Aucun cours disponible
+                        {tx("screens.common.aucunCoursDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -140,11 +141,11 @@ export function ExamScheduleForm({
             name="academicYearId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Année Académique *</FormLabel>
+                <FormLabel>{tx("screens.common.anneeAcademique3")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner une année académique" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUneAnneeAcademique")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -156,7 +157,7 @@ export function ExamScheduleForm({
                       ))
                     ) : (
                       <SelectItem value="no-year" disabled>
-                        Aucune année académique disponible
+                        {tx("screens.common.aucuneAnneeAcademiqueDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -174,9 +175,9 @@ export function ExamScheduleForm({
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nom de l'examen *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.nomDeLExamen")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: Examen Final de Mathématiques" {...field} />
+                  <Input placeholder={tx("screens.components.academic.examScheduleForm.exExamenFinalDeMathematiques")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -188,19 +189,19 @@ export function ExamScheduleForm({
             name="type"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Type d'examen *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.typeDExamen")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un type" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="midterm">Contrôle Intermédiaire</SelectItem>
-                    <SelectItem value="final">Examen Final</SelectItem>
-                    <SelectItem value="quiz">Quiz</SelectItem>
-                    <SelectItem value="assignment">Devoir</SelectItem>
-                    <SelectItem value="other">Autre</SelectItem>
+                    <SelectItem value="midterm">{tx("screens.common.controleIntermediaire")}</SelectItem>
+                    <SelectItem value="final">{tx("screens.common.examenFinal")}</SelectItem>
+                    <SelectItem value="quiz">{tx("screens.common.quiz")}</SelectItem>
+                    <SelectItem value="assignment">{tx("screens.common.devoir")}</SelectItem>
+                    <SelectItem value="other">{tx("screens.common.autre")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -216,7 +217,7 @@ export function ExamScheduleForm({
             name="examDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date de l'examen *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.dateDeLExamen")}</FormLabel>
                 <FormControl>
                   <Input type="date" {...field} />
                 </FormControl>
@@ -230,7 +231,7 @@ export function ExamScheduleForm({
             name="examTime"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Heure (optionnel)</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.heureOptionnel")}</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -247,12 +248,12 @@ export function ExamScheduleForm({
             name="duration"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Durée en minutes (optionnel)</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.dureeEnMinutesOptionnel")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
                     min="1"
-                    placeholder="Ex: 120"
+                    placeholder={tx("screens.common.ex120")}
                     {...field}
                     value={field.value || ""}
                     onChange={(e) => {
@@ -271,9 +272,9 @@ export function ExamScheduleForm({
             name="location"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Lieu (optionnel)</FormLabel>
+                <FormLabel>{tx("screens.components.academic.examScheduleForm.lieuOptionnel")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: Salle A101" {...field} />
+                  <Input placeholder={tx("screens.components.academic.examScheduleForm.exSalleA101")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -289,7 +290,7 @@ export function ExamScheduleForm({
             disabled={isLoading}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50"
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -297,7 +298,7 @@ export function ExamScheduleForm({
             className="px-4 py-2 text-sm font-medium text-white bg-emerald-600 border border-transparent rounded-md hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50 flex items-center gap-2"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isEdit ? "Modifier" : "Créer"}
+            {isEdit ? tx("screens.common.modifier") : tx("screens.common.creer")}
           </button>
         </div>
       </form>

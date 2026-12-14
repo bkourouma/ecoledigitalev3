@@ -12,6 +12,7 @@
  * Clés de cache : `["reportcards", <ressource>, …]` (le tenant est ajouté par `platformHooks`).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { ApiError, ClientErrorCode } from "@/platform/api/errors";
@@ -241,9 +242,9 @@ export async function putAsset(upload: AssetUpload, file: Blob, fetchImpl: typeo
   try {
     response = await fetchImpl(upload.uploadUrl, { method: "PUT", headers: upload.headers, body: file });
   } catch (cause) {
-    throw new ApiError({ code: ClientErrorCode.NETWORK, message: "Téléversement impossible : connexion au stockage refusée.", cause });
+    throw new ApiError({ code: ClientErrorCode.NETWORK, message: tx("screens.platform.v2.reportcards.televersementImpossibleConnexionAuStockageRe"), cause });
   }
-  if (!response.ok) throw new ApiError({ code: "HTTP_ERROR", message: "Le stockage a refusé le fichier.", status: response.status });
+  if (!response.ok) throw new ApiError({ code: "HTTP_ERROR", message: tx("screens.platform.v2.reportcards.leStockageARefuseLeFichier"), status: response.status });
 }
 
 export function useSignatories(enabled = true) {
@@ -327,14 +328,14 @@ export async function verifyFile(file: Blob, fetchImpl: typeof fetch = (...args)
   try {
     response = await fetchImpl(`${hooks.client.baseUrl}${PUBLIC_VERIFY_BASE}/upload`, { method: "POST", headers: { "Content-Type": "application/pdf", Accept: "application/json" }, body: file });
   } catch (cause) {
-    throw new ApiError({ code: ClientErrorCode.NETWORK, message: "Connexion au serveur impossible.", cause });
+    throw new ApiError({ code: ClientErrorCode.NETWORK, message: tx("screens.common.connexionAuServeurImpossible"), cause });
   }
   const body: unknown = await response.json().catch(() => undefined);
   if (!response.ok) {
     const record = body && typeof body === "object" ? (body as { code?: unknown; message?: unknown }) : {};
-    throw new ApiError({ code: typeof record.code === "string" ? record.code : "HTTP_ERROR", message: typeof record.message === "string" ? record.message : "Vérification impossible.", status: response.status });
+    throw new ApiError({ code: typeof record.code === "string" ? record.code : "HTTP_ERROR", message: typeof record.message === "string" ? record.message : tx("screens.platform.v2.reportcards.verificationImpossible"), status: response.status });
   }
   const parsed = reportcardsFileVerificationDtoSchema.safeParse(body);
-  if (!parsed.success) throw new ApiError({ code: ClientErrorCode.RESPONSE_INVALID, message: "Réponse de l'API invalide.", status: response.status });
+  if (!parsed.success) throw new ApiError({ code: ClientErrorCode.RESPONSE_INVALID, message: tx("screens.common.reponseDeLApiInvalide"), status: response.status });
   return parsed.data;
 }

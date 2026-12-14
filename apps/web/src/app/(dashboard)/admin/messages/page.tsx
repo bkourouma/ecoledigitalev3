@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -23,9 +24,9 @@ import type { InboxMessage } from '@/lib/hooks/use-admin-email';
 type MessagesTab = 'compose' | 'inbox' | 'history';
 
 const TABS: Array<{ value: MessagesTab; label: string; icon: React.ElementType }> = [
-  { value: 'compose', label: 'Nouveau message', icon: PenLine },
-  { value: 'inbox', label: 'Boîte de réception', icon: Inbox },
-  { value: 'history', label: 'Historique', icon: History },
+  { value: 'compose', get label() { return tx("screens.common.nouveauMessage"); }, icon: PenLine },
+  { value: 'inbox', get label() { return tx("screens.common.boiteDeReception"); }, icon: Inbox },
+  { value: 'history', get label() { return tx("screens.common.historique"); }, icon: History },
 ];
 
 export default function AdminMessagesPage() {
@@ -50,7 +51,7 @@ export default function AdminMessagesPage() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement…
+        {tx("screens.common.chargement")}
       </div>
     );
   }
@@ -77,11 +78,9 @@ export default function AdminMessagesPage() {
         <div className="flex items-start gap-3">
           <Mail className="mt-1 h-6 w-6 text-primary" />
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Messages</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">{tx("screens.common.messages")}</h1>
             <p className="max-w-2xl text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Composez et envoyez des emails aux parents, enseignants et étudiants de
-              l&apos;établissement, et consultez les messages qui vous sont adressés. Chaque envoi
-              est tracé dans l&apos;application.
+              {tx("screens.gDashboard.admin.messages.page.composezEtEnvoyezDesEmailsAux")}
             </p>
           </div>
         </div>
@@ -100,7 +99,7 @@ export default function AdminMessagesPage() {
               <AlertTriangle className="h-4 w-4 shrink-0" />
             )}
             <span className="font-medium">
-              {emailConfigured ? 'Serveur SMTP configuré' : 'Serveur SMTP non configuré'}
+              {emailConfigured ? tx("screens.gDashboard.admin.messages.page.serveurSmtpConfigure") : tx("screens.gDashboard.admin.messages.page.serveurSmtpNonConfigure")}
             </span>
           </div>
         )}
@@ -111,11 +110,10 @@ export default function AdminMessagesPage() {
           <CardContent className="flex items-start gap-3 p-4 text-sm">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
             <p className="text-muted-foreground">
-              Aucun email ne peut partir tant que les variables serveur{' '}
+              {tx("screens.gDashboard.admin.messages.page.aucunEmailNePeutPartirTant")}{" "}
               <code className="font-mono">SMTP_HOST</code>,{' '}
-              <code className="font-mono">SMTP_USER</code> et{' '}
-              <code className="font-mono">SMTP_PASSWORD</code> ne sont pas renseignées. La rédaction et la
-              boîte de réception restent accessibles.
+              <code className="font-mono">SMTP_USER</code> {tx("screens.gDashboard.admin.messages.page.et")}{" "}
+              <code className="font-mono">SMTP_PASSWORD</code> {tx("screens.gDashboard.admin.messages.page.neSontPasRenseigneesLaRedaction")}
             </p>
           </CardContent>
         </Card>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -63,9 +64,9 @@ export default function ParentChildrenPage() {
               <Users className="h-7 w-7 text-emerald-400" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Mes Enfants</h1>
+              <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.mesEnfants")}</h1>
               <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                Suivez la scolarité de vos enfants en un coup d'œil
+                {tx("screens.parent.children.page.suivezLaScolariteDeVosEnfants")}
               </p>
             </div>
           </div>
@@ -74,7 +75,7 @@ export default function ParentChildrenPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
               <StatCard
                 icon={<Users className="h-5 w-5" />}
-                label="Enfants actifs"
+                label={tx("screens.parent.children.page.enfantsActifs")}
                 value={`${activeCount}/${children.length}`}
                 tone="emerald"
               />

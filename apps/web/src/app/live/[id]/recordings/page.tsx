@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import * as React from "react";
 import { useParams } from "next/navigation";
@@ -73,26 +74,26 @@ export default function RecordingsPage() {
       const j = await res.json();
       setActiveUrl(j?.data?.url ?? null);
     } catch (err: any) {
-      setActiveError(err?.message ?? "Lecture impossible");
+      setActiveError(err?.message ?? tx("screens.live.pId.recordings.page.lectureImpossible"));
     }
   };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-2xl font-semibold text-neutral-900">Enregistrements de la séance</h1>
+      <h1 className="text-2xl font-semibold text-neutral-900">{tx("screens.live.pId.recordings.page.enregistrementsDeLaSeance")}</h1>
       <p className="text-neutral-500 whitespace-nowrap text-sm md:text-base text-muted-foreground">
-        Les enregistrements sont disponibles quelques minutes après la fin de la séance.
+        {tx("screens.live.pId.recordings.page.lesEnregistrementsSontDisponiblesQuelquesMin")}
       </p>
 
       {recordingsQuery.isLoading && (
         <div className="mt-8 flex items-center gap-2 text-neutral-500">
-          <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
+          <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargement")}
         </div>
       )}
 
       {recordingsQuery.data && recordingsQuery.data.length === 0 && (
         <div className="mt-8 rounded-lg border border-dashed border-neutral-300 bg-neutral-50 p-8 text-center text-sm text-neutral-500">
-          Aucun enregistrement pour cette séance.
+          {tx("screens.live.pId.recordings.page.aucunEnregistrementPourCetteSeance")}
         </div>
       )}
 
@@ -110,7 +111,7 @@ export default function RecordingsPage() {
                 })}
               </p>
               <p className="mt-1 text-xs text-neutral-500">
-                Durée {formatDuration(r.durationSec)} · Taille {formatBytes(r.fileSizeBytes)}
+                {txn("screens.live.pId.recordings.page.dureeTaille", { durationSec: formatDuration(r.durationSec), fileSizeBytes: formatBytes(r.fileSizeBytes) })}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -124,7 +125,7 @@ export default function RecordingsPage() {
                       : "bg-red-100 text-red-700")
                 }
               >
-                {r.status === "ready" ? "Prêt" : r.status === "processing" ? "En cours" : "Échec"}
+                {r.status === "ready" ? tx("screens.live.pId.recordings.page.pret") : r.status === "processing" ? tx("screens.common.enCours") : tx("screens.common.echec")}
               </span>
               {r.status === "ready" && (
                 <button
@@ -132,7 +133,7 @@ export default function RecordingsPage() {
                   onClick={() => playRecording(r.id)}
                   className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
                 >
-                  <PlayCircle className="h-4 w-4" /> Lire
+                  <PlayCircle className="h-4 w-4" /> {tx("screens.common.lire")}
                 </button>
               )}
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -61,12 +62,12 @@ export default function AssignmentsPage() {
       .map((assignment: TeacherAssignment) => assignment.id);
 
     if (activeAssignmentIds.length === 0) {
-      alert("Aucune affectation active disponible pour générer des créneaux.");
+      alert(tx("screens.academic.assignments.page.aucuneAffectationActiveDisponiblePourGenerer"));
       return;
     }
 
     const confirmed = window.confirm(
-      `Générer les créneaux manquants pour ${activeAssignmentIds.length} affectation(s) active(s) ?\n\nLes affectations qui ont déjà des créneaux seront ignorées.`
+      tx("screens.academic.assignments.page.genererLesCreneauxManquantsPourAffectation", { activeAssignmentIdsLength: activeAssignmentIds.length })
     );
 
     if (!confirmed) return;
@@ -76,11 +77,11 @@ export default function AssignmentsPage() {
         assignmentIds: activeAssignmentIds,
       });
       alert(
-        `${result.created} créneau(x) généré(s).\n${result.skipped} affectation(s) ignorée(s) car elles avaient déjà des créneaux ou ne pouvaient pas être planifiées.`
+        tx("screens.academic.assignments.page.creneauXGenereSAffectationS", { created: result.created, skipped: result.skipped })
       );
     } catch (error: any) {
       console.error("Error generating missing sessions:", error);
-      alert(`Erreur lors de la génération des créneaux:\n\n${error?.message || "Erreur inconnue"}`);
+      alert(tx("screens.academic.assignments.page.erreurLorsDeLaGenerationDes", { value: error?.message || tx("screens.common.erreurInconnue") }));
     }
   };
 
@@ -89,31 +90,31 @@ export default function AssignmentsPage() {
   };
 
   const handleDelete = async (assignment: TeacherAssignment) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer l'affectation de "${assignment.teacherName || 'l\'enseignant'}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.assignments.page.etesVousSurDeVouloirSupprimer", { value: assignment.teacherName || 'l\'enseignant' });
 
     if (window.confirm(confirmMessage)) {
       try {
         await deleteAssignmentMutation.mutateAsync(assignment.id);
       } catch (error: any) {
         console.error('Error deleting assignment:', error);
-        const errorMessage = error?.message || "Erreur inconnue lors de la suppression";
-        alert(`Erreur lors de la suppression de l'affectation:\n\n${errorMessage}`);
+        const errorMessage = error?.message || tx("screens.common.erreurInconnueLorsDeLaSuppression");
+        alert(tx("screens.academic.assignments.page.erreurLorsDeLaSuppressionDe", { errorMessage }));
       }
     }
   };
 
   const getStatusLabel = (status: string) => {
     const statuses: Record<string, string> = {
-      active: 'Actif',
-      paused: 'En pause',
-      ended: 'Terminé',
-      cancelled: 'Annulé',
+      active: tx("screens.common.actif"),
+      paused: tx("screens.common.enPause"),
+      ended: tx("screens.common.termine"),
+      cancelled: tx("screens.common.annule"),
     };
     return statuses[status] || status;
   };
 
   const getContractTypeLabel = (type: string) => {
-    return type === 'salarie' ? 'Salarié' : 'Vacataire';
+    return type === 'salarie' ? tx("screens.common.salarie") : tx("screens.common.vacataire");
   };
 
   return (
@@ -122,10 +123,10 @@ export default function AssignmentsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Affectations des cours
+            {tx("screens.academic.assignments.page.affectationsDesCours")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez l'attribution des cours aux enseignants et le suivi des heures
+            {tx("screens.academic.assignments.page.gerezLAttributionDesCoursAux")}
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -140,14 +141,14 @@ export default function AssignmentsPage() {
             ) : (
               <CalendarPlus className="h-4 w-4 mr-2" />
             )}
-            Générer les créneaux
+            {tx("screens.academic.assignments.page.genererLesCreneaux")}
           </Button>
           <Button
             onClick={handleCreateNew}
             className="bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle affectation
+            {tx("screens.common.nouvelleAffectation")}
           </Button>
         </div>
       </div>
@@ -159,7 +160,7 @@ export default function AssignmentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total affectations
+                  {tx("screens.academic.assignments.page.totalAffectations")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{assignments.length}</p>
               </div>
@@ -173,7 +174,7 @@ export default function AssignmentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Affectations actives
+                  {tx("screens.academic.assignments.page.affectationsActives")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {assignments.filter(a => a.status === 'active').length}
@@ -189,7 +190,7 @@ export default function AssignmentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Enseignants concernés
+                  {tx("screens.common.enseignantsConcernes")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {new Set(assignments.map(a => a.teacherId)).size}
@@ -205,7 +206,7 @@ export default function AssignmentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Classes concernées
+                  {tx("screens.academic.assignments.page.classesConcernees")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {new Set(assignments.map(a => a.classId).filter(Boolean)).size}
@@ -227,7 +228,7 @@ export default function AssignmentsPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par enseignant, cours ou classe..."
+                placeholder={tx("screens.academic.assignments.page.rechercherParEnseignantCoursOuClasse")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-red-500 focus:ring-red-500"
@@ -247,10 +248,10 @@ export default function AssignmentsPage() {
               <Select value={teacherFilter} onValueChange={setTeacherFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-red-500 focus:ring-red-500">
                   <User className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par enseignant" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParEnseignant")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="all">Tous les enseignants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnseignants")}</SelectItem>
                   {teachers.map((teacher: any) => (
                     <SelectItem key={teacher.id} value={teacher.id}>
                       {teacher.firstName} {teacher.lastName}
@@ -265,10 +266,10 @@ export default function AssignmentsPage() {
               <Select value={classFilter} onValueChange={setClassFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-red-500 focus:ring-red-500">
                   <BookOpen className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par classe" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParClasse")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="all">Toutes les classes</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                   {classes.map((cls: any) => (
                     <SelectItem key={cls.id} value={cls.id}>
                       {cls.name} ({cls.code})
@@ -283,14 +284,14 @@ export default function AssignmentsPage() {
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-red-500 focus:ring-red-500">
                   <Filter className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par statut" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParStatut")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="active">Actif</SelectItem>
-                  <SelectItem value="paused">En pause</SelectItem>
-                  <SelectItem value="ended">Terminé</SelectItem>
-                  <SelectItem value="cancelled">Annulé</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                  <SelectItem value="paused">{tx("screens.common.enPause")}</SelectItem>
+                  <SelectItem value="ended">{tx("screens.common.termine")}</SelectItem>
+                  <SelectItem value="cancelled">{tx("screens.common.annule")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -299,7 +300,7 @@ export default function AssignmentsPage() {
             <div className="flex items-center text-sm text-foreground/80 whitespace-nowrap">
               <span className="font-medium">{filteredAssignments.length}</span>
               <span className="ml-1">
-                {filteredAssignments.length === 1 ? 'affectation trouvée' : 'affectations trouvées'}
+                {filteredAssignments.length === 1 ? tx("screens.academic.assignments.page.affectationTrouvee") : tx("screens.academic.assignments.page.affectationsTrouvees")}
               </span>
             </div>
           </div>
@@ -315,13 +316,13 @@ export default function AssignmentsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les affectations. Vérifiez votre connexion.
+                  {tx("screens.academic.assignments.page.impossibleDeChargerLesAffectationsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -336,7 +337,7 @@ export default function AssignmentsPage() {
               <div className="bg-gradient-to-br from-red-100 to-rose-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-red-600" />
               </div>
-              <p className="text-foreground/80 text-lg">Chargement des affectations...</p>
+              <p className="text-foreground/80 text-lg">{tx("screens.common.chargementDesAffectations")}</p>
             </div>
           </CardContent>
         </Card>
@@ -353,21 +354,21 @@ export default function AssignmentsPage() {
               >
                 <div className="relative z-10">
                   <div className="mb-4">
-                    <h3 className="font-semibold text-lg text-white">{assignment.teacherName || 'Enseignant'}</h3>
+                    <h3 className="font-semibold text-lg text-white">{assignment.teacherName || tx("screens.common.enseignant")}</h3>
                   </div>
 
                   <div className="space-y-2 mb-4">
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Classe:</span> {assignment.className || 'N/A'} {assignment.classCode && `(${assignment.classCode})`}
+                      <span className="font-medium">{tx("screens.common.classe3")}</span> {assignment.className || 'N/A'} {assignment.classCode && `(${assignment.classCode})`}
                     </p>
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Cours:</span> {assignment.courseName || 'N/A'} {assignment.courseCode && `(${assignment.courseCode})`}
+                      <span className="font-medium">{tx("screens.common.cours2")}</span> {assignment.courseName || 'N/A'} {assignment.courseCode && `(${assignment.courseCode})`}
                     </p>
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Type:</span> {getContractTypeLabel(assignment.contractType)}
+                      <span className="font-medium">{tx("screens.common.type")}</span> {getContractTypeLabel(assignment.contractType)}
                     </p>
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Statut:</span> {getStatusLabel(assignment.status)}
+                      <span className="font-medium">{tx("screens.common.statut2")}</span> {getStatusLabel(assignment.status)}
                     </p>
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
@@ -375,7 +376,7 @@ export default function AssignmentsPage() {
                     </p>
                     {assignment.courseAmount && (
                       <p className="text-white/90 text-sm">
-                        <span className="font-medium">Montant:</span> {formatAmountFCFA(assignment.courseAmount)}
+                        <span className="font-medium">{tx("screens.common.montant2")}</span> {formatAmountFCFA(assignment.courseAmount)}
                       </p>
                     )}
                   </div>
@@ -389,7 +390,7 @@ export default function AssignmentsPage() {
                         e.stopPropagation();
                         handleEdit(assignment);
                       }}
-                      title="Modifier"
+                      title={tx("screens.common.modifier")}
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
@@ -402,7 +403,7 @@ export default function AssignmentsPage() {
                         handleDelete(assignment);
                       }}
                       disabled={deleteAssignmentMutation.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteAssignmentMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -431,9 +432,9 @@ export default function AssignmentsPage() {
                 <Settings className="h-10 w-10 text-red-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Aucune affectation trouvée</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-2">{tx("screens.academic.assignments.page.aucuneAffectationTrouvee")}</h3>
                 <p className="text-foreground/80 text-lg">
-                  Commencez par créer votre première affectation
+                  {tx("screens.academic.assignments.page.commencezParCreerVotrePremiereAffectation")}
                 </p>
               </div>
               <Button
@@ -441,7 +442,7 @@ export default function AssignmentsPage() {
                 className="bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer une affectation
+                {tx("screens.academic.assignments.page.creerUneAffectation")}
               </Button>
             </div>
           </CardContent>
@@ -457,9 +458,9 @@ export default function AssignmentsPage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-foreground/80 text-lg">
-                  Aucune affectation ne correspond à vos critères de recherche
+                  {tx("screens.academic.assignments.page.aucuneAffectationNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -474,14 +475,14 @@ export default function AssignmentsPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer les filtres
+                  {tx("screens.common.effacerLesFiltres")}
                 </Button>
                 <Button
                   onClick={handleCreateNew}
                   className="bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle affectation
+                  {tx("screens.common.nouvelleAffectation")}
                 </Button>
               </div>
             </div>

@@ -1,5 +1,7 @@
-export const STUDENT_PROFILE_MISSING_MESSAGE =
-  "Ce compte n'est pas encore rattache a une fiche etudiant. Veuillez contacter l'administrateur.";
+import { tx } from "@/platform/i18n/tx";
+/** Évalué à l'appel : le message suit la langue active, et les comparaisons restent cohérentes. */
+export const studentProfileMissingMessage = (): string =>
+  tx("screens.common.ceCompteNEstPasEncore");
 
 type StudentApiErrorPayload = {
   error?: string;
@@ -43,7 +45,7 @@ export async function getStudentApiError(
       normalizedMessage.includes("no student profile found") ||
       normalizedMessage.includes("student record not found"))
   ) {
-    return new Error(STUDENT_PROFILE_MISSING_MESSAGE);
+    return new Error(studentProfileMissingMessage());
   }
 
   return new Error(
@@ -59,7 +61,7 @@ export function isStudentProfileMissingError(error: unknown): boolean {
   const normalizedMessage = error.message.toLowerCase();
 
   return (
-    normalizedMessage === STUDENT_PROFILE_MISSING_MESSAGE.toLowerCase() ||
+    normalizedMessage === studentProfileMissingMessage().toLowerCase() ||
     normalizedMessage.includes("student not found") ||
     normalizedMessage.includes("no student profile found") ||
     normalizedMessage.includes("student record not found")

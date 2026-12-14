@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -36,11 +37,11 @@ import { useStudents } from "@/lib/hooks/use-students";
 import toast from "react-hot-toast";
 
 const transcriptFormSchema = z.object({
-  studentId: z.string().uuid("L'ID de l'étudiant est requis"),
-  academicYearId: z.string().uuid("L'ID de l'année académique est requis"),
-  transcriptDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-  totalCredits: z.number().int().min(0, "Le nombre de crédits doit être positif"),
-  gpa: z.number().min(0).max(20, "La moyenne doit être entre 0 et 20"),
+  studentId: z.string().uuid(tx("screens.common.lIdDeLEtudiantEst")),
+  academicYearId: z.string().uuid(tx("screens.common.lIdDeLAnneeAcademique")),
+  transcriptDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+  totalCredits: z.number().int().min(0, tx("screens.anneeAcademique.relevesDeNotes.page.leNombreDeCreditsDoitEtre")),
+  gpa: z.number().min(0).max(20, tx("screens.anneeAcademique.relevesDeNotes.page.laMoyenneDoitEtreEntre0")),
   transcriptUrl: z.string().optional(),
   downloadable: z.boolean().optional(),
   viewable: z.boolean().optional(),
@@ -139,14 +140,14 @@ export default function TranscriptsPage() {
         console.error('Failed to parse response:', parseError);
         // If response is not OK and we can't parse it, it's likely an error
         if (!response.ok) {
-          throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+          throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
         }
         // If response is OK but empty, assume empty array
         data = { success: true, data: [] };
       }
 
       if (!response.ok) {
-        const errorMessage = data.error || data.message || `Erreur ${response.status}: ${response.statusText}` || 'Erreur lors du chargement des relevés de notes';
+        const errorMessage = data.error || data.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }) || tx("screens.anneeAcademique.relevesDeNotes.page.erreurLorsDuChargementDesReleves");
         console.error('Error response:', {
           status: response.status,
           statusText: response.statusText,
@@ -167,7 +168,7 @@ export default function TranscriptsPage() {
       }
     } catch (error: any) {
       console.error('Error fetching transcripts:', error);
-      const errorMessage = error.message || 'Erreur lors du chargement des relevés de notes';
+      const errorMessage = error.message || tx("screens.anneeAcademique.relevesDeNotes.page.erreurLorsDuChargementDesReleves");
       
       // Don't show toast for empty table errors (table might not exist yet)
       if (!errorMessage.includes('does not exist') && !errorMessage.includes('n\'existe pas')) {
@@ -218,23 +219,23 @@ export default function TranscriptsPage() {
           console.error('Failed to parse error response:', parseError);
         }
         
-        let errorMessage = 'Erreur lors du téléchargement du fichier';
+        let errorMessage = tx("screens.common.erreurLorsDuTelechargementDuFichier");
         
         switch (response.status) {
           case 400:
-            errorMessage = errorData.error || errorData.message || 'Fichier invalide ou données manquantes';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.fichierInvalideOuDonneesManquantes");
             break;
           case 401:
-            errorMessage = errorData.error || errorData.message || 'Authentification requise';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.authentificationRequise");
             break;
           case 413:
-            errorMessage = errorData.error || errorData.message || 'Le fichier est trop volumineux (max 10MB)';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.leFichierEstTropVolumineuxMax");
             break;
           case 500:
-            errorMessage = errorData.error || errorData.message || errorData.details || 'Erreur du serveur lors du téléchargement';
+            errorMessage = errorData.error || errorData.message || errorData.details || tx("screens.common.erreurDuServeurLorsDuTelechargement");
             break;
           default:
-            errorMessage = errorData.error || errorData.message || `Erreur ${response.status}: ${response.statusText}`;
+            errorMessage = errorData.error || errorData.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -247,15 +248,15 @@ export default function TranscriptsPage() {
         }
       } catch (parseError) {
         console.error('Failed to parse success response:', parseError);
-        throw new Error('Erreur lors du traitement de la réponse du serveur');
+        throw new Error(tx("screens.common.erreurLorsDuTraitementDeLa"));
       }
 
       if (!data.success) {
-        throw new Error(data.error || data.message || 'Erreur lors du traitement du fichier');
+        throw new Error(data.error || data.message || tx("screens.common.erreurLorsDuTraitementDuFichier"));
       }
 
       if (!data.data || !data.data.fileUrl) {
-        throw new Error('URL du fichier manquante dans la réponse');
+        throw new Error(tx("screens.common.urlDuFichierManquanteDansLa"));
       }
 
       return data.data.fileUrl;
@@ -264,7 +265,7 @@ export default function TranscriptsPage() {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Erreur inconnue lors du téléchargement du fichier');
+      throw new Error(tx("screens.common.erreurInconnueLorsDuTelechargementDu"));
     } finally {
       setUploadingFile(false);
       setUploadProgress(0);
@@ -282,9 +283,9 @@ export default function TranscriptsPage() {
       if (selectedFile) {
         try {
           transcriptUrl = await handleFileUpload(selectedFile);
-          toast.success('Fichier téléchargé avec succès');
+          toast.success(tx("screens.common.fichierTelechargeAvecSucces"));
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement du fichier';
+          const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargementDuFichier");
           console.error('File upload failed:', error);
           toast.error(errorMessage);
           setSubmitting(false);
@@ -292,7 +293,7 @@ export default function TranscriptsPage() {
         }
       } else if (!editTranscript && !transcriptUrl) {
         // Require file for new transcripts
-        toast.error('Veuillez sélectionner un fichier PDF pour le relevé de notes');
+        toast.error(tx("screens.anneeAcademique.relevesDeNotes.page.veuillezSelectionnerUnFichierPdfPour"));
         setSubmitting(false);
         return;
       }
@@ -351,11 +352,11 @@ export default function TranscriptsPage() {
         }
       } catch (parseError) {
         console.error('❌ Failed to parse response:', parseError);
-        throw new Error('Erreur lors du traitement de la réponse du serveur');
+        throw new Error(tx("screens.common.erreurLorsDuTraitementDeLa"));
       }
 
       if (!response.ok) {
-        const errorMessage = result.error || result.message || result.details || `Erreur ${response.status}: ${response.statusText}`;
+        const errorMessage = result.error || result.message || result.details || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         console.error('❌ Error response:', {
           status: response.status,
           statusText: response.statusText,
@@ -373,20 +374,20 @@ export default function TranscriptsPage() {
 
       if (isSuccess) {
         console.log('✅ Transcript saved successfully:', result);
-        toast.success(editTranscript ? 'Relevé de notes mis à jour avec succès' : 'Relevé de notes créé avec succès');
+        toast.success(editTranscript ? tx("screens.anneeAcademique.relevesDeNotes.page.releveDeNotesMisAJour") : tx("screens.anneeAcademique.relevesDeNotes.page.releveDeNotesCreeAvecSucces"));
         reset();
         setSelectedFile(null);
         setShowForm(false);
         setEditTranscript(null);
         fetchTranscripts();
       } else {
-        const errorMessage = result.error || result.message || result.details || 'Erreur lors de la sauvegarde';
+        const errorMessage = result.error || result.message || result.details || tx("screens.common.erreurLorsDeLaSauvegarde");
         console.error('❌ API returned success: false:', result);
         throw new Error(errorMessage);
       }
     } catch (error) {
       console.error('Error saving transcript:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Erreur lors de la sauvegarde';
+      const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSauvegarde");
       toast.error(errorMessage);
     } finally {
       setSubmitting(false);
@@ -410,7 +411,7 @@ export default function TranscriptsPage() {
 
   // Handle delete
   const handleDelete = async (id: string) => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer ce relevé de notes ?')) return;
+    if (!confirm(tx("screens.anneeAcademique.relevesDeNotes.page.etesVousSurDeVouloirSupprimer"))) return;
 
     try {
       const response = await fetch(`/api/v1/transcripts/${id}`, {
@@ -428,7 +429,7 @@ export default function TranscriptsPage() {
           console.error('Failed to parse error response:', parseError);
         }
         
-        const errorMessage = errorData.message || errorData.error || `Erreur ${response.status}: ${response.statusText}`;
+        const errorMessage = errorData.message || errorData.error || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         throw new Error(errorMessage);
       }
 
@@ -444,24 +445,24 @@ export default function TranscriptsPage() {
       }
 
       if (result.success !== false) {
-        toast.success('Relevé de notes supprimé avec succès');
+        toast.success(tx("screens.anneeAcademique.relevesDeNotes.page.releveDeNotesSupprimeAvecSucces"));
         fetchTranscripts();
       } else {
-        throw new Error(result.error || result.message || 'Erreur lors de la suppression');
+        throw new Error(result.error || result.message || tx("screens.common.erreurLorsDeLaSuppression2"));
       }
     } catch (error) {
       console.error('Error deleting transcript:', error);
-      toast.error(error instanceof Error ? error.message : 'Erreur lors de la suppression');
+      toast.error(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSuppression2"));
     }
   };
 
   // Get GPA badge
   const getGPABadge = (gpa: number) => {
-    if (gpa >= 16) return { label: 'Excellent', variant: 'default' as const };
-    if (gpa >= 14) return { label: 'Très Bien', variant: 'default' as const };
-    if (gpa >= 12) return { label: 'Bien', variant: 'secondary' as const };
-    if (gpa >= 10) return { label: 'Assez Bien', variant: 'outline' as const };
-    return { label: 'Insuffisant', variant: 'destructive' as const };
+    if (gpa >= 16) return { label: tx("screens.common.excellent"), variant: 'default' as const };
+    if (gpa >= 14) return { label: tx("screens.anneeAcademique.relevesDeNotes.page.tresBien"), variant: 'default' as const };
+    if (gpa >= 12) return { label: tx("screens.common.bien"), variant: 'secondary' as const };
+    if (gpa >= 10) return { label: tx("screens.anneeAcademique.relevesDeNotes.page.assezBien"), variant: 'outline' as const };
+    return { label: tx("screens.common.insuffisant"), variant: 'destructive' as const };
   };
 
   return (
@@ -469,10 +470,10 @@ export default function TranscriptsPage() {
       <div className="mb-8">
         <h1 className="font-bold text-gray-900 mb-2 flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <GraduationCap className="h-8 w-8 text-emerald-600" />
-          Relevés de Notes
+          {tx("screens.common.relevesDeNotes")}
         </h1>
         <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-          Gérez les relevés de notes des étudiants (crédits, GPA, moyennes générales)
+          {tx("screens.anneeAcademique.relevesDeNotes.page.gerezLesRelevesDeNotesDes")}
         </p>
       </div>
 
@@ -480,30 +481,30 @@ export default function TranscriptsPage() {
       <Dialog open={showForm} onOpenChange={setShowForm}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editTranscript ? 'Modifier le relevé de notes' : 'Créer un relevé de notes'}</DialogTitle>
+            <DialogTitle>{editTranscript ? tx("screens.anneeAcademique.relevesDeNotes.page.modifierLeReleveDeNotes") : tx("screens.anneeAcademique.relevesDeNotes.page.creerUnReleveDeNotes")}</DialogTitle>
             <DialogDescription>
-              {editTranscript ? 'Modifiez les informations du relevé de notes' : 'Ajoutez un nouveau relevé de notes'}
+              {editTranscript ? tx("screens.anneeAcademique.relevesDeNotes.page.modifiezLesInformationsDuReleveDe") : tx("screens.anneeAcademique.relevesDeNotes.page.ajoutezUnNouveauReleveDeNotes")}
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="studentId">Étudiant *</Label>
+                <Label htmlFor="studentId">{tx("screens.common.etudiant2")}</Label>
                 <Select
                   value={watch('studentId') || ''}
                   onValueChange={(value) => setValue('studentId', value)}
                   disabled={isLoadingStudents}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un étudiant" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnEtudiant")} />
                   </SelectTrigger>
                   <SelectContent>
                     {students.map((student: any) => (
                       <SelectItem key={student.id} value={student.id}>
                         {student.user?.firstName && student.user?.lastName
                           ? `${student.user.firstName} ${student.user.lastName}`
-                          : student.user?.name || `Étudiant ${student.studentNumber || student.id.slice(0, 8)}`}
+                          : student.user?.name || tx("screens.common.etudiant3", { value: student.studentNumber || student.id.slice(0, 8) })}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -514,14 +515,14 @@ export default function TranscriptsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="academicYearId">Année Académique *</Label>
+                <Label htmlFor="academicYearId">{tx("screens.common.anneeAcademique3")}</Label>
                 <Select
                   value={watch('academicYearId') || ''}
                   onValueChange={(value) => setValue('academicYearId', value)}
                   disabled={isLoadingYears}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner une année académique" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUneAnneeAcademique")} />
                   </SelectTrigger>
                   <SelectContent>
                     {academicYears.map((year: any) => (
@@ -538,7 +539,7 @@ export default function TranscriptsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="transcriptDate">Date du relevé de notes *</Label>
+              <Label htmlFor="transcriptDate">{tx("screens.anneeAcademique.relevesDeNotes.page.dateDuReleveDeNotes")}</Label>
               <Input
                 id="transcriptDate"
                 type="date"
@@ -551,14 +552,14 @@ export default function TranscriptsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="totalCredits">Total crédits *</Label>
+                <Label htmlFor="totalCredits">{tx("screens.anneeAcademique.relevesDeNotes.page.totalCredits")}</Label>
                 <Input
                   id="totalCredits"
                   type="number"
                   min="0"
                   step="1"
                   {...register('totalCredits', { valueAsNumber: true })}
-                  placeholder="Ex: 120"
+                  placeholder={tx("screens.common.ex120")}
                 />
                 {errors.totalCredits && (
                   <p className="text-sm text-red-600">{errors.totalCredits.message}</p>
@@ -566,7 +567,7 @@ export default function TranscriptsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="gpa">Moyenne générale (GPA) sur 20 *</Label>
+                <Label htmlFor="gpa">{tx("screens.anneeAcademique.relevesDeNotes.page.moyenneGeneraleGpaSur20")}</Label>
                 <Input
                   id="gpa"
                   type="number"
@@ -574,7 +575,7 @@ export default function TranscriptsPage() {
                   max="20"
                   step="0.01"
                   {...register('gpa', { valueAsNumber: true })}
-                  placeholder="Ex: 15.5"
+                  placeholder={tx("screens.common.ex155")}
                 />
                 {errors.gpa && (
                   <p className="text-sm text-red-600">{errors.gpa.message}</p>
@@ -583,7 +584,7 @@ export default function TranscriptsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="transcriptFile">Fichier du relevé de notes (PDF) *</Label>
+              <Label htmlFor="transcriptFile">{tx("screens.anneeAcademique.relevesDeNotes.page.fichierDuReleveDeNotesPdf")}</Label>
               <div className="space-y-2">
                 <Input
                   id="transcriptFile"
@@ -594,14 +595,14 @@ export default function TranscriptsPage() {
                     if (file) {
                       // Validate file type
                       if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                        toast.error('Seuls les fichiers PDF sont acceptés');
+                        toast.error(tx("screens.common.seulsLesFichiersPdfSontAcceptes"));
                         e.target.value = '';
                         return;
                       }
                       // Validate file size (max 10MB)
                       const maxSize = 10 * 1024 * 1024; // 10MB
                       if (file.size > maxSize) {
-                        toast.error('Le fichier est trop volumineux (max 10MB)');
+                        toast.error(tx("screens.common.leFichierEstTropVolumineuxMax"));
                         e.target.value = '';
                         return;
                       }
@@ -624,7 +625,7 @@ export default function TranscriptsPage() {
                 {editTranscript && editTranscript.transcriptUrl && !selectedFile && (
                   <div className="flex items-center gap-2 text-sm text-emerald-600">
                     <FileText className="h-4 w-4" />
-                    <span>Fichier actuel: </span>
+                    <span>{tx("screens.common.fichierActuel")} </span>
                     <button
                       type="button"
                       onClick={async () => {
@@ -633,12 +634,12 @@ export default function TranscriptsPage() {
                           await downloadFileWithAuth(editTranscript.transcriptUrl!);
                         } catch (error) {
                           console.error('Error viewing transcript:', error);
-                          toast.error('Erreur lors de l\'ouverture du relevé de notes');
+                          toast.error(tx("screens.anneeAcademique.relevesDeNotes.page.erreurLorsDeLOuvertureDu"));
                         }
                       }}
                       className="underline hover:text-emerald-700 cursor-pointer"
                     >
-                      Voir le relevé de notes
+                      {tx("screens.anneeAcademique.relevesDeNotes.page.voirLeReleveDeNotes")}
                     </button>
                   </div>
                 )}
@@ -646,7 +647,7 @@ export default function TranscriptsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Téléchargement en cours... {uploadProgress}%</span>
+                      <span>{txn("screens.common.telechargementEnCours", { uploadProgress })}</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
@@ -658,7 +659,7 @@ export default function TranscriptsPage() {
                 )}
               </div>
               <p className="text-xs text-gray-500">
-                Téléchargez un fichier PDF du relevé de notes (max 10MB). Si vous ne téléchargez pas de nouveau fichier lors de la modification, le fichier actuel sera conservé.
+                {tx("screens.anneeAcademique.relevesDeNotes.page.telechargezUnFichierPdfDuReleve")}
               </p>
             </div>
 
@@ -671,7 +672,7 @@ export default function TranscriptsPage() {
                   className="rounded border-gray-300"
                 />
                 <Label htmlFor="downloadable" className="cursor-pointer">
-                  Téléchargeable
+                  {tx("screens.common.telechargeable")}
                 </Label>
               </div>
 
@@ -683,7 +684,7 @@ export default function TranscriptsPage() {
                   className="rounded border-gray-300"
                 />
                 <Label htmlFor="viewable" className="cursor-pointer">
-                  Visualisable
+                  {tx("screens.common.visualisable")}
                 </Label>
               </div>
             </div>
@@ -700,18 +701,18 @@ export default function TranscriptsPage() {
                 }}
                 disabled={submitting || uploadingFile}
               >
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button type="submit" disabled={submitting || uploadingFile}>
                 {submitting || uploadingFile ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    {uploadingFile ? 'Téléchargement...' : editTranscript ? 'Modification...' : 'Création...'}
+                    {uploadingFile ? tx("screens.common.telechargement") : editTranscript ? tx("screens.common.modification") : tx("screens.common.creation")}
                   </>
                 ) : (
                   <>
                     <CheckCircle className="h-4 w-4 mr-2" />
-                    {editTranscript ? 'Modifier' : 'Créer'}
+                    {editTranscript ? tx("screens.common.modifier") : tx("screens.common.creer")}
                   </>
                 )}
               </Button>
@@ -725,9 +726,9 @@ export default function TranscriptsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Relevés de Notes</CardTitle>
+              <CardTitle>{tx("screens.common.relevesDeNotes")}</CardTitle>
               <CardDescription>
-                Liste de tous les relevés de notes
+                {tx("screens.anneeAcademique.relevesDeNotes.page.listeDeTousLesRelevesDe")}
               </CardDescription>
             </div>
             <Button onClick={() => {
@@ -737,7 +738,7 @@ export default function TranscriptsPage() {
               setShowForm(true);
             }}>
               <Plus className="h-4 w-4 mr-2" />
-              Ajouter un relevé de notes
+              {tx("screens.anneeAcademique.relevesDeNotes.page.ajouterUnReleveDeNotes")}
             </Button>
           </div>
         </CardHeader>
@@ -745,12 +746,12 @@ export default function TranscriptsPage() {
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <span className="ml-2">Chargement...</span>
+              <span className="ml-2">{tx("screens.common.chargement2")}</span>
             </div>
           ) : transcripts.length === 0 ? (
             <div className="text-center py-12">
               <GraduationCap className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 mb-4">Aucun relevé de notes</p>
+              <p className="text-gray-600 mb-4">{tx("screens.anneeAcademique.relevesDeNotes.page.aucunReleveDeNotes")}</p>
               <Button onClick={() => {
                 reset();
                 setEditTranscript(null);
@@ -758,7 +759,7 @@ export default function TranscriptsPage() {
                 setShowForm(true);
               }}>
                 <Plus className="h-4 w-4 mr-2" />
-                Créer le premier relevé de notes
+                {tx("screens.anneeAcademique.relevesDeNotes.page.creerLePremierReleveDeNotes")}
               </Button>
             </div>
           ) : (
@@ -776,7 +777,7 @@ export default function TranscriptsPage() {
                             </h3>
                             <Badge variant={gpaBadge.variant}>{gpaBadge.label}</Badge>
                             <Badge variant="outline">{transcript.gpa.toFixed(2)}/20</Badge>
-                            <Badge variant="secondary">{transcript.totalCredits} crédits</Badge>
+                            <Badge variant="secondary">{txn("screens.common.credits", { totalCredits: transcript.totalCredits })}</Badge>
                           </div>
                           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm text-gray-600 mb-2">
                             <div className="flex items-center gap-1">
@@ -806,12 +807,12 @@ export default function TranscriptsPage() {
                                     await downloadFileWithAuth(transcript.transcriptUrl!);
                                   } catch (error) {
                                     console.error('Error viewing transcript:', error);
-                                    toast.error('Erreur lors de l\'ouverture du relevé de notes');
+                                    toast.error(tx("screens.anneeAcademique.relevesDeNotes.page.erreurLorsDeLOuvertureDu"));
                                   }
                                 }}
                                 className="text-emerald-600 hover:underline cursor-pointer"
                               >
-                                Voir le relevé de notes
+                                {tx("screens.anneeAcademique.relevesDeNotes.page.voirLeReleveDeNotes")}
                               </button>
                             </div>
                           )}

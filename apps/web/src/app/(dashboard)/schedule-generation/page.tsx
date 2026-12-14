@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -112,7 +113,7 @@ export default function ScheduleGenerationPage() {
 "X-User-Id": "634a57fe-2007-4ecb-ae5b-f9e3152a24fb"
     },
       });
-      if (!response.ok) throw new Error("Failed to fetch classes");
+      if (!response.ok) throw new Error(tx("screens.common.failedToFetchClasses"));
       const result = await response.json();
       console.log("API Response:", result);
       console.log("Response type:", typeof result);
@@ -158,7 +159,7 @@ export default function ScheduleGenerationPage() {
         body: JSON.stringify(data),
       });
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ message: "Failed to generate schedule" }));
+        const errorData = await response.json().catch(() => ({ message: tx("screens.gDashboard.scheduleGeneration.page.failedToGenerateSchedule") }));
         throw new Error(errorData.message || "Failed to generate schedule");
       }
       return response.json();
@@ -169,12 +170,12 @@ export default function ScheduleGenerationPage() {
       if (data.requestId) {
         router.push(`/schedule-generation/${data.requestId}`);
       } else {
-        setGenerationError("Erreur: Aucun identifiant de génération reçu");
+        setGenerationError(tx("screens.gDashboard.scheduleGeneration.page.erreurAucunIdentifiantDeGenerationRecu"));
       }
     },
     onError: (error: Error) => {
       setIsGenerating(false);
-      setGenerationError(error.message || "Une erreur est survenue lors de la génération");
+      setGenerationError(error.message || tx("screens.gDashboard.scheduleGeneration.page.uneErreurEstSurvenueLorsDe"));
       console.error("Generation error:", error);
     },
   });
@@ -216,7 +217,7 @@ export default function ScheduleGenerationPage() {
 
   const handleGenerate = () => {
     if (!selectedClassId || selectedCourses.length === 0 || selectedTimeSlots.length === 0 || !startDate) {
-      setGenerationError("Veuillez remplir tous les champs requis");
+      setGenerationError(tx("screens.gDashboard.scheduleGeneration.page.veuillezRemplirTousLesChampsRequis"));
       return;
     }
 
@@ -244,9 +245,9 @@ export default function ScheduleGenerationPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Génération d'Emploi du Temps</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.scheduleGeneration.page.generationDEmploiDuTemps")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Créez automatiquement un planning optimisé pour vos classes
+            {tx("screens.gDashboard.scheduleGeneration.page.creezAutomatiquementUnPlanningOptimisePour")}
           </p>
         </div>
         <div className="flex gap-3">
@@ -260,7 +261,7 @@ export default function ScheduleGenerationPage() {
             ) : (
               <Play className="h-4 w-4 mr-2" />
             )}
-            {isGenerating ? "Génération..." : "Générer le Planning"}
+            {isGenerating ? tx("screens.common.generation") : tx("screens.common.genererLePlanning")}
           </Button>
         </div>
       </motion.div>
@@ -286,19 +287,19 @@ export default function ScheduleGenerationPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Users className="h-5 w-5" />
-                  Sélection de la Classe
+                  {tx("screens.common.selectionDeLaClasse")}
                 </CardTitle>
                 <CardDescription>
-                  Choisissez la classe pour laquelle générer l'emploi du temps
+                  {tx("screens.gDashboard.scheduleGeneration.page.choisissezLaClassePourLaquelleGenerer")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="class-select">Classe *</Label>
+                    <Label htmlFor="class-select">{tx("screens.common.classe2")}</Label>
                     <Select value={selectedClassId} onValueChange={setSelectedClassId}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionnez une classe" />
+                        <SelectValue placeholder={tx("screens.common.selectionnezUneClasse")} />
                       </SelectTrigger>
                       <SelectContent>
                         {(() => {
@@ -307,11 +308,11 @@ export default function ScheduleGenerationPage() {
                           console.log("Classes length:", Array.isArray(classes) ? classes.length : "not an array");
                           if (!Array.isArray(classes)) {
                             console.warn("Classes is not an array:", typeof classes);
-                            return <SelectItem disabled>Aucune classe disponible</SelectItem>;
+                            return <SelectItem disabled>{tx("screens.common.aucuneClasseDisponible")}</SelectItem>;
                           }
                           if (classes.length === 0) {
                             console.warn("Classes array is empty");
-                            return <SelectItem disabled>Aucune classe disponible</SelectItem>;
+                            return <SelectItem disabled>{tx("screens.common.aucuneClasseDisponible")}</SelectItem>;
                           }
                           return classes.map((cls: any) => {
                             console.log("Rendering class:", cls.name, cls.id);
@@ -340,16 +341,16 @@ export default function ScheduleGenerationPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Calendar className="h-5 w-5" />
-                  Date de Début de Planification
+                  {tx("screens.gDashboard.scheduleGeneration.page.dateDeDebutDePlanification")}
                 </CardTitle>
                 <CardDescription>
-                  Définissez la date à partir de laquelle le planning doit commencer
+                  {tx("screens.gDashboard.scheduleGeneration.page.definissezLaDateAPartirDe")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="start-date">Date de début *</Label>
+                    <Label htmlFor="start-date">{tx("screens.common.dateDeDebut")}</Label>
                     <Input
                       id="start-date"
                       type="date"
@@ -359,7 +360,7 @@ export default function ScheduleGenerationPage() {
                       className="mt-1"
                     />
                     <p className="text-sm text-gray-500 mt-1">
-                      Le planning généré commencera à partir de cette date
+                      {tx("screens.gDashboard.scheduleGeneration.page.lePlanningGenereCommenceraAPartir")}
                     </p>
                   </div>
                 </div>
@@ -378,10 +379,10 @@ export default function ScheduleGenerationPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BookOpen className="h-5 w-5" />
-                    Sélection des Cours
+                    {tx("screens.gDashboard.scheduleGeneration.page.selectionDesCours")}
                   </CardTitle>
                   <CardDescription>
-                    Choisissez les cours à inclure dans le planning
+                    {tx("screens.gDashboard.scheduleGeneration.page.choisissezLesCoursAInclureDans")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -406,12 +407,12 @@ export default function ScheduleGenerationPage() {
                                   <Badge variant="outline">{course.code}</Badge>
                                   {course.isAssigned && (
                                     <Badge variant="secondary">
-                                      {course.teacherName || "Assigné"}
+                                      {course.teacherName || tx("screens.gDashboard.scheduleGeneration.page.assigne")}
                                     </Badge>
                                   )}
                                 </div>
                                 <p className="text-sm text-gray-600">
-                                  Volume horaire total: {course.hoursTotal}h
+                                  {txn("screens.gDashboard.scheduleGeneration.page.volumeHoraireTotalH", { hoursTotal: course.hoursTotal })}
                                 </p>
                               </div>
 
@@ -419,7 +420,7 @@ export default function ScheduleGenerationPage() {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t">
                                   <div>
                                     <Label htmlFor={`hours-${course.id}`}>
-                                      Heures requises
+                                      {tx("screens.gDashboard.scheduleGeneration.page.heuresRequises")}
                                     </Label>
                                     <Input
                                       id={`hours-${course.id}`}
@@ -434,7 +435,7 @@ export default function ScheduleGenerationPage() {
                                   </div>
                                   <div>
                                     <Label htmlFor={`duration-${course.id}`}>
-                                      Durée par session (min)
+                                      {tx("screens.gDashboard.scheduleGeneration.page.dureeParSessionMin")}
                                     </Label>
                                     <Select
                                       value={selectedCourse.preferredSessionDuration.toString()}
@@ -446,11 +447,11 @@ export default function ScheduleGenerationPage() {
                                         <SelectValue />
                                       </SelectTrigger>
                                       <SelectContent>
-                                        <SelectItem value="60">1 heure</SelectItem>
+                                        <SelectItem value="60">{tx("screens.gDashboard.scheduleGeneration.page.n1Heure")}</SelectItem>
                                         <SelectItem value="90">1h30</SelectItem>
-                                        <SelectItem value="120">2 heures</SelectItem>
-                                        <SelectItem value="180">3 heures</SelectItem>
-                                        <SelectItem value="240">4 heures</SelectItem>
+                                        <SelectItem value="120">{tx("screens.gDashboard.scheduleGeneration.page.n2Heures")}</SelectItem>
+                                        <SelectItem value="180">{tx("screens.gDashboard.scheduleGeneration.page.n3Heures")}</SelectItem>
+                                        <SelectItem value="240">{tx("screens.gDashboard.scheduleGeneration.page.n4Heures")}</SelectItem>
                                       </SelectContent>
                                     </Select>
                                   </div>
@@ -478,10 +479,10 @@ export default function ScheduleGenerationPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Clock className="h-5 w-5" />
-                    Créneaux Horaires Disponibles
+                    {tx("screens.gDashboard.scheduleGeneration.page.creneauxHorairesDisponibles")}
                   </CardTitle>
                   <CardDescription>
-                    Sélectionnez les créneaux où les cours peuvent être programmés
+                    {tx("screens.gDashboard.scheduleGeneration.page.selectionnezLesCreneauxOuLesCours")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -497,13 +498,13 @@ export default function ScheduleGenerationPage() {
                     ).map(([day, slots]) => (
                       <div key={day} className="space-y-2">
                         <h4 className="font-medium capitalize text-sm text-gray-700">
-                          {day === 'monday' && 'Lundi'}
-                          {day === 'tuesday' && 'Mardi'}
-                          {day === 'wednesday' && 'Mercredi'}
-                          {day === 'thursday' && 'Jeudi'}
-                          {day === 'friday' && 'Vendredi'}
-                          {day === 'saturday' && 'Samedi'}
-                          {day === 'sunday' && 'Dimanche'}
+                          {day === 'monday' && tx("screens.common.lundi")}
+                          {day === 'tuesday' && tx("screens.common.mardi")}
+                          {day === 'wednesday' && tx("screens.common.mercredi")}
+                          {day === 'thursday' && tx("screens.common.jeudi")}
+                          {day === 'friday' && tx("screens.common.vendredi")}
+                          {day === 'saturday' && tx("screens.common.samedi")}
+                          {day === 'sunday' && tx("screens.common.dimanche")}
                         </h4>
                         <div className="grid grid-cols-1 gap-2">
                           {(slots as TimeSlot[]).map((slot) => (
@@ -518,7 +519,7 @@ export default function ScheduleGenerationPage() {
                                 <div className="flex items-center gap-2">
                                   <span className="font-medium">{slot.name}</span>
                                   <Badge variant="outline" className="text-xs">
-                                    Priorité {slot.priority}
+                                    {txn("screens.gDashboard.scheduleGeneration.page.priorite", { priority: slot.priority })}
                                   </Badge>
                                 </div>
                                 <p className="text-sm text-gray-600">
@@ -546,10 +547,10 @@ export default function ScheduleGenerationPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Settings className="h-5 w-5" />
-                  Préférences de Génération
+                  {tx("screens.gDashboard.scheduleGeneration.page.preferencesDeGeneration")}
                 </CardTitle>
                 <CardDescription>
-                  Configurez les options d'optimisation du planning
+                  {tx("screens.gDashboard.scheduleGeneration.page.configurezLesOptionsDOptimisationDu")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -563,7 +564,7 @@ export default function ScheduleGenerationPage() {
                       }
                     />
                     <Label htmlFor="balance-workload" className="text-sm">
-                      Équilibrer la charge de travail sur la semaine
+                      {tx("screens.gDashboard.scheduleGeneration.page.equilibrerLaChargeDeTravailSur")}
                     </Label>
                   </div>
 
@@ -576,7 +577,7 @@ export default function ScheduleGenerationPage() {
                       }
                     />
                     <Label htmlFor="avoid-back-to-back" className="text-sm">
-                      Éviter les cours consécutifs
+                      {tx("screens.gDashboard.scheduleGeneration.page.eviterLesCoursConsecutifs")}
                     </Label>
                   </div>
 
@@ -589,7 +590,7 @@ export default function ScheduleGenerationPage() {
                       }
                     />
                     <Label htmlFor="prefer-morning" className="text-sm">
-                      Privilégier les créneaux du matin
+                      {tx("screens.gDashboard.scheduleGeneration.page.privilegierLesCreneauxDuMatin")}
                     </Label>
                   </div>
 
@@ -602,7 +603,7 @@ export default function ScheduleGenerationPage() {
                       }
                     />
                     <Label htmlFor="allow-weekend" className="text-sm">
-                      Autoriser les cours le weekend
+                      {tx("screens.gDashboard.scheduleGeneration.page.autoriserLesCoursLeWeekend")}
                     </Label>
                   </div>
                 </div>
@@ -611,7 +612,7 @@ export default function ScheduleGenerationPage() {
 
                 <div className="space-y-2">
                   <Label htmlFor="max-daily-hours">
-                    Heures maximum par jour (optionnel)
+                    {tx("screens.gDashboard.scheduleGeneration.page.heuresMaximumParJourOptionnel")}
                   </Label>
                   <Select
                     value={preferences.maxDailyHours?.toString() || "unlimited"}
@@ -623,14 +624,14 @@ export default function ScheduleGenerationPage() {
                     }
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Aucune limite" />
+                      <SelectValue placeholder={tx("screens.gDashboard.scheduleGeneration.page.aucuneLimite")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="unlimited">Aucune limite</SelectItem>
-                      <SelectItem value="4">4 heures</SelectItem>
-                      <SelectItem value="6">6 heures</SelectItem>
-                      <SelectItem value="8">8 heures</SelectItem>
-                      <SelectItem value="10">10 heures</SelectItem>
+                      <SelectItem value="unlimited">{tx("screens.gDashboard.scheduleGeneration.page.aucuneLimite")}</SelectItem>
+                      <SelectItem value="4">{tx("screens.gDashboard.scheduleGeneration.page.n4Heures")}</SelectItem>
+                      <SelectItem value="6">{tx("screens.gDashboard.scheduleGeneration.page.n6Heures")}</SelectItem>
+                      <SelectItem value="8">{tx("screens.gDashboard.scheduleGeneration.page.n8Heures")}</SelectItem>
+                      <SelectItem value="10">{tx("screens.gDashboard.scheduleGeneration.page.n10Heures")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -651,21 +652,21 @@ export default function ScheduleGenerationPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Zap className="h-5 w-5" />
-                  Résumé
+                  {tx("screens.common.resume")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span>Cours sélectionnés:</span>
+                    <span>{tx("screens.gDashboard.scheduleGeneration.page.coursSelectionnes")}</span>
                     <span className="font-medium">{selectedCourses.length}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span>Heures totales:</span>
+                    <span>{tx("screens.gDashboard.scheduleGeneration.page.heuresTotales")}</span>
                     <span className="font-medium">{totalRequiredHours}h</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span>Créneaux sélectionnés:</span>
+                    <span>{tx("screens.common.creneauxSelectionnes")}</span>
                     <span className="font-medium">{selectedTimeSlots.length}</span>
                   </div>
                 </div>
@@ -674,7 +675,7 @@ export default function ScheduleGenerationPage() {
                   <Alert>
                     <CheckCircle2 className="h-4 w-4" />
                     <AlertDescription>
-                      Prêt pour la génération du planning
+                      {tx("screens.gDashboard.scheduleGeneration.page.pretPourLaGenerationDuPlanning")}
                     </AlertDescription>
                   </Alert>
                 )}
@@ -683,7 +684,7 @@ export default function ScheduleGenerationPage() {
                   <Alert>
                     <AlertTriangle className="h-4 w-4" />
                     <AlertDescription>
-                      Veuillez sélectionner une classe, des cours et des créneaux horaires
+                      {tx("screens.gDashboard.scheduleGeneration.page.veuillezSelectionnerUneClasseDesCours")}
                     </AlertDescription>
                   </Alert>
                 )}

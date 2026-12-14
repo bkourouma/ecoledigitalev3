@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
@@ -83,7 +84,7 @@ export default function OwnerAccesPage() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement des accès…
+        {tx("screens.owner.acces.page.chargementDesAcces")}
       </div>
     );
   }
@@ -92,10 +93,10 @@ export default function OwnerAccesPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {err instanceof Error ? err.message : "Chargement impossible."}
+          {err instanceof Error ? err.message : tx("screens.common.chargementImpossible")}
         </CardContent>
       </Card>
     );
@@ -104,31 +105,31 @@ export default function OwnerAccesPage() {
   return (
     <Tabs defaultValue="utilisateurs" className="space-y-6">
       <TabsList>
-        <TabsTrigger value="utilisateurs">Utilisateurs</TabsTrigger>
-        <TabsTrigger value="menus">Menus par rôle</TabsTrigger>
+        <TabsTrigger value="utilisateurs">{tx("screens.common.utilisateurs")}</TabsTrigger>
+        <TabsTrigger value="menus">{tx("screens.common.menusParRole")}</TabsTrigger>
       </TabsList>
 
       <TabsContent value="utilisateurs" className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight">Gestion des accès</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{tx("screens.owner.acces.page.gestionDesAcces")}</h2>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Attribution des rôles gérables par le propriétaire :{" "}
-          <span className="font-mono text-xs">{rolesQ.data.roleKeys.join(", ")}</span>. Le rôle{" "}
-          <code className="text-xs bg-muted px-1 rounded">owner</code> ne peut pas être modifié ici.
+          {tx("screens.owner.acces.page.attributionDesRolesGerablesParLe")}{" "}
+          <span className="font-mono text-xs">{rolesQ.data.roleKeys.join(", ")}</span>{tx("screens.owner.acces.page.leRole")}{" "}
+          <code className="text-xs bg-muted px-1 rounded">owner</code> {tx("screens.owner.acces.page.nePeutPasEtreModifieIci")}
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Utilisateurs du tenant</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.acces.page.utilisateursDuTenant")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Utilisateur</TableHead>
-                <TableHead>Rôles hors périmètre</TableHead>
-                <TableHead>Rôles modifiables</TableHead>
+                <TableHead>{tx("screens.common.utilisateur")}</TableHead>
+                <TableHead>{tx("screens.owner.acces.page.rolesHorsPerimetre")}</TableHead>
+                <TableHead>{tx("screens.owner.acces.page.rolesModifiables")}</TableHead>
                 <TableHead className="w-[120px]" />
               </TableRow>
             </TableHeader>
@@ -183,7 +184,7 @@ export default function OwnerAccesPage() {
                         disabled={!dirty || saveRoles.isPending}
                         onClick={() => saveRoles.mutate({ userId: u.userId, roleKeys: draft })}
                       >
-                        {saveRoles.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Enregistrer"}
+                        {saveRoles.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : tx("screens.common.enregistrer")}
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -196,7 +197,7 @@ export default function OwnerAccesPage() {
 
       {saveRoles.isError ? (
         <p className="text-sm text-red-600">
-          {saveRoles.error instanceof Error ? saveRoles.error.message : "Enregistrement impossible."}
+          {saveRoles.error instanceof Error ? saveRoles.error.message : tx("screens.common.enregistrementImpossible")}
         </p>
       ) : null}
       </TabsContent>

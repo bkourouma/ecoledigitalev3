@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -38,7 +39,7 @@ export default function EditTeacherPaymentConfigPage() {
             <div className="bg-gradient-to-br from-blue-100 to-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des informations de la configuration...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.payments.teacherConfigs.pId.edit.page.chargementDesInformationsDeLaConfiguration")}</p>
           </div>
         </div>
       </div>
@@ -55,13 +56,13 @@ export default function EditTeacherPaymentConfigPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Configuration introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.payments.teacherConfigs.pId.edit.page.configurationIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  La configuration demandée n'existe pas ou vous n'avez pas les permissions pour la modifier.
+                  {tx("screens.payments.teacherConfigs.pId.edit.page.laConfigurationDemandeeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/payments/teacher-configs")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -80,23 +81,23 @@ export default function EditTeacherPaymentConfigPage() {
           onClick={() => router.push("/payments/teacher-configs")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier la Configuration de Paiement
+            {tx("screens.payments.teacherConfigs.pId.edit.page.modifierLaConfigurationDePaiement")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de la configuration de paiement
+            {tx("screens.payments.teacherConfigs.pId.edit.page.modifiezLesInformationsDeLaConfiguration")}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de la configuration</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLaConfiguration")}</CardTitle>
           <CardDescription>
-            Modifiez les informations de la configuration de paiement
+            {tx("screens.payments.teacherConfigs.pId.edit.page.modifiezLesInformationsDeLaConfiguration")}
           </CardDescription>
         </CardHeader>
         <CardContent>

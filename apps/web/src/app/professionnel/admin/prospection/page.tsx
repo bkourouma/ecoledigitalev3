@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -24,10 +25,10 @@ import { formatAmountFCFA } from "@/lib/utils";
 
 /** Quatre familles pour l'histogramme : un canal par barre serait illisible. */
 const FAMILLES = [
-  { key: "commercial", label: "Commerciaux", color: VIZ_SERIES[0] },
-  { key: "medias", label: "Médias (Google, Facebook, radio/télé/journal)", color: VIZ_SERIES[1] },
-  { key: "bouche_a_oreille", label: "Bouche-à-oreille", color: VIZ_SERIES[2] },
-  { key: "autre", label: "Autre", color: VIZ_SERIES[3] },
+  { key: "commercial", get label() { return tx("screens.common.commerciaux"); }, color: VIZ_SERIES[0] },
+  { key: "medias", get label() { return tx("screens.professionnel.admin.prospection.page.mediasGoogleFacebookRadioTeleJournal"); }, color: VIZ_SERIES[1] },
+  { key: "bouche_a_oreille", get label() { return tx("screens.common.boucheAOreille"); }, color: VIZ_SERIES[2] },
+  { key: "autre", get label() { return tx("screens.common.autre"); }, color: VIZ_SERIES[3] },
 ];
 
 function moisLabel(mois: string): string {
@@ -79,25 +80,25 @@ export default function ProspectionDashboardPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Radar className="h-7 w-7 text-indigo-500" />
-            Prospection
+            {tx("screens.common.prospection")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            D&apos;où viennent les étudiants, et ce que chaque canal rapporte réellement.
+            {tx("screens.professionnel.admin.prospection.page.dOuViennentLesEtudiantsEt")}
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <div>
-            <label className="text-xs font-medium text-muted-foreground">Du</label>
+            <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.du2")}</label>
             <Input type="date" value={dateDebut} onChange={(e) => setDateDebut(e.target.value)} />
           </div>
           <div>
-            <label className="text-xs font-medium text-muted-foreground">Au</label>
+            <label className="text-xs font-medium text-muted-foreground">{tx("screens.common.au")}</label>
             <Input type="date" value={dateFin} onChange={(e) => setDateFin(e.target.value)} />
           </div>
           <Link href="/professionnel/admin/prospection/provenances">
             <Button variant="outline">
               <Compass className="h-4 w-4 mr-2" />
-              Provenances
+              {tx("screens.professionnel.admin.prospection.page.provenances")}
             </Button>
           </Link>
         </div>
@@ -106,37 +107,37 @@ export default function ProspectionDashboardPage() {
       {query.isLoading ? (
         <p className="py-16 text-center text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin inline mr-2" />
-          Chargement…
+          {tx("screens.common.chargement")}
         </p>
       ) : query.isError ? (
         <p className="py-16 text-center text-sm text-red-600">
           <AlertTriangle className="h-4 w-4 inline mr-2" />
-          {(query.error as Error)?.message ?? "Chargement impossible."}
+          {(query.error as Error)?.message ?? tx("screens.common.chargementImpossible")}
         </p>
       ) : data ? (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <StatCard
-              label="Étudiants"
+              label={tx("screens.common.etudiants")}
               value={String(data.total_etudiants)}
-              hint="Toutes les fiches étudiants de l'établissement."
+              hint={tx("screens.professionnel.admin.prospection.page.toutesLesFichesEtudiantsDeL")}
             />
             <StatCard
-              label="Provenance renseignée"
+              label={tx("screens.professionnel.admin.prospection.page.provenanceRenseignee")}
               value={`${Math.round(tauxRenseigne)} %`}
-              hint={`${data.renseignes} renseignées · ${data.non_renseignes} sans provenance.`}
+              hint={tx("screens.professionnel.admin.prospection.page.renseigneesSansProvenance", { renseignes: data.renseignes, non_renseignes: data.non_renseignes })}
             />
             <StatCard
-              label="Amenés par un commercial"
+              label={tx("screens.common.amenesParUnCommercial")}
               value={String(data.via_commercial)}
-              hint="Seul canal ouvrant droit à commission."
+              hint={tx("screens.professionnel.admin.prospection.page.seulCanalOuvrantDroitACommission")}
             />
             <StatCard
-              label="Commissions dues"
+              label={tx("screens.professionnel.admin.prospection.page.commissionsDues")}
               value={formatAmountFCFA(Math.round(data.commission_due))}
-              hint={`${formatAmountFCFA(Math.round(data.commission_acquise))} acquis · ${formatAmountFCFA(
+              hint={tx("screens.professionnel.admin.prospection.page.acquisVerses", { formatAmountFCFA: formatAmountFCFA(Math.round(data.commission_acquise)), formatAmountFCFA2: formatAmountFCFA(
                 Math.round(data.commission_versee)
-              )} versés.`}
+              ) })}
             />
           </div>
 
@@ -144,55 +145,50 @@ export default function ProspectionDashboardPage() {
               normal — tous les étudiants ne sont pas venus par quelqu'un. */}
           {data.non_renseignes > 0 && (
             <div className="rounded-md border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
-              Les chiffres ci-dessous ne portent que sur les {data.renseignes} provenance
-              {data.renseignes > 1 ? "s" : ""} renseignée{data.renseignes > 1 ? "s" : ""}.{" "}
-              {data.non_renseignes} étudiant{data.non_renseignes > 1 ? "s" : ""} n&apos;en
-              {data.non_renseignes > 1 ? " ont" : " a"} pas. La provenance d&apos;un étudiant se
-              consulte et se corrige sur sa fiche, dans Étudiants.
+              {txn("screens.professionnel.admin.prospection.page.lesChiffresCiDessousNePortent", { renseignes: data.renseignes, value: data.renseignes > 1 ? "s" : "", non_renseignes: data.non_renseignes, value2: data.non_renseignes > 1 ? "s" : "", value3: data.non_renseignes > 1 ? (" " + tx("screens.professionnel.admin.prospection.page.ont")) : " a" })}
             </div>
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <DonutChartCard
-              title="Répartition par provenance"
-              subtitle="Nombre d'étudiants par canal déclaré."
+              title={tx("screens.professionnel.admin.prospection.page.repartitionParProvenance")}
+              subtitle={tx("screens.professionnel.admin.prospection.page.nombreDEtudiantsParCanalDeclare")}
               slices={slices}
-              centerLabel="Renseignés"
+              centerLabel={tx("screens.professionnel.admin.prospection.page.renseignes")}
               centerValue={String(data.renseignes)}
-              footnote="Les fiches sans provenance ne sont pas comptées."
+              footnote={tx("screens.professionnel.admin.prospection.page.lesFichesSansProvenanceNeSont")}
             />
             <BarChartCard
-              title="Arrivées par mois"
-              subtitle="Étudiants datés par le début de leur première classe ouverte."
+              title={tx("screens.common.arriveesParMois")}
+              subtitle={tx("screens.professionnel.admin.prospection.page.etudiantsDatesParLeDebutDe")}
               data={parMois}
               categoryKey="mois"
               stacked
               series={FAMILLES}
-              footnote="Un étudiant sans classe ouverte n'apparaît pas sur cet axe."
+              footnote={tx("screens.professionnel.admin.prospection.page.unEtudiantSansClasseOuverteN")}
             />
           </div>
 
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-base">Ce que rapporte chaque canal</CardTitle>
+              <CardTitle className="text-base">{tx("screens.common.ceQueRapporteChaqueCanal")}</CardTitle>
               <p className="text-sm text-muted-foreground">
-                Ligne « Scolarité » du barème effectivement encaissée — hors frais
-                d&apos;inscription, frais annexes et conduite.
+                {tx("screens.professionnel.admin.prospection.page.ligneScolariteDuBaremeEffectivementEncaissee")}
               </p>
             </CardHeader>
             <CardContent>
               {data.par_canal.length === 0 ? (
                 <p className="py-6 text-center text-sm text-muted-foreground">
-                  Aucune provenance renseignée pour l&apos;instant.
+                  {tx("screens.professionnel.admin.prospection.page.aucuneProvenanceRenseigneePourLInstant")}
                 </p>
               ) : (
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                      <th className="py-2 pr-3">Canal</th>
-                      <th className="py-2 pr-3 text-right">Étudiants</th>
-                      <th className="py-2 pr-3 text-right">Scolarité encaissée</th>
-                      <th className="py-2 text-right">Encaissé par étudiant</th>
+                      <th className="py-2 pr-3">{tx("screens.common.canal")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.common.etudiants")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.common.scolariteEncaissee")}</th>
+                      <th className="py-2 text-right">{tx("screens.professionnel.admin.prospection.page.encaisseParEtudiant")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">
@@ -220,27 +216,27 @@ export default function ProspectionDashboardPage() {
 
           <Card className="shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-base">Commerciaux les plus actifs</CardTitle>
+              <CardTitle className="text-base">{tx("screens.professionnel.admin.prospection.page.commerciauxLesPlusActifs")}</CardTitle>
               <Link href="/professionnel/admin/prospection/commissions/historique">
                 <Button variant="outline" size="sm">
-                  Commissions à payer
+                  {tx("screens.common.commissionsAPayer")}
                 </Button>
               </Link>
             </CardHeader>
             <CardContent>
               {data.top_commerciaux.length === 0 ? (
                 <p className="py-6 text-center text-sm text-muted-foreground">
-                  Aucun étudiant n&apos;est encore rattaché à un commercial.
+                  {tx("screens.professionnel.admin.prospection.page.aucunEtudiantNEstEncoreRattache")}
                 </p>
               ) : (
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                      <th className="py-2 pr-3">Commercial</th>
-                      <th className="py-2 pr-3 text-right">Étudiants</th>
-                      <th className="py-2 pr-3 text-right">Scolarité apportée</th>
-                      <th className="py-2 pr-3 text-right">Commission acquise</th>
-                      <th className="py-2 text-right">Solde dû</th>
+                      <th className="py-2 pr-3">{tx("screens.common.commercial")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.common.etudiants")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.professionnel.admin.prospection.page.scolariteApportee")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.common.commissionAcquise")}</th>
+                      <th className="py-2 text-right">{tx("screens.professionnel.admin.prospection.page.soldeDu")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">

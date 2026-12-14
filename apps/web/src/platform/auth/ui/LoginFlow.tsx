@@ -6,6 +6,7 @@
  * Tout passe par NextAuth (`signIn`) : les jetons d'étape (défi, enrôlement) sont courts et à usage unique, aucune
  * session partielle n'existe, et le refresh token reste côté serveur. Voir platform/auth/iam-next-auth.ts.
  */
+import { tx } from "@/platform/i18n/tx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getSession, signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -25,7 +26,8 @@ type Step =
   | { kind: "enroll"; token: string; secret: string; uri: string; qr: string }
   | { kind: "recovery"; codes: string[] };
 
-const GENERIC_ERROR = "Identifiants invalides. Vérifiez votre e-mail et votre mot de passe.";
+/** Évalué à l'appel : le message suit la langue active, et les comparaisons restent cohérentes. */
+const genericErrorMessage = (): string => tx("screens.platform.auth.ui.loginFlow.identifiantsInvalidesVerifiezVotreEMail");
 
 /** Traduit l'erreur renvoyée par NextAuth (`result.error`) : jamais plus d'information que l'API n'en donne. */
 export function describeSignInError(error: string): { message: string; step?: "challenge" | "enroll"; token?: string } {
@@ -33,11 +35,11 @@ export function describeSignInError(error: string): { message: string; step?: "c
   if (error.startsWith("MFA_ENROLLMENT_REQUIRED:")) return { message: "", step: "enroll", token: error.slice("MFA_ENROLLMENT_REQUIRED:".length) };
   if (error.startsWith("RATE_LIMITED:")) {
     const minutes = Math.max(1, Math.ceil(Number(error.slice("RATE_LIMITED:".length)) / 60) || 1);
-    return { message: `Trop de tentatives. Réessayez dans ${minutes} minute${minutes > 1 ? "s" : ""}.` };
+    return { message: tx("screens.common.tropDeTentativesReessayezDansMinute", { minutes, value: minutes > 1 ? "s" : "" }) };
   }
-  if (error === "NO_ACCESS") return { message: "Aucun accès actif pour cet établissement." };
-  if (error === "UNREACHABLE" || error === "UNAVAILABLE") return { message: "Service d'authentification indisponible. Réessayez dans un instant." };
-  return { message: GENERIC_ERROR };
+  if (error === "NO_ACCESS") return { message: tx("screens.common.aucunAccesActifPourCetEtablissement") };
+  if (error === "UNREACHABLE" || error === "UNAVAILABLE") return { message: tx("screens.platform.auth.ui.loginFlow.serviceDAuthentificationIndisponibleReessaye") };
+  return { message: genericErrorMessage() };
 }
 
 /** Préremplissage du formulaire (comptes de test, développement). `seq` change à chaque clic, même sur le même compte. */
@@ -116,7 +118,7 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
 
   const afterSignIn = useCallback(
     async (result: Awaited<ReturnType<typeof signIn>>) => {
-      if (!result) return setError(GENERIC_ERROR);
+      if (!result) return setError(genericErrorMessage());
       if (result.error) {
         const info = describeSignInError(result.error);
         if (info.step === "challenge" && info.token) {
@@ -164,12 +166,12 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
     } else if (err) {
       setError(
         err === "NO_ACCESS"
-          ? "Aucun compte actif n'est associé à cette adresse Google. Contactez votre établissement."
+          ? tx("screens.platform.auth.ui.loginFlow.aucunCompteActifNEstAssocie")
           : err === "RATE_LIMITED"
-            ? "Trop de tentatives. Réessayez dans quelques minutes."
+            ? tx("screens.platform.auth.ui.loginFlow.tropDeTentativesReessayezDansQuelques")
             : err === "GOOGLE_UNVERIFIED"
-              ? "Votre adresse Google n'est pas vérifiée."
-              : "La connexion avec Google a échoué. Réessayez.",
+              ? tx("screens.platform.auth.ui.loginFlow.votreAdresseGoogleNEstPas")
+              : tx("screens.platform.auth.ui.loginFlow.laConnexionAvecGoogleAEchoue"),
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -185,7 +187,7 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
     try {
       await action();
     } catch (e) {
-      setError(e instanceof IamClientError ? explainIamError(e) : "Erreur de connexion. Réessayez.");
+      setError(e instanceof IamClientError ? explainIamError(e) : tx("screens.platform.auth.ui.loginFlow.erreurDeConnexionReessayez"));
     } finally {
       setBusy(false);
     }
@@ -219,7 +221,7 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
       });
       if (result?.error) {
         const info = describeSignInError(result.error);
-        setError(info.message === GENERIC_ERROR ? (useRecovery ? "Code de secours invalide." : "Code invalide. Vérifiez l'heure de votre téléphone.") : info.message);
+        setError(info.message === genericErrorMessage() ? (useRecovery ? tx("screens.platform.auth.ui.loginFlow.codeDeSecoursInvalide") : tx("screens.common.codeInvalideVerifiezLHeureDe")) : info.message);
         return;
       }
       await afterSignIn(result);
@@ -232,7 +234,7 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
     void run(async () => {
       const result = await signIn("iam-enroll", { enrollmentToken: step.token, code: code.replace(/\s+/g, ""), redirect: false });
       if (result?.error) {
-        setError("Code invalide. Vérifiez l'heure de votre téléphone et réessayez.");
+        setError(tx("screens.common.codeInvalideVerifiezLHeureDe2"));
         return;
       }
       await afterSignIn(result);
@@ -247,9 +249,9 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
 
   if (step.kind === "recovery") {
     return (
-      <AuthShell title="Codes de secours" description="Conservez ces codes en lieu sûr. Chacun ne sert qu'une fois si vous perdez l'accès à votre application d'authentification.">
+      <AuthShell title={tx("screens.common.codesDeSecours")} description={tx("screens.platform.auth.ui.loginFlow.conservezCesCodesEnLieuSur")}>
         <div ref={heading} tabIndex={-1} className="outline-none focus-visible:ring-0 focus-visible:ring-offset-0">
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Codes de secours">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={tx("screens.common.codesDeSecours")}>
             {step.codes.map((c) => (
               <li key={c} className="rounded-md border bg-muted px-3 py-2 text-center font-mono text-sm tracking-wider">
                 {c}
@@ -257,14 +259,14 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
             ))}
           </ul>
         </div>
-        <p className="text-sm text-muted-foreground">Ils ne seront plus affichés.</p>
+        <p className="text-sm text-muted-foreground">{tx("screens.platform.auth.ui.loginFlow.ilsNeSerontPlusAffiches")}</p>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 h-5 w-5" checked={saved} onChange={(e) => setSaved(e.target.checked)} />
-          <span>J&apos;ai noté mes codes de secours dans un endroit sûr.</span>
+          <span>{tx("screens.platform.auth.ui.loginFlow.jAiNoteMesCodesDe")}</span>
         </label>
         {error ? <FormAlert>{error}</FormAlert> : null}
         <Button type="button" className="h-11 w-full" disabled={!saved || busy} onClick={acknowledgeCodes}>
-          {busy ? "Un instant…" : "Continuer"}
+          {busy ? tx("screens.platform.auth.ui.loginFlow.unInstant") : tx("screens.common.continuer")}
         </Button>
       </AuthShell>
     );
@@ -272,22 +274,22 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
 
   if (step.kind === "enroll") {
     return (
-      <AuthShell icon={<ShieldIcon />} title="Activer la vérification en deux étapes" description="Votre rôle l'exige. Scannez le QR code avec une application d'authentification (Google Authenticator, Microsoft Authenticator, Aegis…), puis saisissez le code à 6 chiffres.">
+      <AuthShell icon={<ShieldIcon />} title={tx("screens.platform.auth.ui.loginFlow.activerLaVerificationEnDeuxEtapes")} description={tx("screens.platform.auth.ui.loginFlow.votreRoleLExigeScannezLe")}>
         <div ref={heading} tabIndex={-1} className="flex flex-col items-center gap-3 outline-none focus-visible:ring-0 focus-visible:ring-offset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={step.qr} width={192} height={192} alt="QR code à scanner avec votre application d'authentification" className="rounded-md border bg-white p-2" />
+          <img src={step.qr} width={192} height={192} alt={tx("screens.common.qrCodeAScannerAvecVotre")} className="rounded-md border bg-white p-2" />
           <details className="w-full text-sm">
-            <summary className="cursor-pointer py-1">Saisie manuelle de la clé</summary>
+            <summary className="cursor-pointer py-1">{tx("screens.common.saisieManuelleDeLaCle")}</summary>
             <p className="mt-2 break-all rounded-md bg-muted p-2 font-mono text-xs" data-testid="mfa-secret">
               {step.secret}
             </p>
           </details>
         </div>
         <form onSubmit={submitEnrollment} className="space-y-4" noValidate>
-          <TextField label="Code à 6 chiffres" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]*" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
+          <TextField label={tx("screens.common.codeA6Chiffres")} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]*" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
           {error ? <FormAlert>{error}</FormAlert> : null}
           <Button type="submit" className="h-11 w-full" disabled={busy || code.replace(/\s+/g, "").length !== 6}>
-            {busy ? "Vérification…" : "Activer et continuer"}
+            {busy ? tx("screens.platform.auth.ui.loginFlow.verification") : tx("screens.platform.auth.ui.loginFlow.activerEtContinuer")}
           </Button>
         </form>
       </AuthShell>
@@ -296,11 +298,11 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
 
   if (step.kind === "challenge") {
     return (
-      <AuthShell icon={<ShieldIcon />} title="Vérification en deux étapes" description={useRecovery ? "Saisissez l'un de vos codes de secours." : "Saisissez le code à 6 chiffres de votre application d'authentification."}>
+      <AuthShell icon={<ShieldIcon />} title={tx("screens.common.verificationEnDeuxEtapes")} description={useRecovery ? tx("screens.platform.auth.ui.loginFlow.saisissezLUnDeVosCodes") : tx("screens.platform.auth.ui.loginFlow.saisissezLeCodeA6Chiffres")}>
         <form onSubmit={submitChallenge} className="space-y-4" noValidate>
           <div ref={heading} tabIndex={-1} className="outline-none focus-visible:ring-0 focus-visible:ring-offset-0">
             <TextField
-              label={useRecovery ? "Code de secours" : "Code à 6 chiffres"}
+              label={useRecovery ? tx("screens.common.codeDeSecours") : tx("screens.common.codeA6Chiffres")}
               inputMode={useRecovery ? "text" : "numeric"}
               autoComplete="one-time-code"
               autoCapitalize="off"
@@ -312,14 +314,14 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
           </div>
           {error ? <FormAlert>{error}</FormAlert> : null}
           <Button type="submit" className="h-11 w-full" disabled={busy || code.trim().length < 6}>
-            {busy ? "Vérification…" : "Valider"}
+            {busy ? tx("screens.platform.auth.ui.loginFlow.verification") : tx("screens.common.valider")}
           </Button>
           <div className="flex flex-wrap justify-between gap-2 text-sm">
             <button type="button" className="min-h-11 text-primary underline-offset-4 hover:underline" onClick={() => { setUseRecovery(!useRecovery); setCode(""); setError(""); }}>
-              {useRecovery ? "Utiliser mon application" : "Utiliser un code de secours"}
+              {useRecovery ? tx("screens.common.utiliserMonApplication") : tx("screens.common.utiliserUnCodeDeSecours")}
             </button>
             <button type="button" className="min-h-11 text-muted-foreground underline-offset-4 hover:underline" onClick={() => { setStep({ kind: "credentials" }); setError(""); }}>
-              Recommencer
+              {tx("screens.platform.auth.ui.loginFlow.recommencer")}
             </button>
           </div>
         </form>
@@ -328,35 +330,35 @@ export function LoginFlow({ prefill }: { prefill?: LoginPrefill } = {}) {
   }
 
   return (
-    <AuthShell title="Connexion" description="Accédez à votre espace éducatif." icon={<LockIcon />}>
+    <AuthShell title={tx("screens.platform.auth.ui.loginFlow.connexion")} description={tx("screens.platform.auth.ui.loginFlow.accedezAVotreEspaceEducatif")} icon={<LockIcon />}>
       <form onSubmit={submitCredentials} className="space-y-4" noValidate>
         <div ref={heading} tabIndex={-1} className="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 empty:hidden">
-          {expired ? <FormAlert kind="info">Votre session a pris fin. Reconnectez-vous.</FormAlert> : null}
+          {expired ? <FormAlert kind="info">{tx("screens.platform.auth.ui.loginFlow.votreSessionAPrisFinReconnectez")}</FormAlert> : null}
         </div>
-        <TextField label="Adresse e-mail" icon={<MailIcon />} type="email" autoComplete="username" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <PasswordField label="Mot de passe" icon={<LockIcon />} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <TextField label={tx("screens.common.adresseEMail")} icon={<MailIcon />} type="email" autoComplete="username" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <PasswordField label={tx("screens.common.motDePasse")} icon={<LockIcon />} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {error ? <FormAlert>{error}</FormAlert> : null}
         <Button type="submit" className="h-12 w-full rounded-xl text-base font-semibold shadow-lg shadow-primary/25" disabled={busy || !email || !password}>
-          {busy ? "Connexion…" : "Se connecter"}
+          {busy ? tx("screens.platform.auth.ui.loginFlow.connexion2") : tx("screens.common.seConnecter")}
         </Button>
         {googleEnabled ? (
           <Button type="button" variant="outline" className="h-11 w-full rounded-lg" disabled={busy} onClick={() => void signIn("google", { callbackUrl: "/login?social=1" })}>
-            Continuer avec Google
+            {tx("screens.platform.auth.ui.loginFlow.continuerAvecGoogle")}
           </Button>
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-white/10 pt-3 text-sm">
           <Link href="/v2/forgot-password" className="inline-flex min-h-11 items-center text-violet-300 underline-offset-4 hover:text-violet-200 hover:underline">
-            Mot de passe oublié ?
+            {tx("screens.platform.auth.ui.loginFlow.motDePasseOublie")}
           </Link>
           <Link href="/register" className="inline-flex min-h-11 items-center text-violet-300 underline-offset-4 hover:text-violet-200 hover:underline">
-            S&apos;inscrire en ligne
+            {tx("screens.platform.auth.ui.loginFlow.sInscrireEnLigne")}
           </Link>
         </div>
         <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground">
           <span className="text-emerald-400">
             <ShieldIcon />
           </span>
-          Connexion sécurisée · vérification en deux étapes selon votre rôle
+          {tx("screens.platform.auth.ui.loginFlow.connexionSecuriseeVerificationEnDeuxEtapes")}
         </p>
       </form>
     </AuthShell>

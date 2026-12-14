@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
@@ -151,7 +152,7 @@ export default function TeacherHoursPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="flex items-center space-x-2">
           <Loader2 className="w-6 h-6 animate-spin text-purple-400" />
-          <span className="text-muted-foreground">Chargement des heures...</span>
+          <span className="text-muted-foreground">{tx("screens.common.chargementDesHeures")}</span>
         </div>
       </div>
     );
@@ -161,8 +162,8 @@ export default function TeacherHoursPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center px-4">
-          <div className="text-red-400 font-medium mb-2">Erreur lors du chargement</div>
-          <div className="text-muted-foreground text-sm">{error instanceof Error ? error.message : 'Erreur inconnue'}</div>
+          <div className="text-red-400 font-medium mb-2">{tx("screens.common.erreurLorsDuChargement2")}</div>
+          <div className="text-muted-foreground text-sm">{error instanceof Error ? error.message : tx("screens.common.erreurInconnue")}</div>
         </div>
       </div>
     );
@@ -173,8 +174,8 @@ export default function TeacherHoursPage() {
     const months = [];
     const now = new Date();
     const monthNames = [
-      'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-      'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+      tx("screens.common.janvier"), tx("screens.common.fevrier"), tx("screens.common.mars"), tx("screens.common.avril"), tx("screens.common.mai"), tx("screens.common.juin"),
+      tx("screens.common.juillet"), tx("screens.common.aout"), tx("screens.common.septembre"), tx("screens.common.octobre"), tx("screens.common.novembre"), tx("screens.common.decembre")
     ];
     
     for (let i = 0; i < 12; i++) {
@@ -196,27 +197,27 @@ export default function TeacherHoursPage() {
       case 'completed':
         return (
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
-            Validé
+            {tx("screens.common.valide")}
           </Badge>
         );
       case 'pending':
         return (
           <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">
-            En attente de validation
+            {tx("screens.common.enAttenteDeValidation")}
           </Badge>
         );
       case 'draft':
         return (
           <Badge variant="outline" className="border-border bg-muted/50 text-muted-foreground">
-            Brouillon
+            {tx("screens.common.brouillon")}
           </Badge>
         );
       case 'rejected':
-        return <Badge variant="destructive">Rejeté</Badge>;
+        return <Badge variant="destructive">{tx("screens.common.rejete")}</Badge>;
       default:
         return (
           <Badge variant="outline" className="border-border bg-muted/50 text-muted-foreground">
-            Brouillon
+            {tx("screens.common.brouillon")}
           </Badge>
         );
     }
@@ -224,15 +225,15 @@ export default function TeacherHoursPage() {
 
   const getTypeBadge = (sessionType: string) => {
     const typeMap: Record<string, { label: string; className: string }> = {
-      theory: { label: 'Cours Magistral', className: 'border-violet-500/40 bg-violet-500/15 text-violet-200' },
-      practical: { label: 'Travaux Pratiques', className: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
-      exam: { label: 'Examen', className: 'border-rose-500/40 bg-rose-500/15 text-rose-200' },
-      evaluation: { label: 'Évaluation', className: 'border-teal-500/40 bg-teal-500/15 text-teal-200' },
-      supervision: { label: 'Supervision', className: 'border-border bg-muted/40 text-foreground' },
+      theory: { label: tx("screens.teacher.hours.page.coursMagistral"), className: 'border-violet-500/40 bg-violet-500/15 text-violet-200' },
+      practical: { label: tx("screens.teacher.hours.page.travauxPratiques"), className: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
+      exam: { label: tx("screens.common.examen"), className: 'border-rose-500/40 bg-rose-500/15 text-rose-200' },
+      evaluation: { label: tx("screens.common.evaluation"), className: 'border-teal-500/40 bg-teal-500/15 text-teal-200' },
+      supervision: { label: tx("screens.teacher.hours.page.supervision"), className: 'border-border bg-muted/40 text-foreground' },
     };
 
     const type = typeMap[sessionType || 'theory'] || {
-      label: 'Cours',
+      label: tx("screens.common.cours"),
       className: 'border-border bg-muted/40 text-foreground',
     };
     return (
@@ -285,7 +286,7 @@ export default function TeacherHoursPage() {
     // Here you would save to your API
     console.log('Saving hour data:', hourData[hourId]);
     setEditingHour(null);
-    alert('Heures mises à jour avec succès !');
+    alert(tx("screens.teacher.hours.page.heuresMisesAJourAvecSucces"));
   };
 
   const handleSubmitForValidation = async () => {
@@ -294,8 +295,8 @@ export default function TeacherHoursPage() {
     
     if (draftHours.length === 0) {
       toast({
-        title: "Aucune heure à soumettre",
-        description: "Toutes vos heures sont déjà soumises ou validées.",
+        title: tx("screens.teacher.hours.page.aucuneHeureASoumettre"),
+        description: tx("screens.teacher.hours.page.toutesVosHeuresSontDejaSoumises"),
         variant: "default",
       });
       return;
@@ -314,14 +315,14 @@ export default function TeacherHoursPage() {
 
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.message || 'Erreur lors de la soumission');
+        throw new Error(error.message || tx("screens.common.erreurLorsDeLaSoumission2"));
       }
 
       const result = await response.json();
       
       toast({
-        title: "Heures soumises avec succès",
-        description: `${result.data.submitted} heure(s) soumise(s) pour validation.`,
+        title: tx("screens.teacher.hours.page.heuresSoumisesAvecSucces"),
+        description: tx("screens.teacher.hours.page.heureSSoumiseSPourValidation", { submitted: result.data.submitted }),
         variant: "default",
       });
 
@@ -329,8 +330,8 @@ export default function TeacherHoursPage() {
       queryClient.invalidateQueries({ queryKey: ["teaching-hours"] });
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: error instanceof Error ? error.message : "Erreur lors de la soumission des heures",
+        title: tx("screens.common.erreur"),
+        description: error instanceof Error ? error.message : tx("screens.teacher.hours.page.erreurLorsDeLaSoumissionDes"),
         variant: "destructive",
       });
     }
@@ -345,10 +346,10 @@ export default function TeacherHoursPage() {
             <div>
               <h1 className="font-bold text-foreground flex items-center gap-3 whitespace-nowrap text-2xl leading-tight md:text-3xl">
                 <Clock className="w-8 h-8 text-purple-400 shrink-0" />
-                Mes Heures Enseignées
+                {tx("screens.teacher.hours.page.mesHeuresEnseignees")}
               </h1>
               <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                Gestion et validation de vos heures d'enseignement
+                {tx("screens.teacher.hours.page.gestionEtValidationDeVosHeures")}
               </p>
             </div>
             <div className="flex gap-3">
@@ -358,11 +359,11 @@ export default function TeacherHoursPage() {
                 disabled={teachingHours.filter((h: any) => h.status?.toLowerCase() === 'draft').length === 0}
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
-                Soumettre pour validation ({teachingHours.filter((h: any) => h.status?.toLowerCase() === 'draft').length})
+                {tx("screens.teacher.hours.page.soumettrePourValidation")}{teachingHours.filter((h: any) => h.status?.toLowerCase() === 'draft').length})
               </Button>
               <Button variant="outline">
                 <Download className="w-4 h-4 mr-2" />
-                Exporter
+                {tx("screens.common.exporter")}
               </Button>
             </div>
           </div>
@@ -372,20 +373,20 @@ export default function TeacherHoursPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Total Heures</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.common.totalHeures")}</CardTitle>
               <Clock className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-purple-400">{totalHours}h</div>
               <p className="text-xs text-muted-foreground mt-1">
-                {stats.draftCount} brouillon(s), {stats.pendingCount} en attente, {stats.completedCount} validé(s)
+                {txn("screens.teacher.hours.page.brouillonSEnAttenteValideS", { draftCount: stats.draftCount, pendingCount: stats.pendingCount, completedCount: stats.completedCount })}
               </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Heures Validées</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.common.heuresValidees2")}</CardTitle>
               <CheckCircle className="h-4 w-4 text-emerald-400" />
             </CardHeader>
             <CardContent>
@@ -395,18 +396,18 @@ export default function TeacherHoursPage() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">En Attente</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.common.enAttente")}</CardTitle>
               <AlertCircle className="h-4 w-4 text-amber-400" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-amber-400">{pendingHours}h</div>
-              <p className="text-xs text-muted-foreground mt-1">{stats.pendingCount} session(s)</p>
+              <p className="text-xs text-muted-foreground mt-1">{txn("screens.teacher.hours.page.sessionS", { pendingCount: stats.pendingCount })}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Montant Validé</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.teacher.hours.page.montantValide")}</CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -419,8 +420,8 @@ export default function TeacherHoursPage() {
         <div className="mb-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-foreground">Période</CardTitle>
-              <CardDescription className="text-muted-foreground">Sélectionnez le mois à consulter</CardDescription>
+              <CardTitle className="text-foreground">{tx("screens.common.periode")}</CardTitle>
+              <CardDescription className="text-muted-foreground">{tx("screens.teacher.hours.page.selectionnezLeMoisAConsulter")}</CardDescription>
             </CardHeader>
             <CardContent>
               <Select
@@ -428,7 +429,7 @@ export default function TeacherHoursPage() {
                 onValueChange={(value) => setSelectedMonth(value)}
               >
                 <SelectTrigger className="w-[300px] text-foreground">
-                  <SelectValue placeholder="Sélectionner un mois" />
+                  <SelectValue placeholder={tx("screens.teacher.hours.page.selectionnerUnMois")} />
                 </SelectTrigger>
                 <SelectContent>
                   {months.map((month) => (
@@ -447,16 +448,16 @@ export default function TeacherHoursPage() {
           <div className="text-center py-12">
             <Clock className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-foreground mb-2">
-              Aucune heure enregistrée
+              {tx("screens.teacher.hours.page.aucuneHeureEnregistree")}
             </h3>
             <p className="text-muted-foreground mb-4">
-              Aucune heure d'enseignement trouvée pour cette période.
+              {tx("screens.teacher.hours.page.aucuneHeureDEnseignementTrouveePour")}
             </p>
             <Button
               className="bg-purple-600 hover:bg-purple-700 text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Ajouter des heures
+              {tx("screens.teacher.hours.page.ajouterDesHeures")}
             </Button>
           </div>
         ) : (
@@ -476,7 +477,7 @@ export default function TeacherHoursPage() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center space-x-3 mb-2 flex-wrap gap-2">
                             <h3 className="text-lg font-semibold text-foreground">
-                              {hour.courseName || 'Cours non défini'}
+                              {hour.courseName || tx("screens.common.coursNonDefini")}
                             </h3>
                             {getTypeBadge(hour.sessionType || 'theory')}
                             {getStatusBadge(hour.status || (hour.validated ? 'completed' : 'draft'))}
@@ -489,7 +490,7 @@ export default function TeacherHoursPage() {
                             </div>
                             <div className="flex items-center space-x-1">
                               <BookOpen className="w-4 h-4" />
-                              <span>{hour.className || 'Classe non définie'}</span>
+                              <span>{hour.className || tx("screens.common.classeNonDefinie")}</span>
                             </div>
                             {isEditing ? (
                               <div className="flex items-center space-x-2">
@@ -521,7 +522,7 @@ export default function TeacherHoursPage() {
                             )}
                             <div className="flex items-center space-x-1">
                               <BarChart3 className="w-4 h-4" />
-                              <span>Durée: {hour.duration || 0}h</span>
+                              <span>{txn("screens.teacher.hours.page.dureeH", { value: hour.duration || 0 })}</span>
                             </div>
                             <div className="flex items-center space-x-1">
                               <DollarSign className="w-4 h-4" />
@@ -543,7 +544,7 @@ export default function TeacherHoursPage() {
                               variant="ghost"
                               size="sm"
                               onClick={() => handleSaveHour(hour.id)}
-                              title="Enregistrer"
+                              title={tx("screens.common.enregistrer")}
                               className="text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10"
                             >
                               <Save className="w-4 h-4" />
@@ -552,7 +553,7 @@ export default function TeacherHoursPage() {
                               variant="ghost"
                               size="sm"
                               onClick={() => setEditingHour(null)}
-                              title="Annuler"
+                              title={tx("screens.common.annuler")}
                               className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
                             >
                               <X className="w-4 h-4" />
@@ -564,7 +565,7 @@ export default function TeacherHoursPage() {
                               variant="ghost"
                               size="sm"
                               onClick={() => handleEditHour(hour.id)}
-                              title="Modifier"
+                              title={tx("screens.common.modifier")}
                             >
                               <Edit className="w-4 h-4" />
                             </Button>

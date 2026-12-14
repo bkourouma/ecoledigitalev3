@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { Button, Input } from "@ecoledigitale/ui";
 import { Loader2, CheckCircle2, AlertCircle, Clock, X } from "lucide-react";
@@ -94,11 +95,11 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
       onSubmitted();
       if (res?.max_auto > 0) {
         window.alert(
-          `Évaluation soumise.\nNote automatique provisoire : ${res.auto_score} / ${res.max_auto} (les réponses rédigées seront corrigées manuellement par l'enseignant).`
+          tx("screens.components.professional.onlineEvaluationPlayer.evaluationSoumiseNoteAutomatiqueProvisoireLe", { auto_score: res.auto_score, max_auto: res.max_auto })
         );
       }
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la soumission.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSoumission3"));
     }
   }
 
@@ -108,18 +109,18 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
             <h3 className="font-semibold">
-              {readOnly ? "Ma copie — " : "Passer l'évaluation — "}
+              {readOnly ? (tx("screens.common.maCopie") + " ") : (tx("screens.components.professional.onlineEvaluationPlayer.passerLEvaluation") + " ")}
               {assignment.titre}
             </h3>
             <p className="text-xs text-muted-foreground flex items-center gap-2">
               {assignment.duration_minutes && (
                 <>
                   <Clock className="w-3 h-3" />
-                  Durée indicative : {assignment.duration_minutes} min ·
+                  {txn("screens.components.professional.onlineEvaluationPlayer.dureeIndicativeMin", { duration_minutes: assignment.duration_minutes })}
                 </>
               )}
               <span>
-                Total {totalPoints} pts · max_tentatives={assignment.max_attempts ?? 1}
+                {txn("screens.components.professional.onlineEvaluationPlayer.totalPtsMaxTentatives", { totalPoints, value: assignment.max_attempts ?? 1 })}
               </span>
             </p>
           </div>
@@ -133,10 +134,10 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
             <div className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-sm flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-blue-500 shrink-0" />
               <span>
-                Votre copie a déjà été soumise.{" "}
+                {tx("screens.components.professional.onlineEvaluationPlayer.votreCopieADejaEteSoumise")}{" "}
                 {myAnswersData?.submission?.note != null
-                  ? `Note finale : ${myAnswersData.submission.note}/${assignment.note_max}.`
-                  : "Les réponses ouvertes seront notées par l'enseignant."}
+                  ? tx("screens.components.professional.onlineEvaluationPlayer.noteFinale", { note: myAnswersData.submission.note, note_max: assignment.note_max })
+                  : tx("screens.components.professional.onlineEvaluationPlayer.lesReponsesOuvertesSerontNoteesPar")}
               </span>
             </div>
           )}
@@ -147,7 +148,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
             </div>
           ) : questions.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Aucune question n'a encore été ajoutée à cette évaluation.
+              {tx("screens.components.professional.onlineEvaluationPlayer.aucuneQuestionNAEncoreEte")}
             </p>
           ) : (
             questions.map((q, idx) => {
@@ -164,7 +165,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
                       {q.question_text}
                     </p>
                     <span className="text-[11px] text-muted-foreground whitespace-nowrap shrink-0">
-                      {q.points} pt{Number(q.points) > 1 ? "s" : ""}
+                      {txn("screens.common.pt", { points: q.points, value: Number(q.points) > 1 ? "s" : "" })}
                     </span>
                   </div>
 
@@ -229,7 +230,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
                       value={ans.answer_text ?? ""}
                       onChange={(e) => updateAnswer(q.id, { answer_text: e.target.value })}
                       disabled={readOnly}
-                      placeholder="Saisir votre réponse…"
+                      placeholder={tx("screens.components.professional.onlineEvaluationPlayer.saisirVotreReponse")}
                     />
                   )}
 
@@ -241,7 +242,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
                       disabled={readOnly}
                       rows={6}
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm disabled:opacity-70"
-                      placeholder="Rédigez votre réponse ici…"
+                      placeholder={tx("screens.components.professional.onlineEvaluationPlayer.redigezVotreReponseIci")}
                     />
                   )}
 
@@ -256,20 +257,20 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
                               : "text-red-500"
                           }
                         >
-                          {persisted.is_correct ? "✓ Bonne réponse" : "✗ Mauvaise réponse"}
+                          {persisted.is_correct ? tx("screens.components.professional.onlineEvaluationPlayer.bonneReponse") : tx("screens.components.professional.onlineEvaluationPlayer.mauvaiseReponse")}
                           {persisted.points_earned != null && (
-                            <> ({persisted.points_earned}/{q.points} pt)</>
+                            <> {txn("screens.components.professional.onlineEvaluationPlayer.pt", { points_earned: persisted.points_earned, points: q.points })}</>
                           )}
                         </p>
                       )}
                       {persisted.feedback && (
                         <p className="italic text-muted-foreground">
-                          Commentaire enseignant : {persisted.feedback}
+                          {txn("screens.components.professional.onlineEvaluationPlayer.commentaireEnseignant", { feedback: persisted.feedback })}
                         </p>
                       )}
                       {q.explanation && (
                         <p className="text-muted-foreground">
-                          <span className="font-medium">Explication :</span> {q.explanation}
+                          <span className="font-medium">{tx("screens.common.explication")}</span> {q.explanation}
                         </p>
                       )}
                     </div>
@@ -288,7 +289,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
 
         <div className="flex justify-end gap-2 px-4 py-3 border-t border-border bg-muted/40">
           <Button type="button" variant="outline" onClick={onClose}>
-            {readOnly ? "Fermer" : "Annuler"}
+            {readOnly ? tx("screens.common.fermer") : tx("screens.common.annuler")}
           </Button>
           {!readOnly && questions.length > 0 && (
             <Button onClick={() => setConfirmOpen(true)} disabled={submitMut.isPending}>
@@ -297,7 +298,7 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
               ) : (
                 <CheckCircle2 className="h-4 w-4 mr-2" />
               )}
-              Soumettre mes réponses
+              {tx("screens.components.professional.onlineEvaluationPlayer.soumettreMesReponses")}
             </Button>
           )}
         </div>
@@ -308,24 +309,23 @@ export function OnlineEvaluationPlayer({ assignment, onClose, onSubmitted }: Pro
           <div className="bg-background border border-border rounded-lg shadow-2xl w-full max-w-md p-5 space-y-3">
             <h4 className="font-semibold flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-amber-500" />
-              Confirmer la soumission
+              {tx("screens.common.confirmerLaSoumission")}
             </h4>
             <p className="text-sm text-muted-foreground">
-              Une fois soumise, votre copie ne pourra plus être modifiée. Vous avez répondu à{" "}
+              {tx("screens.components.professional.onlineEvaluationPlayer.uneFoisSoumiseVotreCopieNe")}{" "}
               {Object.keys(answers).filter((k) => {
                 const a = answers[k];
                 return (a.answer_text && a.answer_text.trim()) || (a.selected_option_ids && a.selected_option_ids.length > 0);
               }).length}
-              {" / "}
-              {questions.length} questions.
+              {" "}{txn("screens.components.professional.onlineEvaluationPlayer.questions", { questionsLength: questions.length })}
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button onClick={handleSubmit} disabled={submitMut.isPending}>
                 {submitMut.isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                Confirmer et soumettre
+                {tx("screens.components.professional.onlineEvaluationPlayer.confirmerEtSoumettre")}
               </Button>
             </div>
           </div>

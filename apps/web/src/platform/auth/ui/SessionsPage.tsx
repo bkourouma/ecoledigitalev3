@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useCallback, useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
@@ -57,7 +58,7 @@ export function SessionsPage() {
         return;
       }
       await iamApi.revokeSession(row.id);
-      setNotice("Session révoquée.");
+      setNotice(tx("screens.platform.auth.ui.sessionsPage.sessionRevoquee"));
       await load();
     } catch (e) {
       setError(explainIamError(e));
@@ -78,37 +79,36 @@ export function SessionsPage() {
   };
 
   return (
-    <AuthShell title="Mes sessions actives" description="Appareils connectés à votre compte dans cet établissement. Révoquez ceux que vous ne reconnaissez pas." wide>
+    <AuthShell title={tx("screens.platform.auth.ui.sessionsPage.mesSessionsActives")} description={tx("screens.platform.auth.ui.sessionsPage.appareilsConnectesAVotreCompteDans")} wide>
       {error ? <FormAlert>{error}</FormAlert> : null}
       {notice ? <FormAlert kind="success">{notice}</FormAlert> : null}
-      {rows === null && !error ? <p className="text-sm text-muted-foreground">Chargement…</p> : null}
-      <ul className="space-y-3" aria-label="Sessions actives">
+      {rows === null && !error ? <p className="text-sm text-muted-foreground">{tx("screens.common.chargement")}</p> : null}
+      <ul className="space-y-3" aria-label={tx("screens.platform.auth.ui.sessionsPage.sessionsActives")}>
         {(rows ?? []).map((row) => (
           <li key={row.id} className="flex flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between" data-testid="session-row">
             <div className="min-w-0 space-y-0.5 text-sm">
               <p className="font-medium">
                 {describeDevice(row)}
-                {row.current ? <span className="ml-2 rounded bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">Cet appareil</span> : null}
-                {row.kind === "impersonation" ? <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Assistance</span> : null}
+                {row.current ? <span className="ml-2 rounded bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">{tx("screens.platform.auth.ui.sessionsPage.cetAppareil")}</span> : null}
+                {row.kind === "impersonation" ? <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">{tx("screens.common.assistance")}</span> : null}
               </p>
               <p className="text-muted-foreground">
-                {row.ip ?? "adresse inconnue"} · rôle {row.activeRole}
-                {row.mfaVerified ? " · 2 étapes" : ""}
+                {txn("screens.platform.auth.ui.sessionsPage.role", { value: row.ip ?? tx("screens.platform.auth.ui.sessionsPage.adresseInconnue"), activeRole: row.activeRole, value2: row.mfaVerified ? (" " + tx("screens.common.n2Etapes")) : "" })}
               </p>
               <p className="text-xs text-muted-foreground">
-                Connecté le {when(row.createdAt)} · actif le {when(row.lastSeenAt)}
+                {txn("screens.platform.auth.ui.sessionsPage.connecteLeActifLe", { createdAt: when(row.createdAt), lastSeenAt: when(row.lastSeenAt) })}
               </p>
             </div>
             <Button type="button" variant={row.current ? "outline" : "destructive"} className="h-11 shrink-0" disabled={busy !== null} onClick={() => void revoke(row)}>
-              {busy === row.id ? "…" : row.current ? "Me déconnecter" : "Révoquer"}
-              <span className="sr-only"> la session {describeDevice(row)}</span>
+              {busy === row.id ? "…" : row.current ? tx("screens.platform.auth.ui.sessionsPage.meDeconnecter") : tx("screens.common.revoquer")}
+              <span className="sr-only"> {txn("screens.platform.auth.ui.sessionsPage.laSession", { row: describeDevice(row) })}</span>
             </Button>
           </li>
         ))}
       </ul>
-      {rows && rows.length === 0 ? <p className="text-sm text-muted-foreground">Aucune session active.</p> : null}
+      {rows && rows.length === 0 ? <p className="text-sm text-muted-foreground">{tx("screens.platform.auth.ui.sessionsPage.aucuneSessionActive")}</p> : null}
       <Button type="button" variant="outline" className="h-11 w-full" disabled={busy !== null} onClick={() => void revokeAll()}>
-        {busy === "all" ? "Déconnexion…" : "Déconnecter tous mes appareils"}
+        {busy === "all" ? tx("screens.platform.auth.ui.sessionsPage.deconnexion") : tx("screens.platform.auth.ui.sessionsPage.deconnecterTousMesAppareils")}
       </Button>
     </AuthShell>
   );

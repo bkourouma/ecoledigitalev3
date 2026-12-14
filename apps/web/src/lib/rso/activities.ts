@@ -3,6 +3,7 @@
  * API client for RSO activity consultation (read-only for PFSO agents)
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { getRSOToken } from './auth';
 
 const API_BASE = '/api/v1/rso';
@@ -51,7 +52,7 @@ export async function listRSOActivities(
 ): Promise<RSOActivityListResponse> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   const queryParams = new URLSearchParams();
@@ -82,8 +83,8 @@ export async function listRSOActivities(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-    throw new Error(error.message || `Erreur ${response.status}: ${response.statusText}`);
+    const error = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
+    throw new Error(error.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
   }
 
   return response.json();
@@ -95,7 +96,7 @@ export async function listRSOActivities(
 export async function getRSOActivityById(activityId: number): Promise<RSOActivity> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   const response = await fetch(`${API_BASE}/activities/${activityId}`, {
@@ -107,8 +108,8 @@ export async function getRSOActivityById(activityId: number): Promise<RSOActivit
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-    throw new Error(error.message || `Erreur ${response.status}: ${response.statusText}`);
+    const error = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
+    throw new Error(error.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
   }
 
   return response.json();
@@ -120,7 +121,7 @@ export async function getRSOActivityById(activityId: number): Promise<RSOActivit
 export async function getRSOActivityTypes(): Promise<string[]> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   try {
@@ -134,7 +135,7 @@ export async function getRSOActivityTypes(): Promise<string[]> {
     });
 
     if (!response.ok) {
-      let errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      let errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
       try {
         const errorData = await response.json();
         errorMessage = errorData.message || errorData.error || errorMessage;
@@ -146,14 +147,14 @@ export async function getRSOActivityTypes(): Promise<string[]> {
 
     const data: RSOActivityTypesResponse = await response.json();
     if (!data || !Array.isArray(data.types)) {
-      throw new Error('Format de réponse invalide: types attendu');
+      throw new Error(tx("screens.lib.rso.activities.formatDeReponseInvalideTypesAttendu"));
     }
     return data.types;
   } catch (error: any) {
     if (error instanceof Error) {
       throw error;
     }
-    throw new Error(error?.message || 'Erreur inconnue lors de la récupération des types d\'activités');
+    throw new Error(error?.message || tx("screens.lib.rso.activities.erreurInconnueLorsDeLaRecuperation"));
   }
 }
 
@@ -170,7 +171,7 @@ export async function createRSOActivity(activityData: {
 }): Promise<RSOActivity> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   const response = await fetch(`${API_BASE}/activities`, {
@@ -184,8 +185,8 @@ export async function createRSOActivity(activityData: {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-    throw new Error(error.message || `Erreur ${response.status}: ${response.statusText}`);
+    const error = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
+    throw new Error(error.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
   }
 
   return response.json();
@@ -207,7 +208,7 @@ export async function updateRSOActivity(
 ): Promise<RSOActivity> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   const response = await fetch(`${API_BASE}/activities/${activityId}`, {
@@ -221,8 +222,8 @@ export async function updateRSOActivity(
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-    throw new Error(error.message || `Erreur ${response.status}: ${response.statusText}`);
+    const error = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
+    throw new Error(error.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
   }
 
   return response.json();
@@ -234,7 +235,7 @@ export async function updateRSOActivity(
 export async function deleteRSOActivity(activityId: number): Promise<void> {
   const token = getRSOToken();
   if (!token) {
-    throw new Error('Non authentifié. Veuillez vous connecter.');
+    throw new Error(tx("screens.lib.rso.activities.nonAuthentifieVeuillezVousConnecter"));
   }
 
   const response = await fetch(`${API_BASE}/activities/${activityId}`, {
@@ -246,8 +247,8 @@ export async function deleteRSOActivity(activityId: number): Promise<void> {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Erreur inconnue' }));
-    throw new Error(error.message || `Erreur ${response.status}: ${response.statusText}`);
+    const error = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
+    throw new Error(error.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
   }
 }
 

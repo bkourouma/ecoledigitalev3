@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -57,15 +58,15 @@ export default function InscriptionPage() {
   const handleDelete = async (enrollment: StudentEnrollmentWithDetails) => {
     const studentName = enrollment.student 
       ? `${enrollment.student.firstName} ${enrollment.student.lastName}`
-      : "cet étudiant";
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer l'inscription de ${studentName} ?\n\nCette action est irréversible.`;
+      : tx("screens.common.cetEtudiant");
+    const confirmMessage = tx("screens.anneeAcademique.inscription.page.etesVousSurDeVouloirSupprimer", { studentName });
 
     if (window.confirm(confirmMessage)) {
       try {
         await deleteEnrollmentMutation.mutateAsync(enrollment.id);
       } catch (error: any) {
         console.error("Error deleting enrollment:", error);
-        alert(`Erreur lors de la suppression: ${error?.message || "Erreur inconnue"}`);
+        alert(tx("screens.anneeAcademique.inscription.page.erreurLorsDeLaSuppression", { value: error?.message || tx("screens.common.erreurInconnue") }));
       }
     }
   };
@@ -77,18 +78,18 @@ export default function InscriptionPage() {
           <CardHeader>
             <div className="flex items-center space-x-2">
               <AlertCircle className="h-5 w-5 text-orange-600" />
-              <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+              <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700 mb-4">
-              Vous devez d'abord créer et activer une année académique avant de pouvoir inscrire des étudiants.
+              {tx("screens.common.vousDevezDAbordCreerEt2")}
             </p>
             <Button
               onClick={() => window.location.href = '/annee-academique/demarrer'}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Démarrer une Année Académique
+              {tx("screens.common.demarrerUneAnneeAcademique")}
             </Button>
           </CardContent>
         </Card>
@@ -101,9 +102,9 @@ export default function InscriptionPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Inscriptions</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.inscriptions")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les inscriptions des étudiants
+              {tx("screens.anneeAcademique.inscription.page.gerezLesInscriptionsDesEtudiants")}
             </p>
           </div>
         </div>
@@ -114,13 +115,13 @@ export default function InscriptionPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les inscriptions. Vérifiez votre connexion.
+                  {tx("screens.anneeAcademique.inscription.page.impossibleDeChargerLesInscriptionsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -146,10 +147,10 @@ export default function InscriptionPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Inscriptions des Étudiants
+            {tx("screens.anneeAcademique.inscription.page.inscriptionsDesEtudiants")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les inscriptions des étudiants pour l'année académique {activeYear.name}
+            {txn("screens.anneeAcademique.inscription.page.gerezLesInscriptionsDesEtudiantsPour", { activeYearName: activeYear.name })}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -162,7 +163,7 @@ export default function InscriptionPage() {
             className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle inscription
+            {tx("screens.common.nouvelleInscription")}
           </Button>
         </div>
       </div>
@@ -174,7 +175,7 @@ export default function InscriptionPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total inscriptions
+                  {tx("screens.anneeAcademique.inscription.page.totalInscriptions")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.totalEnrollments}</p>
               </div>
@@ -188,7 +189,7 @@ export default function InscriptionPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Actives
+                  {tx("screens.common.actives")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.activeEnrollments}</p>
               </div>
@@ -202,7 +203,7 @@ export default function InscriptionPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Classes
+                  {tx("screens.common.classes")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.classesCount}</p>
               </div>
@@ -216,7 +217,7 @@ export default function InscriptionPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total frais
+                  {tx("screens.anneeAcademique.inscription.page.totalFrais")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {formatAmountFCFA(stats.totalFees)}
@@ -238,7 +239,7 @@ export default function InscriptionPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, email, matricule ou classe..."
+                placeholder={tx("screens.anneeAcademique.inscription.page.rechercherParNomEmailMatriculeOu")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-cyan-500 focus:ring-cyan-500"
@@ -258,10 +259,10 @@ export default function InscriptionPage() {
               <Select value={classFilter} onValueChange={setClassFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-cyan-500 focus:ring-cyan-500">
                   <Filter className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par classe" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParClasse")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="all">Toutes les classes</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                   {classes.map((classe) => (
                     <SelectItem key={classe.id} value={classe.id}>
                       {classe.name}
@@ -275,7 +276,7 @@ export default function InscriptionPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredEnrollments.length}</span>
               <span className="ml-1">
-                {filteredEnrollments.length === 1 ? 'inscription trouvée' : 'inscriptions trouvées'}
+                {filteredEnrollments.length === 1 ? tx("screens.anneeAcademique.inscription.page.inscriptionTrouvee") : tx("screens.anneeAcademique.inscription.page.inscriptionsTrouvees")}
               </span>
             </div>
           </div>
@@ -290,7 +291,7 @@ export default function InscriptionPage() {
               <div className="bg-gradient-to-br from-cyan-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-cyan-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des inscriptions...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.anneeAcademique.inscription.page.chargementDesInscriptions")}</p>
             </div>
           </CardContent>
         </Card>
@@ -306,18 +307,18 @@ export default function InscriptionPage() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                  {searchQuery || classFilter !== "all" ? "Aucun résultat trouvé" : "Aucune inscription trouvée"}
+                  {searchQuery || classFilter !== "all" ? tx("screens.common.aucunResultatTrouve") : tx("screens.anneeAcademique.inscription.page.aucuneInscriptionTrouvee")}
                 </h3>
                 <p className="text-gray-600 text-lg">
                   {searchQuery || classFilter !== "all" 
-                    ? "Aucune inscription ne correspond à vos critères de recherche"
-                    : "Commencez par créer votre première inscription"}
+                    ? tx("screens.anneeAcademique.inscription.page.aucuneInscriptionNeCorrespondAVos")
+                    : tx("screens.anneeAcademique.inscription.page.commencezParCreerVotrePremiereInscription")}
                 </p>
               </div>
               {!searchQuery && classFilter === "all" && (
                 <Button onClick={handleCreateNew} className="bg-gradient-to-r from-cyan-500 to-blue-600">
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle inscription
+                  {tx("screens.common.nouvelleInscription")}
                 </Button>
               )}
             </div>
@@ -344,17 +345,17 @@ export default function InscriptionPage() {
                   <div className="space-y-2 mb-4">
                     {enrollment.student?.email && (
                       <p className="text-white/90 text-sm">
-                        <span className="font-medium">Email:</span> {enrollment.student.email}
+                        <span className="font-medium">{tx("screens.common.email2")}</span> {enrollment.student.email}
                       </p>
                     )}
                     {enrollment.student?.studentNumber && (
                       <p className="text-white/90 text-sm">
-                        <span className="font-medium">Matricule:</span> {enrollment.student.studentNumber}
+                        <span className="font-medium">{tx("screens.anneeAcademique.inscription.page.matricule")}</span> {enrollment.student.studentNumber}
                       </p>
                     )}
                     {enrollment.class && (
                       <p className="text-white/90 text-sm">
-                        <span className="font-medium">Classe:</span> {enrollment.class.name} ({enrollment.class.code})
+                        <span className="font-medium">{tx("screens.common.classe3")}</span> {enrollment.class.name} ({enrollment.class.code})
                       </p>
                     )}
                     {enrollment.class?.programme && (
@@ -363,7 +364,7 @@ export default function InscriptionPage() {
                       </p>
                     )}
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Date:</span> {new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale())}
+                      <span className="font-medium">{tx("screens.common.date2")}</span> {new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale())}
                     </p>
                   </div>
 
@@ -376,7 +377,7 @@ export default function InscriptionPage() {
                         e.stopPropagation();
                         handleEdit(enrollment);
                       }}
-                      title="Modifier"
+                      title={tx("screens.common.modifier")}
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
@@ -389,7 +390,7 @@ export default function InscriptionPage() {
                         handleDelete(enrollment);
                       }}
                       disabled={deleteEnrollmentMutation.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteEnrollmentMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

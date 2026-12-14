@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Badge } from "@ecoledigitale/ui";
 import { Progress } from "@/components/ui/progress";
 import { Eye, Edit, CheckCircle, Clock, AlertTriangle, FileText, User, Calendar } from "lucide-react";
@@ -25,9 +26,9 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
     } as const;
 
     const labels = {
-      in_progress: "En cours",
-      submitted: "Soumis",
-      graded: "Corrigé"
+      in_progress: tx("screens.common.enCours"),
+      submitted: tx("screens.common.soumis"),
+      graded: tx("screens.common.corrige")
     };
 
     const icons = {
@@ -51,12 +52,12 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
       return `${submission.final_score}/20`;
     }
     if (submission.auto_score !== null && submission.auto_score !== undefined) {
-      return `${submission.auto_score}/20 (auto)`;
+      return tx("screens.components.evaluations.submissionsList.n20Auto", { auto_score: submission.auto_score });
     }
     if (submission.manual_score !== null && submission.manual_score !== undefined) {
       return `${submission.manual_score}/20`;
     }
-    return "Non noté";
+    return tx("screens.common.nonNote");
   };
 
   const getScoreColor = (score: number | null | undefined) => {
@@ -74,7 +75,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
         submissionId,
       });
     } catch (error) {
-      alert('Erreur lors de la correction automatique: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaCorrectionAutomatique", { error: String(error) }));
     }
   };
 
@@ -94,9 +95,9 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
               <FileText className="h-6 w-6 text-muted-foreground" />
             </div>
             <div>
-              <h3 className="text-lg font-medium">Aucune soumission</h3>
+              <h3 className="text-lg font-medium">{tx("screens.common.aucuneSoumission")}</h3>
               <p className="text-muted-foreground">
-                Aucun étudiant n'a encore soumis ce devoir.
+                {tx("screens.components.evaluations.submissionsList.aucunEtudiantNAEncoreSoumis")}
               </p>
             </div>
           </div>
@@ -118,14 +119,14 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
                   {getStatusBadge(submission.status)}
                   {submission.is_late && (
                     <Badge variant="destructive" className="text-xs">
-                      En retard
+                      {tx("screens.common.enRetard2")}
                     </Badge>
                   )}
                 </div>
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <span>{submission.student_number}</span>
                   <span>{submission.student_email}</span>
-                  <span>Tentative {submission.attempt_number}</span>
+                  <span>{txn("screens.common.tentative2", { attempt_number: submission.attempt_number })}</span>
                 </div>
               </div>
               
@@ -139,7 +140,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
                         onClick={() => handleAutoGrade(submission.id)}
                         disabled={autoGradeMutation.isPending}
                       >
-                        Correction auto
+                        {tx("screens.common.correctionAuto")}
                       </Button>
                     )}
                     <Link href={`/academic/evaluations/${assignmentId}/grading/${submission.id}`}>
@@ -162,7 +163,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
               {/* Score */}
               <div>
-                <p className="font-medium">Note</p>
+                <p className="font-medium">{tx("screens.common.note3")}</p>
                 <p className={getScoreColor(submission.final_score || submission.auto_score || submission.manual_score)}>
                   {getScoreDisplay(submission)}
                 </p>
@@ -170,7 +171,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
 
               {/* Submission date */}
               <div>
-                <p className="font-medium">Soumis le</p>
+                <p className="font-medium">{tx("screens.common.soumisLe")}</p>
                 <p className="text-muted-foreground">
                   {submission.submitted_at ? (
                     <>
@@ -181,7 +182,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
                       </span>
                     </>
                   ) : (
-                    "Non soumis"
+                    tx("screens.components.evaluations.submissionsList.nonSoumis")
                   )}
                 </p>
               </div>
@@ -189,7 +190,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
               {/* Time spent (for evaluations) */}
               {submission.assignment_type === 'evaluation' && (
                 <div>
-                  <p className="font-medium">Temps passé</p>
+                  <p className="font-medium">{tx("screens.common.tempsPasse")}</p>
                   <p className="text-muted-foreground">
                     {formatTime(submission.time_spent_seconds)}
                   </p>
@@ -199,7 +200,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
               {/* File info (for homework) */}
               {submission.assignment_type === 'homework' && submission.submitted_file_name && (
                 <div>
-                  <p className="font-medium">Fichier</p>
+                  <p className="font-medium">{tx("screens.common.fichier")}</p>
                   <p className="text-muted-foreground">
                     {submission.submitted_file_name}
                     <br />
@@ -213,7 +214,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
               {/* Grading info */}
               {submission.status === 'graded' && (
                 <div>
-                  <p className="font-medium">Corrigé le</p>
+                  <p className="font-medium">{tx("screens.components.evaluations.submissionsList.corrigeLe")}</p>
                   <p className="text-muted-foreground">
                     {submission.graded_at && format(new Date(submission.graded_at), "dd/MM/yyyy à HH:mm", { locale: fr })}
                   </p>
@@ -225,7 +226,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
             {(submission.final_score !== null && submission.final_score !== undefined) && (
               <div className="mt-4">
                 <div className="flex justify-between text-xs text-muted-foreground mb-1">
-                  <span>Score</span>
+                  <span>{tx("screens.common.score")}</span>
                   <span>{((submission.final_score / 20) * 100).toFixed(0)}%</span>
                 </div>
                 <Progress value={(submission.final_score / 20) * 100} className="h-2" />
@@ -235,7 +236,7 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
             {/* Feedback preview */}
             {submission.feedback && (
               <div className="mt-4 p-3 bg-muted rounded-md">
-                <p className="text-sm font-medium mb-1">Commentaires</p>
+                <p className="text-sm font-medium mb-1">{tx("screens.common.commentaires")}</p>
                 <p className="text-sm text-muted-foreground line-clamp-2">
                   {submission.feedback}
                 </p>
@@ -250,23 +251,23 @@ export default function SubmissionsList({ assignmentId, submissions, showActions
         <CardContent className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
             <div>
-              <p className="font-medium">Total</p>
-              <p className="text-muted-foreground">{submissions.length} soumission{submissions.length > 1 ? 's' : ''}</p>
+              <p className="font-medium">{tx("screens.common.total")}</p>
+              <p className="text-muted-foreground">{txn("screens.components.evaluations.submissionsList.soumission", { submissionsLength: submissions.length, value: submissions.length > 1 ? 's' : '' })}</p>
             </div>
             <div>
-              <p className="font-medium">Soumis</p>
+              <p className="font-medium">{tx("screens.common.soumis")}</p>
               <p className="text-muted-foreground">
                 {submissions.filter(s => s.status === 'submitted' || s.status === 'graded').length}
               </p>
             </div>
             <div>
-              <p className="font-medium">Corrigé</p>
+              <p className="font-medium">{tx("screens.common.corrige")}</p>
               <p className="text-muted-foreground">
                 {submissions.filter(s => s.status === 'graded').length}
               </p>
             </div>
             <div>
-              <p className="font-medium">Note moyenne</p>
+              <p className="font-medium">{tx("screens.common.noteMoyenne")}</p>
               <p className="text-muted-foreground">
                 {(() => {
                   const gradedSubmissions = submissions.filter(s => s.final_score !== null && s.final_score !== undefined);

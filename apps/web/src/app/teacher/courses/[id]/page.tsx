@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
@@ -97,13 +98,13 @@ export default function TeacherSessionDetailPage() {
     return (
       <div className="max-w-7xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-3">
-              Session introuvable ou non affectée à votre compte.
+              {tx("screens.teacher.courses.pId.page.sessionIntrouvableOuNonAffecteeA")}
             </p>
           </CardContent>
         </Card>
@@ -114,11 +115,11 @@ export default function TeacherSessionDetailPage() {
   const ueName = `${session.ue_code} — ${session.ue_libelle}`;
 
   const TABS: Array<{ id: Tab; label: string; icon: React.ElementType }> = [
-    { id: "details", label: "Détails", icon: Info },
-    { id: "seances", label: "Séances & présence", icon: CalendarDays },
-    { id: "supports", label: "Supports de cours", icon: FolderOpen },
-    { id: "evaluations", label: "Évaluations", icon: ClipboardList },
-    { id: "resultats", label: "Résultats & UV", icon: GraduationCap },
+    { id: "details", label: tx("screens.common.details"), icon: Info },
+    { id: "seances", label: tx("screens.common.seancesPresence"), icon: CalendarDays },
+    { id: "supports", label: tx("screens.common.supportsDeCours"), icon: FolderOpen },
+    { id: "evaluations", label: tx("screens.common.evaluations"), icon: ClipboardList },
+    { id: "resultats", label: tx("screens.common.resultatsUv"), icon: GraduationCap },
   ];
 
   return (
@@ -126,7 +127,7 @@ export default function TeacherSessionDetailPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
@@ -162,16 +163,16 @@ export default function TeacherSessionDetailPage() {
       {tab === "details" && (
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de la session</CardTitle>
-            <CardDescription>Session que vous animez.</CardDescription>
+            <CardTitle>{tx("screens.common.informationsDeLaSession")}</CardTitle>
+            <CardDescription>{tx("screens.teacher.courses.pId.page.sessionQueVousAnimez")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="UE" value={ueName} />
-              <Field label="Libellé" value={session.libelle} />
-              <Field label="Date de début" value={fmtDate(session.date_debut)} />
-              <Field label="Date de fin" value={fmtDate(session.date_fin)} />
-              <Field label="Étudiants inscrits" value={session.nb_inscrits ?? 0} />
+              <Field label={tx("screens.common.libelle2")} value={session.libelle} />
+              <Field label={tx("screens.common.dateDeDebut2")} value={fmtDate(session.date_debut)} />
+              <Field label={tx("screens.common.dateDeFin")} value={fmtDate(session.date_fin)} />
+              <Field label={tx("screens.common.etudiantsInscrits")} value={session.nb_inscrits ?? 0} />
             </div>
           </CardContent>
         </Card>
@@ -211,7 +212,7 @@ function SupportsTab({ sessionId }: { sessionId: string }) {
       <Card>
         <CardContent className="py-8">
           <p className="text-sm text-muted-foreground">
-            Aucun ECUE n'est rattaché à l'UE de cette session.
+            {tx("screens.teacher.courses.pId.page.aucunEcueNEstRattacheA")}
           </p>
         </CardContent>
       </Card>
@@ -222,9 +223,9 @@ function SupportsTab({ sessionId }: { sessionId: string }) {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Supports par ECUE</CardTitle>
+          <CardTitle>{tx("screens.teacher.courses.pId.page.supportsParEcue")}</CardTitle>
           <CardDescription>
-            Choisissez l'ECUE pour ajouter ou consulter ses supports de cours.
+            {tx("screens.teacher.courses.pId.page.choisissezLEcuePourAjouterOu")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -232,7 +233,7 @@ function SupportsTab({ sessionId }: { sessionId: string }) {
             <label className="text-sm font-medium">ECUE</label>
             <Select value={selectedEcueId} onValueChange={setSelectedEcueId}>
               <SelectTrigger>
-                <SelectValue placeholder="Sélectionner un ECUE" />
+                <SelectValue placeholder={tx("screens.common.selectionnerUnEcue")} />
               </SelectTrigger>
               <SelectContent>
                 {ecues.map((e) => (
@@ -280,7 +281,7 @@ function EvaluationsTab({ sessionId }: { sessionId: string }) {
       <Card>
         <CardContent className="py-8">
           <p className="text-sm text-muted-foreground">
-            Aucun ECUE n'est rattaché à l'UE de cette session.
+            {tx("screens.teacher.courses.pId.page.aucunEcueNEstRattacheA")}
           </p>
         </CardContent>
       </Card>
@@ -291,9 +292,9 @@ function EvaluationsTab({ sessionId }: { sessionId: string }) {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Évaluations par ECUE</CardTitle>
+          <CardTitle>{tx("screens.common.evaluationsParEcue")}</CardTitle>
           <CardDescription>
-            Choisissez l'ECUE pour gérer ses devoirs, contrôles et corrections.
+            {tx("screens.common.choisissezLEcuePourGererSes")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -301,7 +302,7 @@ function EvaluationsTab({ sessionId }: { sessionId: string }) {
             <label className="text-sm font-medium">ECUE</label>
             <Select value={selectedEcueId} onValueChange={setSelectedEcueId}>
               <SelectTrigger>
-                <SelectValue placeholder="Sélectionner un ECUE" />
+                <SelectValue placeholder={tx("screens.common.selectionnerUnEcue")} />
               </SelectTrigger>
               <SelectContent>
                 {ecues.map((e) => (
@@ -338,9 +339,9 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Résultats ECUE & validation UV</CardTitle>
+          <CardTitle>{tx("screens.common.resultatsEcueValidationUv")}</CardTitle>
           <CardDescription>
-            Moyennes par ECUE ; validation auto ≥ 10/20 ou manuelle.
+            {tx("screens.teacher.courses.pId.page.moyennesParEcueValidationAuto10")}
           </CardDescription>
         </div>
         <Button
@@ -353,7 +354,7 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
           ) : (
             <RefreshCw className="h-4 w-4 mr-2" />
           )}
-          Recalculer
+          {tx("screens.common.recalculer")}
         </Button>
       </CardHeader>
       <CardContent>
@@ -361,17 +362,17 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         ) : rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun résultat. Cliquez « Recalculer » après avoir noté les copies.
+            {tx("screens.teacher.courses.pId.page.aucunResultatCliquezRecalculerApresAvoir")}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2 pr-3">Étudiant</th>
+                  <th className="py-2 pr-3">{tx("screens.common.etudiant")}</th>
                   <th className="py-2 pr-3">ECUE</th>
-                  <th className="py-2 pr-3">Moyenne</th>
-                  <th className="py-2 pr-3">Validée</th>
+                  <th className="py-2 pr-3">{tx("screens.common.moyenne")}</th>
+                  <th className="py-2 pr-3">{tx("screens.common.validee")}</th>
                   <th className="py-2"></th>
                 </tr>
               </thead>
@@ -387,8 +388,8 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
                     <td className="py-2 pr-3">{r.moyenne != null ? r.moyenne : "—"}</td>
                     <td className="py-2 pr-3">
                       <span className={r.validee ? "text-green-700" : "text-amber-700"}>
-                        {r.validee ? "Oui" : "Non"}
-                        {r.validee_manuellement ? " (manuelle)" : ""}
+                        {r.validee ? tx("screens.common.oui") : tx("screens.common.non")}
+                        {r.validee_manuellement ? (" " + tx("screens.common.manuelle")) : ""}
                       </span>
                     </td>
                     <td className="py-2 text-right">
@@ -401,7 +402,7 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
                             .then(() => resultsQuery.refetch())
                         }
                       >
-                        {r.validee ? "Invalider" : "Valider"}
+                        {r.validee ? tx("screens.common.invalider") : tx("screens.common.valider")}
                       </Button>
                     </td>
                   </tr>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -80,19 +81,19 @@ function teacherLabel(t: any): string {
 }
 
 const STATUT_LABEL: Record<string, string> = {
-  brouillon: "Brouillon",
-  ouvert: "Ouvert",
-  complet: "Complet",
-  en_cours: "En cours",
-  termine: "Terminé",
-  annule: "Annulé",
+  get brouillon() { return tx("screens.common.brouillon"); },
+  get ouvert() { return tx("screens.common.ouvert"); },
+  get complet() { return tx("screens.common.complet"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.termine"); },
+  get annule() { return tx("screens.common.annule"); },
 };
 
 const ENROLLMENT_STATUT_LABEL: Record<string, string> = {
-  en_attente_paiement: "En attente paiement",
-  confirmee: "Confirmée",
-  terminee: "Terminée",
-  annulee: "Annulée",
+  get en_attente_paiement() { return tx("screens.common.enAttentePaiement"); },
+  get confirmee() { return tx("screens.common.confirmee"); },
+  get terminee() { return tx("screens.common.terminee"); },
+  get annulee() { return tx("screens.common.annulee"); },
 };
 
 const ATTENDANCE = ["present", "absent", "retard", "excuse"];
@@ -132,7 +133,7 @@ export default function ProfessionalSessionDetailPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-3">Chargement de la classe…</p>
+            <p className="text-gray-600 mt-3">{tx("screens.common.chargementDeLaClasse")}</p>
           </CardContent>
         </Card>
       </div>
@@ -144,13 +145,13 @@ export default function ProfessionalSessionDetailPage() {
       <div className="max-w-7xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-3">
-              {(sessionQuery.error as Error)?.message ?? "Session introuvable."}
+              {(sessionQuery.error as Error)?.message ?? tx("screens.professionnel.admin.sessions.pId.page.sessionIntrouvable")}
             </p>
           </CardContent>
         </Card>
@@ -164,15 +165,15 @@ export default function ProfessionalSessionDetailPage() {
   const places =
     session.capacite_max != null
       ? `${session.nb_inscriptions_actives ?? 0} / ${session.capacite_max}`
-      : `${session.nb_inscriptions_actives ?? 0} (capacité illimitée)`;
+      : tx("screens.professionnel.admin.sessions.pId.page.capaciteIllimitee", { value: session.nb_inscriptions_actives ?? 0 });
 
   const TABS: Array<{ id: Tab; label: string; icon: React.ElementType }> = [
-    { id: "details", label: "Détails", icon: Info },
-    { id: "inscrits", label: "Inscrits", icon: Users },
-    { id: "enseignants", label: "Enseignants", icon: UserCog },
-    { id: "seances", label: "Séances & présence", icon: CalendarDays },
-    { id: "evaluations", label: "Évaluations", icon: ClipboardList },
-    { id: "resultats", label: "Résultats & UV", icon: GraduationCap },
+    { id: "details", label: tx("screens.common.details"), icon: Info },
+    { id: "inscrits", label: tx("screens.common.inscrits"), icon: Users },
+    { id: "enseignants", label: tx("screens.common.enseignants"), icon: UserCog },
+    { id: "seances", label: tx("screens.common.seancesPresence"), icon: CalendarDays },
+    { id: "evaluations", label: tx("screens.common.evaluations"), icon: ClipboardList },
+    { id: "resultats", label: tx("screens.common.resultatsUv"), icon: GraduationCap },
   ];
 
   return (
@@ -181,7 +182,7 @@ export default function ProfessionalSessionDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
@@ -195,7 +196,7 @@ export default function ProfessionalSessionDetailPage() {
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
@@ -203,7 +204,7 @@ export default function ProfessionalSessionDetailPage() {
       {session.semestre_id && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3">
           <p className="text-sm text-indigo-900">
-            Cette classe fait partie du{" "}
+            {tx("screens.professionnel.admin.sessions.pId.page.cetteClasseFaitPartieDu")}{" "}
             <span className="font-semibold">{session.semestre_libelle}</span>
             {session.filiere_nom ? (
               <>
@@ -212,7 +213,7 @@ export default function ProfessionalSessionDetailPage() {
                 {session.filiere_code ? ` (${session.filiere_code})` : ""}
               </>
             ) : null}
-            . Pour voir toutes les UE du semestre :
+            {tx("screens.professionnel.admin.sessions.pId.page.pourVoirToutesLesUeDu")}
           </p>
           <Button
             variant="outline"
@@ -222,7 +223,7 @@ export default function ProfessionalSessionDetailPage() {
               router.push(`${LIST_URL}/semestre/${session.semestre_id}`)
             }
           >
-            Voir toutes les UE du semestre
+            {tx("screens.professionnel.admin.sessions.pId.page.voirToutesLesUeDuSemestre")}
           </Button>
         </div>
       )}
@@ -253,16 +254,16 @@ export default function ProfessionalSessionDetailPage() {
       {activeTab === "details" && (
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de la classe</CardTitle>
-            <CardDescription>Occurrence datée et inscriptible d'une UE.</CardDescription>
+            <CardTitle>{tx("screens.common.informationsDeLaClasse")}</CardTitle>
+            <CardDescription>{tx("screens.professionnel.admin.sessions.pId.page.occurrenceDateeEtInscriptibleDUne")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="UE" value={ueName} />
-              <Field label="Nom de la classe" value={session.libelle} />
-              <Field label="Date de début" value={fmtDate(session.date_debut)} />
-              <Field label="Date de fin" value={fmtDate(session.date_fin)} />
-              <Field label="Salle" value={classroom ? classroom.name ?? classroom.code : session.classroom_id ?? null} />
+              <Field label={tx("screens.common.nomDeLaClasse")} value={session.libelle} />
+              <Field label={tx("screens.common.dateDeDebut2")} value={fmtDate(session.date_debut)} />
+              <Field label={tx("screens.common.dateDeFin")} value={fmtDate(session.date_fin)} />
+              <Field label={tx("screens.common.salle")} value={classroom ? classroom.name ?? classroom.code : session.classroom_id ?? null} />
             </div>
           </CardContent>
         </Card>
@@ -306,7 +307,7 @@ function EvaluationsTab({ sessionId, ueId }: { sessionId: string; ueId: string }
       <Card>
         <CardContent className="py-8">
           <p className="text-sm text-muted-foreground">
-            Aucun ECUE n'est rattaché à l'UE de cette classe. Composez l'UE pour ajouter des ECUE.
+            {tx("screens.professionnel.admin.sessions.pId.page.aucunEcueNEstRattacheA")}
           </p>
         </CardContent>
       </Card>
@@ -317,9 +318,9 @@ function EvaluationsTab({ sessionId, ueId }: { sessionId: string; ueId: string }
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Évaluations par ECUE</CardTitle>
+          <CardTitle>{tx("screens.common.evaluationsParEcue")}</CardTitle>
           <CardDescription>
-            Choisissez l'ECUE pour gérer ses devoirs, contrôles et corrections.
+            {tx("screens.common.choisissezLEcuePourGererSes")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -328,8 +329,8 @@ function EvaluationsTab({ sessionId, ueId }: { sessionId: string; ueId: string }
             <SearchableSelect
               value={selectedEcueId}
               onChange={setSelectedEcueId}
-              placeholder="Sélectionner un ECUE"
-              searchPlaceholder="Rechercher un ECUE…"
+              placeholder={tx("screens.common.selectionnerUnEcue")}
+              searchPlaceholder={tx("screens.professionnel.admin.sessions.pId.page.rechercherUnEcue")}
               options={ecues.map((e) => ({
                 value: e.ecue_id,
                 label: `${e.ecue_code} — ${e.ecue_libelle}`,
@@ -389,10 +390,9 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
     <Card>
       <CardHeader className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div>
-          <CardTitle>Enseignants par ECUE</CardTitle>
+          <CardTitle>{tx("screens.common.enseignantsParEcue")}</CardTitle>
           <CardDescription>
-            Enseignant affecté à chaque ECUE de l'UE (lecture seule). La modification se fait via
-            « Modifier les affectations » ou à la création de la classe.
+            {tx("screens.professionnel.admin.sessions.pId.page.enseignantAffecteAChaqueEcueDe")}
           </CardDescription>
         </div>
         <Button
@@ -402,7 +402,7 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
           onClick={() => router.push(`${LIST_URL}/${sessionId}/edit`)}
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier les affectations
+          {tx("screens.professionnel.admin.sessions.pId.page.modifierLesAffectations")}
         </Button>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -413,11 +413,10 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
               <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium">
-                  {missingObligatoire.length} ECUE obligatoire(s) sans enseignant
+                  {txn("screens.professionnel.admin.sessions.pId.page.ecueObligatoireSSansEnseignant", { missingObligatoireLength: missingObligatoire.length })}
                 </p>
                 <p>
-                  La classe <span className="font-medium">ne pourra pas être ouverte</span> tant
-                  que chaque ECUE obligatoire n'a pas d'enseignant affecté.
+                  {tx("screens.professionnel.admin.sessions.pId.page.laClasse")} <span className="font-medium">{tx("screens.professionnel.admin.sessions.pId.page.nePourraPasEtreOuverte")}</span> {tx("screens.professionnel.admin.sessions.pId.page.tantQueChaqueEcueObligatoireN")}
                 </p>
               </div>
             </div>
@@ -425,9 +424,9 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
             <div className="flex items-center gap-2 rounded-md border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <p>
-                Tous les ECUE obligatoires ont un enseignant. La classe peut être ouverte
+                {tx("screens.professionnel.admin.sessions.pId.page.tousLesEcueObligatoiresOntUn")}
                 {missingOptional.length > 0
-                  ? ` (${missingOptional.length} ECUE optionnel(s) encore sans enseignant).`
+                  ? (" " + tx("screens.professionnel.admin.sessions.pId.page.ecueOptionnelSEncoreSansEnseignant", { missingOptionalLength: missingOptional.length }))
                   : "."}
               </p>
             </div>
@@ -435,7 +434,7 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
 
         {rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun ECUE rattaché à l'UE de cette classe. Composez l'UE pour ajouter des ECUE.
+            {tx("screens.common.aucunEcueRattacheALUe")}
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -443,9 +442,9 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
               <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                 <tr>
                   <th className="py-2 pr-3">ECUE</th>
-                  <th className="py-2 pr-3">Obligatoire</th>
-                  <th className="py-2 pr-3 w-72">Enseignant</th>
-                  <th className="py-2 pr-3">État</th>
+                  <th className="py-2 pr-3">{tx("screens.common.obligatoire")}</th>
+                  <th className="py-2 pr-3 w-72">{tx("screens.common.enseignant")}</th>
+                  <th className="py-2 pr-3">{tx("screens.common.etat")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -457,11 +456,11 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
                         <td className="py-2 pr-3">
                           <span className="font-mono text-xs">{r.ecue_code}</span> {r.ecue_libelle}
                         </td>
-                        <td className="py-2 pr-3">{r.est_obligatoire ? "Oui" : "Non"}</td>
-                        <td className="py-2 pr-3 text-muted-foreground italic">Pas d'enseignant</td>
+                        <td className="py-2 pr-3">{r.est_obligatoire ? tx("screens.common.oui") : tx("screens.common.non")}</td>
+                        <td className="py-2 pr-3 text-muted-foreground italic">{tx("screens.common.pasDEnseignant")}</td>
                         <td className="py-2 pr-3 whitespace-nowrap">
                           <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700">
-                            Note de conduite (semestre)
+                            {tx("screens.common.noteDeConduiteSemestre")}
                           </span>
                         </td>
                       </tr>
@@ -472,10 +471,10 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
                       <td className="py-2 pr-3">
                         <span className="font-mono text-xs">{r.ecue_code}</span> {r.ecue_libelle}
                       </td>
-                      <td className="py-2 pr-3">{r.est_obligatoire ? "Oui" : "Non"}</td>
+                      <td className="py-2 pr-3">{r.est_obligatoire ? tx("screens.common.oui") : tx("screens.common.non")}</td>
                       <td className="py-2 pr-3">
                         {unassigned ? (
-                          <span className="text-muted-foreground">— Non affecté —</span>
+                          <span className="text-muted-foreground">{tx("screens.common.nonAffecte2")}</span>
                         ) : (
                           teacherNameById[r.enseignant_id] ?? "—"
                         )}
@@ -490,12 +489,12 @@ function EcueTeachersTab({ sessionId }: { sessionId: string }) {
                             }`}
                           >
                             <AlertTriangle className="h-3 w-3" />
-                            Non affecté
+                            {tx("screens.common.nonAffecte")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
                             <CheckCircle2 className="h-3 w-3" />
-                            Affecté
+                            {tx("screens.common.affecte")}
                           </span>
                         )}
                       </td>
@@ -543,7 +542,7 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
       setForm({ ecue_id: "", date: "", heure_debut: "", heure_fin: "", libelle: "" });
       seancesQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création de la séance.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaCreationDe"));
     }
   }
 
@@ -554,12 +553,12 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
       )}
       <Card>
         <CardHeader>
-          <CardTitle>Séances planifiées</CardTitle>
-          <CardDescription>Créneaux par ECUE ; cliquez « Appel » pour la présence.</CardDescription>
+          <CardTitle>{tx("screens.common.seancesPlanifiees")}</CardTitle>
+          <CardDescription>{tx("screens.professionnel.admin.sessions.pId.page.creneauxParEcueCliquezAppelPour")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {seances.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucune séance planifiée.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.professionnel.admin.sessions.pId.page.aucuneSeancePlanifiee")}</p>
           ) : (
             <div className="overflow-x-auto">
               {/* whitespace-nowrap : une séance tient sur une seule ligne, le
@@ -567,10 +566,10 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
               <table className="w-full text-sm whitespace-nowrap">
                 <thead className="text-left text-muted-foreground border-b">
                   <tr>
-                    <th className="py-2 pr-3">Date</th>
-                    <th className="py-2 pr-3">Horaire</th>
+                    <th className="py-2 pr-3">{tx("screens.common.date")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.horaire")}</th>
                     <th className="py-2 pr-3">ECUE</th>
-                    <th className="py-2 pr-3">Libellé</th>
+                    <th className="py-2 pr-3">{tx("screens.common.libelle2")}</th>
                     <th className="py-2"></th>
                   </tr>
                 </thead>
@@ -587,7 +586,7 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
                       <td className="py-2 pr-3">{s.libelle ?? "—"}</td>
                       <td className="py-2 text-right space-x-2">
                         <Button variant="outline" size="sm" onClick={() => setSelectedSeance(s.id)}>
-                          Appel
+                          {tx("screens.common.appel")}
                         </Button>
                         <Button
                           variant="outline"
@@ -610,8 +609,8 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
               <SearchableSelect
                 value={form.ecue_id}
                 onChange={(v) => setForm({ ...form, ecue_id: v })}
-                placeholder="Choisir une ECUE"
-                searchPlaceholder="Rechercher un ECUE…"
+                placeholder={tx("screens.common.choisirUneEcue")}
+                searchPlaceholder={tx("screens.professionnel.admin.sessions.pId.page.rechercherUnEcue")}
                 options={ecueOptions.map((e) => ({
                   value: e.ecue_id,
                   label: `${e.ecue_code} — ${e.ecue_libelle}`,
@@ -619,21 +618,21 @@ function SeancesTab({ sessionId, ueId }: { sessionId: string; ueId: string }) {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Date</label>
+              <label className="text-sm font-medium">{tx("screens.common.date")}</label>
               <Input type="date" required value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Début</label>
+              <label className="text-sm font-medium">{tx("screens.common.debut")}</label>
               <Input type="time" value={form.heure_debut} onChange={(e) => setForm({ ...form, heure_debut: e.target.value })} />
             </div>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Fin</label>
+              <label className="text-sm font-medium">{tx("screens.common.fin2")}</label>
               <Input type="time" value={form.heure_fin} onChange={(e) => setForm({ ...form, heure_fin: e.target.value })} />
             </div>
             <div className="md:col-span-5 flex justify-end">
               <Button type="submit" disabled={createMut.isPending || !form.ecue_id || !form.date}>
                 <Plus className="h-4 w-4 mr-2" />
-                Planifier la séance
+                {tx("screens.professionnel.admin.sessions.pId.page.planifierLaSeance")}
               </Button>
             </div>
           </form>
@@ -671,7 +670,7 @@ function AttendanceEditor({ seanceId, onClose }: { seanceId: string; onClose: ()
       await markMut.mutateAsync({ seanceId, data: { entries } as any });
       onClose();
     } catch (err: any) {
-      setSaveError(err?.message ?? "Erreur lors de l'enregistrement de l'appel.");
+      setSaveError(err?.message ?? tx("screens.professionnel.admin.sessions.pId.page.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -679,7 +678,7 @@ function AttendanceEditor({ seanceId, onClose }: { seanceId: string; onClose: ()
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-lg">Appel — {fmtDate(data?.seance?.date)}</DialogTitle>
+          <DialogTitle className="text-lg">{txn("screens.professionnel.admin.sessions.pId.page.appel", { date: fmtDate(data?.seance?.date) })}</DialogTitle>
           <DialogDescription>
             {data?.seance?.ecue_code} {data?.seance?.ecue_libelle}
           </DialogDescription>
@@ -688,7 +687,7 @@ function AttendanceEditor({ seanceId, onClose }: { seanceId: string; onClose: ()
         {query.isLoading ? (
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         ) : items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun étudiant inscrit confirmé. Si la classe compte pourtant des inscrits, c'est que leurs frais d'inscription ne sont pas soldés : une inscription reste « en attente de paiement » tant qu'ils ne le sont pas, et la scolarité ne la voit pas. Le solde se vérifie dans Paiements étudiants.</p>
+          <p className="text-sm text-muted-foreground">{tx("screens.common.aucunEtudiantInscritConfirmeSiLa")}</p>
         ) : (
           // Une promotion peut compter plusieurs dizaines d'inscrits : la liste
           // défile à l'intérieur du modal, en-tête et boutons restant visibles.
@@ -726,7 +725,7 @@ function AttendanceEditor({ seanceId, onClose }: { seanceId: string; onClose: ()
 
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={onClose}>
-            Fermer
+            {tx("screens.common.fermer")}
           </Button>
           <Button onClick={save} disabled={markMut.isPending || items.length === 0}>
             {markMut.isPending ? (
@@ -734,7 +733,7 @@ function AttendanceEditor({ seanceId, onClose }: { seanceId: string; onClose: ()
             ) : (
               <CheckCircle2 className="h-4 w-4 mr-2" />
             )}
-            Enregistrer l'appel
+            {tx("screens.common.enregistrerLAppel")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -754,10 +753,9 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Résultats ECUE & validation UV</CardTitle>
+          <CardTitle>{tx("screens.common.resultatsEcueValidationUv")}</CardTitle>
           <CardDescription>
-            Moyennes par ECUE ; validation auto ≥ 10/20 ou manuelle. La validation de toutes les
-            ECUE obligatoires octroie les UV de l'UE.
+            {tx("screens.professionnel.admin.sessions.pId.page.moyennesParEcueValidationAuto10")}
           </CardDescription>
         </div>
         <Button
@@ -770,7 +768,7 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
           ) : (
             <RefreshCw className="h-4 w-4 mr-2" />
           )}
-          Recalculer
+          {tx("screens.common.recalculer")}
         </Button>
       </CardHeader>
       <CardContent>
@@ -778,17 +776,17 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         ) : rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun résultat pour le moment. Cliquez « Recalculer » après avoir noté les copies.
+            {tx("screens.professionnel.admin.sessions.pId.page.aucunResultatPourLeMomentCliquez")}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2 pr-3">Étudiant</th>
+                  <th className="py-2 pr-3">{tx("screens.common.etudiant")}</th>
                   <th className="py-2 pr-3">ECUE</th>
-                  <th className="py-2 pr-3">Moyenne</th>
-                  <th className="py-2 pr-3">Validée</th>
+                  <th className="py-2 pr-3">{tx("screens.common.moyenne")}</th>
+                  <th className="py-2 pr-3">{tx("screens.common.validee")}</th>
                   <th className="py-2"></th>
                 </tr>
               </thead>
@@ -804,8 +802,8 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
                     <td className="py-2 pr-3">{r.moyenne != null ? r.moyenne : "—"}</td>
                     <td className="py-2 pr-3">
                       <span className={r.validee ? "text-green-700" : "text-amber-700"}>
-                        {r.validee ? "Oui" : "Non"}
-                        {r.validee_manuellement ? " (manuelle)" : ""}
+                        {r.validee ? tx("screens.common.oui") : tx("screens.common.non")}
+                        {r.validee_manuellement ? (" " + tx("screens.common.manuelle")) : ""}
                       </span>
                     </td>
                     <td className="py-2 text-right">
@@ -818,7 +816,7 @@ function ResultsTab({ sessionId }: { sessionId: string }) {
                             .then(() => resultsQuery.refetch())
                         }
                       >
-                        {r.validee ? "Invalider" : "Valider"}
+                        {r.validee ? tx("screens.common.invalider") : tx("screens.common.valider")}
                       </Button>
                     </td>
                   </tr>

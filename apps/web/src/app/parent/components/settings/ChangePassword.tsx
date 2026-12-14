@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,31 +41,31 @@ export function ChangePasswordComponent() {
     const errors: Record<string, string> = {};
 
     if (!formData.currentPassword || formData.currentPassword.trim() === '') {
-      errors.currentPassword = 'Le mot de passe actuel est requis';
+      errors.currentPassword = tx("screens.parent.components.settings.changePassword.leMotDePasseActuelEst");
     }
 
     if (!formData.newPassword || formData.newPassword.trim() === '') {
-      errors.newPassword = 'Le nouveau mot de passe est requis';
+      errors.newPassword = tx("screens.parent.components.settings.changePassword.leNouveauMotDePasseEst");
     } else {
       if (formData.newPassword.length < 8) {
-        errors.newPassword = 'Le mot de passe doit contenir au moins 8 caractères';
+        errors.newPassword = tx("screens.parent.components.settings.changePassword.leMotDePasseDoitContenir");
       } else {
         const hasLetter = /[a-zA-Z]/.test(formData.newPassword);
         const hasNumber = /[0-9]/.test(formData.newPassword);
         if (!hasLetter || !hasNumber) {
-          errors.newPassword = 'Le mot de passe doit contenir au moins une lettre et un chiffre';
+          errors.newPassword = tx("screens.parent.components.settings.changePassword.leMotDePasseDoitContenir2");
         }
       }
     }
 
     if (!formData.confirmPassword || formData.confirmPassword.trim() === '') {
-      errors.confirmPassword = 'La confirmation du mot de passe est requise';
+      errors.confirmPassword = tx("screens.parent.components.settings.changePassword.laConfirmationDuMotDePasse");
     } else if (formData.newPassword !== formData.confirmPassword) {
-      errors.confirmPassword = 'Les mots de passe ne correspondent pas';
+      errors.confirmPassword = tx("screens.parent.components.settings.changePassword.lesMotsDePasseNeCorrespondent");
     }
 
     if (formData.currentPassword === formData.newPassword && formData.newPassword !== '') {
-      errors.newPassword = 'Le nouveau mot de passe doit être différent du mot de passe actuel';
+      errors.newPassword = tx("screens.parent.components.settings.changePassword.leNouveauMotDePasseDoit");
     }
 
     setFormErrors(errors);
@@ -100,17 +101,17 @@ export function ChangePasswordComponent() {
       }, 5000);
     } catch (error: any) {
       console.error('Error changing password:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors du changement de mot de passe' });
+      setFormErrors({ submit: error.message || tx("screens.parent.components.settings.changePassword.uneErreurEstSurvenueLorsDu") });
     }
   };
 
   return (
-    <Card role="region" aria-label="Changement de mot de passe">
+    <Card role="region" aria-label={tx("screens.parent.components.settings.changePassword.changementDeMotDePasse")}>
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Changer le mot de passe</CardTitle>
-            <CardDescription>Mettez à jour votre mot de passe de compte</CardDescription>
+            <CardTitle>{tx("screens.common.changerLeMotDePasse")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.settings.changePassword.mettezAJourVotreMotDe")}</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -119,7 +120,7 @@ export function ChangePasswordComponent() {
           {success && (
             <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-green-600 mt-0.5" />
-              <p className="text-sm text-green-600">Mot de passe changé avec succès !</p>
+              <p className="text-sm text-green-600">{tx("screens.parent.components.settings.changePassword.motDePasseChangeAvecSucces")}</p>
             </div>
           )}
 
@@ -131,7 +132,7 @@ export function ChangePasswordComponent() {
           )}
 
           <div>
-            <Label htmlFor="currentPassword">Mot de passe actuel *</Label>
+            <Label htmlFor="currentPassword">{tx("screens.parent.components.settings.changePassword.motDePasseActuel")}</Label>
             <div className="relative">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
@@ -140,7 +141,7 @@ export function ChangePasswordComponent() {
                   type={showCurrentPassword ? 'text' : 'password'}
                   value={formData.currentPassword}
                   onChange={(e) => handleChange('currentPassword', e.target.value)}
-                  placeholder="Entrez votre mot de passe actuel"
+                  placeholder={tx("screens.parent.components.settings.changePassword.entrezVotreMotDePasseActuel")}
                   className={`pl-10 pr-10 ${formErrors.currentPassword ? 'border-red-500' : ''}`}
                 />
                 <button
@@ -158,7 +159,7 @@ export function ChangePasswordComponent() {
           </div>
 
           <div>
-            <Label htmlFor="newPassword">Nouveau mot de passe *</Label>
+            <Label htmlFor="newPassword">{tx("screens.parent.components.settings.changePassword.nouveauMotDePasse")}</Label>
             <div className="relative">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
@@ -167,7 +168,7 @@ export function ChangePasswordComponent() {
                   type={showNewPassword ? 'text' : 'password'}
                   value={formData.newPassword}
                   onChange={(e) => handleChange('newPassword', e.target.value)}
-                  placeholder="Entrez votre nouveau mot de passe"
+                  placeholder={tx("screens.parent.components.settings.changePassword.entrezVotreNouveauMotDePasse")}
                   className={`pl-10 pr-10 ${formErrors.newPassword ? 'border-red-500' : ''}`}
                 />
                 <button
@@ -183,12 +184,12 @@ export function ChangePasswordComponent() {
               <p className="text-sm text-red-600 mt-1">{formErrors.newPassword}</p>
             )}
             <p className="text-sm text-gray-500 mt-1">
-              Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.
+              {tx("screens.parent.components.settings.changePassword.leMotDePasseDoitContenir3")}
             </p>
           </div>
 
           <div>
-            <Label htmlFor="confirmPassword">Confirmer le nouveau mot de passe *</Label>
+            <Label htmlFor="confirmPassword">{tx("screens.parent.components.settings.changePassword.confirmerLeNouveauMotDePasse")}</Label>
             <div className="relative">
               <div className="flex items-center gap-2">
                 <Lock className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
@@ -197,7 +198,7 @@ export function ChangePasswordComponent() {
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={formData.confirmPassword}
                   onChange={(e) => handleChange('confirmPassword', e.target.value)}
-                  placeholder="Confirmez votre nouveau mot de passe"
+                  placeholder={tx("screens.parent.components.settings.changePassword.confirmezVotreNouveauMotDePasse")}
                   className={`pl-10 pr-10 ${formErrors.confirmPassword ? 'border-red-500' : ''}`}
                 />
                 <button
@@ -223,12 +224,12 @@ export function ChangePasswordComponent() {
               {(changePassword.isPending) ? (
                 <>
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                  Changement en cours...
+                  {tx("screens.parent.components.settings.changePassword.changementEnCours")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4" />
-                  Changer le mot de passe
+                  {tx("screens.common.changerLeMotDePasse")}
                 </>
               )}
             </Button>

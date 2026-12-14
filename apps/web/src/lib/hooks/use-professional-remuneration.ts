@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 
@@ -32,7 +33,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }
@@ -340,11 +341,11 @@ export function useDeleteEcueRate() {
 
 /** Libellés des motifs de non-payabilité, pour l'affichage. */
 export const BLOCKER_LABELS: Record<SeanceBlocker, string> = {
-  STATUT_NON_REALISEE: "Non marquée réalisée",
-  NON_VALIDEE: "Non validée",
-  SANS_ENSEIGNANT: "Aucun enseignant",
-  HORAIRES_INCOMPLETS: "Horaires incomplets",
-  DEJA_PAYEE: "Déjà payée",
+  get STATUT_NON_REALISEE() { return tx("screens.lib.hooks.useProfessionalRemuneration.nonMarqueeRealisee"); },
+  get NON_VALIDEE() { return tx("screens.lib.hooks.useProfessionalRemuneration.nonValidee"); },
+  get SANS_ENSEIGNANT() { return tx("screens.lib.hooks.useProfessionalRemuneration.aucunEnseignant"); },
+  get HORAIRES_INCOMPLETS() { return tx("screens.lib.hooks.useProfessionalRemuneration.horairesIncomplets"); },
+  get DEJA_PAYEE() { return tx("screens.lib.hooks.useProfessionalRemuneration.dejaPayee"); },
 };
 
 /* ==================== Bulletins de paie — enseignants ==================== */
@@ -498,7 +499,7 @@ export function useCreerPeriodePaie() {
       if (!res.ok) {
         // Le 409 du verrou porte un message explicite : le remonter tel quel
         // vaut mieux qu'un « erreur 409 » qui n'apprend rien.
-        throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+        throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
       }
       return json?.data ?? json;
     },
@@ -530,7 +531,7 @@ async function periodeFetch(url: string, init: RequestInit): Promise<any> {
 
   const res = await fetch(url, { ...init, headers });
   const json = await res.json().catch(() => null);
-  if (!res.ok) throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+  if (!res.ok) throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   return json?.data ?? json;
 }
 
@@ -625,7 +626,7 @@ export function useCalculerPeriode() {
         body: JSON.stringify({ periodId, recalculate: true, scope: "all" }),
       });
       const json = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+      if (!res.ok) throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
       return json?.data ?? json;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["prof-remuneration", "bulletins"] }),

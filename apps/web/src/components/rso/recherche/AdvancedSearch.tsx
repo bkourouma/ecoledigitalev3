@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import {
   Card,
@@ -88,20 +89,20 @@ export function AdvancedSearch({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recherche Avancée</CardTitle>
+        <CardTitle>{tx("screens.components.rso.recherche.advancedSearch.rechercheAvancee")}</CardTitle>
         <CardDescription>
-          Recherchez dans les activités par mots-clés, filtres et critères
+          {tx("screens.components.rso.recherche.advancedSearch.recherchezDansLesActivitesParMots")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
           {/* Search Input */}
           <div>
-            <Label htmlFor="search">Recherche</Label>
+            <Label htmlFor="search">{tx("screens.common.recherche")}</Label>
             <div className="flex gap-2 mt-1">
               <Input
                 id="search"
-                placeholder="Entrez vos mots-clés..."
+                placeholder={tx("screens.components.rso.recherche.advancedSearch.entrezVosMotsCles")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -109,7 +110,7 @@ export function AdvancedSearch({
               />
               <Button onClick={handleSearch} disabled={loading || !searchTerm.trim()}>
                 <Search className="h-4 w-4 mr-2" />
-                Rechercher
+                {tx("screens.common.rechercher2")}
               </Button>
             </div>
           </div>
@@ -118,11 +119,11 @@ export function AdvancedSearch({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Year Filter */}
             <div>
-              <Label htmlFor="annee">Année</Label>
+              <Label htmlFor="annee">{tx("screens.common.annee2")}</Label>
               <Input
                 id="annee"
                 type="number"
-                placeholder="Ex: 2024"
+                placeholder={tx("screens.components.rso.recherche.advancedSearch.ex2024")}
                 value={anneeId || ""}
                 onChange={(e) =>
                   setAnneeId(e.target.value ? parseInt(e.target.value, 10) : undefined)
@@ -134,13 +135,13 @@ export function AdvancedSearch({
 
             {/* Type Filter */}
             <div>
-              <Label htmlFor="type">Type d'Activité</Label>
+              <Label htmlFor="type">{tx("screens.components.rso.recherche.advancedSearch.typeDActivite")}</Label>
               <Select value={typeActivite || "all"} onValueChange={(value) => setTypeActivite(value === "all" ? undefined : value)}>
                 <SelectTrigger id="type">
-                  <SelectValue placeholder="Tous les types" />
+                  <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les types</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
                   {activityTypes?.types?.map((type) => (
                     <SelectItem key={type.code} value={type.code}>
                       {type.libelle}
@@ -152,25 +153,25 @@ export function AdvancedSearch({
 
             {/* Status Filter */}
             <div>
-              <Label htmlFor="statut">Statut</Label>
+              <Label htmlFor="statut">{tx("screens.common.statut")}</Label>
               <Select value={statut || "all"} onValueChange={(value) => setStatut(value === "all" ? undefined : value)}>
                 <SelectTrigger id="statut">
-                  <SelectValue placeholder="Tous les statuts" />
+                  <SelectValue placeholder={tx("screens.common.tousLesStatuts")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="brouillon">Brouillon</SelectItem>
-                  <SelectItem value="en_cours">En cours</SelectItem>
-                  <SelectItem value="termine">Terminé</SelectItem>
-                  <SelectItem value="valide">Validé</SelectItem>
-                  <SelectItem value="archive">Archivé</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="brouillon">{tx("screens.common.brouillon")}</SelectItem>
+                  <SelectItem value="en_cours">{tx("screens.common.enCours")}</SelectItem>
+                  <SelectItem value="termine">{tx("screens.common.termine")}</SelectItem>
+                  <SelectItem value="valide">{tx("screens.common.valide")}</SelectItem>
+                  <SelectItem value="archive">{tx("screens.common.archive")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Date Range */}
             <div>
-              <Label htmlFor="dateDebut">Date de début</Label>
+              <Label htmlFor="dateDebut">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="dateDebut"
                 type="date"
@@ -180,7 +181,7 @@ export function AdvancedSearch({
             </div>
 
             <div>
-              <Label htmlFor="dateFin">Date de fin</Label>
+              <Label htmlFor="dateFin">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="dateFin"
                 type="date"
@@ -191,16 +192,16 @@ export function AdvancedSearch({
 
             {/* Sort */}
             <div>
-              <Label htmlFor="tri">Trier par</Label>
+              <Label htmlFor="tri">{tx("screens.components.rso.recherche.advancedSearch.trierPar")}</Label>
               <Select value={tri} onValueChange={(value) => setTri(value as any)}>
                 <SelectTrigger id="tri">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="pertinence">Pertinence</SelectItem>
-                  <SelectItem value="date_desc">Date (récent)</SelectItem>
-                  <SelectItem value="date_asc">Date (ancien)</SelectItem>
-                  <SelectItem value="titre_asc">Titre (A-Z)</SelectItem>
+                  <SelectItem value="pertinence">{tx("screens.components.rso.recherche.advancedSearch.pertinence")}</SelectItem>
+                  <SelectItem value="date_desc">{tx("screens.components.rso.recherche.advancedSearch.dateRecent")}</SelectItem>
+                  <SelectItem value="date_asc">{tx("screens.components.rso.recherche.advancedSearch.dateAncien")}</SelectItem>
+                  <SelectItem value="titre_asc">{tx("screens.components.rso.recherche.advancedSearch.titreAZ")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -210,7 +211,7 @@ export function AdvancedSearch({
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={handleReset}>
               <X className="h-4 w-4 mr-2" />
-              Réinitialiser
+              {tx("screens.common.reinitialiser")}
             </Button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useEffect, useState, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -133,10 +134,10 @@ export default function GradesPage() {
   );
 
   const assignmentTypes = [
-    { id: 'ctrl1', name: 'Contrôle 1 - Fonctions', totalPoints: 20, type: 'Contrôle' },
-    { id: 'td1', name: 'TD 1 - Exercices', totalPoints: 10, type: 'TD' },
-    { id: 'exam1', name: 'Examen Partiel', totalPoints: 40, type: 'Examen' },
-    { id: 'proj1', name: 'Projet de Groupe', totalPoints: 30, type: 'Projet' }
+    { id: 'ctrl1', name: tx("screens.teacher.grades.page.controle1Fonctions"), totalPoints: 20, type: 'Contrôle' },
+    { id: 'td1', name: tx("screens.teacher.grades.page.td1Exercices"), totalPoints: 10, type: 'TD' },
+    { id: 'exam1', name: tx("screens.teacher.grades.page.examenPartiel"), totalPoints: 40, type: 'Examen' },
+    { id: 'proj1', name: tx("screens.teacher.grades.page.projetDeGroupe"), totalPoints: 30, type: 'Projet' }
   ];
 
   // Une ligne par étudiant de la cohorte.
@@ -193,7 +194,7 @@ export default function GradesPage() {
 
   const handleSaveAllGrades = () => {
     console.log('Saving all grades:', grades);
-    alert('Toutes les notes ont été sauvegardées !');
+    alert(tx("screens.teacher.grades.page.toutesLesNotesOntEteSauvegardees"));
   };
 
   const calculateStatistics = () => {
@@ -220,7 +221,7 @@ export default function GradesPage() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-pink-50">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin text-purple-600 mx-auto mb-4" />
-          <p className="text-gray-600">Chargement des données...</p>
+          <p className="text-gray-600">{tx("screens.common.chargementDesDonnees")}</p>
         </div>
       </div>
     );
@@ -234,20 +235,20 @@ export default function GradesPage() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                Saisie des Notes
+                {tx("screens.teacher.grades.page.saisieDesNotes")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Gérez et saisissez les notes de vos étudiants
+                {tx("screens.teacher.grades.page.gerezEtSaisissezLesNotesDe")}
               </p>
             </div>
             <div className="flex items-center space-x-4">
               <button className="flex items-center space-x-2 px-4 py-2 border border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50">
                 <Upload className="w-4 h-4" />
-                <span>Importer</span>
+                <span>{tx("screens.teacher.grades.page.importer")}</span>
               </button>
               <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50">
                 <Download className="w-4 h-4" />
-                <span>Exporter</span>
+                <span>{tx("screens.common.exporter")}</span>
               </button>
             </div>
           </div>
@@ -258,12 +259,12 @@ export default function GradesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Course and Assignment Selection */}
         <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">Sélection de la classe et de l'évaluation</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-6">{tx("screens.teacher.grades.page.selectionDeLaClasseEtDe")}</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Année scolaire *
+                {tx("screens.teacher.grades.page.anneeScolaire")}
               </label>
               <SearchableSelect
                 value={annee}
@@ -272,15 +273,15 @@ export default function GradesPage() {
                   setNomKey('');
                   setSelectedCourse('');
                 }}
-                placeholder={assignmentsLoading ? "Chargement…" : "Année scolaire"}
-                searchPlaceholder="Rechercher une année…"
+                placeholder={assignmentsLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
                 options={anneeOptions}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Nom de classe *
+                {tx("screens.teacher.grades.page.nomDeClasse")}
               </label>
               <SearchableSelect
                 value={nomKey}
@@ -289,29 +290,29 @@ export default function GradesPage() {
                   setSelectedCourse('');
                 }}
                 disabled={!annee}
-                placeholder="Nom de classe"
-                searchPlaceholder="Rechercher un nom de classe…"
+                placeholder={tx("screens.common.nomDeClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                 options={nomOptions}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Cours *
+                {tx("screens.common.cours3")}
               </label>
               <SearchableSelect
                 value={selectedCourse}
                 onChange={setSelectedCourse}
                 disabled={!nomKey}
-                placeholder="Cours"
-                searchPlaceholder="Rechercher un cours…"
+                placeholder={tx("screens.common.cours")}
+                searchPlaceholder={tx("screens.teacher.grades.page.rechercherUnCours")}
                 options={courses.map((course: any) => ({ value: course.id, label: course.name }))}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Évaluation *
+                {tx("screens.teacher.grades.page.evaluation")}
               </label>
               <AntSelect
                 value={selectedAssignment}
@@ -319,10 +320,10 @@ export default function GradesPage() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                 disabled={!selectedCourse}
               >
-                <option value="">Sélectionner une évaluation</option>
+                <option value="">{tx("screens.teacher.grades.page.selectionnerUneEvaluation")}</option>
                 {assignmentTypes.map((assignment) => (
                   <option key={assignment.id} value={assignment.id}>
-                    {assignment.name} ({assignment.totalPoints} pts)
+                    {assignment.name} ({assignment.totalPoints} {tx("screens.teacher.grades.page.pts")}
                   </option>
                 ))}
               </AntSelect>
@@ -337,7 +338,7 @@ export default function GradesPage() {
               <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-600">Moyenne</p>
+                    <p className="text-sm font-medium text-gray-600">{tx("screens.common.moyenne")}</p>
                     <p className="text-2xl font-bold text-purple-600">{stats.average.toFixed(1)}</p>
                   </div>
                   <div className="bg-purple-100 p-3 rounded-lg">
@@ -349,7 +350,7 @@ export default function GradesPage() {
               <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-600">Note Min</p>
+                    <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.grades.page.noteMin")}</p>
                     <p className="text-2xl font-bold text-red-600">{stats.min}</p>
                   </div>
                   <div className="bg-red-100 p-3 rounded-lg">
@@ -361,7 +362,7 @@ export default function GradesPage() {
               <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-600">Note Max</p>
+                    <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.grades.page.noteMax")}</p>
                     <p className="text-2xl font-bold text-green-600">{stats.max}</p>
                   </div>
                   <div className="bg-green-100 p-3 rounded-lg">
@@ -373,7 +374,7 @@ export default function GradesPage() {
               <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-gray-600">Notés</p>
+                    <p className="text-sm font-medium text-gray-600">{tx("screens.common.notes3")}</p>
                     <p className="text-2xl font-bold text-blue-600">{stats.count}/{students.length}</p>
                   </div>
                   <div className="bg-blue-100 p-3 rounded-lg">
@@ -392,7 +393,7 @@ export default function GradesPage() {
                       {selectedAssignmentData?.name}
                     </h2>
                     <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                      {selectedCourseData?.name} • Total: {selectedAssignmentData?.totalPoints} points
+                      {txn("screens.teacher.grades.page.totalPoints", { selectedCourseDataName: selectedCourseData?.name, totalPoints: selectedAssignmentData?.totalPoints })}
                     </p>
                   </div>
                   <button
@@ -400,7 +401,7 @@ export default function GradesPage() {
                     className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
                   >
                     <Save className="w-4 h-4" />
-                    <span>Sauvegarder tout</span>
+                    <span>{tx("screens.teacher.grades.page.sauvegarderTout")}</span>
                   </button>
                 </div>
               </div>
@@ -410,16 +411,16 @@ export default function GradesPage() {
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Étudiant
+                        {tx("screens.common.etudiant")}
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Statut
+                        {tx("screens.common.statut")}
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Note (/{selectedAssignmentData?.totalPoints})
+                        {txn("screens.teacher.grades.page.note", { totalPoints: selectedAssignmentData?.totalPoints })}
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Actions
+                        {tx("screens.common.actions")}
                       </th>
                     </tr>
                   </thead>
@@ -441,11 +442,11 @@ export default function GradesPage() {
                           <td className="px-6 py-4 whitespace-nowrap">
                             {student.hasSubmitted ? (
                               <span className="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">
-                                Rendu
+                                {tx("screens.teacher.grades.page.rendu")}
                               </span>
                             ) : (
                               <span className="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800">
-                                Non rendu
+                                {tx("screens.common.nonRendu")}
                               </span>
                             )}
                           </td>
@@ -484,7 +485,7 @@ export default function GradesPage() {
                                 }`}>
                                   {currentGrade !== null && currentGrade !== undefined && currentGrade !== ''
                                     ? `${currentGrade}/${selectedAssignmentData?.totalPoints}`
-                                    : 'Non noté'
+                                    : tx("screens.common.nonNote")
                                   }
                                 </span>
                               </div>
@@ -520,9 +521,9 @@ export default function GradesPage() {
         {(!selectedCourse || !selectedAssignment) && (
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-12 text-center">
             <Award className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Sélectionnez un cours et une évaluation</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">{tx("screens.teacher.grades.page.selectionnezUnCoursEtUneEvaluation")}</h3>
             <p className="text-gray-600">
-              Choisissez d'abord un cours et une évaluation pour commencer la saisie des notes.
+              {tx("screens.teacher.grades.page.choisissezDAbordUnCoursEt")}
             </p>
           </div>
         )}

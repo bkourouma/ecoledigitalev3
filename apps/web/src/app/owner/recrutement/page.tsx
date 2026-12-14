@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Loader2, Inbox, CheckCheck, Timer, Hourglass } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,9 +39,9 @@ import {
 const ALL = "__all__";
 
 const STATUS_LABELS = {
-  pending: "En attente",
-  approved: "Validée",
-  rejected: "Rejetée",
+  get pending() { return tx("screens.common.enAttente2"); },
+  get approved() { return tx("screens.common.validee"); },
+  get rejected() { return tx("screens.common.rejetee"); },
 } as const;
 
 const STATUS_COLORS = {
@@ -164,10 +165,10 @@ export default function OwnerRecrutementPage() {
     if (!data) return [];
     const f = data.funnel;
     return [
-      { label: "Demandes reçues", value: f.received },
-      { label: "Validées", value: f.approved },
-      { label: "Comptes créés", value: f.accountsCreated },
-      { label: "Identifiants générés", value: f.credentialsIssued },
+      { label: tx("screens.owner.recrutement.page.demandesRecues"), value: f.received },
+      { label: tx("screens.common.validees"), value: f.approved },
+      { label: tx("screens.owner.recrutement.page.comptesCrees"), value: f.accountsCreated },
+      { label: tx("screens.owner.recrutement.page.identifiantsGeneres"), value: f.credentialsIssued },
     ];
   }, [data]);
 
@@ -175,7 +176,7 @@ export default function OwnerRecrutementPage() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement du recrutement…
+        {tx("screens.owner.recrutement.page.chargementDuRecrutement")}
       </div>
     );
   }
@@ -184,10 +185,10 @@ export default function OwnerRecrutementPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -196,9 +197,9 @@ export default function OwnerRecrutementPage() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Recrutement"
-        question="Est-ce que je fais entrer assez de nouveaux élèves ?"
-        precision={`Demandes d'inscription déposées depuis le site public, du ${data.dateDebut} au ${data.dateFin}.`}
+        title={tx("screens.common.recrutement")}
+        question={tx("screens.owner.recrutement.page.estCeQueJeFaisEntrer")}
+        precision={tx("screens.owner.recrutement.page.demandesDInscriptionDeposeesDepuisLe", { dateDebut: data.dateDebut, dateFin: data.dateFin })}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/recrutement/export",
@@ -209,11 +210,11 @@ export default function OwnerRecrutementPage() {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Filtres</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.filtres")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-2">
-            <Label htmlFor="rec-debut">Du</Label>
+            <Label htmlFor="rec-debut">{tx("screens.common.du2")}</Label>
             <Input
               id="rec-debut"
               type="date"
@@ -223,7 +224,7 @@ export default function OwnerRecrutementPage() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="rec-fin">Au</Label>
+            <Label htmlFor="rec-fin">{tx("screens.common.au")}</Label>
             <Input
               id="rec-fin"
               type="date"
@@ -233,26 +234,26 @@ export default function OwnerRecrutementPage() {
             />
           </div>
           <div className="space-y-2">
-            <Label>Type de compte</Label>
+            <Label>{tx("screens.common.typeDeCompte")}</Label>
             <Select value={accountType} onValueChange={setAccountType}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>Tous</SelectItem>
-                <SelectItem value="student">Étudiant</SelectItem>
-                <SelectItem value="parent">Parent</SelectItem>
+                <SelectItem value={ALL}>{tx("screens.common.tous")}</SelectItem>
+                <SelectItem value="student">{tx("screens.common.etudiant")}</SelectItem>
+                <SelectItem value="parent">{tx("screens.common.parent")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Statut</Label>
+            <Label>{tx("screens.common.statut")}</Label>
             <Select value={status} onValueChange={setStatus}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>Tous</SelectItem>
+                <SelectItem value={ALL}>{tx("screens.common.tous")}</SelectItem>
                 {Object.entries(STATUS_LABELS).map(([k, v]) => (
                   <SelectItem key={k} value={k}>
                     {v}
@@ -266,18 +267,18 @@ export default function OwnerRecrutementPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Demandes reçues"
+          label={tx("screens.owner.recrutement.page.demandesRecues")}
           value={String(data.kpis.received)}
           icon={Inbox}
         />
         <StatCard
-          label="Taux de validation"
+          label={tx("screens.common.tauxDeValidation")}
           value={formatPct(data.kpis.approvalRate)}
-          hint="Hors demandes en attente"
+          hint={tx("screens.owner.recrutement.page.horsDemandesEnAttente")}
           icon={CheckCheck}
         />
         <StatCard
-          label="Délai moyen de traitement"
+          label={tx("screens.owner.recrutement.page.delaiMoyenDeTraitement")}
           value={
             data.kpis.avgProcessingDays === null
               ? "—"
@@ -287,9 +288,9 @@ export default function OwnerRecrutementPage() {
           deltaPolarity="lower-is-better"
         />
         <StatCard
-          label="En attente"
+          label={tx("screens.common.enAttente2")}
           value={String(data.kpis.pending)}
-          hint="À traiter"
+          hint={tx("screens.common.aTraiter")}
           icon={Hourglass}
           deltaPolarity="lower-is-better"
         />
@@ -297,10 +298,10 @@ export default function OwnerRecrutementPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <ChartCard
-          title="Entonnoir d'acquisition"
-          subtitle="De la demande déposée jusqu'à la génération des identifiants."
+          title={tx("screens.owner.recrutement.page.entonnoirDAcquisition")}
+          subtitle={tx("screens.owner.recrutement.page.deLaDemandeDeposeeJusquA")}
           isEmpty={data.funnel.received === 0}
-          footnote="Aucune colonne ne trace l'envoi des identifiants : la dernière étape mesure leur génération, pas leur transmission à la famille."
+          footnote={tx("screens.owner.recrutement.page.aucuneColonneNeTraceLEnvoi")}
         >
           <ul className="space-y-3">
             {funnelSteps.map((step) => {
@@ -331,7 +332,7 @@ export default function OwnerRecrutementPage() {
         </ChartCard>
 
         <DonutChartCard
-          title="Répartition par statut"
+          title={tx("screens.owner.recrutement.page.repartitionParStatut")}
           slices={data.byStatus.map((s) => ({
             key: s.status,
             label: STATUS_LABELS[s.status],
@@ -344,8 +345,8 @@ export default function OwnerRecrutementPage() {
 
         <LineChartCard
           className="lg:col-span-2"
-          title="Demandes par semaine"
-          subtitle="Séries distinctes pour les comptes étudiants et parents."
+          title={tx("screens.owner.recrutement.page.demandesParSemaine")}
+          subtitle={tx("screens.owner.recrutement.page.seriesDistinctesPourLesComptesEtudiants")}
           data={data.weekly.map((w) => ({
             semaine: w.weekStart.slice(5),
             etudiant: w.student,
@@ -354,26 +355,26 @@ export default function OwnerRecrutementPage() {
           categoryKey="semaine"
           height={260}
           series={[
-            { key: "etudiant", label: "Étudiant", color: VIZ_SERIES[0] },
-            { key: "parent", label: "Parent", color: VIZ_SERIES[1] },
+            { key: "etudiant", label: tx("screens.common.etudiant"), color: VIZ_SERIES[0] },
+            { key: "parent", label: tx("screens.common.parent"), color: VIZ_SERIES[1] },
           ]}
         />
 
         <BarChartCard
-          title="Délai de traitement"
-          subtitle="Écart entre le dépôt et la revue de la demande."
+          title={tx("screens.owner.recrutement.page.delaiDeTraitement")}
+          subtitle={tx("screens.owner.recrutement.page.ecartEntreLeDepotEtLa")}
           data={data.processingDelays.map((d) => ({
             tranche: d.bucket,
             demandes: d.count,
           }))}
           categoryKey="tranche"
           height={240}
-          series={[{ key: "demandes", label: "Demandes", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "demandes", label: tx("screens.owner.recrutement.page.demandes"), color: VIZ_SEQUENTIAL[2] }]}
         />
 
         <BarChartCard
-          title="Niveaux souhaités"
-          subtitle="Champ libre du formulaire public, normalisé pour le regroupement."
+          title={tx("screens.owner.recrutement.page.niveauxSouhaites")}
+          subtitle={tx("screens.owner.recrutement.page.champLibreDuFormulairePublicNormalise")}
           data={data.desiredLevels.map((l) => ({
             niveau: l.level,
             demandes: l.count,
@@ -381,31 +382,30 @@ export default function OwnerRecrutementPage() {
           categoryKey="niveau"
           orientation="horizontal"
           height={Math.max(220, data.desiredLevels.length * 26 + 60)}
-          series={[{ key: "demandes", label: "Demandes", color: VIZ_SEQUENTIAL[1] }]}
+          series={[{ key: "demandes", label: tx("screens.owner.recrutement.page.demandes"), color: VIZ_SEQUENTIAL[1] }]}
         />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Motifs de rejet</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.recrutement.page.motifsDeRejet")}</CardTitle>
           <p className="text-xs text-muted-foreground font-normal">
-            Regroupés par libellé exact. Des motifs proches mais formulés différemment
-            apparaîtront sur des lignes distinctes.
+            {tx("screens.owner.recrutement.page.regroupesParLibelleExactDesMotifs")}
           </p>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Motif</TableHead>
-                <TableHead className="text-right">Occurrences</TableHead>
+                <TableHead>{tx("screens.common.motif")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.recrutement.page.occurrences")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.rejectionReasons.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={2} className="text-muted-foreground text-sm">
-                    Aucun motif de rejet renseigné sur la période.
+                    {tx("screens.owner.recrutement.page.aucunMotifDeRejetRenseigneSur")}
                   </TableCell>
                 </TableRow>
               ) : (

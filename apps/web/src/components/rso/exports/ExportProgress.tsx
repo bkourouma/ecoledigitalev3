@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import {
   Dialog,
@@ -34,9 +35,9 @@ export function ExportProgress({ open, progress, message }: ExportProgressProps)
     <Dialog open={open} onOpenChange={() => {}}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Génération du PDF en cours</DialogTitle>
+          <DialogTitle>{tx("screens.components.rso.exports.exportProgress.generationDuPdfEnCours")}</DialogTitle>
           <DialogDescription>
-            {message || "Veuillez patienter pendant la génération du document..."}
+            {message || tx("screens.components.rso.exports.exportProgress.veuillezPatienterPendantLaGenerationDu")}
           </DialogDescription>
         </DialogHeader>
 
@@ -56,7 +57,7 @@ export function ExportProgress({ open, progress, message }: ExportProgressProps)
 
           {!progress && (
             <p className="text-sm text-center text-gray-500">
-              Préparation du document...
+              {tx("screens.components.rso.exports.exportProgress.preparationDuDocument")}
             </p>
           )}
         </div>

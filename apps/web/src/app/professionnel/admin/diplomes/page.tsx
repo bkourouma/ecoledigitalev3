@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -52,7 +53,7 @@ import {
 
 type StatutFilter = "tous" | "eligibles" | "obtenus";
 
-const GRADE_LABEL: Record<string, string> = { LICENCE: "Licence", MASTER: "Master" };
+const GRADE_LABEL: Record<string, string> = { get LICENCE() { return tx("screens.common.licence"); }, get MASTER() { return tx("screens.common.master"); } };
 
 export default function DiplomesPage() {
   const router = useRouter();
@@ -101,7 +102,7 @@ export default function DiplomesPage() {
         if (!cancelled) setDiplomaId(d.id);
       })
       .catch((e: any) => {
-        if (!cancelled) setError(e?.message ?? "Erreur lors de la préparation du diplôme.");
+        if (!cancelled) setError(e?.message ?? tx("screens.professionnel.admin.diplomes.page.erreurLorsDeLaPreparationDu"));
       });
     return () => {
       cancelled = true;
@@ -202,7 +203,7 @@ export default function DiplomesPage() {
       // check, le PDF serait généré pour rien puisqu'il n'y aurait nulle part
       // où l'afficher — et l'échec passerait inaperçu (pas d'exception ici).
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setBusyId(null);
       return;
@@ -228,7 +229,7 @@ export default function DiplomesPage() {
           {
             reference: attestation.authenticite_reference,
             titulaire: attestation.etudiant.nom_complet,
-            nature_document: "Diplôme",
+            nature_document: tx("screens.common.diplome2"),
             intitule: intituleDiplomeComplet(attestation.diplome.filiere_libelle),
             filiere:
               specialiteOf(attestation.diplome.filiere_libelle) ||
@@ -268,7 +269,7 @@ export default function DiplomesPage() {
       if (win && !win.closed) win.close();
       setError(
         e?.message ??
-          `Erreur lors de la génération de ${kind === "authenticite" ? "l'attestation d'authenticité" : "du diplôme"}.`
+          tx("screens.professionnel.admin.diplomes.page.erreurLorsDeLaGenerationDe", { value: kind === "authenticite" ? tx("screens.professionnel.admin.diplomes.page.lAttestationDAuthenticite") : tx("screens.professionnel.admin.diplomes.page.duDiplome") })
       );
     } finally {
       setBusyId(null);
@@ -283,12 +284,10 @@ export default function DiplomesPage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent flex items-center gap-2">
           <GraduationCap className="h-7 w-7 text-emerald-500" />
-          Diplômes
+          {tx("screens.common.diplomes")}
         </h1>
         <p className="text-muted-foreground max-w-3xl whitespace-nowrap text-sm md:text-base">
-          Le diplôme couvre tout le cycle : il est délivrable une fois que l'étudiant a validé
-          toutes les UE de chaque année (toutes ses attestations de réussite) — les 3 années de
-          Licence ou les 2 de Master d'une même spécialité.
+          {tx("screens.professionnel.admin.diplomes.page.leDiplomeCouvreToutLeCycle")}
         </p>
         {/* Export de la LISTE — le diplôme et son attestation d'authenticité,
             eux, se génèrent ligne par ligne dans le tableau. */}
@@ -319,7 +318,7 @@ export default function DiplomesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                Année scolaire
+                {tx("screens.common.anneeScolaire")}
               </label>
               <SearchableSelect
                 value={anneeClasse}
@@ -328,22 +327,22 @@ export default function DiplomesPage() {
                   setNomKey("");
                 }}
                 icon={<CalendarDays className="h-4 w-4 text-gray-400" />}
-                placeholder={nomsQuery.isLoading ? "Chargement…" : "Année scolaire"}
-                searchPlaceholder="Rechercher une année…"
+                placeholder={nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
                 options={anneeClasseOptions}
               />
             </div>
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                Nom de classe
+                {tx("screens.common.nomDeClasse")}
               </label>
               <SearchableSelect
                 value={nomKey}
                 onChange={setNomKey}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
                 disabled={!anneeClasse}
-                placeholder="Nom de classe"
-                searchPlaceholder="Rechercher un nom de classe…"
+                placeholder={tx("screens.common.nomDeClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                 options={nomOptions}
               />
             </div>
@@ -352,14 +351,14 @@ export default function DiplomesPage() {
           {/* La recherche occupe sa propre ligne, pleine largeur, sous les deux sélecteurs. */}
           <div>
             <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-              Rechercher un étudiant
+              {tx("screens.common.rechercherUnEtudiant2")}
             </label>
             <div className="relative">
               <Search className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Nom ou matricule…"
+                placeholder={tx("screens.common.nomOuMatricule")}
                 className="pl-9"
                 disabled={!diplomaId}
               />
@@ -368,17 +367,17 @@ export default function DiplomesPage() {
 
           {diplomaId && (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Afficher :</span>
+              <span className="text-xs font-medium text-muted-foreground">{tx("screens.common.afficher2")}</span>
               <FilterPill active={statut === "tous"} onClick={() => setStatut("tous")}>
-                Tous les candidats
+                {tx("screens.professionnel.admin.diplomes.page.tousLesCandidats")}
               </FilterPill>
               <FilterPill active={statut === "eligibles"} onClick={() => setStatut("eligibles")}>
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Éligibles
+                {tx("screens.common.eligibles")}
               </FilterPill>
               <FilterPill active={statut === "obtenus"} onClick={() => setStatut("obtenus")}>
                 <Award className="h-3.5 w-3.5" />
-                Diplômés
+                {tx("screens.common.diplomes2")}
               </FilterPill>
             </div>
           )}
@@ -390,25 +389,25 @@ export default function DiplomesPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <StatCard
             icon={<Users className="h-5 w-5" />}
-            label="Candidats du cycle"
+            label={tx("screens.professionnel.admin.diplomes.page.candidatsDuCycle")}
             value={stats.total}
             gradient="from-emerald-500 to-teal-600"
           />
           <StatCard
             icon={<CheckCircle2 className="h-5 w-5" />}
-            label="Éligibles (non octroyés)"
+            label={tx("screens.common.eligiblesNonOctroyes")}
             value={stats.eligible}
             gradient="from-blue-500 to-indigo-600"
           />
           <StatCard
             icon={<Award className="h-5 w-5" />}
-            label="Diplômes obtenus"
+            label={tx("screens.common.diplomesObtenus")}
             value={stats.obtenu}
             gradient="from-amber-500 to-orange-600"
           />
           <StatCard
             icon={<GraduationCap className="h-5 w-5" />}
-            label="Résultats affichés"
+            label={tx("screens.common.resultatsAffiches")}
             value={stats.shown}
             gradient="from-sky-500 to-cyan-600"
           />
@@ -423,8 +422,7 @@ export default function DiplomesPage() {
               <GraduationCap className="h-8 w-8 text-emerald-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une année scolaire puis un nom de classe pour afficher ses
-              candidats et générer leurs diplômes.
+              {tx("screens.professionnel.admin.diplomes.page.choisissezUneAnneeScolairePuisUn")}
             </p>
           </CardContent>
         </Card>
@@ -442,8 +440,7 @@ export default function DiplomesPage() {
                   {selectedGroup?.libelle}
                 </CardTitle>
                 <CardDescription>
-                  {selectedGroup?.filieres?.length ?? 0} année
-                  {(selectedGroup?.filieres?.length ?? 0) > 1 ? "s" : ""} du cycle ·{" "}
+                  {txn("screens.professionnel.admin.diplomes.page.anneeDuCycle", { value: selectedGroup?.filieres?.length ?? 0, value2: (selectedGroup?.filieres?.length ?? 0) > 1 ? "s" : "" })}{" "}
                   {(selectedGroup?.filieres ?? [])
                     .map((f: any) => f.code)
                     .join(", ")}
@@ -456,7 +453,7 @@ export default function DiplomesPage() {
                   onClick={() => router.push(`/professionnel/admin/diplomes/${diplomaId}`)}
                 >
                   <Settings2 className="h-4 w-4 mr-2" />
-                  Gestion détaillée
+                  {tx("screens.professionnel.admin.diplomes.page.gestionDetaillee")}
                 </Button>
               )}
             </div>
@@ -464,19 +461,19 @@ export default function DiplomesPage() {
           <CardContent className="p-0 overflow-x-auto">
             {filtered.length === 0 ? (
               <div className="py-16 text-center text-muted-foreground text-sm">
-                Aucun étudiant ne correspond aux filtres sélectionnés.
+                {tx("screens.common.aucunEtudiantNeCorrespondAuxFiltres")}
               </div>
             ) : (
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b bg-muted/30">
-                    <th className="px-4 py-3 whitespace-nowrap">Étudiant</th>
-                    <th className="px-4 py-3 whitespace-nowrap">Matricule</th>
-                    <th className="px-4 py-3 whitespace-nowrap">Nom de classe</th>
-                    <th className="px-4 py-3 whitespace-nowrap">Année d'obtention</th>
-                    <th className="px-4 py-3 text-center">Progression du cycle</th>
-                    <th className="px-4 py-3 text-center">Statut</th>
-                    <th className="px-4 py-3 text-right">Action</th>
+                    <th className="px-4 py-3 whitespace-nowrap">{tx("screens.common.etudiant")}</th>
+                    <th className="px-4 py-3 whitespace-nowrap">{tx("screens.common.matricule2")}</th>
+                    <th className="px-4 py-3 whitespace-nowrap">{tx("screens.common.nomDeClasse")}</th>
+                    <th className="px-4 py-3 whitespace-nowrap">{tx("screens.professionnel.admin.diplomes.page.anneeDObtention")}</th>
+                    <th className="px-4 py-3 text-center">{tx("screens.professionnel.admin.diplomes.page.progressionDuCycle")}</th>
+                    <th className="px-4 py-3 text-center">{tx("screens.common.statut")}</th>
+                    <th className="px-4 py-3 text-right">{tx("screens.common.action")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -487,12 +484,12 @@ export default function DiplomesPage() {
                     const busyAuth = busyId === `authenticite:${c.student_id}`;
                     const canGenerate = obtenu || c.eligible;
                     const badge = obtenu
-                      ? { label: "Diplômé", cls: "bg-green-100 text-green-700" }
+                      ? { label: tx("screens.common.diplome"), cls: "bg-green-100 text-green-700" }
                       : revoque
-                        ? { label: "Révoqué", cls: "bg-red-100 text-red-700" }
+                        ? { label: tx("screens.common.revoque"), cls: "bg-red-100 text-red-700" }
                         : c.eligible
-                          ? { label: "Éligible", cls: "bg-blue-100 text-blue-700" }
-                          : { label: "En cours", cls: "bg-gray-100 text-gray-600" };
+                          ? { label: tx("screens.common.eligible"), cls: "bg-blue-100 text-blue-700" }
+                          : { label: tx("screens.common.enCours"), cls: "bg-gray-100 text-gray-600" };
                     return (
                       <tr key={c.student_id} className="border-b last:border-0 hover:bg-emerald-50/40">
                         <td className="px-4 py-2.5 font-medium whitespace-nowrap">{c.nom_complet}</td>
@@ -529,7 +526,7 @@ export default function DiplomesPage() {
                             <span className="text-xs font-mono w-10 text-right">{c.pourcentage}%</span>
                           </div>
                           <div className="text-[11px] text-muted-foreground text-center mt-0.5">
-                            {c.uv_validees} UV validées
+                            {txn("screens.professionnel.admin.diplomes.page.uvValidees", { uv_validees: c.uv_validees })}
                           </div>
                         </td>
                         <td className="px-4 py-2.5 text-center">
@@ -544,8 +541,7 @@ export default function DiplomesPage() {
                           <div className="flex justify-end items-center gap-1.5 flex-nowrap">
                             {revoque ? (
                               <span className="text-xs text-muted-foreground">
-                                Diplôme révoqué
-                                {c.motif_revocation ? ` — motif : ${c.motif_revocation}` : ""}
+                                {txn("screens.professionnel.admin.diplomes.page.diplomeRevoque", { value: c.motif_revocation ? (" " + tx("screens.professionnel.admin.diplomes.page.motif", { motif_revocation: c.motif_revocation })) : "" })}
                               </span>
                             ) : (
                               <>
@@ -556,8 +552,8 @@ export default function DiplomesPage() {
                                   disabled={busyAuth || !canGenerate}
                                   title={
                                     !canGenerate
-                                      ? "Disponible une fois l'étudiant éligible (toutes les UE du cycle validées)."
-                                      : "Générer l'attestation d'authenticité du diplôme."
+                                      ? tx("screens.professionnel.admin.diplomes.page.disponibleUneFoisLEtudiantEligible")
+                                      : tx("screens.professionnel.admin.diplomes.page.genererLAttestationDAuthenticiteDu")
                                   }
                                   onClick={() => handleGenerate(c, "authenticite")}
                                 >
@@ -566,7 +562,7 @@ export default function DiplomesPage() {
                                   ) : (
                                     <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
                                   )}
-                                  Authenticité
+                                  {tx("screens.professionnel.admin.diplomes.page.authenticite")}
                                 </Button>
                                 <Button
                                   size="sm"
@@ -574,7 +570,7 @@ export default function DiplomesPage() {
                                   disabled={busyGen || !canGenerate}
                                   title={
                                     !canGenerate
-                                      ? "L'étudiant doit valider toutes les UE du cycle (toutes ses attestations) avant de pouvoir générer le diplôme."
+                                      ? tx("screens.professionnel.admin.diplomes.page.lEtudiantDoitValiderToutesLes")
                                       : undefined
                                   }
                                   onClick={() => handleGenerate(c, "diplome")}
@@ -584,7 +580,7 @@ export default function DiplomesPage() {
                                   ) : (
                                     <Download className="h-3.5 w-3.5 mr-1.5" />
                                   )}
-                                  Générer le diplôme
+                                  {tx("screens.professionnel.admin.diplomes.page.genererLeDiplome")}
                                 </Button>
                               </>
                             )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -82,10 +83,10 @@ import {
 const TOUS = "all";
 
 const ETAT_LABEL: Record<string, string> = {
-  all: "Tous",
-  non_regle: "Non réglés",
-  partiel: "Partiels",
-  solde: "Soldés",
+  get all() { return tx("screens.common.tous"); },
+  get non_regle() { return tx("screens.common.nonRegles"); },
+  get partiel() { return tx("screens.common.partiels"); },
+  get solde() { return tx("screens.common.soldes"); },
 };
 
 export default function AdminStudentPaymentsPage() {
@@ -127,7 +128,7 @@ export default function AdminStudentPaymentsPage() {
     }
 
     return [
-      { value: TOUS, label: "Toutes les classes" },
+      { value: TOUS, label: tx("screens.common.toutesLesClasses") },
       ...[...retenues.entries()]
         .map(([value, label]) => ({ value, label }))
         .sort((a, b) => a.label.localeCompare(b.label, "fr")),
@@ -172,18 +173,18 @@ export default function AdminStudentPaymentsPage() {
     <div className="container mx-auto px-6 py-8 space-y-6">
       <div>
         <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Paiements étudiants
+          {tx("screens.common.paiementsEtudiants")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Barème complet de la classe : inscription, scolarité, frais annexes et autres frais.
+          {tx("screens.gDashboard.admin.finances.studentPayments.page.baremeCompletDeLaClasseInscription")}
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Total des frais" value={fmtFCFA(stats.du)} color="indigo" />
-        <StatCard label="Encaissé" value={fmtFCFA(stats.paye)} color="green" />
-        <StatCard label="Reste à payer" value={fmtFCFA(stats.reste)} color="amber" />
-        <StatCard label="Soldés" value={`${stats.soldes} / ${visibles.length}`} color="blue" />
+        <StatCard label={tx("screens.gDashboard.admin.finances.studentPayments.page.totalDesFrais")} value={fmtFCFA(stats.du)} color="indigo" />
+        <StatCard label={tx("screens.common.encaisse")} value={fmtFCFA(stats.paye)} color="green" />
+        <StatCard label={tx("screens.common.resteAPayer")} value={fmtFCFA(stats.reste)} color="amber" />
+        <StatCard label={tx("screens.common.soldes")} value={`${stats.soldes} / ${visibles.length}`} color="blue" />
       </div>
 
       <Card>
@@ -194,12 +195,12 @@ export default function AdminStudentPaymentsPage() {
               onChange={setClasseId}
               options={classeOptions}
               icon={<GraduationCap className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Toutes les classes"
-              searchPlaceholder="Rechercher une classe..."
+              placeholder={tx("screens.common.toutesLesClasses")}
+              searchPlaceholder={tx("screens.common.rechercherUneClasse")}
             />
             <Select value={etat} onValueChange={setEtat}>
               <SelectTrigger>
-                <SelectValue placeholder="Règlement" />
+                <SelectValue placeholder={tx("screens.gDashboard.admin.finances.studentPayments.page.reglement")} />
               </SelectTrigger>
               <SelectContent>
                 {Object.entries(ETAT_LABEL).map(([value, label]) => (
@@ -215,7 +216,7 @@ export default function AdminStudentPaymentsPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un étudiant par nom ou matricule..."
+              placeholder={tx("screens.gDashboard.admin.finances.studentPayments.page.rechercherUnEtudiantParNomOu")}
               className="pl-9"
             />
           </div>
@@ -234,7 +235,7 @@ export default function AdminStudentPaymentsPage() {
           <CardContent className="space-y-3 pt-6">
             <div className="flex items-center gap-2 font-semibold">
               <Users className="h-5 w-5" />
-              Étudiants
+              {tx("screens.common.etudiants")}
               <span className="ml-auto text-xs font-normal text-muted-foreground">
                 {visibles.length}
               </span>
@@ -243,11 +244,11 @@ export default function AdminStudentPaymentsPage() {
             {isLoading ? (
               <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Chargement...
+                {tx("screens.common.chargement2")}
               </div>
             ) : visibles.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
-                Aucun étudiant ne correspond aux filtres.
+                {tx("screens.gDashboard.admin.finances.studentPayments.page.aucunEtudiantNeCorrespondAuxFiltres")}
               </p>
             ) : (
               <div className="max-h-[560px] space-y-2 overflow-auto pr-1">
@@ -271,7 +272,7 @@ export default function AdminStudentPaymentsPage() {
                         {nomComplet(lot)}
                       </div>
                       <div className="mt-1 text-xs">
-                        <span className="text-muted-foreground">Reste </span>
+                        <span className="text-muted-foreground">{tx("screens.common.reste")} </span>
                         <span className="font-medium text-amber-600">{fmtFCFA(lot.reste)}</span>
                       </div>
                     </button>
@@ -291,9 +292,9 @@ export default function AdminStudentPaymentsPage() {
                 <div className="rounded-full bg-indigo-500/15 p-4">
                   <Receipt className="h-8 w-8 text-indigo-500" />
                 </div>
-                <h3 className="text-lg font-semibold">Aucun étudiant sélectionné</h3>
+                <h3 className="text-lg font-semibold">{tx("screens.gDashboard.admin.finances.studentPayments.page.aucunEtudiantSelectionne")}</h3>
                 <p className="text-muted-foreground">
-                  Choisissez un étudiant à gauche pour voir sa situation et encaisser.
+                  {tx("screens.gDashboard.admin.finances.studentPayments.page.choisissezUnEtudiantAGauchePour")}
                 </p>
               </CardContent>
             </Card>
@@ -317,7 +318,7 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
       <Card>
         <CardContent className="flex items-center gap-2 py-20 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Chargement de la situation...
+          {tx("screens.gDashboard.admin.finances.studentPayments.page.chargementDeLaSituation")}
         </CardContent>
       </Card>
     );
@@ -328,7 +329,7 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
       <Alert variant="destructive">
         <AlertTriangle className="h-4 w-4" />
         <AlertDescription>
-          {(error as Error)?.message ?? "Situation introuvable pour cet étudiant."}
+          {(error as Error)?.message ?? tx("screens.gDashboard.admin.finances.studentPayments.page.situationIntrouvablePourCetEtudiant")}
         </AlertDescription>
       </Alert>
     );
@@ -377,16 +378,16 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <Total label="Total des frais" value={fmtFCFA(lot.du)} />
-          <Total label="Total payé" value={fmtFCFA(lot.paye)} tone="text-green-600" />
-          <Total label="Reste à payer" value={fmtFCFA(lot.reste)} tone="text-amber-600" />
+          <Total label={tx("screens.gDashboard.admin.finances.studentPayments.page.totalDesFrais")} value={fmtFCFA(lot.du)} />
+          <Total label={tx("screens.common.totalPaye2")} value={fmtFCFA(lot.paye)} tone="text-green-600" />
+          <Total label={tx("screens.common.resteAPayer")} value={fmtFCFA(lot.reste)} tone="text-amber-600" />
         </div>
 
         <Tabs defaultValue="bareme">
           <TabsList>
-            <TabsTrigger value="bareme">Barème</TabsTrigger>
-            <TabsTrigger value="ue">UE suivies ({lot.ues.length})</TabsTrigger>
-            <TabsTrigger value="transactions">Transactions ({transactions.length})</TabsTrigger>
+            <TabsTrigger value="bareme">{tx("screens.gDashboard.admin.finances.studentPayments.page.bareme")}</TabsTrigger>
+            <TabsTrigger value="ue">{txn("screens.gDashboard.admin.finances.studentPayments.page.ueSuivies", { uesLength: lot.ues.length })}</TabsTrigger>
+            <TabsTrigger value="transactions">{txn("screens.gDashboard.admin.finances.studentPayments.page.transactions", { transactionsLength: transactions.length })}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="bareme" className="space-y-3 pt-3">
@@ -404,16 +405,16 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
                         {fmtFCFA(m.paye)} / {fmtFCFA(m.du)}
                       </span>
                       {m.du <= 0 ? (
-                        <Badge variant="outline">Non applicable</Badge>
+                        <Badge variant="outline">{tx("screens.gDashboard.admin.finances.studentPayments.page.nonApplicable")}</Badge>
                       ) : solde ? (
                         <Badge className="border-green-200 bg-green-100 text-green-800">
                           <CheckCircle2 className="mr-1 h-3 w-3" />
-                          Réglé
+                          {tx("screens.gDashboard.admin.finances.studentPayments.page.regle")}
                         </Badge>
                       ) : (
                         <Button size="sm" onClick={() => setLigneAEncaisser(key)}>
                           <CreditCard className="mr-1.5 h-3.5 w-3.5" />
-                          Encaisser
+                          {tx("screens.gDashboard.admin.finances.studentPayments.page.encaisser")}
                         </Button>
                       )}
                     </div>
@@ -434,7 +435,7 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
           <TabsContent value="ue" className="space-y-2 pt-3">
             {lot.ues.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Aucune inscription à une UE pour cette classe.
+                {tx("screens.gDashboard.admin.finances.studentPayments.page.aucuneInscriptionAUneUePour")}
               </p>
             ) : (
               <div className="max-h-[320px] space-y-2 overflow-auto pr-1">
@@ -447,7 +448,7 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
 
           <TabsContent value="transactions" className="space-y-2 pt-3">
             {transactions.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Aucun paiement enregistré.</p>
+              <p className="text-sm text-muted-foreground">{tx("screens.gDashboard.admin.finances.studentPayments.page.aucunPaiementEnregistre")}</p>
             ) : (
               <div className="max-h-[320px] divide-y overflow-auto rounded-lg border">
                 {[...transactions].reverse().map((t) => (
@@ -471,7 +472,7 @@ function LotPanel({ studentId, programmeId }: { studentId: string; programmeId: 
                       onClick={() => ouvrirRecu(t)}
                     >
                       <FileText className="mr-1.5 h-4 w-4" />
-                      Reçu
+                      {tx("screens.common.recu")}
                     </Button>
                   </div>
                 ))}
@@ -519,8 +520,8 @@ function EncaisserDialog({
   async function valider() {
     setErreur(null);
     const m = Number(montant);
-    if (!(m > 0)) return setErreur("Le montant doit être supérieur à 0.");
-    if (m > reste + 0.5) return setErreur(`Le montant dépasse le reste (${fmtFCFA(reste)}).`);
+    if (!(m > 0)) return setErreur(tx("screens.gDashboard.admin.finances.studentPayments.page.leMontantDoitEtreSuperieurA"));
+    if (m > reste + 0.5) return setErreur(tx("screens.gDashboard.admin.finances.studentPayments.page.leMontantDepasseLeReste", { reste: fmtFCFA(reste) }));
 
     // Onglet ouvert de façon synchrone, dans le geste de l'utilisateur : sinon
     // le navigateur bloque la fenêtre du reçu.
@@ -538,7 +539,7 @@ function EncaisserDialog({
       await onPaid(win);
     } catch (e: any) {
       win?.close();
-      setErreur(e?.message ?? "Paiement refusé.");
+      setErreur(e?.message ?? tx("screens.gDashboard.admin.finances.studentPayments.page.paiementRefuse"));
     }
   }
 
@@ -546,9 +547,9 @@ function EncaisserDialog({
     <Dialog open onOpenChange={(o) => (!o ? onClose() : undefined)}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Encaisser — {label}</DialogTitle>
+          <DialogTitle>{txn("screens.gDashboard.admin.finances.studentPayments.page.encaisser2", { label })}</DialogTitle>
           <DialogDescription>
-            {nomComplet(lot)} · {lot.classeNom} · reste {fmtFCFA(reste)}
+            {txn("screens.gDashboard.admin.finances.studentPayments.page.reste", { lot: nomComplet(lot), classeNom: lot.classeNom, reste: fmtFCFA(reste) })}
           </DialogDescription>
         </DialogHeader>
 
@@ -561,7 +562,7 @@ function EncaisserDialog({
 
         <div className="space-y-4">
           <div>
-            <label className="text-sm text-muted-foreground">Montant (FCFA)</label>
+            <label className="text-sm text-muted-foreground">{tx("screens.common.montantFcfa")}</label>
             <div className="mt-1 flex gap-2">
               <Input
                 type="number"
@@ -573,15 +574,15 @@ function EncaisserDialog({
                 type="button"
                 variant="outline"
                 onClick={() => setMontant(String(Math.round(reste)))}
-                title="Tout le reste"
+                title={tx("screens.gDashboard.admin.finances.studentPayments.page.toutLeReste")}
               >
-                Tout
+                {tx("screens.gDashboard.admin.finances.studentPayments.page.tout")}
               </Button>
             </div>
           </div>
 
           <div>
-            <label className="text-sm text-muted-foreground">Mode de règlement</label>
+            <label className="text-sm text-muted-foreground">{tx("screens.gDashboard.admin.finances.studentPayments.page.modeDeReglement")}</label>
             <Select value={mode} onValueChange={setMode}>
               <SelectTrigger className="mt-1 w-full">
                 <SelectValue />
@@ -597,19 +598,19 @@ function EncaisserDialog({
           </div>
 
           <div>
-            <label className="text-sm text-muted-foreground">Référence (optionnel)</label>
+            <label className="text-sm text-muted-foreground">{tx("screens.gDashboard.admin.finances.studentPayments.page.referenceOptionnel")}</label>
             <Input
               className="mt-1"
               value={reference}
               onChange={(e) => setReference(e.target.value)}
-              placeholder="N° de transaction"
+              placeholder={tx("screens.gDashboard.admin.finances.studentPayments.page.nDeTransaction")}
             />
           </div>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={record.isPending}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button onClick={valider} disabled={record.isPending}>
             {record.isPending ? (
@@ -617,7 +618,7 @@ function EncaisserDialog({
             ) : (
               <Receipt className="mr-2 h-4 w-4" />
             )}
-            Enregistrer
+            {tx("screens.common.enregistrer")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -648,7 +649,7 @@ function groupeParSemestre(ues: UeSuivie[]): GroupeSemestre[] {
     const cle = ue.semestre_id ?? "__sans_semestre";
     let groupe = groupes.get(cle);
     if (!groupe) {
-      groupe = { cle, libelle: ue.semestre_libelle ?? "Hors semestre", ues: [], montant: 0 };
+      groupe = { cle, libelle: ue.semestre_libelle ?? tx("screens.common.horsSemestre"), ues: [], montant: 0 };
       groupes.set(cle, groupe);
     }
     groupe.ues.push(ue);
@@ -708,20 +709,20 @@ function EtatBadge({ etat }: { etat: string }) {
   if (etat === "solde") {
     return (
       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-        <CheckCircle2 className="h-3 w-3" /> Soldé
+        <CheckCircle2 className="h-3 w-3" /> {tx("screens.common.solde")}
       </span>
     );
   }
   if (etat === "partiel") {
     return (
       <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
-        Partiel
+        {tx("screens.common.partiel")}
       </span>
     );
   }
   return (
     <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
-      Non réglé
+      {tx("screens.common.nonRegle")}
     </span>
   );
 }

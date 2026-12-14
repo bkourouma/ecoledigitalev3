@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -22,11 +23,11 @@ interface ChildrenListProps {
 }
 
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
-  active: { label: 'Actif', className: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
-  suspended: { label: 'Suspendu', className: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
-  dropped: { label: 'Abandonné', className: 'bg-red-500/15 text-red-400 border-red-500/30' },
-  transfer: { label: 'Transféré', className: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
-  graduated: { label: 'Diplômé', className: 'bg-purple-500/15 text-purple-400 border-purple-500/30' },
+  active: { get label() { return tx("screens.common.actif"); }, className: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
+  suspended: { get label() { return tx("screens.common.suspendu"); }, className: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
+  dropped: { get label() { return tx("screens.common.abandonne"); }, className: 'bg-red-500/15 text-red-400 border-red-500/30' },
+  transfer: { get label() { return tx("screens.common.transfere"); }, className: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
+  graduated: { get label() { return tx("screens.common.diplome"); }, className: 'bg-purple-500/15 text-purple-400 border-purple-500/30' },
 };
 
 const AVATAR_GRADIENTS = [
@@ -65,13 +66,13 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
       <div
         className="flex items-center justify-center py-16"
         role="status"
-        aria-label="Chargement de la liste des enfants"
+        aria-label={tx("screens.parent.components.childrenList.chargementDeLaListeDesEnfants")}
       >
         <div
           className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500"
           aria-hidden="true"
         />
-        <span className="sr-only">Chargement en cours...</span>
+        <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
       </div>
     );
   }
@@ -82,7 +83,7 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
         <CardContent className="pt-6">
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-400 mb-4" />
-            <p className="text-red-400 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-400 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-muted-foreground text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -99,10 +100,10 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
               <Users className="h-8 w-8 text-muted-foreground" />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">
-              Aucun enfant trouvé
+              {tx("screens.parent.components.childrenList.aucunEnfantTrouve")}
             </h3>
             <p className="text-muted-foreground">
-              Aucun enfant n'est actuellement lié à votre compte.
+              {tx("screens.parent.components.childrenList.aucunEnfantNEstActuellementLie")}
             </p>
           </div>
         </CardContent>
@@ -114,7 +115,7 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
     <div
       className="grid grid-cols-1 lg:grid-cols-2 gap-4"
       role="list"
-      aria-label="Liste des enfants"
+      aria-label={tx("screens.parent.components.childrenList.listeDesEnfants")}
     >
       {children.map((child, index) => {
         const status = STATUS_STYLES[child.status] ?? {
@@ -172,7 +173,7 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
                       <span className="text-sm text-muted-foreground font-normal">/20</span>
                     </div>
                     <div className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                      Moyenne
+                      {tx("screens.common.moyenne")}
                     </div>
                   </div>
                 )}
@@ -183,12 +184,12 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
                   {attendance === 'warning' ? (
                     <span className="flex items-center gap-1 text-amber-400">
                       <AlertCircle className="h-3.5 w-3.5" />
-                      Présence à surveiller
+                      {tx("screens.parent.components.childrenList.presenceASurveiller")}
                     </span>
                   ) : attendance === 'good' ? (
                     <span className="flex items-center gap-1 text-emerald-400">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Présence régulière
+                      {tx("screens.parent.components.childrenList.presenceReguliere")}
                     </span>
                   ) : null}
                 </div>
@@ -196,7 +197,7 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
                 <div className="flex items-center gap-1">
                   <Link
                     href={`/parent/children/${child.id}/schedule`}
-                    aria-label={`Emploi du temps de ${child.name}`}
+                    aria-label={tx("screens.parent.components.childrenList.emploiDuTempsDe", { childName: child.name })}
                   >
                     <Button variant="ghost" size="sm" className="h-8 px-2">
                       <Calendar className="h-4 w-4" />
@@ -204,7 +205,7 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
                   </Link>
                   <Link
                     href={`/parent/homework`}
-                    aria-label={`Devoirs de ${child.name}`}
+                    aria-label={tx("screens.parent.components.childrenList.devoirsDe", { childName: child.name })}
                   >
                     <Button variant="ghost" size="sm" className="h-8 px-2">
                       <BookOpen className="h-4 w-4" />
@@ -212,13 +213,13 @@ export function ChildrenList({ children, isLoading, error }: ChildrenListProps) 
                   </Link>
                   <Link
                     href={`/parent/children/${child.id}`}
-                    aria-label={`Voir les détails de ${child.name}`}
+                    aria-label={tx("screens.parent.components.childrenList.voirLesDetailsDe", { childName: child.name })}
                   >
                     <Button
                       size="sm"
                       className="h-8 bg-emerald-600 hover:bg-emerald-500 text-white"
                     >
-                      Voir détails
+                      {tx("screens.parent.components.childrenList.voirDetails")}
                       <ArrowRight className="h-3.5 w-3.5 ml-1" />
                     </Button>
                   </Link>

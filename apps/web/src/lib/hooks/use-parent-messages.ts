@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -59,7 +60,7 @@ export function useTeacherMessages(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch teacher messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchTeacherMessages") }));
         throw new Error(error.message || 'Failed to fetch teacher messages');
       }
       
@@ -111,7 +112,7 @@ export function useSchoolAnnouncements(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch school announcements' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToFetchSchoolAnnouncements") }));
         throw new Error(error.message || 'Failed to fetch school announcements');
       }
       
@@ -163,7 +164,7 @@ export function useParentTeacherConversations(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversations' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversations") }));
         throw new Error(error.message || 'Failed to fetch conversations');
       }
       
@@ -197,7 +198,7 @@ export function useConversationThread(conversationId: string | null) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversation thread' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversationThread") }));
         throw new Error(error.message || 'Failed to fetch conversation thread');
       }
       
@@ -234,7 +235,7 @@ export function useStartParentConversation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to start conversation' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToStartConversation") }));
         throw new Error(error.message || 'Failed to start conversation');
       }
       
@@ -277,7 +278,7 @@ export function useChildTeachers(childId: string | null) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch teachers' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToFetchTeachers") }));
         throw new Error(error.message || 'Failed to fetch teachers');
       }
       
@@ -314,7 +315,7 @@ export function useReplyToConversation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send reply' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToSendReply") }));
         throw new Error(error.message || 'Failed to send reply');
       }
       
@@ -370,7 +371,7 @@ export function useNotifications(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch notifications' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToFetchNotifications") }));
         throw new Error(error.message || 'Failed to fetch notifications');
       }
       
@@ -405,7 +406,7 @@ export function useMarkNotificationRead() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to mark notification as read' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToMarkNotificationAsRead") }));
         throw new Error(error.message || 'Failed to mark notification as read');
       }
       
@@ -461,7 +462,7 @@ export function useEventInvitations(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch event invitations' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToFetchEventInvitations") }));
         throw new Error(error.message || 'Failed to fetch event invitations');
       }
       
@@ -497,7 +498,7 @@ export function useRespondToInvitation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to respond to invitation' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToRespondToInvitation") }));
         throw new Error(error.message || 'Failed to respond to invitation');
       }
       
@@ -550,7 +551,7 @@ export function useSendSchoolMessage() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send message to school' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToSendMessageToSchool") }));
         throw new Error(error.message || 'Failed to send message to school');
       }
       
@@ -617,7 +618,7 @@ export function useSchoolConversations(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch school conversations' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentMessages.failedToFetchSchoolConversations") }));
         throw new Error(error.message || 'Failed to fetch school conversations');
       }
       
@@ -666,7 +667,7 @@ export function useSchoolConversationThread(conversationId: string | null) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversation thread' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversationThread") }));
         throw new Error(error.message || 'Failed to fetch conversation thread');
       }
       
@@ -709,7 +710,7 @@ export function useReplyToSchoolConversation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send reply' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToSendReply") }));
         throw new Error(error.message || 'Failed to send reply');
       }
       

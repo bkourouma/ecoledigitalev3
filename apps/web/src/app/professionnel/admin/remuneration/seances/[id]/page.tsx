@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -30,10 +31,10 @@ import { STATUT_LABELS, STATUT_STYLES, fmtDate, fmtHeures } from "../_shared";
  */
 
 const PRESENCE_LABELS: Record<string, string> = {
-  present: "Présents",
-  absent: "Absents",
-  retard: "Retards",
-  excuse: "Absences justifiées",
+  get present() { return tx("screens.common.presents2"); },
+  get absent() { return tx("screens.common.absents2"); },
+  get retard() { return tx("screens.common.retards"); },
+  get excuse() { return tx("screens.common.absencesJustifiees"); },
 };
 
 function Champ({ label, children }: { label: string; children: React.ReactNode }) {
@@ -75,7 +76,7 @@ export default function SeanceDetailPage() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Séance introuvable."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.common.seanceIntrouvable")}</p>
           </CardContent>
         </Card>
       </div>
@@ -96,11 +97,11 @@ export default function SeanceDetailPage() {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-2"
           >
             <ArrowLeft className="h-4 w-4" />
-            Retour à la validation
+            {tx("screens.professionnel.admin.remuneration.seances.pId.page.retourALaValidation")}
           </button>
           <h1 className="whitespace-nowrap font-bold flex items-center gap-2 text-2xl leading-tight md:text-3xl">
             <CalendarCheck className="h-6 w-6 text-indigo-400" />
-            {s.ecue_libelle ?? "Séance"}
+            {s.ecue_libelle ?? tx("screens.common.seance")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
             <span className="font-mono text-xs">{s.ecue_code}</span>
@@ -118,12 +119,12 @@ export default function SeanceDetailPage() {
             {verrouillee ? (
               <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                 <Lock className="h-4 w-4" />
-                Payée
+                {tx("screens.common.payee")}
               </span>
             ) : s.payable ? (
               <span className="inline-flex items-center gap-1 text-sm text-emerald-400 font-medium">
                 <CheckCircle2 className="h-4 w-4" />
-                Payable
+                {tx("screens.professionnel.admin.remuneration.seances.pId.page.payable")}
               </span>
             ) : (
               <span className="text-sm text-amber-400">
@@ -139,23 +140,23 @@ export default function SeanceDetailPage() {
         <CardContent className="p-5">
           <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
             <Users className="h-4 w-4 text-muted-foreground" />
-            Rattachement
+            {tx("screens.professionnel.admin.remuneration.seances.pId.page.rattachement")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Champ label="Filière">{s.filiere_nom ?? "—"}</Champ>
-            <Champ label="Session">{s.cohorte_libelle ?? "—"}</Champ>
-            <Champ label="Semestre">{s.semestre_libelle ?? "—"}</Champ>
+            <Champ label={tx("screens.common.filiere")}>{s.filiere_nom ?? "—"}</Champ>
+            <Champ label={tx("screens.common.session")}>{s.cohorte_libelle ?? "—"}</Champ>
+            <Champ label={tx("screens.common.semestre")}>{s.semestre_libelle ?? "—"}</Champ>
             <Champ label="ECUE">
               <span className="font-mono text-xs text-muted-foreground">{s.ecue_code}</span>{" "}
               {s.ecue_libelle}
             </Champ>
-            <Champ label="Enseignant">
+            <Champ label={tx("screens.common.enseignant")}>
               <span className="inline-flex items-center gap-1.5">
                 <UserRound className="h-3.5 w-3.5 text-muted-foreground" />
-                {s.enseignant_nom ?? "Aucun"}
+                {s.enseignant_nom ?? tx("screens.common.aucun")}
               </span>
             </Champ>
-            <Champ label="Libellé de la séance">{s.seance_libelle ?? "—"}</Champ>
+            <Champ label={tx("screens.professionnel.admin.remuneration.seances.pId.page.libelleDeLaSeance")}>{s.seance_libelle ?? "—"}</Champ>
           </div>
         </CardContent>
       </Card>
@@ -165,19 +166,19 @@ export default function SeanceDetailPage() {
         <CardContent className="p-5">
           <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
             <Clock className="h-4 w-4 text-muted-foreground" />
-            Temps
+            {tx("screens.professionnel.admin.remuneration.seances.pId.page.temps")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Champ label="Date">{fmtDate(s.date)}</Champ>
-            <Champ label="Horaires">
+            <Champ label={tx("screens.common.date")}>{fmtDate(s.date)}</Champ>
+            <Champ label={tx("screens.common.horaires")}>
               {s.heure_debut && s.heure_fin
                 ? `${s.heure_debut.slice(0, 5)} – ${s.heure_fin.slice(0, 5)}`
-                : "Sans horaires"}
+                : tx("screens.professionnel.admin.remuneration.seances.pId.page.sansHoraires")}
             </Champ>
-            <Champ label="Volume retenu pour la paie">
+            <Champ label={tx("screens.professionnel.admin.remuneration.seances.pId.page.volumeRetenuPourLaPaie")}>
               <span className="font-medium">{fmtHeures(s.duree_heures)}</span>
             </Champ>
-            <Champ label="Volume planifié">{fmtHeures(s.duree_planifiee)}</Champ>
+            <Champ label={tx("screens.professionnel.admin.remuneration.seances.pId.page.volumePlanifie")}>{fmtHeures(s.duree_planifiee)}</Champ>
           </div>
 
           {/* La dérogation ne se devine pas d'un volume seul : dire qui l'a
@@ -186,14 +187,13 @@ export default function SeanceDetailPage() {
             <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
               <span className="inline-flex items-center gap-1.5 font-medium text-amber-300">
                 <PencilLine className="h-4 w-4" />
-                Volume corrigé par la comptabilité
+                {tx("screens.professionnel.admin.remuneration.seances.pId.page.volumeCorrigeParLaComptabilite")}
               </span>
               <p className="mt-1 text-amber-200/90">
-                {fmtHeures(s.duree_payee)} retenues au lieu de {fmtHeures(s.duree_planifiee)}{" "}
-                prévues. Les horaires n'ont pas été modifiés.
+                {txn("screens.professionnel.admin.remuneration.seances.pId.page.retenuesAuLieuDePrevuesLes", { duree_payee: fmtHeures(s.duree_payee), duree_planifiee: fmtHeures(s.duree_planifiee) })}
               </p>
               <p className="mt-1 text-xs text-amber-200/70">
-                {s.duree_payee_par_nom ? `Par ${s.duree_payee_par_nom}` : "Auteur inconnu"} ·{" "}
+                {s.duree_payee_par_nom ? tx("screens.professionnel.admin.remuneration.seances.pId.page.par", { duree_payee_par_nom: s.duree_payee_par_nom }) : tx("screens.professionnel.admin.remuneration.seances.pId.page.auteurInconnu")} ·{" "}
                 {fmtHorodatage(s.duree_payee_le)}
               </p>
             </div>
@@ -206,12 +206,11 @@ export default function SeanceDetailPage() {
         <CardContent className="p-5">
           <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
             <Users className="h-4 w-4 text-muted-foreground" />
-            Appel
+            {tx("screens.common.appel")}
           </h2>
           {totalPointages === 0 ? (
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Aucun pointage enregistré. L'appel n'est pas obligatoire pour payer une séance : il
-              constate qu'elle a eu lieu, il ne la valide pas.
+              {tx("screens.professionnel.admin.remuneration.seances.pId.page.aucunPointageEnregistreLAppelN")}
             </p>
           ) : (
             <div className="flex flex-wrap gap-4">
@@ -224,7 +223,7 @@ export default function SeanceDetailPage() {
                 </div>
               ))}
               <div className="rounded-lg border border-border px-4 py-2 bg-muted/40">
-                <div className="text-xs text-muted-foreground">Total pointé</div>
+                <div className="text-xs text-muted-foreground">{tx("screens.professionnel.admin.remuneration.seances.pId.page.totalPointe")}</div>
                 <div className="text-xl font-bold">{totalPointages}</div>
               </div>
             </div>
@@ -235,24 +234,24 @@ export default function SeanceDetailPage() {
       {/* Traçabilité */}
       <Card>
         <CardContent className="p-5">
-          <h2 className="text-sm font-semibold mb-4">Traçabilité</h2>
+          <h2 className="text-sm font-semibold mb-4">{tx("screens.professionnel.admin.remuneration.seances.pId.page.tracabilite")}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Champ label="Validée pour la paie">
+            <Champ label={tx("screens.professionnel.admin.remuneration.seances.pId.page.valideePourLaPaie")}>
               {s.validated_at ? (
                 <>
                   {fmtHorodatage(s.validated_at)}
                   {s.validated_by_nom && (
-                    <span className="text-muted-foreground"> · par {s.validated_by_nom}</span>
+                    <span className="text-muted-foreground"> {txn("screens.professionnel.admin.remuneration.seances.pId.page.par2", { validated_by_nom: s.validated_by_nom })}</span>
                   )}
                 </>
               ) : (
-                <span className="text-amber-400">Pas encore validée</span>
+                <span className="text-amber-400">{tx("screens.professionnel.admin.remuneration.seances.pId.page.pasEncoreValidee")}</span>
               )}
             </Champ>
-            <Champ label="Origine de la séance">
+            <Champ label={tx("screens.professionnel.admin.remuneration.seances.pId.page.origineDeLaSeance")}>
               {s.saisie_comptable
-                ? "Ajoutée depuis l'écran de paie (saisie comptable)"
-                : "Créée dans le planning pédagogique"}
+                ? tx("screens.professionnel.admin.remuneration.seances.pId.page.ajouteeDepuisLEcranDePaie")
+                : tx("screens.professionnel.admin.remuneration.seances.pId.page.creeeDansLePlanningPedagogique")}
             </Champ>
           </div>
         </CardContent>
@@ -263,12 +262,11 @@ export default function SeanceDetailPage() {
         <CardContent className="p-5">
           <h2 className="text-sm font-semibold mb-4 flex items-center gap-2">
             <Banknote className="h-4 w-4 text-muted-foreground" />
-            Paiement
+            {tx("screens.common.paiement")}
           </h2>
           {s.lignes_paiement.length === 0 ? (
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Cette séance n'est rattachée à aucun bulletin. Elle le sera au prochain calcul, si
-              elle est payable.
+              {tx("screens.professionnel.admin.remuneration.seances.pId.page.cetteSeanceNEstRattacheeA")}
             </p>
           ) : (
             <div className="space-y-3">
@@ -276,7 +274,7 @@ export default function SeanceDetailPage() {
                 <div key={i} className="rounded-lg border border-border p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm">
-                      {l.periode ?? "Période inconnue"} ·{" "}
+                      {l.periode ?? tx("screens.professionnel.admin.remuneration.seances.pId.page.periodeInconnue")} ·{" "}
                       <span className="text-muted-foreground">{l.statut}</span>
                     </span>
                     <span className="font-mono font-medium">
@@ -285,12 +283,12 @@ export default function SeanceDetailPage() {
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">
                     {fmtHeures(l.heures)} × {fmtMontant(l.tarif, l.currency)}
-                    {l.is_overtime && " · heures supplémentaires"}
+                    {l.is_overtime && (" " + tx("screens.professionnel.admin.remuneration.seances.pId.page.heuresSupplementaires"))}
                   </p>
                   {/* Le tarif est figé au calcul : une révision ultérieure ne
                       réécrit pas un bulletin déjà produit. */}
                   <p className="text-xs text-muted-foreground mt-1">
-                    Tarif figé au moment du calcul.
+                    {tx("screens.professionnel.admin.remuneration.seances.pId.page.tarifFigeAuMomentDuCalcul")}
                   </p>
                 </div>
               ))}

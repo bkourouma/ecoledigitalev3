@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -28,11 +29,11 @@ import { useEnrollments } from "@/lib/hooks/use-enrollments";
 import toast from "react-hot-toast";
 
 const reportCardFormSchema = z.object({
-  studentId: z.string().min(1, "L'étudiant est requis"),
-  academicYearId: z.string().min(1, "L'année académique est requise"),
-  semester: z.number().int().min(1).max(8, "Le semestre doit être entre 1 et 8"),
-  reportDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-  overallGrade: z.number().min(0).max(20, "La note doit être entre 0 et 20"),
+  studentId: z.string().min(1, tx("screens.common.lEtudiantEstRequis")),
+  academicYearId: z.string().min(1, tx("screens.common.lAnneeAcademiqueEstRequise")),
+  semester: z.number().int().min(1).max(8, tx("screens.components.academic.reportCardForm.leSemestreDoitEtreEntre1")),
+  reportDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+  overallGrade: z.number().min(0).max(20, tx("screens.components.academic.reportCardForm.laNoteDoitEtreEntre0")),
   reportUrl: z.string().optional(),
   downloadable: z.boolean().optional(),
   viewable: z.boolean().optional(),
@@ -100,7 +101,7 @@ export function ReportCardForm({
               lastName: enrollment.student.lastName || '',
               name: enrollment.student.firstName && enrollment.student.lastName
                 ? `${enrollment.student.firstName} ${enrollment.student.lastName}`
-                : enrollment.student.email || `Étudiant ${studentId.slice(0, 8)}`,
+                : enrollment.student.email || tx("screens.components.academic.reportCardForm.etudiant", { slice: studentId.slice(0, 8) }),
               email: enrollment.student.email || ''
             },
             studentNumber: enrollment.student.studentNumber || ''
@@ -115,7 +116,7 @@ export function ReportCardForm({
             user: {
               firstName: '',
               lastName: '',
-              name: `Étudiant ${studentId.slice(0, 8)}`,
+              name: tx("screens.components.academic.reportCardForm.etudiant", { slice: studentId.slice(0, 8) }),
               email: ''
             },
             studentNumber: ''
@@ -202,23 +203,23 @@ export function ReportCardForm({
           console.error('Failed to parse error response:', parseError);
         }
         
-        let errorMessage = 'Erreur lors du téléchargement du fichier';
+        let errorMessage = tx("screens.common.erreurLorsDuTelechargementDuFichier");
         
         switch (response.status) {
           case 400:
-            errorMessage = errorData.error || errorData.message || 'Fichier invalide ou données manquantes';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.fichierInvalideOuDonneesManquantes");
             break;
           case 401:
-            errorMessage = errorData.error || errorData.message || 'Authentification requise';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.authentificationRequise");
             break;
           case 413:
-            errorMessage = errorData.error || errorData.message || 'Le fichier est trop volumineux (max 10MB)';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.leFichierEstTropVolumineuxMax");
             break;
           case 500:
-            errorMessage = errorData.error || errorData.message || errorData.details || 'Erreur du serveur lors du téléchargement';
+            errorMessage = errorData.error || errorData.message || errorData.details || tx("screens.common.erreurDuServeurLorsDuTelechargement");
             break;
           default:
-            errorMessage = errorData.error || errorData.message || `Erreur ${response.status}: ${response.statusText}`;
+            errorMessage = errorData.error || errorData.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -231,15 +232,15 @@ export function ReportCardForm({
         }
       } catch (parseError) {
         console.error('Failed to parse success response:', parseError);
-        throw new Error('Erreur lors du traitement de la réponse du serveur');
+        throw new Error(tx("screens.common.erreurLorsDuTraitementDeLa"));
       }
 
       if (!data.success) {
-        throw new Error(data.error || data.message || 'Erreur lors du traitement du fichier');
+        throw new Error(data.error || data.message || tx("screens.common.erreurLorsDuTraitementDuFichier"));
       }
 
       if (!data.data || !data.data.fileUrl) {
-        throw new Error('URL du fichier manquante dans la réponse');
+        throw new Error(tx("screens.common.urlDuFichierManquanteDansLa"));
       }
 
       return data.data.fileUrl;
@@ -248,7 +249,7 @@ export function ReportCardForm({
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Erreur inconnue lors du téléchargement du fichier');
+      throw new Error(tx("screens.common.erreurInconnueLorsDuTelechargementDu"));
     } finally {
       setUploadingFile(false);
       setUploadProgress(0);
@@ -263,16 +264,16 @@ export function ReportCardForm({
       if (selectedFile) {
         try {
           fileUrl = await handleFileUpload(selectedFile);
-          toast.success('Fichier téléchargé avec succès');
+          toast.success(tx("screens.common.fichierTelechargeAvecSucces"));
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement du fichier';
+          const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargementDuFichier");
           console.error('File upload failed:', error);
           toast.error(errorMessage);
           return;
         }
       } else if (!isEdit && !fileUrl) {
         // Require file for new report cards
-        toast.error('Veuillez sélectionner un fichier PDF pour le bulletin');
+        toast.error(tx("screens.components.academic.reportCardForm.veuillezSelectionnerUnFichierPdfPour"));
         return;
       }
 
@@ -285,7 +286,7 @@ export function ReportCardForm({
       await onSubmit(submitData, selectedFile || undefined);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -295,11 +296,11 @@ export function ReportCardForm({
         {/* Class Selection */}
         <div className="space-y-2">
           <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-            Classe *
+            {tx("screens.common.classe2")}
           </label>
           <Select onValueChange={setSelectedClassId} value={selectedClassId}>
             <SelectTrigger>
-              <SelectValue placeholder="Sélectionner une classe" />
+              <SelectValue placeholder={tx("screens.common.selectionnerUneClasse")} />
             </SelectTrigger>
             <SelectContent side="bottom" sideOffset={4} position="item-aligned">
               {classes.length > 0 ? (
@@ -310,7 +311,7 @@ export function ReportCardForm({
                 ))
               ) : (
                 <SelectItem value="no-class" disabled>
-                  Aucune classe disponible
+                  {tx("screens.common.aucuneClasseDisponible")}
                 </SelectItem>
               )}
             </SelectContent>
@@ -323,7 +324,7 @@ export function ReportCardForm({
             name="studentId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Étudiant *</FormLabel>
+                <FormLabel>{tx("screens.common.etudiant2")}</FormLabel>
                 <Select 
                   onValueChange={field.onChange} 
                   value={field.value}
@@ -331,7 +332,7 @@ export function ReportCardForm({
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder={selectedClassId ? "Sélectionner un étudiant" : "Sélectionnez d'abord une classe"} />
+                      <SelectValue placeholder={selectedClassId ? tx("screens.common.selectionnerUnEtudiant") : tx("screens.common.selectionnezDAbordUneClasse")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -339,7 +340,7 @@ export function ReportCardForm({
                       <SelectItem value="loading" disabled>
                         <div className="flex items-center gap-2">
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Chargement des étudiants...
+                          {tx("screens.common.chargementDesEtudiants")}
                         </div>
                       </SelectItem>
                     ) : availableStudents.length > 0 ? (
@@ -347,14 +348,14 @@ export function ReportCardForm({
                         <SelectItem key={student.id} value={student.id}>
                           {student.user?.firstName && student.user?.lastName
                             ? `${student.user.firstName} ${student.user.lastName}`
-                            : student.user?.name || `Étudiant ${student.studentNumber || student.id.slice(0, 8)}`}
+                            : student.user?.name || tx("screens.common.etudiant3", { value: student.studentNumber || student.id.slice(0, 8) })}
                         </SelectItem>
                       ))
                     ) : (
                       <SelectItem value="no-student" disabled>
                         {selectedClassId 
-                          ? (isLoadingEnrollments ? "Chargement..." : "Aucun étudiant dans cette classe")
-                          : "Sélectionnez d'abord une classe"}
+                          ? (isLoadingEnrollments ? tx("screens.common.chargement2") : tx("screens.components.academic.reportCardForm.aucunEtudiantDansCetteClasse"))
+                          : tx("screens.common.selectionnezDAbordUneClasse")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -369,11 +370,11 @@ export function ReportCardForm({
             name="academicYearId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Année Académique *</FormLabel>
+                <FormLabel>{tx("screens.common.anneeAcademique3")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner une année académique" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUneAnneeAcademique")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -385,7 +386,7 @@ export function ReportCardForm({
                       ))
                     ) : (
                       <SelectItem value="no-year" disabled>
-                        Aucune année académique disponible
+                        {tx("screens.common.aucuneAnneeAcademiqueDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -402,7 +403,7 @@ export function ReportCardForm({
             name="semester"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Semestre *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.reportCardForm.semestre")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -427,7 +428,7 @@ export function ReportCardForm({
             name="reportDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date du bulletin *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.reportCardForm.dateDuBulletin")}</FormLabel>
                 <FormControl>
                   <Input type="date" {...field} />
                 </FormControl>
@@ -442,14 +443,14 @@ export function ReportCardForm({
           name="overallGrade"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Note générale (sur 20) *</FormLabel>
+              <FormLabel>{tx("screens.components.academic.reportCardForm.noteGeneraleSur20")}</FormLabel>
               <FormControl>
                 <Input
                   type="number"
                   min="0"
                   max="20"
                   step="0.01"
-                  placeholder="Ex: 15.5"
+                  placeholder={tx("screens.common.ex155")}
                   {...field}
                   value={field.value || ""}
                   onChange={(e) => {
@@ -468,7 +469,7 @@ export function ReportCardForm({
           name="reportUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Fichier du bulletin (PDF) {!isEdit && "*"}</FormLabel>
+              <FormLabel>{txn("screens.components.academic.reportCardForm.fichierDuBulletinPdf", { value: !isEdit && "*" })}</FormLabel>
               <FormControl>
                 <div className="space-y-2">
                   <Input
@@ -479,14 +480,14 @@ export function ReportCardForm({
                       if (file) {
                         // Validate file type
                         if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                          toast.error('Seuls les fichiers PDF sont acceptés');
+                          toast.error(tx("screens.common.seulsLesFichiersPdfSontAcceptes"));
                           e.target.value = '';
                           return;
                         }
                         // Validate file size (max 10MB)
                         const maxSize = 10 * 1024 * 1024; // 10MB
                         if (file.size > maxSize) {
-                          toast.error('Le fichier est trop volumineux (max 10MB)');
+                          toast.error(tx("screens.common.leFichierEstTropVolumineuxMax"));
                           e.target.value = '';
                           return;
                         }
@@ -509,7 +510,7 @@ export function ReportCardForm({
                   {isEdit && reportCard?.reportUrl && !selectedFile && (
                     <div className="flex items-center gap-2 text-sm text-emerald-600">
                       <FileText className="h-4 w-4" />
-                      <span>Fichier actuel: </span>
+                      <span>{tx("screens.common.fichierActuel")} </span>
                       <button
                         type="button"
                         onClick={async () => {
@@ -518,12 +519,12 @@ export function ReportCardForm({
                             await downloadFileWithAuth(reportCard.reportUrl!);
                           } catch (error) {
                             console.error('Error viewing report card:', error);
-                            toast.error('Erreur lors de l\'ouverture du bulletin');
+                            toast.error(tx("screens.components.academic.reportCardForm.erreurLorsDeLOuvertureDu"));
                           }
                         }}
                         className="underline hover:text-emerald-700 cursor-pointer"
                       >
-                        Voir le bulletin
+                        {tx("screens.components.academic.reportCardForm.voirLeBulletin")}
                       </button>
                     </div>
                   )}
@@ -531,7 +532,7 @@ export function ReportCardForm({
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 text-sm text-foreground/80">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Téléchargement en cours... {uploadProgress}%</span>
+                        <span>{txn("screens.common.telechargementEnCours", { uploadProgress })}</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
                         <div
@@ -544,7 +545,7 @@ export function ReportCardForm({
                 </div>
               </FormControl>
               <p className="text-xs text-foreground/60">
-                Téléchargez un fichier PDF du bulletin (max 10MB). Si vous ne téléchargez pas de nouveau fichier lors de la modification, le fichier actuel sera conservé.
+                {tx("screens.components.academic.reportCardForm.telechargezUnFichierPdfDuBulletin")}
               </p>
               <FormMessage />
             </FormItem>
@@ -563,7 +564,7 @@ export function ReportCardForm({
                     onCheckedChange={field.onChange}
                   />
                 </FormControl>
-                <FormLabel className="cursor-pointer">Téléchargeable</FormLabel>
+                <FormLabel className="cursor-pointer">{tx("screens.common.telechargeable")}</FormLabel>
               </FormItem>
             )}
           />
@@ -579,7 +580,7 @@ export function ReportCardForm({
                     onCheckedChange={field.onChange}
                   />
                 </FormControl>
-                <FormLabel className="cursor-pointer">Visualisable</FormLabel>
+                <FormLabel className="cursor-pointer">{tx("screens.common.visualisable")}</FormLabel>
               </FormItem>
             )}
           />
@@ -593,7 +594,7 @@ export function ReportCardForm({
             disabled={isLoading || uploadingFile}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -601,7 +602,7 @@ export function ReportCardForm({
             className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 flex items-center gap-2"
           >
             {(isLoading || uploadingFile) && <Loader2 className="h-4 w-4 animate-spin" />}
-            {uploadingFile ? 'Téléchargement...' : isEdit ? "Modifier" : "Créer"}
+            {uploadingFile ? tx("screens.common.telechargement") : isEdit ? tx("screens.common.modifier") : tx("screens.common.creer")}
           </button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,7 @@ import {
 type TypeFilter = 'all' | RecipientType;
 
 const TYPE_FILTERS: Array<{ value: TypeFilter; label: string }> = [
-  { value: 'all', label: 'Tous' },
+  { value: 'all', get label() { return tx("screens.common.tous"); } },
   { value: 'parent', label: RECIPIENT_TYPE_LABELS.parent },
   { value: 'teacher', label: RECIPIENT_TYPE_LABELS.teacher },
   { value: 'student', label: RECIPIENT_TYPE_LABELS.student },
@@ -147,15 +148,15 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
   const handleSend = async (event: React.FormEvent) => {
     event.preventDefault();
     if (selectedIds.length === 0) {
-      toast.error('Sélectionnez au moins un destinataire');
+      toast.error(tx("screens.gDashboard.admin.components.messages.emailComposer.selectionnezAuMoinsUnDestinataire"));
       return;
     }
     if (!subject.trim() || !body.trim()) {
-      toast.error("L'objet et le corps du message sont requis");
+      toast.error(tx("screens.gDashboard.admin.components.messages.emailComposer.lObjetEtLeCorpsDu"));
       return;
     }
     if (attachmentsTooLarge) {
-      toast.error('Les pièces jointes dépassent 15 Mo au total');
+      toast.error(tx("screens.gDashboard.admin.components.messages.emailComposer.lesPiecesJointesDepassent15Mo"));
       return;
     }
 
@@ -168,12 +169,12 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
       });
       toast.success(
         result.failed > 0
-          ? `${result.sent} email(s) envoyé(s), ${result.failed} en échec`
-          : `${result.sent} email(s) envoyé(s)`
+          ? tx("screens.gDashboard.admin.components.messages.emailComposer.emailSEnvoyeSEnEchec", { sent: result.sent, failed: result.failed })
+          : tx("screens.gDashboard.admin.components.messages.emailComposer.emailSEnvoyeS", { sent: result.sent })
       );
       resetForm();
     } catch (sendError: any) {
-      toast.error(sendError?.message || "Échec de l'envoi");
+      toast.error(sendError?.message || tx("screens.common.echecDeLEnvoi"));
     }
   };
 
@@ -184,17 +185,17 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <Users className="h-4 w-4 text-primary" />
-            Destinataires
+            {tx("screens.gDashboard.admin.components.messages.emailComposer.destinataires")}
           </CardTitle>
           <CardDescription className="text-xs">
-            Les adresses proviennent des fiches parents, enseignants et étudiants.
+            {tx("screens.gDashboard.admin.components.messages.emailComposer.lesAdressesProviennentDesFichesParents")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Rechercher un nom, un email…"
+              placeholder={tx("screens.gDashboard.admin.components.messages.emailComposer.rechercherUnNomUnEmail")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="pl-9"
@@ -229,7 +230,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 rounded-lg border border-border py-8 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Chargement de l&apos;annuaire…
+              {tx("screens.gDashboard.admin.components.messages.emailComposer.chargementDeLAnnuaire")}
             </div>
           ) : error ? (
             <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
@@ -239,7 +240,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
           ) : (
             <>
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{filtered.length} résultat(s)</span>
+                <span>{txn("screens.gDashboard.admin.components.messages.emailComposer.resultatS", { filteredLength: filtered.length })}</span>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -247,7 +248,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
                     disabled={filtered.length === 0}
                     className="font-medium text-primary underline-offset-2 hover:underline disabled:opacity-50"
                   >
-                    Tout sélectionner
+                    {tx("screens.common.toutSelectionner")}
                   </button>
                   {selectedIds.length > 0 && (
                     <button
@@ -255,7 +256,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
                       onClick={() => setSelectedIds([])}
                       className="hover:text-foreground"
                     >
-                      Vider
+                      {tx("screens.gDashboard.admin.components.messages.emailComposer.vider")}
                     </button>
                   )}
                 </div>
@@ -264,7 +265,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
               <div className="max-h-[22rem] space-y-1 overflow-y-auto rounded-lg border border-border p-1">
                 {filtered.length === 0 ? (
                   <p className="py-8 text-center text-sm text-muted-foreground">
-                    Aucun destinataire ne correspond
+                    {tx("screens.gDashboard.admin.components.messages.emailComposer.aucunDestinataireNeCorrespond")}
                   </p>
                 ) : (
                   filtered.map((recipient) => (
@@ -288,11 +289,10 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <PenLine className="h-4 w-4 text-primary" />
-            Nouveau message
+            {tx("screens.common.nouveauMessage")}
           </CardTitle>
           <CardDescription className="text-xs">
-            Un email par destinataire, aux couleurs de l&apos;établissement. Les autres destinataires
-            ne sont jamais visibles.
+            {tx("screens.gDashboard.admin.components.messages.emailComposer.unEmailParDestinataireAuxCouleurs")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -302,7 +302,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
             <div className="min-h-[2.75rem] rounded-lg border border-border bg-background/50 p-2">
               {selectedRecipients.length === 0 ? (
                 <p className="px-1 py-1 text-sm text-muted-foreground">
-                  Choisissez des destinataires dans l&apos;annuaire
+                  {tx("screens.gDashboard.admin.components.messages.emailComposer.choisissezDesDestinatairesDansLAnnuaire")}
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
@@ -322,7 +322,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
             </div>
             {selectedRecipients.length > 0 && (
               <p className="text-xs text-muted-foreground">
-                {selectedRecipients.length} destinataire(s) sélectionné(s)
+                {txn("screens.gDashboard.admin.components.messages.emailComposer.destinataireSSelectionneS", { selectedRecipientsLength: selectedRecipients.length })}
               </p>
             )}
           </div>
@@ -330,11 +330,11 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
           {/* Objet */}
           <div className="space-y-2">
             <Label htmlFor="email-subject" className="text-xs uppercase tracking-wide text-muted-foreground">
-              Objet
+              {tx("screens.gDashboard.admin.components.messages.emailComposer.objet")}
             </Label>
             <Input
               id="email-subject"
-              placeholder="Objet du message"
+              placeholder={tx("screens.gDashboard.admin.components.messages.emailComposer.objetDuMessage")}
               value={subject}
               onChange={(event) => setSubject(event.target.value)}
               disabled={sendMutation.isPending}
@@ -345,11 +345,11 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
           {/* Corps */}
           <div className="space-y-2">
             <Label htmlFor="email-body" className="text-xs uppercase tracking-wide text-muted-foreground">
-              Message
+              {tx("screens.common.message")}
             </Label>
             <Textarea
               id="email-body"
-              placeholder="Rédigez votre message…"
+              placeholder={tx("screens.gDashboard.admin.components.messages.emailComposer.redigezVotreMessage")}
               value={body}
               onChange={(event) => setBody(event.target.value)}
               disabled={sendMutation.isPending}
@@ -357,9 +357,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
               className="resize-y"
             />
             <p className="text-xs text-muted-foreground">
-              Astuce : <code className="font-mono">{'{{recipientName}}'}</code> est remplacé par le nom
-              de chaque destinataire, <code className="font-mono">{'{{schoolName}}'}</code> par celui de
-              l&apos;établissement.
+              {tx("screens.common.astuce")} <code className="font-mono">{'{{recipientName}}'}</code> {tx("screens.gDashboard.admin.components.messages.emailComposer.estRemplaceParLeNomDe")} <code className="font-mono">{'{{schoolName}}'}</code> {tx("screens.gDashboard.admin.components.messages.emailComposer.parCeluiDeLEtablissement")}
             </p>
           </div>
 
@@ -367,7 +365,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label className="text-xs uppercase tracking-wide text-muted-foreground">
-                Pièces jointes
+                {tx("screens.common.piecesJointes")}
               </Label>
               <Button
                 type="button"
@@ -378,7 +376,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
                 className="gap-2"
               >
                 <Paperclip className="h-4 w-4" />
-                Joindre un fichier
+                {tx("screens.gDashboard.admin.components.messages.emailComposer.joindreUnFichier")}
               </Button>
             </div>
             <input
@@ -408,7 +406,7 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
                       onClick={() => removeAttachment(index)}
                       disabled={sendMutation.isPending}
                       className="shrink-0 text-muted-foreground hover:text-destructive"
-                      aria-label={`Retirer ${file.name}`}
+                      aria-label={tx("screens.gDashboard.admin.components.messages.emailComposer.retirer", { fileName: file.name })}
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -419,8 +417,8 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
 
             {attachments.length > 0 && (
               <p className={`text-xs ${attachmentsTooLarge ? 'text-destructive' : 'text-muted-foreground'}`}>
-                {formatFileSize(attachmentsBytes)} au total
-                {attachmentsTooLarge ? ' — au-delà de la limite de 15 Mo' : ' (limite : 15 Mo)'}
+                {txn("screens.gDashboard.admin.components.messages.emailComposer.auTotal", { attachmentsBytes: formatFileSize(attachmentsBytes) })}
+                {attachmentsTooLarge ? (" " + tx("screens.gDashboard.admin.components.messages.emailComposer.auDelaDeLaLimiteDe")) : (" " + tx("screens.gDashboard.admin.components.messages.emailComposer.limite15Mo"))}
               </p>
             )}
           </div>
@@ -433,19 +431,18 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
               onClick={resetForm}
               disabled={sendMutation.isPending}
             >
-              Effacer
+              {tx("screens.gDashboard.admin.components.messages.emailComposer.effacer")}
             </Button>
             <Button type="submit" disabled={!canSend} className="gap-2">
               {sendMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Envoi…
+                  {tx("screens.common.envoi")}
                 </>
               ) : (
                 <>
                   <Send className="h-4 w-4" />
-                  Envoyer
-                  {selectedIds.length > 0 ? ` (${selectedIds.length})` : ''}
+                  {txn("screens.gDashboard.admin.components.messages.emailComposer.envoyer", { value: selectedIds.length > 0 ? ` (${selectedIds.length})` : '' })}
                 </>
               )}
             </Button>
@@ -455,9 +452,8 @@ export function EmailComposer({ prefill }: { prefill?: ComposerPrefill | null })
             <div className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-sm text-emerald-300">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>
-                {sendMutation.data?.sent} email(s) envoyé(s)
-                {sendMutation.data?.failed ? `, ${sendMutation.data.failed} en échec` : ''} — consultable
-                dans l&apos;onglet « Historique ».
+                {txn("screens.gDashboard.admin.components.messages.emailComposer.emailSEnvoyeS", { sent: sendMutation.data?.sent })}
+                {sendMutation.data?.failed ? tx("screens.gDashboard.admin.components.messages.emailComposer.enEchec", { failed: sendMutation.data.failed }) : ''} {tx("screens.gDashboard.admin.components.messages.emailComposer.consultableDansLOngletHistorique")}
               </span>
             </div>
           )}

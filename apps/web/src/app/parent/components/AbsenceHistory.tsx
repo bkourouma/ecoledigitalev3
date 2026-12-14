@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -70,11 +71,11 @@ export function AbsenceHistory({
   const getAbsenceTypeBadge = (absenceType: string) => {
     switch (absenceType) {
       case 'absent':
-        return <Badge className="bg-red-100 text-red-800">Non excusé</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.parent.components.absenceHistory.nonExcuse")}</Badge>;
       case 'excused':
-        return <Badge className="bg-blue-100 text-blue-800">Excusé</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.excuse")}</Badge>;
       case 'medical_leave':
-        return <Badge className="bg-purple-100 text-purple-800">Congé médical</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800">{tx("screens.common.congeMedical")}</Badge>;
       default:
         return <Badge variant="secondary">{absenceType}</Badge>;
     }
@@ -101,16 +102,16 @@ export function AbsenceHistory({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-emerald-600" />
-            Historique des Absences
+            {tx("screens.parent.components.absenceHistory.historiqueDesAbsences")}
           </CardTitle>
           <CardDescription>
-            Historique complet des absences avec filtres et statistiques
+            {tx("screens.parent.components.absenceHistory.historiqueCompletDesAbsencesAvecFiltres")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement de l'historique des absences">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.absenceHistory.chargementDeLHistoriqueDesAbsences")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -124,16 +125,16 @@ export function AbsenceHistory({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-emerald-600" />
-            Historique des Absences
+            {tx("screens.parent.components.absenceHistory.historiqueDesAbsences")}
           </CardTitle>
           <CardDescription>
-            Historique complet des absences avec filtres et statistiques
+            {tx("screens.parent.components.absenceHistory.historiqueCompletDesAbsencesAvecFiltres")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -146,36 +147,36 @@ export function AbsenceHistory({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BarChart3 className="h-5 w-5 text-emerald-600" />
-          Historique des Absences
+          {tx("screens.parent.components.absenceHistory.historiqueDesAbsences")}
         </CardTitle>
         <CardDescription>
-          Historique complet des absences avec filtres et statistiques
+          {tx("screens.parent.components.absenceHistory.historiqueCompletDesAbsencesAvecFiltres")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
           {/* Statistics */}
           {statistics && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 p-4 bg-gradient-to-r from-emerald-50 to-blue-50 rounded-lg border border-emerald-200" role="region" aria-label="Statistiques des absences">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 p-4 bg-gradient-to-r from-emerald-50 to-blue-50 rounded-lg border border-emerald-200" role="region" aria-label={tx("screens.parent.components.absenceHistory.statistiquesDesAbsences")}>
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-900">{statistics.totalAbsences}</div>
-                <div className="text-sm text-gray-600 mt-1">Total Absences</div>
+                <div className="text-sm text-gray-600 mt-1">{tx("screens.parent.components.absenceHistory.totalAbsences")}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-red-600">{statistics.unexcusedCount}</div>
-                <div className="text-sm text-gray-600 mt-1">Non Excusées</div>
+                <div className="text-sm text-gray-600 mt-1">{tx("screens.parent.components.absenceHistory.nonExcusees")}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600">{statistics.excusedCount}</div>
-                <div className="text-sm text-gray-600 mt-1">Excusées</div>
+                <div className="text-sm text-gray-600 mt-1">{tx("screens.parent.components.absenceHistory.excusees")}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-purple-600">{statistics.medicalCount}</div>
-                <div className="text-sm text-gray-600 mt-1">Congés Médicaux</div>
+                <div className="text-sm text-gray-600 mt-1">{tx("screens.parent.components.absenceHistory.congesMedicaux")}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-emerald-600">{statistics.absenceRate.toFixed(1)}%</div>
-                <div className="text-sm text-gray-600 mt-1">Taux d'Absence</div>
+                <div className="text-sm text-gray-600 mt-1">{tx("screens.parent.components.absenceHistory.tauxDAbsence")}</div>
               </div>
             </div>
           )}
@@ -184,13 +185,13 @@ export function AbsenceHistory({
           <div className="border border-gray-300 rounded-lg p-4 bg-white">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-5 w-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">Filtres</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Date Range - Start */}
               <div>
                 <label htmlFor="start-date" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date de début
+                  {tx("screens.common.dateDeDebut2")}
                 </label>
                 <Input
                   id="start-date"
@@ -198,14 +199,14 @@ export function AbsenceHistory({
                   value={filters.startDate || ''}
                   onChange={(e) => handleFilterChange('startDate', e.target.value)}
                   className="w-full"
-                  aria-label="Date de début pour filtrer les absences"
+                  aria-label={tx("screens.parent.components.absenceHistory.dateDeDebutPourFiltrerLes")}
                 />
               </div>
 
               {/* Date Range - End */}
               <div>
                 <label htmlFor="end-date" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date de fin
+                  {tx("screens.common.dateDeFin")}
                 </label>
                 <Input
                   id="end-date"
@@ -213,27 +214,27 @@ export function AbsenceHistory({
                   value={filters.endDate || ''}
                   onChange={(e) => handleFilterChange('endDate', e.target.value)}
                   className="w-full"
-                  aria-label="Date de fin pour filtrer les absences"
+                  aria-label={tx("screens.parent.components.absenceHistory.dateDeFinPourFiltrerLes")}
                 />
               </div>
 
               {/* Absence Type Filter */}
               <div>
                 <label htmlFor="absence-type" className="block text-sm font-medium text-gray-700 mb-1">
-                  Type d'absence
+                  {tx("screens.parent.components.absenceHistory.typeDAbsence")}
                 </label>
                 <Select
                   value={filters.absenceType || 'all'}
                   onValueChange={(value) => handleFilterChange('absenceType', value === 'all' ? undefined : value as any)}
                 >
-                  <SelectTrigger id="absence-type" className="w-full" aria-label="Filtrer par type d'absence">
-                    <SelectValue placeholder="Tous les types" />
+                  <SelectTrigger id="absence-type" className="w-full" aria-label={tx("screens.parent.components.absenceHistory.filtrerParTypeDAbsence")}>
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="absent">Non excusé</SelectItem>
-                    <SelectItem value="excused">Excusé</SelectItem>
-                    <SelectItem value="medical_leave">Congé médical</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="absent">{tx("screens.parent.components.absenceHistory.nonExcuse")}</SelectItem>
+                    <SelectItem value="excused">{tx("screens.common.excuse")}</SelectItem>
+                    <SelectItem value="medical_leave">{tx("screens.common.congeMedical")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -245,9 +246,9 @@ export function AbsenceHistory({
                   size="sm"
                   onClick={handleResetFilters}
                   className="w-full"
-                  aria-label="Réinitialiser les filtres"
+                  aria-label={tx("screens.common.reinitialiserLesFiltres")}
                 >
-                  Réinitialiser
+                  {tx("screens.common.reinitialiser")}
                 </Button>
               </div>
             </div>
@@ -259,13 +260,13 @@ export function AbsenceHistory({
               <Calendar className="mx-auto h-16 w-16 text-gray-400 mb-4" />
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 {statistics && statistics.totalAbsences === 0 
-                  ? 'Parfait ! Aucune absence' 
-                  : 'Aucune absence trouvée'}
+                  ? tx("screens.parent.components.absenceHistory.parfaitAucuneAbsence") 
+                  : tx("screens.parent.components.absenceHistory.aucuneAbsenceTrouvee")}
               </h3>
               <p className="text-gray-600">
                 {statistics && statistics.totalAbsences === 0
-                  ? 'Votre enfant a une assiduité parfaite !'
-                  : 'Aucune absence ne correspond aux filtres sélectionnés.'}
+                  ? tx("screens.parent.components.absenceHistory.votreEnfantAUneAssiduiteParfaite")
+                  : tx("screens.parent.components.absenceHistory.aucuneAbsenceNeCorrespondAuxFiltres")}
               </p>
             </div>
           ) : (
@@ -304,7 +305,7 @@ export function AbsenceHistory({
                         <div className="flex items-start gap-2 text-sm text-gray-700 mt-3">
                           <FileText className="h-4 w-4 text-blue-600 mt-0.5" />
                           <span>
-                            <span className="font-medium">Raison :</span> {absence.excuseReason}
+                            <span className="font-medium">{tx("screens.common.raison")}</span> {absence.excuseReason}
                           </span>
                         </div>
                       )}

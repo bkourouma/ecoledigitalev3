@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Card,
@@ -40,10 +41,10 @@ export default function ParentPresencesPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <CalendarCheck className="h-7 w-7 text-emerald-500" />
-          Présences &amp; absences
+          {tx("screens.common.presencesAbsences")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          L&apos;assiduité de votre enfant séance par séance, telle que pointée par ses enseignants.
+          {tx("screens.parent.presences.page.lAssiduiteDeVotreEnfantSeance")}
         </p>
       </div>
 
@@ -51,12 +52,12 @@ export default function ParentPresencesPage() {
       <Card className="shadow-lg">
         <CardContent className="p-6">
           <div className="w-full lg:w-[32rem]">
-            <label className="text-sm font-medium text-foreground mb-1.5 block">Enfant</label>
+            <label className="text-sm font-medium text-foreground mb-1.5 block">{tx("screens.common.enfant2")}</label>
             <Select value={childId || undefined} onValueChange={setChildId}>
               <SelectTrigger className="h-11">
                 <Users className="h-4 w-4 mr-2 text-muted-foreground" />
                 <SelectValue
-                  placeholder={childrenQuery.isLoading ? "Chargement…" : "Choisir un enfant"}
+                  placeholder={childrenQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.choisirUnEnfant")}
                 />
               </SelectTrigger>
               <SelectContent>
@@ -77,9 +78,9 @@ export default function ParentPresencesPage() {
             <div className="rounded-full bg-emerald-500/15 p-4">
               <CalendarCheck className="h-8 w-8 text-emerald-500" />
             </div>
-            <h3 className="text-lg font-semibold">Choisissez un enfant</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.common.choisissezUnEnfant")}</h3>
             <p className="text-muted-foreground max-w-md">
-              Sélectionnez un enfant ci-dessus pour afficher son assiduité.
+              {tx("screens.parent.presences.page.selectionnezUnEnfantCiDessusPour")}
             </p>
           </CardContent>
         </Card>

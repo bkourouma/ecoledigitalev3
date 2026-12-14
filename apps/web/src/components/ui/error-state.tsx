@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { AlertCircle, RefreshCw, Home } from 'lucide-react';
 import { Button } from './button';
@@ -14,8 +15,8 @@ interface ErrorStateProps {
 }
 
 export function ErrorState({
-  title = 'Une erreur est survenue',
-  message = 'Nous rencontrons des difficultés techniques. Veuillez réessayer.',
+  title = tx("screens.common.uneErreurEstSurvenue"),
+  message = tx("screens.components.ui.errorState.nousRencontronsDesDifficultesTechniquesVeuil"),
   onRetry,
   onGoHome,
   className,
@@ -33,13 +34,13 @@ export function ErrorState({
               {onRetry && (
                 <Button onClick={onRetry} className="flex items-center gap-2">
                   <RefreshCw className="h-4 w-4" />
-                  Réessayer
+                  {tx("screens.common.reessayer")}
                 </Button>
               )}
               {showHomeButton && onGoHome && (
                 <Button variant="outline" onClick={onGoHome} className="flex items-center gap-2">
                   <Home className="h-4 w-4" />
-                  Accueil
+                  {tx("screens.common.accueil")}
                 </Button>
               )}
             </div>
@@ -58,8 +59,8 @@ interface PageErrorProps {
 }
 
 export function PageError({
-  title = 'Page introuvable',
-  message = 'La page que vous recherchez n\'existe pas ou a été déplacée.',
+  title = tx("screens.components.ui.errorState.pageIntrouvable"),
+  message = tx("screens.components.ui.errorState.laPageQueVousRecherchezN"),
   onRetry,
   onGoHome
 }: PageErrorProps) {
@@ -75,13 +76,13 @@ export function PageError({
           {onRetry && (
             <Button size="lg" onClick={onRetry} className="flex items-center gap-2">
               <RefreshCw className="h-5 w-5" />
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           )}
           {onGoHome && (
             <Button size="lg" variant="outline" onClick={onGoHome} className="flex items-center gap-2">
               <Home className="h-5 w-5" />
-              Retour à l'accueil
+              {tx("screens.common.retourALAccueil")}
             </Button>
           )}
         </div>
@@ -104,7 +105,7 @@ export function InlineError({ message, onRetry, className }: InlineErrorProps) {
       {onRetry && (
         <Button size="sm" variant="outline" onClick={onRetry} className="flex items-center gap-1">
           <RefreshCw className="h-3 w-3" />
-          Réessayer
+          {tx("screens.common.reessayer")}
         </Button>
       )}
     </div>

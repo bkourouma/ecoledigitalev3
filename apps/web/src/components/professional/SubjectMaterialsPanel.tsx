@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import {
@@ -63,8 +64,8 @@ export function SubjectMaterialsPanel({
   subjectId,
   canManage = false,
   canViewStats = false,
-  title = "Supports de cours",
-  description = "Supports rattachés à la matière, réutilisables d'une session à l'autre. Lecture seule via le site (PDF, PowerPoint, vidéo).",
+  title = tx("screens.common.supportsDeCours"),
+  description = tx("screens.components.professional.subjectMaterialsPanel.supportsRattachesALaMatiereReutilisables"),
 }: Props) {
   const materialsQuery = useSubjectMaterials(subjectId);
   const uploadMut = useUploadSubjectMaterial();
@@ -85,7 +86,7 @@ export function SubjectMaterialsPanel({
     if (!file) return;
     // Fallback : nom du fichier (sans extension) si pas de titre saisi
     const finalTitre =
-      titre.trim() || file.name.replace(/\.[^.]+$/, "") || "Support";
+      titre.trim() || file.name.replace(/\.[^.]+$/, "") || tx("screens.common.support");
     try {
       await uploadMut.mutateAsync({
         subjectId,
@@ -97,17 +98,17 @@ export function SubjectMaterialsPanel({
       setDescription2("");
       setFile(null);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'upload.");
+      setError(err?.message ?? tx("screens.components.professional.subjectMaterialsPanel.erreurLorsDeLUpload"));
     }
   }
 
   async function handleDelete(id: string) {
     setError(null);
-    if (typeof window !== "undefined" && !window.confirm("Supprimer définitivement ce support ?")) return;
+    if (typeof window !== "undefined" && !window.confirm(tx("screens.components.professional.subjectMaterialsPanel.supprimerDefinitivementCeSupport"))) return;
     try {
       await deleteMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -129,7 +130,7 @@ export function SubjectMaterialsPanel({
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : materials.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun support pour le moment.</p>
+          <p className="text-sm text-muted-foreground">{tx("screens.components.professional.subjectMaterialsPanel.aucunSupportPourLeMoment")}</p>
         ) : (
           <ul className="space-y-2">
             {materials.map((m) => (
@@ -145,9 +146,7 @@ export function SubjectMaterialsPanel({
                       <p className="text-xs text-muted-foreground truncate">{m.description}</p>
                     )}
                     <p className="text-[11px] text-muted-foreground">
-                      {m.kind.toUpperCase()} · {fmtSize(m.file_size)} · {m.nb_views} lecture
-                      {m.nb_views > 1 ? "s" : ""} ({m.nb_viewers} utilisateur
-                      {m.nb_viewers > 1 ? "s" : ""})
+                      {txn("screens.components.professional.subjectMaterialsPanel.lectureUtilisateur", { kind: m.kind.toUpperCase(), file_size: fmtSize(m.file_size), nb_views: m.nb_views, value: m.nb_views > 1 ? "s" : "", nb_viewers: m.nb_viewers, value2: m.nb_viewers > 1 ? "s" : "" })}
                     </p>
                   </div>
                 </div>
@@ -159,7 +158,7 @@ export function SubjectMaterialsPanel({
                     onClick={() => setViewer({ id: m.id, titre: m.titre, kind: m.kind })}
                   >
                     <Eye className="h-4 w-4 mr-1" />
-                    Lire
+                    {tx("screens.common.lire")}
                   </Button>
                   {canViewStats && (
                     <Button
@@ -169,7 +168,7 @@ export function SubjectMaterialsPanel({
                       onClick={() => setStatsFor({ id: m.id, titre: m.titre })}
                     >
                       <BarChart3 className="h-4 w-4 mr-1" />
-                      Stats
+                      {tx("screens.components.professional.subjectMaterialsPanel.stats")}
                     </Button>
                   )}
                   {canManage && (
@@ -199,16 +198,16 @@ export function SubjectMaterialsPanel({
             onSubmit={handleUpload}
             className="space-y-2 rounded-lg border border-border bg-muted/30 p-4"
           >
-            <p className="text-sm font-medium">Ajouter un support</p>
+            <p className="text-sm font-medium">{tx("screens.components.professional.subjectMaterialsPanel.ajouterUnSupport")}</p>
             <Input
               value={titre}
               onChange={(e) => setTitre(e.target.value)}
-              placeholder="Titre (rempli automatiquement à partir du nom du fichier)"
+              placeholder={tx("screens.components.professional.subjectMaterialsPanel.titreRempliAutomatiquementAPartirDu")}
             />
             <Input
               value={description2}
               onChange={(e) => setDescription2(e.target.value)}
-              placeholder="Description (optionnel)"
+              placeholder={tx("screens.common.descriptionOptionnel")}
             />
             <input
               type="file"
@@ -226,7 +225,7 @@ export function SubjectMaterialsPanel({
               className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-blue-100 file:px-3 file:py-1.5 file:text-blue-700 hover:file:bg-blue-200"
             />
             <p className="text-[11px] text-muted-foreground">
-              Formats acceptés : PDF, PowerPoint (.ppt/.pptx), vidéo (.mp4/.webm/.mov), image.
+              {tx("screens.components.professional.subjectMaterialsPanel.formatsAcceptesPdfPowerpointPptPptx")}
             </p>
             <Button type="submit" disabled={uploadMut.isPending || !file}>
               {uploadMut.isPending ? (
@@ -234,7 +233,7 @@ export function SubjectMaterialsPanel({
               ) : (
                 <Upload className="h-4 w-4 mr-2" />
               )}
-              Téléverser
+              {tx("screens.components.professional.subjectMaterialsPanel.televerser")}
             </Button>
           </form>
         )}
@@ -359,20 +358,19 @@ function MaterialViewer({
           {!state.loading && state.url && isPptx && (
             <div className="p-6 space-y-3 text-sm text-gray-700">
               <p className="font-medium text-orange-700">
-                Le format PowerPoint ne peut pas être prévisualisé directement dans le navigateur.
+                {tx("screens.components.professional.subjectMaterialsPanel.leFormatPowerpointNePeutPas")}
               </p>
               <p>
-                Pour offrir une lecture sans téléchargement, exportez votre fichier au format PDF
-                (Fichier → Exporter au format PDF) et téléversez-le à la place.
+                {tx("screens.components.professional.subjectMaterialsPanel.pourOffrirUneLectureSansTelechargement")}
               </p>
               <p className="text-xs text-gray-500">
-                La consultation a quand même été comptabilisée pour respecter le suivi.
+                {tx("screens.components.professional.subjectMaterialsPanel.laConsultationAQuandMemeEte")}
               </p>
             </div>
           )}
         </div>
         <div className="px-4 py-2 border-t border-border bg-muted/40 text-xs text-muted-foreground">
-          Lecture seule — le téléchargement est désactivé.
+          {tx("screens.components.professional.subjectMaterialsPanel.lectureSeuleLeTelechargementEstDesactive")}
         </div>
       </div>
     </div>
@@ -400,7 +398,7 @@ function MaterialStatsModal({
       <div className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
-            <h3 className="font-semibold">Consultations du support</h3>
+            <h3 className="font-semibold">{tx("screens.components.professional.subjectMaterialsPanel.consultationsDuSupport")}</h3>
             <p className="text-xs text-muted-foreground truncate">{titre}</p>
           </div>
           <Button size="sm" variant="outline" onClick={onClose}>
@@ -414,18 +412,18 @@ function MaterialStatsModal({
             </div>
           ) : summaryQuery.isError ? (
             <p className="text-sm text-red-700">
-              {(summaryQuery.error as Error)?.message ?? "Erreur de chargement."}
+              {(summaryQuery.error as Error)?.message ?? tx("screens.common.erreurDeChargement3")}
             </p>
           ) : rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucune consultation enregistrée.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.components.professional.subjectMaterialsPanel.aucuneConsultationEnregistree")}</p>
           ) : (
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2">Utilisateur</th>
-                  <th className="py-2">Rôles</th>
-                  <th className="py-2 text-right">Ouvertures</th>
-                  <th className="py-2">Dernière</th>
+                  <th className="py-2">{tx("screens.common.utilisateur")}</th>
+                  <th className="py-2">{tx("screens.common.roles")}</th>
+                  <th className="py-2 text-right">{tx("screens.common.ouvertures")}</th>
+                  <th className="py-2">{tx("screens.components.professional.subjectMaterialsPanel.derniere")}</th>
                 </tr>
               </thead>
               <tbody>

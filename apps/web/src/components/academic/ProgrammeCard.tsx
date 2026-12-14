@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { Programme, ProgrammeStatus } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge } from "@ecoledigitale/ui";
@@ -18,27 +19,27 @@ const statusConfig: Record<ProgrammeStatus, {
   icon: React.ReactNode;
 }> = {
   draft: { 
-    label: "Brouillon", 
+    get label() { return tx("screens.common.brouillon"); }, 
     variant: "secondary", 
     icon: <Clock className="h-3 w-3" />
   },
   review: { 
-    label: "En révision", 
+    get label() { return tx("screens.common.enRevision"); }, 
     variant: "warning", 
     icon: <AlertCircle className="h-3 w-3" />
   },
   approved: { 
-    label: "Approuvé", 
+    get label() { return tx("screens.common.approuve"); }, 
     variant: "info", 
     icon: <CheckCircle className="h-3 w-3" />
   },
   active: { 
-    label: "Actif", 
+    get label() { return tx("screens.common.actif"); }, 
     variant: "success", 
     icon: <CheckCircle className="h-3 w-3" />
   },
   archived: { 
-    label: "Archivé", 
+    get label() { return tx("screens.common.archive"); }, 
     variant: "default", 
     icon: <Clock className="h-3 w-3" />
   },
@@ -77,20 +78,20 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
         {programme.academicYear && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4" />
-            <span>Année {programme.academicYear}</span>
+            <span>{txn("screens.components.academic.programmeCard.annee", { academicYear: programme.academicYear })}</span>
           </div>
         )}
         
         {programme.ectsCredits && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Award className="h-4 w-4" />
-            <span>{programme.ectsCredits} crédits ECTS</span>
+            <span>{txn("screens.components.academic.programmeCard.creditsEcts", { ectsCredits: programme.ectsCredits })}</span>
           </div>
         )}
         
         {programme.objectives && programme.objectives.length > 0 && (
           <div className="space-y-1">
-            <p className="text-sm font-medium">Objectifs:</p>
+            <p className="text-sm font-medium">{tx("screens.components.academic.programmeCard.objectifs")}</p>
             <ul className="text-sm text-muted-foreground space-y-1">
               {programme.objectives.slice(0, 2).map((objective, index) => (
                 <li key={index} className="flex items-start gap-2">
@@ -100,7 +101,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
               ))}
               {programme.objectives.length > 2 && (
                 <li className="text-xs text-muted-foreground">
-                  +{programme.objectives.length - 2} autres objectifs...
+                  {txn("screens.components.academic.programmeCard.autresObjectifs", { value: programme.objectives.length - 2 })}
                 </li>
               )}
             </ul>
@@ -115,7 +116,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(programme.createdAt).toLocaleDateString(formatLocale())}
+            {txn("screens.common.creeLe2", { value: new Date(programme.createdAt).toLocaleDateString(formatLocale()) })}
           </span>
           
           <div className="flex gap-2">
@@ -127,7 +128,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
                 }}
                 className="text-xs text-green-600 hover:underline"
               >
-                Approuver
+                {tx("screens.common.approuver")}
               </button>
             )}
             {onEdit && (
@@ -138,7 +139,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
                 }}
                 className="text-xs text-primary hover:underline"
               >
-                Modifier
+                {tx("screens.common.modifier")}
               </button>
             )}
           </div>
@@ -146,7 +147,7 @@ export function ProgrammeCard({ programme, onEdit, onView, onApprove }: Programm
         
         {programme.approvedBy && programme.approvedAt && (
           <div className="text-xs text-muted-foreground bg-green-50 p-2 rounded">
-            Approuvé le {new Date(programme.approvedAt).toLocaleDateString(formatLocale())}
+            {txn("screens.components.academic.programmeCard.approuveLe", { value: new Date(programme.approvedAt).toLocaleDateString(formatLocale()) })}
           </div>
         )}
       </CardContent>

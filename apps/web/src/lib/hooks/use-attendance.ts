@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import {
@@ -51,7 +52,7 @@ async function fetchWithTenant(endpoint: string, options: RequestInit = {}) {
     } catch (error) {
       parseError = error instanceof Error ? error : new Error(String(error));
       errorData = { 
-        message: `Network error: HTTP ${response.status} ${response.statusText}`,
+        message: tx("screens.lib.hooks.useAttendance.networkErrorHttp", { status: response.status, statusText: response.statusText }),
         error: parseError.message,
         networkError: true
       };
@@ -77,7 +78,7 @@ async function fetchWithTenant(endpoint: string, options: RequestInit = {}) {
       errorLog.errorText = errorText;
       errorLog.errorTextLength = errorText.length;
     } else {
-      errorLog.errorText = 'No error text available';
+      errorLog.errorText = tx("screens.lib.hooks.useAttendance.noErrorTextAvailable");
     }
     
     if (parseError) {

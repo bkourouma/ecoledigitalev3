@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
@@ -69,7 +70,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
   }, []);
 
   const onDocumentLoadError = useCallback((error: Error) => {
-    setError(`Failed to load PDF: ${error.message}`);
+    setError(tx("screens.components.materials.viewers.pDFViewer.failedToLoadPdf", { message: error.message }));
     setLoading(false);
   }, []);
 
@@ -115,13 +116,13 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5" />
-            {title || 'PDF Document'}
+            {title || tx("screens.components.materials.viewers.pDFViewer.pdfDocument")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center h-64">
             <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-            <span className="ml-2">Loading PDF viewer...</span>
+            <span className="ml-2">{tx("screens.components.materials.viewers.pDFViewer.loadingPdfViewer")}</span>
           </div>
         </CardContent>
       </Card>
@@ -134,7 +135,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <AlertCircle className="h-5 w-5 text-red-500" />
-            PDF Viewer Error
+            {tx("screens.components.materials.viewers.pDFViewer.pdfViewerError")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -151,12 +152,12 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
     <Card className="w-full">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="truncate">{title || 'PDF Document'}</CardTitle>
+          <CardTitle className="truncate">{title || tx("screens.components.materials.viewers.pDFViewer.pdfDocument")}</CardTitle>
           <div className="flex items-center gap-2">
             {onDownload && (
               <Button variant="outline" size="sm" onClick={onDownload}>
                 <Download className="h-4 w-4 mr-2" />
-                Download
+                {tx("screens.common.download")}
               </Button>
             )}
           </div>
@@ -187,7 +188,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
                 className="w-16 h-8 text-center"
                 disabled={loading}
               />
-              <span>of {numPages}</span>
+              <span>{txn("screens.components.materials.viewers.pDFViewer.of", { numPages })}</span>
             </div>
             
             <Button
@@ -246,7 +247,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
             <div className="relative">
               <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
-                placeholder="Search in document..."
+                placeholder={tx("screens.components.materials.viewers.pDFViewer.searchInDocument")}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 className="pl-8 w-48"
@@ -261,7 +262,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
           {loading && (
             <div className="flex items-center gap-2 text-gray-500">
               <Loader2 className="h-6 w-6 animate-spin" />
-              Loading PDF...
+              {tx("screens.components.materials.viewers.pDFViewer.loadingPdf")}
             </div>
           )}
           
@@ -288,7 +289,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
               error={
                 <div className="flex items-center justify-center h-96 text-red-500">
                   <AlertCircle className="h-8 w-8 mr-2" />
-                  Failed to load page
+                  {tx("screens.components.materials.viewers.pDFViewer.failedToLoadPage")}
                 </div>
               }
             />
@@ -298,8 +299,7 @@ export function PDFViewer({ url, title, onDownload }: PDFViewerProps) {
         {/* Document info */}
         {!loading && (
           <div className="text-sm text-gray-500 text-center">
-            Page {pageNumber} of {numPages} • Zoom: {Math.round(scale * 100)}%
-            {rotation > 0 && ` • Rotated: ${rotation}°`}
+            {txn("screens.components.materials.viewers.pDFViewer.pageOfZoom", { pageNumber, numPages, round: Math.round(scale * 100), value: rotation > 0 && (" " + tx("screens.common.rotated", { rotation })) })}
           </div>
         )}
       </CardContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -34,24 +35,24 @@ export default function ClassroomDetailPage() {
 
   const getTypeLabel = (type: string) => {
     const labels: Record<string, string> = {
-      amphitheatre: "Amphithéâtre",
-      salle_cours: "Salle de cours",
-      laboratoire: "Laboratoire",
-      salle_informatique: "Salle informatique",
-      atelier: "Atelier",
-      bibliotheque: "Bibliothèque",
-      salle_reunion: "Salle de réunion",
-      autre: "Autre"
+      amphitheatre: tx("screens.common.amphitheatre"),
+      salle_cours: tx("screens.common.salleDeCours"),
+      laboratoire: tx("screens.common.laboratoire"),
+      salle_informatique: tx("screens.common.salleInformatique"),
+      atelier: tx("screens.common.atelier"),
+      bibliotheque: tx("screens.common.bibliotheque"),
+      salle_reunion: tx("screens.common.salleDeReunion"),
+      autre: tx("screens.common.autre")
     };
     return labels[type] || type;
   };
 
   const getStatusLabel = (status: string) => {
     const labels: Record<string, string> = {
-      disponible: "Disponible",
-      occupe: "Occupée",
-      maintenance: "En maintenance",
-      hors_service: "Hors service"
+      disponible: tx("screens.common.disponible"),
+      occupe: tx("screens.common.occupee"),
+      maintenance: tx("screens.common.enMaintenance"),
+      hors_service: tx("screens.common.horsService")
     };
     return labels[status] || status;
   };
@@ -94,7 +95,7 @@ export default function ClassroomDetailPage() {
               <div className="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement de la salle...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.classrooms.pId.page.chargementDeLaSalle")}</p>
             </div>
           </CardContent>
         </Card>
@@ -112,13 +113,13 @@ export default function ClassroomDetailPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger la salle de classe. Vérifiez votre connexion.
+                  {tx("screens.academic.classrooms.pId.page.impossibleDeChargerLaSalleDe")}
                 </p>
               </div>
               <Button onClick={() => router.push('/academic/classrooms')}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -137,7 +138,7 @@ export default function ClassroomDetailPage() {
           className="flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex-1 w-full min-w-0">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
@@ -152,11 +153,11 @@ export default function ClassroomDetailPage() {
             </div>
           </div>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Code: {classroom.code}
+            {txn("screens.common.code3", { code: classroom.code })}
             {classroom.building && (
               <>
-                {' '}• Bâtiment: <span className="font-medium">{classroom.building}</span>
-                {classroom.floor && <span> - Étage {classroom.floor}</span>}
+                {" "}{tx("screens.academic.classrooms.pId.page.batiment")} <span className="font-medium">{classroom.building}</span>
+                {classroom.floor && <span> {txn("screens.academic.classrooms.pId.page.etage", { floor: classroom.floor })}</span>}
               </>
             )}
           </p>
@@ -166,7 +167,7 @@ export default function ClassroomDetailPage() {
           onClick={() => setShowEditModal(true)}
         >
           <Edit className="w-4 h-4 sm:mr-2" />
-          <span className="hidden sm:inline">Modifier</span>
+          <span className="hidden sm:inline">{tx("screens.common.modifier")}</span>
         </Button>
       </div>
 
@@ -179,7 +180,7 @@ export default function ClassroomDetailPage() {
                 <Users className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">Capacité</p>
+                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">{tx("screens.common.capacite")}</p>
                 <p className="text-xl sm:text-2xl font-bold truncate">{classroom.capacity}</p>
               </div>
             </div>
@@ -193,7 +194,7 @@ export default function ClassroomDetailPage() {
                 <Building className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">Bâtiment</p>
+                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">{tx("screens.common.batiment")}</p>
                 <p className="text-xl sm:text-2xl font-bold truncate">{classroom.building || 'N/A'}</p>
               </div>
             </div>
@@ -207,7 +208,7 @@ export default function ClassroomDetailPage() {
                 <Settings className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">Équipements</p>
+                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">{tx("screens.academic.classrooms.pId.page.equipements")}</p>
                 <p className="text-xl sm:text-2xl font-bold truncate">{classroom.equipment?.length || 0}</p>
               </div>
             </div>
@@ -221,7 +222,7 @@ export default function ClassroomDetailPage() {
                 <Calendar className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">Statut</p>
+                <p className="text-xs sm:text-sm text-white/80 font-medium truncate">{tx("screens.common.statut")}</p>
                 <p className="text-xl sm:text-2xl font-bold truncate">{getStatusLabel(classroom.status)}</p>
               </div>
             </div>
@@ -236,42 +237,42 @@ export default function ClassroomDetailPage() {
           {/* Basic Information */}
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-xl sm:text-2xl">Informations générales</CardTitle>
+              <CardTitle className="text-xl sm:text-2xl">{tx("screens.common.informationsGenerales")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 sm:space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Nom</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.nom2")}</p>
                   <p className="text-base sm:text-lg font-semibold break-words">{classroom.name}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Code</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.code")}</p>
                   <p className="text-base sm:text-lg font-semibold break-words">{classroom.code}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Type</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.type2")}</p>
                   <p className="text-base sm:text-lg font-semibold break-words">{getTypeLabel(classroom.type)}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Statut</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.statut")}</p>
                   <Badge className={getStatusColor(classroom.status)}>
                     {getStatusLabel(classroom.status)}
                   </Badge>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Capacité</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.capacite")}</p>
                   <p className="text-base sm:text-lg font-semibold flex items-center gap-2">
                     <Users className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600" />
-                    {classroom.capacity} places
+                    {txn("screens.common.places", { capacity: classroom.capacity })}
                   </p>
                 </div>
                 {classroom.building && (
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">Bâtiment</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-1 sm:mb-2">{tx("screens.common.batiment")}</p>
                     <p className="text-base sm:text-lg font-semibold flex items-center gap-2">
                       <Building className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600" />
                       {classroom.building}
-                      {classroom.floor && ` - Étage ${classroom.floor}`}
+                      {classroom.floor && (" " + tx("screens.academic.classrooms.pId.page.etage", { floor: classroom.floor }))}
                     </p>
                   </div>
                 )}
@@ -279,7 +280,7 @@ export default function ClassroomDetailPage() {
 
               {classroom.description && (
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground mb-2">Description</p>
+                  <p className="text-sm font-medium text-muted-foreground mb-2">{tx("screens.common.description")}</p>
                   <p className="text-sm sm:text-base text-foreground break-words">{classroom.description}</p>
                 </div>
               )}
@@ -292,7 +293,7 @@ export default function ClassroomDetailPage() {
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
                   <Settings className="h-5 w-5 sm:h-6 sm:w-6 text-indigo-600" />
-                  Équipements
+                  {tx("screens.academic.classrooms.pId.page.equipements")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -317,7 +318,7 @@ export default function ClassroomDetailPage() {
           {/* Quick Actions */}
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-lg sm:text-xl">Actions rapides</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">{tx("screens.common.actionsRapides2")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 sm:space-y-4">
               <Button
@@ -326,7 +327,7 @@ export default function ClassroomDetailPage() {
                 onClick={() => setShowEditModal(true)}
               >
                 <Edit className="h-4 w-4 sm:h-5 sm:w-5 mr-2" />
-                Modifier la salle
+                {tx("screens.academic.classrooms.pId.page.modifierLaSalle")}
               </Button>
               <Button
                 variant="outline"
@@ -334,7 +335,7 @@ export default function ClassroomDetailPage() {
                 onClick={() => router.push('/academic/classrooms')}
               >
                 <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5 mr-2" />
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </CardContent>
           </Card>
@@ -342,23 +343,23 @@ export default function ClassroomDetailPage() {
           {/* Additional Info */}
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle className="text-lg sm:text-xl">Informations supplémentaires</CardTitle>
+              <CardTitle className="text-lg sm:text-xl">{tx("screens.academic.classrooms.pId.page.informationsSupplementaires")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-muted-foreground">Localisation</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.academic.classrooms.pId.page.localisation")}</p>
                   <p className="text-sm sm:text-base break-words">
-                    {classroom.building || 'Non spécifié'}
-                    {classroom.floor && ` - Étage ${classroom.floor}`}
+                    {classroom.building || tx("screens.common.nonSpecifie")}
+                    {classroom.floor && (" " + tx("screens.academic.classrooms.pId.page.etage", { floor: classroom.floor }))}
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Clock className="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-muted-foreground">Créé le</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.creeLe")}</p>
                   <p className="text-sm sm:text-base break-words">
                     {classroom.createdAt ? new Date(classroom.createdAt).toLocaleDateString(formatLocale()) : 'N/A'}
                   </p>
@@ -373,8 +374,8 @@ export default function ClassroomDetailPage() {
       <AcademicModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
-        title="Modifier la salle"
-        description="Modifiez les informations de la salle de classe"
+        title={tx("screens.academic.classrooms.pId.page.modifierLaSalle")}
+        description={tx("screens.common.modifiezLesInformationsDeLaSalle")}
         onSubmit={() => {}} // Form handles submission
         isSubmitting={updateClassroomMutation.isPending}
         showFooter={false}

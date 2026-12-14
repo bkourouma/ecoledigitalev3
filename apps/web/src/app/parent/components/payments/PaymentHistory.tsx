@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -96,7 +97,7 @@ export function PaymentHistory({
   const getFeeTypeLabel = useCallback((feeType: string) => {
     switch (feeType) {
       case 'tuition':
-        return 'Scolarité';
+        return tx("screens.common.scolarite");
       case 'inscription':
         return 'Inscription';
       case 'annexes':
@@ -109,7 +110,7 @@ export function PaymentHistory({
   }, []);
 
   const getPaymentMethodLabel = useCallback((paymentMethod: string | null) => {
-    if (!paymentMethod) return 'Non spécifié';
+    if (!paymentMethod) return tx("screens.common.nonSpecifie");
 
     switch (paymentMethod) {
       case 'orange_money':
@@ -123,7 +124,7 @@ export function PaymentHistory({
       case 'bank_transfer':
         return 'Virement Bancaire';
       case 'especes':
-        return 'Espèces';
+        return tx("screens.common.especes");
       default:
         return paymentMethod;
     }
@@ -151,13 +152,13 @@ export function PaymentHistory({
   const getStatusBadge = useCallback((status: string) => {
     switch (status) {
       case 'completed':
-        return <Badge className="bg-green-100 text-green-800">Complété</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.complete")}</Badge>;
       case 'pending':
-        return <Badge className="bg-yellow-100 text-yellow-800">En attente</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800">{tx("screens.common.enAttente2")}</Badge>;
       case 'failed':
-        return <Badge className="bg-red-100 text-red-800">Échoué</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.echoue")}</Badge>;
       case 'cancelled':
-        return <Badge className="bg-gray-100 text-gray-800">Annulé</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800">{tx("screens.common.annule")}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -170,14 +171,14 @@ export function PaymentHistory({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-emerald-600" />
-            Historique des Paiements
+            {tx("screens.common.historiqueDesPaiements")}
           </CardTitle>
           <CardDescription>
-            Liste de tous les paiements pour vos enfants
+            {tx("screens.parent.components.payments.paymentHistory.listeDeTousLesPaiementsPour")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4" role="status" aria-label="Chargement de l'historique des paiements">
+          <div className="space-y-4" role="status" aria-label={tx("screens.parent.components.payments.paymentHistory.chargementDeLHistoriqueDesPaiements")}>
             {/* Loading skeleton */}
             {[1, 2, 3].map((i) => (
               <div key={i} className="border border-gray-300 rounded-lg p-4 bg-white animate-pulse">
@@ -204,16 +205,16 @@ export function PaymentHistory({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-emerald-600" />
-            Historique des Paiements
+            {tx("screens.common.historiqueDesPaiements")}
           </CardTitle>
           <CardDescription>
-            Liste de tous les paiements pour vos enfants
+            {tx("screens.parent.components.payments.paymentHistory.listeDeTousLesPaiementsPour")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -226,10 +227,10 @@ export function PaymentHistory({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-emerald-600" />
-          Historique des Paiements
+          {tx("screens.common.historiqueDesPaiements")}
         </CardTitle>
         <CardDescription>
-          Liste de tous les paiements pour vos enfants
+          {tx("screens.parent.components.payments.paymentHistory.listeDeTousLesPaiementsPour")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -238,24 +239,24 @@ export function PaymentHistory({
           <div className="border border-gray-300 rounded-lg p-4 bg-white">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-5 w-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">Filtres</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {/* Child Filter */}
               {children && children.length > 0 && (
                 <div>
                   <label htmlFor="child-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                    Enfant
+                    {tx("screens.common.enfant2")}
                   </label>
                   <Select
                     value={filters.childId || 'all'}
                     onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                   >
-                    <SelectTrigger id="child-filter" className="w-full" aria-label="Filtrer par enfant">
-                      <SelectValue placeholder="Tous les enfants" />
+                    <SelectTrigger id="child-filter" className="w-full" aria-label={tx("screens.common.filtrerParEnfant")}>
+                      <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Tous les enfants</SelectItem>
+                      <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                       {children.map((child, index) => (
                         <SelectItem key={`payment-history-child-${index}`} value={child.id}>
                           {child.name}
@@ -269,21 +270,21 @@ export function PaymentHistory({
               {/* Fee Type Filter */}
               <div>
                 <label htmlFor="fee-type-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                  Type de frais
+                  {tx("screens.common.typeDeFrais2")}
                 </label>
                 <Select
                   value={filters.feeType || 'all'}
                   onValueChange={(value) => handleFilterChange('feeType', value === 'all' ? undefined : value)}
                 >
-                  <SelectTrigger id="fee-type-filter" className="w-full" aria-label="Filtrer par type de frais">
-                    <SelectValue placeholder="Tous les types" />
+                  <SelectTrigger id="fee-type-filter" className="w-full" aria-label={tx("screens.common.filtrerParTypeDeFrais")}>
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="tuition">Scolarité</SelectItem>
-                    <SelectItem value="inscription">Inscription</SelectItem>
-                    <SelectItem value="annexes">Annexes</SelectItem>
-                    <SelectItem value="autres">Autres</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="tuition">{tx("screens.common.scolarite")}</SelectItem>
+                    <SelectItem value="inscription">{tx("screens.common.inscription")}</SelectItem>
+                    <SelectItem value="annexes">{tx("screens.common.annexes")}</SelectItem>
+                    <SelectItem value="autres">{tx("screens.common.autres")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -291,21 +292,21 @@ export function PaymentHistory({
               {/* Status Filter */}
               <div>
                 <label htmlFor="status-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                  Statut
+                  {tx("screens.common.statut")}
                 </label>
                 <Select
                   value={filters.status || 'all'}
                   onValueChange={(value) => handleFilterChange('status', value === 'all' ? undefined : value)}
                 >
-                  <SelectTrigger id="status-filter" className="w-full" aria-label="Filtrer par statut">
-                    <SelectValue placeholder="Tous les statuts" />
+                  <SelectTrigger id="status-filter" className="w-full" aria-label={tx("screens.common.filtrerParStatut")}>
+                    <SelectValue placeholder={tx("screens.common.tousLesStatuts")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les statuts</SelectItem>
-                    <SelectItem value="completed">Complété</SelectItem>
-                    <SelectItem value="pending">En attente</SelectItem>
-                    <SelectItem value="failed">Échoué</SelectItem>
-                    <SelectItem value="cancelled">Annulé</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                    <SelectItem value="completed">{tx("screens.common.complete")}</SelectItem>
+                    <SelectItem value="pending">{tx("screens.common.enAttente2")}</SelectItem>
+                    <SelectItem value="failed">{tx("screens.common.echoue")}</SelectItem>
+                    <SelectItem value="cancelled">{tx("screens.common.annule")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -313,7 +314,7 @@ export function PaymentHistory({
               {/* Date Range */}
               <div>
                 <label htmlFor="start-date" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date début
+                  {tx("screens.common.dateDebut2")}
                 </label>
                 <Input
                   id="start-date"
@@ -326,7 +327,7 @@ export function PaymentHistory({
 
               <div>
                 <label htmlFor="end-date" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date fin
+                  {tx("screens.common.dateFin2")}
                 </label>
                 <Input
                   id="end-date"
@@ -344,9 +345,9 @@ export function PaymentHistory({
                 variant="outline"
                 size="sm"
                 onClick={handleResetFilters}
-                aria-label="Réinitialiser les filtres"
+                aria-label={tx("screens.common.reinitialiserLesFiltres")}
               >
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           </div>
@@ -355,9 +356,9 @@ export function PaymentHistory({
           {!transactions || transactions.length === 0 ? (
             <div className="text-center py-12 border border-gray-300 rounded-lg bg-white" role="status" aria-live="polite">
               <CreditCard className="mx-auto h-16 w-16 text-gray-400 mb-4" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun paiement</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucunPaiement")}</h3>
               <p className="text-gray-600">
-                Aucun paiement n'est disponible pour le moment.
+                {tx("screens.parent.components.payments.paymentHistory.aucunPaiementNEstDisponiblePour")}
               </p>
             </div>
           ) : (
@@ -388,7 +389,7 @@ export function PaymentHistory({
                         {/* Child and Payment Method */}
                         <div className="flex items-center gap-4 mb-2 text-sm text-gray-600">
                           <div className="flex items-center gap-1">
-                            <span className="font-medium">Enfant:</span>
+                            <span className="font-medium">{tx("screens.common.enfant")}</span>
                             <span>{transaction.childName}</span>
                           </div>
                           {transaction.paymentMethod && (
@@ -400,7 +401,7 @@ export function PaymentHistory({
                               ) : (
                                 getPaymentMethodIcon(transaction.paymentMethod)
                               )}
-                              <span className="font-medium">Méthode de paiement:</span>
+                              <span className="font-medium">{tx("screens.common.methodeDePaiement")}</span>
                               <span>{getPaymentMethodLabel(transaction.paymentMethod)}</span>
                             </div>
                           )}
@@ -410,12 +411,12 @@ export function PaymentHistory({
                         <div className="flex items-center gap-4 text-sm text-gray-600">
                           <div className="flex items-center gap-1">
                             <Calendar className="h-4 w-4" aria-hidden="true" />
-                            <span className="font-medium">Date:</span>
+                            <span className="font-medium">{tx("screens.common.date2")}</span>
                             <span>{formatDate(transaction.createdAt)}</span>
                           </div>
                           {transaction.processedAt && (
                             <div className="flex items-center gap-1">
-                              <span className="font-medium">Traité le:</span>
+                              <span className="font-medium">{tx("screens.parent.components.payments.paymentHistory.traiteLe")}</span>
                               <span>{formatDate(transaction.processedAt)}</span>
                             </div>
                           )}
@@ -431,7 +432,7 @@ export function PaymentHistory({
                               className="flex items-center gap-2"
                             >
                               <Eye className="h-4 w-4" />
-                              Voir le reçu
+                              {tx("screens.common.voirLeRecu")}
                             </Button>
                           </div>
                         )}
@@ -446,7 +447,7 @@ export function PaymentHistory({
               {pagination && pagination.totalPages > 1 && (
                 <div className="flex items-center justify-between pt-4 border-t">
                   <div className="text-sm text-gray-600">
-                    Page {pagination.page} sur {pagination.totalPages} ({pagination.total} paiements)
+                    {txn("screens.parent.components.payments.paymentHistory.pageSurPaiements", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
@@ -454,7 +455,7 @@ export function PaymentHistory({
                       size="sm"
                       onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                       disabled={pagination.page <= 1}
-                      aria-label="Page précédente"
+                      aria-label={tx("screens.common.pagePrecedente")}
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -463,7 +464,7 @@ export function PaymentHistory({
                       size="sm"
                       onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                       disabled={pagination.page >= pagination.totalPages}
-                      aria-label="Page suivante"
+                      aria-label={tx("screens.common.pageSuivante")}
                     >
                       <ChevronRight className="h-4 w-4" />
                     </Button>

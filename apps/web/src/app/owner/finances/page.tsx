@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { Loader2, Banknote, Coins, Percent, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,7 @@ import type { ReportBlock } from "@/lib/utils/report-doc";
 
 /** Taux affiché, ou « non mesuré » quand rien n'est attendu. */
 function pct(v: number | null): string {
-  return v === null ? "Non mesuré" : `${v.toFixed(1)} %`;
+  return v === null ? tx("screens.common.nonMesure2") : `${v.toFixed(1)} %`;
 }
 
 type Couverture = OwnerFinancesResponse["couverture"];
@@ -296,7 +297,7 @@ export default function OwnerEncaissementsPage() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement des encaissements…
+        {tx("screens.owner.finances.page.chargementDesEncaissements")}
       </div>
     );
   }
@@ -305,12 +306,12 @@ export default function OwnerEncaissementsPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-red-700">
-          <p>{error instanceof Error ? error.message : "Chargement impossible."}</p>
+          <p>{error instanceof Error ? error.message : tx("screens.common.chargementImpossible")}</p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Réessayer
+            {tx("screens.common.reessayer")}
           </Button>
         </CardContent>
       </Card>
@@ -320,11 +321,11 @@ export default function OwnerEncaissementsPage() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Paiements"
-        question="Combien est rentré sur la période, et d'où ?"
-        precision={`Du ${jourFr(data.periodStart)} au ${jourFr(
+        title={tx("screens.common.paiements")}
+        question={tx("screens.owner.finances.page.combienEstRentreSurLaPeriode")}
+        precision={tx("screens.owner.finances.page.duAuModuleProfessionnelReglementsConfirmes", { periodStart: jourFr(data.periodStart), periodEnd: jourFr(
           data.periodEnd
-        )}. Module professionnel : règlements confirmés sur commandes d'UE.`}
+        ) })}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/reports/financial",
@@ -346,21 +347,16 @@ export default function OwnerEncaissementsPage() {
           <CardContent className="space-y-1 py-3 text-sm">
             <div className="flex items-center gap-2 font-medium text-red-800 dark:text-red-300">
               <AlertTriangle className="h-4 w-4" />
-              Écarts de caisse à vérifier
+              {tx("screens.owner.finances.page.ecartsDeCaisseAVerifier")}
             </div>
             {data.anomalies.ordersPaidWithoutPayment.count > 0 && (
               <div className="text-red-800 dark:text-red-300">
-                <strong>{data.anomalies.ordersPaidWithoutPayment.count}</strong> commande(s)
-                marquée(s) « payée » sans aucune ligne de paiement, pour{" "}
-                {formatFcfa(data.anomalies.ordersPaidWithoutPayment.amount)} — l&apos;argent
-                n&apos;est jamais passé par la caisse.
+                <strong>{data.anomalies.ordersPaidWithoutPayment.count}</strong> {txn("screens.owner.finances.page.commandeSMarqueeSPayeeSans", { amount: formatFcfa(data.anomalies.ordersPaidWithoutPayment.amount) })}
               </div>
             )}
             {data.anomalies.paymentsWithoutReceipt.count > 0 && (
               <div className="text-red-800 dark:text-red-300">
-                <strong>{data.anomalies.paymentsWithoutReceipt.count}</strong> encaissement(s)
-                sans numéro de reçu passé 48 h, pour{" "}
-                {formatFcfa(data.anomalies.paymentsWithoutReceipt.amount)}.
+                <strong>{data.anomalies.paymentsWithoutReceipt.count}</strong> {txn("screens.owner.finances.page.encaissementSSansNumeroDeRecu", { amount: formatFcfa(data.anomalies.paymentsWithoutReceipt.amount) })}
               </div>
             )}
           </CardContent>
@@ -375,47 +371,45 @@ export default function OwnerEncaissementsPage() {
       {!couverture.professionnelAlimente && (
         <Card className="border-amber-300/70 bg-amber-50/50 dark:bg-amber-950/20">
           <CardContent className="py-3 text-sm">
-            <strong>Module professionnel : aucune donnée saisie.</strong> Ni commande ni
-            paiement d&apos;UE. Les montants ci-dessous ne sont pas mesurés.
+            <strong>{tx("screens.owner.finances.page.moduleProfessionnelAucuneDonneeSaisie")}</strong> {tx("screens.owner.finances.page.niCommandeNiPaiementDUe")}
           </CardContent>
         </Card>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
-          label="Encaissé sur la période"
+          label={tx("screens.owner.finances.page.encaisseSurLaPeriode")}
           value={formatFcfa(data.totals.collected)}
           icon={Banknote}
-          hint="Règlements confirmés sur commandes d'UE"
+          hint={tx("screens.owner.finances.page.reglementsConfirmesSurCommandesDUe")}
           delta={ecartN1 ?? undefined}
           deltaSuffix=" %"
         />
         <StatCard
-          label="Attendu sur la période"
+          label={tx("screens.owner.finances.page.attenduSurLaPeriode")}
           value={formatFcfa(data.totals.expected)}
           icon={Coins}
-          hint="Commandes non annulées"
+          hint={tx("screens.owner.finances.page.commandesNonAnnulees")}
         />
         <StatCard
-          label="Taux de recouvrement"
+          label={tx("screens.common.tauxDeRecouvrement")}
           value={pct(data.totals.recoveryRate)}
           icon={Percent}
-          hint={`Encaissé / attendu (${formatFcfa(data.totals.expected)})`}
+          hint={tx("screens.owner.finances.page.encaisseAttendu", { expected: formatFcfa(data.totals.expected) })}
         />
       </div>
 
       <LineChartCard
-        title="Encaissements par mois"
-        subtitle="Sur la fenêtre choisie, datés à l'ouverture de la classe."
+        title={tx("screens.owner.finances.page.encaissementsParMois")}
+        subtitle={tx("screens.owner.finances.page.surLaFenetreChoisieDatesA")}
         footnote={
           data.totals.collectedPreviousYear > 0 ? (
             <span className="inline-flex items-center gap-1">
               <TrendingUp className="h-3.5 w-3.5" />
-              {formatFcfa(data.totals.collectedPreviousYear)} sur la même période l&apos;an
-              dernier
+              {txn("screens.owner.finances.page.surLaMemePeriodeLAn", { collectedPreviousYear: formatFcfa(data.totals.collectedPreviousYear) })}
             </span>
           ) : (
-            "Pas d'historique sur la même période l'an dernier."
+            tx("screens.owner.finances.page.pasDHistoriqueSurLaMeme")
           )
         }
         data={courbe}
@@ -423,7 +417,7 @@ export default function OwnerEncaissementsPage() {
         series={[
           {
             key: "professionnel",
-            label: "Encaissé",
+            label: tx("screens.common.encaisse"),
             color: seriesColorFor("pro", ["pro"]),
           },
         ]}
@@ -434,27 +428,26 @@ export default function OwnerEncaissementsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Recouvrement par filière</CardTitle>
+            <CardTitle className="text-base">{tx("screens.common.recouvrementParFiliere")}</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Une commande peut porter des UE de plusieurs filières : son montant est réparti
-              au prorata des inscriptions.
+              {tx("screens.owner.finances.page.uneCommandePeutPorterDesUe")}
             </p>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Filière</TableHead>
-                  <TableHead className="text-right">Attendu</TableHead>
-                  <TableHead className="text-right">Encaissé</TableHead>
-                  <TableHead className="text-right">Taux</TableHead>
+                  <TableHead>{tx("screens.common.filiere")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.attendu")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.taux")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {tableaux.byFiliere.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={4} className="text-sm text-muted-foreground">
-                      Aucune commande professionnelle sur la période.
+                      {tx("screens.owner.finances.page.aucuneCommandeProfessionnelleSurLaPeriode")}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -483,8 +476,8 @@ export default function OwnerEncaissementsPage() {
       </div>
 
       <DonutChartCard
-        title="Modes de règlement"
-        subtitle="Module professionnel, sur la période. Sert à négocier les frais Mobile Money et à sécuriser le circuit espèces."
+        title={tx("screens.owner.finances.page.modesDeReglement")}
+        subtitle={tx("screens.owner.finances.page.moduleProfessionnelSurLaPeriodeSert")}
         slices={tableaux.byMode.map((m, i) => ({
           key: m.mode,
           label: m.label,
@@ -492,7 +485,7 @@ export default function OwnerEncaissementsPage() {
           color: VIZ_SEQUENTIAL[i % VIZ_SEQUENTIAL.length],
         }))}
         valueFormatter={formatFcfa}
-        centerLabel="Encaissé"
+        centerLabel={tx("screens.common.encaisse")}
         centerValue={formatFcfa(data.totals.collected)}
       />
 

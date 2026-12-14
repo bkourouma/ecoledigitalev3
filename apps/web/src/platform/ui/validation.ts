@@ -3,6 +3,7 @@
  * l'API, donc aucun écart de règle de forme. Les règles métier (doublon, éligibilité, capacité…) restent à l'API.
  */
 
+import { tx } from "@/platform/i18n/tx";
 import type { ZodErrorMap, ZodTypeAny, z } from "zod";
 import { ApiError } from "@/platform/api/errors";
 
@@ -33,29 +34,29 @@ export type Validated<S extends ZodTypeAny> = { ok: true; data: z.output<S> } | 
 export const frenchErrorMap: ZodErrorMap = (issue, ctx) => {
   switch (issue.code) {
     case "invalid_type":
-      return { message: issue.received === "undefined" || issue.received === "null" ? "Ce champ est obligatoire." : "Valeur invalide." };
+      return { message: issue.received === "undefined" || issue.received === "null" ? tx("screens.platform.ui.validation.ceChampEstObligatoire") : tx("screens.platform.ui.validation.valeurInvalide") };
     case "too_small":
-      if (issue.type === "string") return { message: Number(issue.minimum) <= 1 ? "Ce champ est obligatoire." : `Au moins ${issue.minimum} caractères.` };
-      if (issue.type === "array") return { message: Number(issue.minimum) <= 1 ? "Sélectionnez au moins un élément." : `Au moins ${issue.minimum} éléments.` };
-      return { message: `La valeur doit être supérieure ou égale à ${issue.minimum}.` };
+      if (issue.type === "string") return { message: Number(issue.minimum) <= 1 ? tx("screens.platform.ui.validation.ceChampEstObligatoire") : tx("screens.platform.ui.validation.auMoinsCaracteres", { minimum: issue.minimum }) };
+      if (issue.type === "array") return { message: Number(issue.minimum) <= 1 ? tx("screens.platform.ui.validation.selectionnezAuMoinsUnElement") : tx("screens.platform.ui.validation.auMoinsElements", { minimum: issue.minimum }) };
+      return { message: tx("screens.platform.ui.validation.laValeurDoitEtreSuperieureOu", { minimum: issue.minimum }) };
     case "too_big":
-      if (issue.type === "string") return { message: `Au plus ${issue.maximum} caractères.` };
-      if (issue.type === "array") return { message: `Au plus ${issue.maximum} éléments.` };
-      return { message: `La valeur doit être inférieure ou égale à ${issue.maximum}.` };
+      if (issue.type === "string") return { message: tx("screens.platform.ui.validation.auPlusCaracteres", { maximum: issue.maximum }) };
+      if (issue.type === "array") return { message: tx("screens.platform.ui.validation.auPlusElements", { maximum: issue.maximum }) };
+      return { message: tx("screens.platform.ui.validation.laValeurDoitEtreInferieureOu", { maximum: issue.maximum }) };
     case "invalid_string":
-      if (issue.validation === "uuid") return { message: "Choix invalide." };
-      if (issue.validation === "email") return { message: "Adresse électronique invalide." };
-      if (issue.validation === "url") return { message: "Adresse invalide." };
-      if (issue.validation === "datetime") return { message: "Date et heure invalides." };
-      return { message: "Format invalide." };
+      if (issue.validation === "uuid") return { message: tx("screens.platform.ui.validation.choixInvalide") };
+      if (issue.validation === "email") return { message: tx("screens.platform.ui.validation.adresseElectroniqueInvalide") };
+      if (issue.validation === "url") return { message: tx("screens.platform.ui.validation.adresseInvalide") };
+      if (issue.validation === "datetime") return { message: tx("screens.platform.ui.validation.dateEtHeureInvalides") };
+      return { message: tx("screens.platform.ui.validation.formatInvalide") };
     case "invalid_enum_value":
     case "invalid_literal":
     case "invalid_union":
-      return { message: "Choix invalide." };
+      return { message: tx("screens.platform.ui.validation.choixInvalide") };
     case "unrecognized_keys":
-      return { message: "Champ non reconnu." };
+      return { message: tx("screens.platform.ui.validation.champNonReconnu") };
     default:
-      return { message: ctx.defaultError === "Invalid input" ? "Valeur invalide." : ctx.defaultError };
+      return { message: ctx.defaultError === "Invalid input" ? tx("screens.platform.ui.validation.valeurInvalide") : ctx.defaultError };
   }
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -24,7 +25,7 @@ export default function AssignmentDownloadNextAPI({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -48,7 +49,7 @@ export default function AssignmentDownloadNextAPI({
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         console.error('Error response:', errorData);
-        throw new Error(errorData.error || `Erreur ${response.status}: ${response.statusText}`);
+        throw new Error(errorData.error || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
       }
       
       // Get the file content
@@ -66,11 +67,11 @@ export default function AssignmentDownloadNextAPI({
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
       
-      toast.success('Téléchargement via Next API réussi !');
+      toast.success(tx("screens.common.telechargementViaNextApiReussi"));
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.common.erreur9", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
     }
@@ -90,7 +91,7 @@ export default function AssignmentDownloadNextAPI({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger (Next API)'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadNextAPI.telechargerNextApi")}
       </Button>
       
       {fileUrl && (

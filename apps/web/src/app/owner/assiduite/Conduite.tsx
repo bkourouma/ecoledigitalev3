@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -121,7 +122,7 @@ export function Conduite() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de la conduite…
+        {tx("screens.owner.assiduite.conduite.chargementDeLaConduite")}
       </div>
     );
   }
@@ -130,7 +131,7 @@ export function Conduite() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -142,9 +143,9 @@ export function Conduite() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Conduite"
-        question="La tenue est-elle notée, et quels bulletins attendent encore une note ?"
-        precision="La conduite ne s'enseigne pas et ne se vend pas : l'administration l'attribue sur une unité dédiée, sans enseignant ni prix."
+        title={tx("screens.common.conduite")}
+        question={tx("screens.owner.assiduite.conduite.laTenueEstElleNoteeEt")}
+        precision={tx("screens.owner.assiduite.conduite.laConduiteNeSEnseignePas")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/assiduite/export",
@@ -157,9 +158,7 @@ export function Conduite() {
       {c.etudiantsSansNote > 0 && (
         <Card style={{ borderColor: VIZ_STATUS.critical }}>
           <CardContent className="p-4 text-sm">
-            <strong>{c.etudiantsSansNote} inscrit(s) sans note de conduite.</strong> Leur
-            bulletin ne peut pas être généré : ni diplôme, ni attestation, ni réinscription
-            ne peuvent suivre tant que la note manque.
+            <strong>{txn("screens.owner.assiduite.conduite.inscritSSansNoteDeConduite", { etudiantsSansNote: c.etudiantsSansNote })}</strong> {tx("screens.owner.assiduite.conduite.leurBulletinNePeutPasEtre")}
           </CardContent>
         </Card>
       )}
@@ -168,18 +167,18 @@ export function Conduite() {
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Notes saisies
+              {tx("screens.common.notesSaisies")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">{c.notesTotal}</div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              sur {avecNotes.length} classe(s) notée(s)
+              {txn("screens.owner.assiduite.conduite.surClasseSNoteeS", { avecNotesLength: avecNotes.length })}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Inscrits sans note
+              {tx("screens.owner.assiduite.conduite.inscritsSansNote")}
             </div>
             <div
               className="mt-1 text-2xl font-semibold tabular-nums"
@@ -188,20 +187,20 @@ export function Conduite() {
               {c.etudiantsSansNote}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              autant de bulletins bloqués
+              {tx("screens.owner.assiduite.conduite.autantDeBulletinsBloques")}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Notes sous la moyenne
+              {tx("screens.owner.assiduite.conduite.notesSousLaMoyenne")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">
               {c.parClasse.reduce((t, l) => t + l.sousLaMoyenne, 0)}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              conduite strictement inférieure à 10
+              {tx("screens.owner.assiduite.conduite.conduiteStrictementInferieureA10")}
             </div>
           </CardContent>
         </Card>
@@ -211,31 +210,30 @@ export function Conduite() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <ShieldCheck className="h-4 w-4" />
-            Conduite par classe
+            {tx("screens.owner.assiduite.conduite.conduiteParClasse")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            Une moyenne s&apos;écrit « — » quand la classe n&apos;a aucune note : un zéro se
-            lirait « toute la classe a eu 0 de conduite ».
+            {tx("screens.owner.assiduite.conduite.uneMoyenneSEcritQuandLa")}
           </p>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Classe</TableHead>
-                <TableHead className="text-right">Inscrits</TableHead>
-                <TableHead className="text-right">Notes</TableHead>
-                <TableHead className="text-right">Moyenne</TableHead>
-                <TableHead className="text-right">Min — Max</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.inscrits")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.notes")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.moyenne")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.assiduite.conduite.minMax")}</TableHead>
                 <TableHead className="text-right">&lt; 10</TableHead>
-                <TableHead className="text-right">Sans note</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.assiduite.conduite.sansNote")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {c.parClasse.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    Aucune classe sur ce périmètre.
+                    {tx("screens.common.aucuneClasseSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (

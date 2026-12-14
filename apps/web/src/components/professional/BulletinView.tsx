@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { type ReactNode } from "react";
 import {
@@ -113,9 +114,9 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
             </div>
             <div className="flex flex-col items-end text-right">
               <p className="text-[10px] leading-snug whitespace-pre-line">{REPUBLIQUE}</p>
-              <img src={LOGO_EMBLEME} alt="Emblème" className="h-20 mt-1 object-contain" />
+              <img src={LOGO_EMBLEME} alt={tx("screens.components.professional.bulletinView.embleme")} className="h-20 mt-1 object-contain" />
               <p className="text-[11px] mt-1">
-                <span className="font-semibold">Année scolaire :</span> {bulletin.annee_academique ?? "—"}
+                <span className="font-semibold">{tx("screens.components.professional.bulletinView.anneeScolaire")}</span> {bulletin.annee_academique ?? "—"}
               </p>
             </div>
           </div>
@@ -131,21 +132,21 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
           {/* ---------- Jury : introduction ---------- */}
           {isProvisoire && (
             <p className="mt-3 rounded border border-amber-400 bg-amber-50 px-2 py-1 text-center text-[11px] font-semibold text-amber-700 print:hidden">
-              BULLETIN PROVISOIRE — en attente de Session 2 (rattrapage)
+              {tx("screens.components.professional.bulletinView.bulletinProvisoireEnAttenteDeSession")}
             </p>
           )}
           <p className="text-[12px] mt-6 leading-snug">{juryIntro(officialDate)}</p>
 
           {/* ---------- Bloc scolarité ---------- */}
           <div className="mt-2 grid grid-cols-[1.25fr_1fr] gap-x-8 gap-y-1.5 text-[12px]">
-            <InfoLine label="Nom et prénoms" value={studentName || "—"} strong />
-            <InfoLine label="Matricule" value={String(bulletin.student?.matricule ?? "—")} />
-            <InfoLine label="Né(e) le" value={ne} />
-            <InfoLine label="Genre" value={genreLabel(bulletin.student?.gender)} />
-            <InfoLine label="Spécialité" value={bulletin.filiere?.name ?? "—"} />
-            <InfoLine label="Redoublant(e)" value={bulletin.student?.is_repeating ? "OUI" : "NON"} />
-            <InfoLine label="Niveau" value={niveauOf(bulletin.filiere?.name)} />
-            <InfoLine label="Domaine" value={bulletin.filiere?.domaine ?? "—"} />
+            <InfoLine label={tx("screens.common.nomEtPrenoms")} value={studentName || "—"} strong />
+            <InfoLine label={tx("screens.common.matricule2")} value={String(bulletin.student?.matricule ?? "—")} />
+            <InfoLine label={tx("screens.common.neELe2")} value={ne} />
+            <InfoLine label={tx("screens.common.genre")} value={genreLabel(bulletin.student?.gender)} />
+            <InfoLine label={tx("screens.common.specialite")} value={bulletin.filiere?.name ?? "—"} />
+            <InfoLine label={tx("screens.common.redoublantE")} value={bulletin.student?.is_repeating ? "OUI" : "NON"} />
+            <InfoLine label={tx("screens.common.niveau")} value={niveauOf(bulletin.filiere?.name)} />
+            <InfoLine label={tx("screens.common.domaine")} value={bulletin.filiere?.domaine ?? "—"} />
           </div>
 
           {/* ---------- Textes jury avant le tableau ---------- */}
@@ -165,13 +166,13 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
             </colgroup>
             <thead>
               <tr style={{ backgroundColor: IPAM_GREEN, color: "white" }}>
-                <th className={th}>UNITÉ D'ENSEIGNEMENTS</th>
-                <th className={th}>Sem</th>
-                <th className={th}>Note</th>
-                <th className={th}>Moy</th>
-                <th className={th}>Appréciation</th>
-                <th className={th}>Crédits</th>
-                <th className={th}>Session</th>
+                <th className={th}>{tx("screens.components.professional.bulletinView.uniteDEnseignements")}</th>
+                <th className={th}>{tx("screens.components.professional.bulletinView.sem")}</th>
+                <th className={th}>{tx("screens.common.note3")}</th>
+                <th className={th}>{tx("screens.components.professional.bulletinView.moy")}</th>
+                <th className={th}>{tx("screens.common.appreciation")}</th>
+                <th className={th}>{tx("screens.common.credits2")}</th>
+                <th className={th}>{tx("screens.common.session")}</th>
               </tr>
             </thead>
             <tbody>
@@ -185,15 +186,15 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
           <table className="w-full border-collapse mt-5 text-center" style={{ tableLayout: "fixed" }}>
             <tbody>
               <tr className="text-[11px]" style={{ backgroundColor: IPAM_GREEN, color: "white" }}>
-                <SumHead>Session</SumHead>
-                <SumHead>Crédits</SumHead>
+                <SumHead>{tx("screens.common.session")}</SumHead>
+                <SumHead>{tx("screens.common.credits2")}</SumHead>
                 <SumHead>
-                  Nombre d'UE
+                  {tx("screens.components.professional.bulletinView.nombreDUe")}
                   <br />
-                  validés
+                  {tx("screens.components.professional.bulletinView.valides")}
                 </SumHead>
-                <SumHead>Moyenne</SumHead>
-                <SumHead>Appréciation</SumHead>
+                <SumHead>{tx("screens.common.moyenne")}</SumHead>
+                <SumHead>{tx("screens.common.appreciation")}</SumHead>
               </tr>
               <tr className="text-[12px] font-semibold">
                 <SumCell>{sessionLabel(bulletin.session_globale ?? 1)}</SumCell>
@@ -210,8 +211,7 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
           </table>
 
           <p className="text-[12px] mt-4">
-            En foi de quoi, il lui est délivré le présent relevé de notes pour servir et valoir ce que de
-            droit.
+            {tx("screens.components.professional.bulletinView.enFoiDeQuoiIlLui")}
           </p>
 
           {/* ---------- Bas : décision · visa ---------- */}
@@ -227,7 +227,7 @@ export function BulletinView({ bulletin }: { bulletin: any }) {
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[11px]">Fait à Abidjan, le {today}</p>
+              <p className="text-[11px]">{txn("screens.components.professional.bulletinView.faitAAbidjanLe", { today })}</p>
               <p className="font-bold underline mt-1">{VISA_DIRECTEUR}</p>
               <div className="h-14" />
             </div>

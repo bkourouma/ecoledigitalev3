@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -66,7 +67,7 @@ export function useCreateAnnouncement() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to create announcement' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminAnnouncements.failedToCreateAnnouncement") }));
         throw new Error(error.message || 'Failed to create announcement');
       }
 
@@ -105,7 +106,7 @@ export function useUpdateAnnouncement() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update announcement' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminAnnouncements.failedToUpdateAnnouncement") }));
         throw new Error(error.message || 'Failed to update announcement');
       }
 
@@ -140,7 +141,7 @@ export function useDeleteAnnouncement() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to delete announcement' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminAnnouncements.failedToDeleteAnnouncement") }));
         throw new Error(error.message || 'Failed to delete announcement');
       }
 
@@ -192,7 +193,7 @@ export function useAdminAnnouncements(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch announcements' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminAnnouncements.failedToFetchAnnouncements") }));
         throw new Error(error.message || 'Failed to fetch announcements');
       }
 

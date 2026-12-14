@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -25,5 +26,5 @@ export default function OwnerRemplissageRedirect() {
     router.replace(`/owner/ouvertures${qs ? `?${qs}` : ""}`);
   }, [router, searchParams]);
 
-  return <div className="text-muted-foreground">Redirection vers « Ouvertures »…</div>;
+  return <div className="text-muted-foreground">{tx("screens.owner.remplissage.page.redirectionVersOuvertures")}</div>;
 }

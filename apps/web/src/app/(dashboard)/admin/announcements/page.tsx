@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -149,15 +150,15 @@ export default function AdminAnnouncementsPage() {
   const getPriorityLabel = (priority: string | null) => {
     switch (priority) {
       case 'urgent':
-        return 'Urgente';
+        return tx("screens.common.urgente");
       case 'high':
-        return 'Haute';
+        return tx("screens.common.haute");
       case 'normal':
-        return 'Normale';
+        return tx("screens.common.normale");
       case 'low':
-        return 'Basse';
+        return tx("screens.common.basse");
       default:
-        return 'Normale';
+        return tx("screens.common.normale");
     }
   };
 
@@ -168,16 +169,16 @@ export default function AdminAnnouncementsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2">Annonces de l'École</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2">{tx("screens.common.annoncesDeLEcole")}</h1>
               <p className="text-sm sm:text-base text-blue-100">
-                Gérez les annonces publiées pour les parents
+                {tx("screens.gDashboard.admin.announcements.page.gerezLesAnnoncesPublieesPourLes")}
               </p>
             </div>
             <div className="hidden md:flex items-center gap-4">
               <div className="bg-white/10 rounded-lg p-4 backdrop-blur-sm">
                 <div className="flex items-center gap-2 mb-1">
                   <Megaphone className="h-5 w-5" />
-                  <span className="text-sm font-medium">Annonces</span>
+                  <span className="text-sm font-medium">{tx("screens.common.annonces")}</span>
                 </div>
                 <div className="text-2xl font-bold">
                   {pagination?.total || 0}
@@ -193,9 +194,9 @@ export default function AdminAnnouncementsPage() {
         {/* Create Button */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">Liste des Annonces</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{tx("screens.gDashboard.admin.announcements.page.listeDesAnnonces")}</h2>
             <p className="text-gray-500 whitespace-nowrap text-sm md:text-base">
-              Créez et gérez les annonces visibles par tous les parents
+              {tx("screens.gDashboard.admin.announcements.page.creezEtGerezLesAnnoncesVisibles")}
             </p>
           </div>
           <Button
@@ -206,36 +207,36 @@ export default function AdminAnnouncementsPage() {
             className="flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
-            Nouvelle Annonce
+            {tx("screens.gDashboard.admin.announcements.page.nouvelleAnnonce")}
           </Button>
         </div>
 
         {/* Announcements List */}
         <Card>
           <CardHeader>
-            <CardTitle>Annonces Publiées</CardTitle>
+            <CardTitle>{tx("screens.gDashboard.admin.announcements.page.annoncesPubliees")}</CardTitle>
             <CardDescription>
-              Liste de toutes les annonces de l'école
+              {tx("screens.gDashboard.admin.announcements.page.listeDeToutesLesAnnoncesDe")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {isLoadingAnnouncements ? (
               <div className="text-center py-12">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
-                <p className="text-sm text-gray-500 mt-4">Chargement des annonces...</p>
+                <p className="text-sm text-gray-500 mt-4">{tx("screens.common.chargementDesAnnonces")}</p>
               </div>
             ) : announcementsError ? (
               <div className="text-center py-12 text-red-500">
-                <p>Erreur lors du chargement des annonces</p>
+                <p>{tx("screens.common.erreurLorsDuChargementDesAnnonces")}</p>
                 <p className="text-sm mt-2">
-                  {announcementsError instanceof Error ? announcementsError.message : 'Une erreur est survenue'}
+                  {announcementsError instanceof Error ? announcementsError.message : tx("screens.common.uneErreurEstSurvenue")}
                 </p>
               </div>
             ) : announcements.length === 0 ? (
               <div className="text-center py-12 text-gray-500">
                 <Megaphone className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                <p>Aucune annonce</p>
-                <p className="text-sm mt-2">Commencez par créer votre première annonce</p>
+                <p>{tx("screens.common.aucuneAnnonce")}</p>
+                <p className="text-sm mt-2">{tx("screens.gDashboard.admin.announcements.page.commencezParCreerVotrePremiereAnnonce")}</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -256,7 +257,7 @@ export default function AdminAnnouncementsPage() {
                         </div>
                         <p className="text-sm text-gray-600 mb-2 line-clamp-2">{announcement.content}</p>
                         <div className="flex items-center gap-4 text-xs text-gray-500">
-                          <span>Par: {announcement.authorName}</span>
+                          <span>{txn("screens.common.par", { authorName: announcement.authorName })}</span>
                           <span>•</span>
                           <span>
                             {new Date(announcement.postedAt).toLocaleDateString(formatLocale(), {
@@ -294,7 +295,7 @@ export default function AdminAnnouncementsPage() {
                 {pagination && pagination.totalPages > 1 && (
                   <div className="flex items-center justify-between pt-4 border-t">
                     <p className="text-sm text-gray-500">
-                      Page {pagination.page} sur {pagination.totalPages} ({pagination.total} annonces)
+                      {txn("screens.common.pageSurAnnonces", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
                     </p>
                     <div className="flex items-center gap-2">
                       <Button
@@ -303,7 +304,7 @@ export default function AdminAnnouncementsPage() {
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
                         disabled={page === 1}
                       >
-                        Précédent
+                        {tx("screens.common.precedent")}
                       </Button>
                       <Button
                         variant="outline"
@@ -311,7 +312,7 @@ export default function AdminAnnouncementsPage() {
                         onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
                         disabled={page === pagination.totalPages}
                       >
-                        Suivant
+                        {tx("screens.common.suivant")}
                       </Button>
                     </div>
                   </div>
@@ -333,28 +334,28 @@ export default function AdminAnnouncementsPage() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>
-              {editingAnnouncement ? 'Modifier l\'Annonce' : 'Nouvelle Annonce'}
+              {editingAnnouncement ? tx("screens.gDashboard.admin.announcements.page.modifierLAnnonce") : tx("screens.gDashboard.admin.announcements.page.nouvelleAnnonce")}
             </DialogTitle>
             <DialogDescription>
               {editingAnnouncement
-                ? 'Modifiez les détails de l\'annonce'
-                : 'Créez une nouvelle annonce qui sera visible par tous les parents'}
+                ? tx("screens.gDashboard.admin.announcements.page.modifiezLesDetailsDeLAnnonce")
+                : tx("screens.gDashboard.admin.announcements.page.creezUneNouvelleAnnonceQuiSera")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="title">Titre *</Label>
+              <Label htmlFor="title">{tx("screens.common.titre")}</Label>
               <Input
                 id="title"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                placeholder="Ex: Réunion parents-professeurs"
+                placeholder={tx("screens.gDashboard.admin.announcements.page.exReunionParentsProfesseurs")}
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="priority">Priorité</Label>
+              <Label htmlFor="priority">{tx("screens.common.priorite")}</Label>
               <Select
                 value={formData.priorityLevel}
                 onValueChange={(value: 'low' | 'normal' | 'high' | 'urgent') =>
@@ -365,26 +366,26 @@ export default function AdminAnnouncementsPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="low">Basse</SelectItem>
-                  <SelectItem value="normal">Normale</SelectItem>
-                  <SelectItem value="high">Haute</SelectItem>
-                  <SelectItem value="urgent">Urgente</SelectItem>
+                  <SelectItem value="low">{tx("screens.common.basse")}</SelectItem>
+                  <SelectItem value="normal">{tx("screens.common.normale")}</SelectItem>
+                  <SelectItem value="high">{tx("screens.common.haute")}</SelectItem>
+                  <SelectItem value="urgent">{tx("screens.common.urgente")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="content">Contenu *</Label>
+              <Label htmlFor="content">{tx("screens.gDashboard.admin.announcements.page.contenu")}</Label>
               <Textarea
                 id="content"
                 value={formData.content}
                 onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                placeholder="Rédigez le contenu de l'annonce..."
+                placeholder={tx("screens.gDashboard.admin.announcements.page.redigezLeContenuDeLAnnonce")}
                 rows={8}
                 required
               />
               <p className="text-sm text-gray-500">
-                {formData.content.length} caractères
+                {txn("screens.gDashboard.admin.announcements.page.caracteres", { contentLength: formData.content.length })}
               </p>
             </div>
           </div>
@@ -397,7 +398,7 @@ export default function AdminAnnouncementsPage() {
                 setFormData({ title: '', content: '', priorityLevel: 'normal' });
               }}
             >
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button
               onClick={editingAnnouncement ? handleUpdate : handleCreate}
@@ -411,22 +412,22 @@ export default function AdminAnnouncementsPage() {
               {(createAnnouncement.isPending || updateAnnouncement.isPending) ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  {editingAnnouncement ? 'Modification...' : 'Création...'}
+                  {editingAnnouncement ? tx("screens.common.modification") : tx("screens.common.creation")}
                 </>
               ) : (
-                editingAnnouncement ? 'Modifier' : 'Créer'
+                editingAnnouncement ? tx("screens.common.modifier") : tx("screens.common.creer")
               )}
             </Button>
           </DialogFooter>
           {(createAnnouncement.isError || updateAnnouncement.isError) && (
             <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md">
-              <p className="text-sm font-medium">Erreur</p>
+              <p className="text-sm font-medium">{tx("screens.common.erreur")}</p>
               <p className="text-sm mt-1">
                 {createAnnouncement.error instanceof Error
                   ? createAnnouncement.error.message
                   : updateAnnouncement.error instanceof Error
                   ? updateAnnouncement.error.message
-                  : 'Une erreur est survenue'}
+                  : tx("screens.common.uneErreurEstSurvenue")}
               </p>
             </div>
           )}
@@ -437,13 +438,13 @@ export default function AdminAnnouncementsPage() {
       <AlertDialog open={deletingAnnouncement !== null} onOpenChange={(open) => !open && setDeletingAnnouncement(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer l'annonce ?</AlertDialogTitle>
+            <AlertDialogTitle>{tx("screens.gDashboard.admin.announcements.page.supprimerLAnnonce")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Cette action est irréversible. L'annonce sera définitivement supprimée.
+              {tx("screens.gDashboard.admin.announcements.page.cetteActionEstIrreversibleLAnnonce")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{tx("screens.common.annuler")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-red-600 hover:bg-red-700"
@@ -452,10 +453,10 @@ export default function AdminAnnouncementsPage() {
               {deleteAnnouncement.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Suppression...
+                  {tx("screens.common.suppression")}
                 </>
               ) : (
-                'Supprimer'
+                tx("screens.common.supprimer")
               )}
             </AlertDialogAction>
           </AlertDialogFooter>

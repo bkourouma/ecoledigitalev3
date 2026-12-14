@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from "@/lib/api-utils";
 
@@ -17,20 +18,20 @@ const BASE = "/api/v1/professional/scolarite";
 
 /** Les quatre lignes du barème, dans l'ordre d'affichage. */
 export const LIGNES = [
-  { key: "inscription", label: "Inscription" },
-  { key: "scolarite", label: "Scolarité" },
-  { key: "annexes", label: "Frais annexes" },
-  { key: "autres", label: "Autres frais" },
+  { key: "inscription", get label() { return tx("screens.common.inscription"); } },
+  { key: "scolarite", get label() { return tx("screens.common.scolarite"); } },
+  { key: "annexes", get label() { return tx("screens.common.fraisAnnexes"); } },
+  { key: "autres", get label() { return tx("screens.common.autresFrais"); } },
 ] as const;
 
 export type LigneKey = (typeof LIGNES)[number]["key"];
 
 /** Modes de règlement — repris du module professionnel. */
 export const MODES = [
-  { value: "especes", label: "Espèces" },
-  { value: "mobile_money", label: "Mobile Money" },
-  { value: "virement", label: "Virement bancaire" },
-  { value: "autre", label: "Autre" },
+  { value: "especes", get label() { return tx("screens.common.especes"); } },
+  { value: "mobile_money", get label() { return tx("screens.common.mobileMoney"); } },
+  { value: "virement", get label() { return tx("screens.common.virementBancaire"); } },
+  { value: "autre", get label() { return tx("screens.common.autre"); } },
 ] as const;
 
 export const MODE_LABEL: Record<string, string> = Object.fromEntries(
@@ -114,7 +115,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }

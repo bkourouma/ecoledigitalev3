@@ -21,6 +21,7 @@
  * Aucune règle métier ici : le serveur décide (barème, période verrouillée, état de l'évaluation, appartenance).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import type { ObjectStore, OfflineDb } from "./idb";
 import { randomUuid } from "./attendance-outbox";
 
@@ -85,14 +86,14 @@ export const MAX_ENTRIES_PER_BATCH = 200;
 
 export class DraftUnavailableError extends Error {
   constructor() {
-    super("Aucun utilisateur identifié : les brouillons hors ligne sont indisponibles.");
+    super(tx("screens.platform.offline.gradeDrafts.aucunUtilisateurIdentifieLesBrouillonsHors"));
     this.name = "DraftUnavailableError";
   }
 }
 
 export class DraftLimitError extends Error {
   constructor(readonly limit: "assessments" | "entries") {
-    super(limit === "assessments" ? "Trop d'évaluations en attente sur cet appareil." : "Trop de lignes en attente pour cette évaluation.");
+    super(limit === "assessments" ? tx("screens.platform.offline.gradeDrafts.tropDEvaluationsEnAttenteSur") : tx("screens.platform.offline.gradeDrafts.tropDeLignesEnAttentePour"));
     this.name = "DraftLimitError";
   }
 }

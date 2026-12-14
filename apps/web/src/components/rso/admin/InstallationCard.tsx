@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
 import { RSOInstallation } from "@/lib/rso/installations";
@@ -56,13 +57,13 @@ export function InstallationCard({ installation, onEdit, onDelete, onView, class
               <CardTitle className="text-lg line-clamp-1" id={`installation-name-${installation.id}`}>
                 {installation.nom}
               </CardTitle>
-              <CardDescription className="text-sm line-clamp-1" aria-label={`Code: ${installation.code}`}>
+              <CardDescription className="text-sm line-clamp-1" aria-label={tx("screens.common.code3", { code: installation.code })}>
                 {installation.code}
               </CardDescription>
             </div>
-            <Badge className="bg-blue-100 text-blue-800 border-blue-200 shrink-0" aria-label="Installation">
+            <Badge className="bg-blue-100 text-blue-800 border-blue-200 shrink-0" aria-label={tx("screens.common.installation")}>
               <Building2 className="h-3 w-3 mr-1" />
-              Installation
+              {tx("screens.common.installation")}
             </Badge>
           </div>
         </CardHeader>
@@ -82,25 +83,25 @@ export function InstallationCard({ installation, onEdit, onDelete, onView, class
           <div className="mt-auto pt-3 border-t space-y-1">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span className="truncate">Créée le: {formatDate(installation.createdAt)}</span>
+              <span className="truncate">{txn("screens.common.creeeLe", { createdAt: formatDate(installation.createdAt) })}</span>
             </div>
             {installation.updatedAt !== installation.createdAt && (
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span className="truncate">Modifiée le: {formatDate(installation.updatedAt)}</span>
+                <span className="truncate">{txn("screens.common.modifieeLe", { updatedAt: formatDate(installation.updatedAt) })}</span>
               </div>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-2 pt-3 border-t justify-end" role="toolbar" aria-label="Actions installation">
+          <div className="flex gap-2 pt-3 border-t justify-end" role="toolbar" aria-label={tx("screens.components.rso.admin.installationCard.actionsInstallation")}>
             {onView && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onView(installation)}
-                title="Voir les détails"
-                aria-label={`Voir les détails de ${installation.nom}`}
+                title={tx("screens.common.voirLesDetails")}
+                aria-label={tx("screens.components.rso.admin.installationCard.voirLesDetailsDe", { installationNom: installation.nom })}
               >
                 <Eye className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -109,8 +110,8 @@ export function InstallationCard({ installation, onEdit, onDelete, onView, class
               variant="outline"
               size="sm"
               onClick={() => onEdit(installation)}
-              title="Modifier"
-              aria-label={`Modifier ${installation.nom}`}
+              title={tx("screens.common.modifier")}
+              aria-label={tx("screens.components.rso.admin.installationCard.modifier", { installationNom: installation.nom })}
             >
               <Edit className="w-4 h-4" aria-hidden="true" />
             </Button>
@@ -119,8 +120,8 @@ export function InstallationCard({ installation, onEdit, onDelete, onView, class
                 variant="outline"
                 size="sm"
                 onClick={handleDelete}
-                title="Supprimer"
-                aria-label={`Supprimer ${installation.nom}`}
+                title={tx("screens.common.supprimer")}
+                aria-label={tx("screens.components.rso.admin.installationCard.supprimer", { installationNom: installation.nom })}
                 className="text-red-600 hover:text-red-700 hover:border-red-300"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -134,19 +135,18 @@ export function InstallationCard({ installation, onEdit, onDelete, onView, class
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer l'installation</AlertDialogTitle>
+            <AlertDialogTitle>{tx("screens.components.rso.admin.installationCard.supprimerLInstallation")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Êtes-vous sûr de vouloir supprimer l'installation "{installation.nom}" ({installation.code}) ?
-              Cette action est irréversible.
+              {txn("screens.components.rso.admin.installationCard.etesVousSurDeVouloirSupprimer", { installationNom: installation.nom, code: installation.code })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{tx("screens.common.annuler")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Supprimer
+              {tx("screens.common.supprimer")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

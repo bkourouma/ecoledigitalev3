@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import {
@@ -53,17 +54,17 @@ interface Props {
 }
 
 const STATUT_OPTIONS = [
-  { value: "brouillon", label: "Brouillon" },
-  { value: "publie", label: "Publié" },
-  { value: "cloture", label: "Clôturé" },
+  { value: "brouillon", get label() { return tx("screens.common.brouillon"); } },
+  { value: "publie", get label() { return tx("screens.common.publie"); } },
+  { value: "cloture", get label() { return tx("screens.common.cloture"); } },
 ];
 
 export const EVALUATION_TYPES = [
   {
     id: "online" as const,
-    name: "Évaluation en ligne",
-    short: "En ligne",
-    description: "Questions interactives (QCM, réponses courtes / longues, vrai/faux)",
+    get name() { return tx("screens.common.evaluationEnLigne"); },
+    get short() { return tx("screens.common.enLigne"); },
+    get description() { return tx("screens.components.professional.professionalAssignmentsPanel.questionsInteractivesQcmReponsesCourtesLongu"); },
     icon: BookOpen,
     color: "from-green-500 to-emerald-600",
     border: "border-green-500",
@@ -72,9 +73,9 @@ export const EVALUATION_TYPES = [
   },
   {
     id: "pdf" as const,
-    name: "Évaluation à sujet unique",
-    short: "Sujet PDF",
-    description: "Sujet au format PDF ou texte, avec remise de fichier(s) par l'étudiant",
+    get name() { return tx("screens.components.professional.professionalAssignmentsPanel.evaluationASujetUnique"); },
+    get short() { return tx("screens.common.sujetPdf"); },
+    get description() { return tx("screens.components.professional.professionalAssignmentsPanel.sujetAuFormatPdfOuTexte"); },
     icon: FileText,
     color: "from-blue-500 to-cyan-600",
     border: "border-blue-500",
@@ -83,9 +84,9 @@ export const EVALUATION_TYPES = [
   },
   {
     id: "ai_generated" as const,
-    name: "Évaluation IA",
+    get name() { return tx("screens.common.evaluationIa"); },
     short: "IA",
-    description: "Génération automatique de questions à partir des supports de la matière",
+    get description() { return tx("screens.components.professional.professionalAssignmentsPanel.generationAutomatiqueDeQuestionsAPartir"); },
     icon: Brain,
     color: "from-purple-500 to-pink-600",
     border: "border-purple-500",
@@ -95,21 +96,21 @@ export const EVALUATION_TYPES = [
 ];
 
 export const EVALUATION_TYPE_LABEL: Record<string, string> = {
-  online: "En ligne",
-  pdf: "Sujet PDF",
+  get online() { return tx("screens.common.enLigne"); },
+  get pdf() { return tx("screens.common.sujetPdf"); },
   ai_generated: "IA",
 };
 
 const DIFFICULTY_OPTIONS = [
-  { value: "easy", label: "Facile" },
-  { value: "medium", label: "Moyenne" },
-  { value: "hard", label: "Difficile" },
+  { value: "easy", get label() { return tx("screens.common.facile"); } },
+  { value: "medium", get label() { return tx("screens.common.moyenne"); } },
+  { value: "hard", get label() { return tx("screens.common.difficile"); } },
 ];
 
 const SHOW_RESULTS_OPTIONS = [
-  { value: "immediately", label: "Immédiatement après soumission" },
-  { value: "after_correction", label: "Après correction" },
-  { value: "never", label: "Jamais" },
+  { value: "immediately", get label() { return tx("screens.common.immediatementApresSoumission"); } },
+  { value: "after_correction", get label() { return tx("screens.common.apresCorrection"); } },
+  { value: "never", get label() { return tx("screens.components.professional.professionalAssignmentsPanel.jamais"); } },
 ];
 
 export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage = false }: Props) {
@@ -127,15 +128,15 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <div>
-            <CardTitle>Évaluations</CardTitle>
+            <CardTitle>{tx("screens.common.evaluations")}</CardTitle>
             <CardDescription>
-              Devoirs, contrôles, projets… Notation côté enseignant.
+              {tx("screens.components.professional.professionalAssignmentsPanel.devoirsControlesProjetsNotationCoteEnseignan")}
             </CardDescription>
           </div>
           {canManage && (
             <Button onClick={() => setShowCreate(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Nouvelle évaluation
+              {tx("screens.common.nouvelleEvaluation")}
             </Button>
           )}
         </div>
@@ -152,20 +153,20 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : items.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-4">Aucune évaluation pour cette matière.</p>
+          <p className="text-sm text-muted-foreground py-4">{tx("screens.components.professional.professionalAssignmentsPanel.aucuneEvaluationPourCetteMatiere")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2 pr-2">Titre</th>
-                  <th className="py-2 pr-2">Type</th>
+                  <th className="py-2 pr-2">{tx("screens.common.titre2")}</th>
+                  <th className="py-2 pr-2">{tx("screens.common.type2")}</th>
                   <th className="py-2 pr-2 text-right">/Note</th>
-                  <th className="py-2 pr-2 text-right">Coef.</th>
-                  <th className="py-2 pr-2">Échéance</th>
-                  <th className="py-2 pr-2">Statut</th>
-                  <th className="py-2 pr-2 text-right">Soumis</th>
-                  <th className="py-2 pr-2 text-right">Notés</th>
+                  <th className="py-2 pr-2 text-right">{tx("screens.common.coef")}</th>
+                  <th className="py-2 pr-2">{tx("screens.common.echeance2")}</th>
+                  <th className="py-2 pr-2">{tx("screens.common.statut")}</th>
+                  <th className="py-2 pr-2 text-right">{tx("screens.common.soumis")}</th>
+                  <th className="py-2 pr-2 text-right">{tx("screens.common.notes3")}</th>
                   <th className="py-2 pr-2"></th>
                 </tr>
               </thead>
@@ -231,7 +232,7 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
                             size="sm"
                             variant="outline"
                             onClick={() => setManagingQuestionsFor(a)}
-                            title="Gérer les questions"
+                            title={tx("screens.common.gererLesQuestions")}
                             className="mr-1"
                           >
                             <ListChecks className="h-4 w-4" />
@@ -241,7 +242,7 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
                         size="sm"
                         variant="outline"
                         onClick={() => setGradingFor(a)}
-                        title="Corriger"
+                        title={tx("screens.common.corriger")}
                       >
                         <ClipboardList className="h-4 w-4" />
                       </Button>
@@ -252,7 +253,7 @@ export function ProfessionalAssignmentsPanel({ subjectId, sessionId, canManage =
                             variant="outline"
                             className="ml-1"
                             onClick={() => setEditing(a)}
-                            title="Modifier"
+                            title={tx("screens.common.modifier")}
                           >
                             <Edit2 className="h-4 w-4" />
                           </Button>
@@ -308,11 +309,11 @@ export function DeleteAssignmentBtn({ id, onError }: { id: string; onError: (m: 
       className="ml-1 text-red-600"
       disabled={delMut.isPending}
       onClick={async () => {
-        if (!window.confirm("Supprimer définitivement cette évaluation ?")) return;
+        if (!window.confirm(tx("screens.components.professional.professionalAssignmentsPanel.supprimerDefinitivementCetteEvaluation"))) return;
         try {
           await delMut.mutateAsync(id);
         } catch (err: any) {
-          onError(err?.message ?? "Erreur lors de la suppression.");
+          onError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
         }
       }}
     >
@@ -464,7 +465,7 @@ export function AssignmentForm({
       }
       onClose();
     } catch (err: any) {
-      onError(err?.message ?? "Erreur lors de l'enregistrement.");
+      onError(err?.message ?? tx("screens.common.erreurLorsDeLEnregistrement2"));
     }
   }
 
@@ -490,9 +491,9 @@ export function AssignmentForm({
         <div className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-auto">
           <div className="flex items-center justify-between px-4 py-3 border-b">
             <div>
-              <h3 className="font-semibold">Créer une évaluation</h3>
+              <h3 className="font-semibold">{tx("screens.common.creerUneEvaluation")}</h3>
               <p className="text-xs text-muted-foreground">
-                Étape 1 / 2 — Choisissez le type d'évaluation
+                {tx("screens.components.professional.professionalAssignmentsPanel.etape12ChoisissezLeType")}
               </p>
             </div>
             <Button type="button" size="sm" variant="outline" onClick={onClose}>
@@ -536,10 +537,10 @@ export function AssignmentForm({
           </div>
           <div className="flex justify-end gap-2 px-4 py-3 border-t border-border bg-muted/40">
             <Button type="button" variant="outline" onClick={onClose}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="button" onClick={() => setStep(2)} disabled={!evaluationType}>
-              Continuer
+              {tx("screens.common.continuer")}
               <Plus className="w-4 h-4 ml-2 rotate-45" />
             </Button>
           </div>
@@ -558,7 +559,7 @@ export function AssignmentForm({
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
             <h3 className="font-semibold">
-              {initial ? "Modifier l'évaluation" : "Nouvelle évaluation"}
+              {initial ? tx("screens.components.professional.professionalAssignmentsPanel.modifierLEvaluation") : tx("screens.common.nouvelleEvaluation")}
             </h3>
             <p className="text-xs text-muted-foreground flex items-center gap-2">
               {selectedType && (
@@ -581,7 +582,7 @@ export function AssignmentForm({
                   onClick={() => setStep(1)}
                   className="underline hover:text-foreground"
                 >
-                  Changer
+                  {tx("screens.components.professional.professionalAssignmentsPanel.changer")}
                 </button>
               )}
             </p>
@@ -595,31 +596,31 @@ export function AssignmentForm({
           {/* Bloc commun */}
           <section className="space-y-3">
             <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-              Informations générales
+              {tx("screens.common.informationsGenerales")}
             </h4>
             <div className="space-y-1">
-              <label className="text-sm font-medium">Titre *</label>
+              <label className="text-sm font-medium">{tx("screens.common.titre")}</label>
               <Input value={titre} onChange={(e) => setTitre(e.target.value)} required />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-medium">Nature de la note *</label>
+              <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.natureDeLaNote")}</label>
               <Select value={nature} onValueChange={(v) => setNature(v as "devoir" | "examen")}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="devoir">Devoir (contrôle continu — 40 %)</SelectItem>
-                  <SelectItem value="examen">Examen (épreuve finale — 60 %)</SelectItem>
+                  <SelectItem value="devoir">{tx("screens.components.professional.professionalAssignmentsPanel.devoirControleContinu40")}</SelectItem>
+                  <SelectItem value="examen">{tx("screens.components.professional.professionalAssignmentsPanel.examenEpreuveFinale60")}</SelectItem>
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
                 {nature === "examen"
-                  ? "Une seule évaluation « examen » par ECUE et par cohorte."
-                  : "Plusieurs devoirs possibles ; leur moyenne compte pour 40 %."}
+                  ? tx("screens.components.professional.professionalAssignmentsPanel.uneSeuleEvaluationExamenParEcue")
+                  : tx("screens.components.professional.professionalAssignmentsPanel.plusieursDevoirsPossiblesLeurMoyenneCompte")}
               </p>
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-medium">Description / Consigne</label>
+              <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.descriptionConsigne")}</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -629,7 +630,7 @@ export function AssignmentForm({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="space-y-1">
-                <label className="text-sm font-medium">Note max</label>
+                <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.noteMax")}</label>
                 <Input
                   type="number"
                   min={1}
@@ -639,7 +640,7 @@ export function AssignmentForm({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-medium">Coefficient</label>
+                <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.coefficient")}</label>
                 <Input
                   type="number"
                   min={0.1}
@@ -648,12 +649,11 @@ export function AssignmentForm({
                   onChange={(e) => setCoefficient(e.target.value)}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Indicatif : n'entre pas dans le calcul de la note de la matière, qui prend la
-                  moyenne simple des devoirs.
+                  {tx("screens.components.professional.professionalAssignmentsPanel.indicatifNEntrePasDansLe")}
                 </p>
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-medium">Statut</label>
+                <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
                 <Select value={statut} onValueChange={setStatut}>
                   <SelectTrigger>
                     <SelectValue />
@@ -669,7 +669,7 @@ export function AssignmentForm({
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-medium">Date d'échéance</label>
+              <label className="text-sm font-medium">{tx("screens.common.dateDEcheance2")}</label>
               <Input
                 type="datetime-local"
                 value={dueAt}
@@ -683,12 +683,12 @@ export function AssignmentForm({
             <section className="space-y-3 border-t border-border pt-4">
               <h4 className="text-sm font-semibold text-green-500 uppercase tracking-wide flex items-center gap-2">
                 <BookOpen className="w-4 h-4" />
-                Paramètres de l'évaluation en ligne
+                {tx("screens.components.professional.professionalAssignmentsPanel.parametresDeLEvaluationEnLigne")}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <label className="text-sm font-medium flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> Durée (min)
+                    <Clock className="w-3 h-3" /> {tx("screens.components.professional.professionalAssignmentsPanel.dureeMin")}
                   </label>
                   <Input
                     type="number"
@@ -698,7 +698,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Tentatives max</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.tentativesMax")}</label>
                   <Input
                     type="number"
                     min={1}
@@ -707,7 +707,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Affichage des résultats</label>
+                  <label className="text-sm font-medium">{tx("screens.common.affichageDesResultats")}</label>
                   <Select value={showResultsMode} onValueChange={setShowResultsMode}>
                     <SelectTrigger>
                       <SelectValue />
@@ -728,11 +728,10 @@ export function AssignmentForm({
                   checked={shuffleQuestions}
                   onChange={(e) => setShuffleQuestions(e.target.checked)}
                 />
-                Mélanger les questions à chaque tentative
+                {tx("screens.components.professional.professionalAssignmentsPanel.melangerLesQuestionsAChaqueTentative")}
               </label>
               <p className="text-xs text-muted-foreground italic">
-                💡 Les questions interactives (QCM, réponses) seront ajoutées dans une étape
-                ultérieure après création.
+                {tx("screens.components.professional.professionalAssignmentsPanel.lesQuestionsInteractivesQcmReponsesSeront")}
               </p>
             </section>
           )}
@@ -742,31 +741,29 @@ export function AssignmentForm({
             <section className="space-y-3 border-t border-border pt-4">
               <h4 className="text-sm font-semibold text-blue-500 uppercase tracking-wide flex items-center gap-2">
                 <FileText className="w-4 h-4" />
-                Sujet et remise de fichiers
+                {tx("screens.components.professional.professionalAssignmentsPanel.sujetEtRemiseDeFichiers")}
               </h4>
               <p className="text-xs text-muted-foreground">
-                Renseignez <span className="font-medium">au moins l'énoncé texte OU le fichier
-                du sujet</span> pour pouvoir créer l'évaluation.
+                {tx("screens.components.professional.professionalAssignmentsPanel.renseignez")} <span className="font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.auMoinsLEnonceTexteOu")}</span> {tx("screens.components.professional.professionalAssignmentsPanel.pourPouvoirCreerLEvaluation")}
               </p>
               {!pdfHasContent && (
                 <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-500">
-                  ⚠ Aucun contenu fourni : ajoutez un énoncé ou un fichier pour activer le
-                  bouton « Créer l'évaluation ».
+                  {tx("screens.components.professional.professionalAssignmentsPanel.aucunContenuFourniAjoutezUnEnonce")}
                 </div>
               )}
               <div className="space-y-1">
-                <label className="text-sm font-medium">Énoncé / Sujet (texte)</label>
+                <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.enonceSujetTexte")}</label>
                 <textarea
                   value={subjectContent}
                   onChange={(e) => setSubjectContent(e.target.value)}
                   rows={4}
-                  placeholder="Saisir l'énoncé directement ici…"
+                  placeholder={tx("screens.components.professional.professionalAssignmentsPanel.saisirLEnonceDirectementIci")}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 />
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium flex items-center gap-1">
-                  <Upload className="w-3 h-3" /> Fichier du sujet (PDF / Word)
+                  <Upload className="w-3 h-3" /> {tx("screens.components.professional.professionalAssignmentsPanel.fichierDuSujetPdfWord")}
                 </label>
                 {existingSubjectDocumentUrl && !subjectFile && !removeExistingDoc && (
                   <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
@@ -774,20 +771,20 @@ export function AssignmentForm({
                       type="button"
                       onClick={() =>
                         openAssignmentSubjectDocument(existingSubjectDocumentUrl).catch((err) =>
-                          onError(err?.message ?? "Erreur lors de l'ouverture du fichier.")
+                          onError(err?.message ?? tx("screens.components.professional.professionalAssignmentsPanel.erreurLorsDeLOuvertureDu"))
                         )
                       }
                       className="flex items-center gap-2 text-blue-500 hover:underline truncate"
                     >
                       <FileText className="w-4 h-4 shrink-0" />
-                      Sujet actuel — ouvrir
+                      {tx("screens.components.professional.professionalAssignmentsPanel.sujetActuelOuvrir")}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRemoveExistingDoc(true)}
                       className="text-xs text-red-500 hover:underline"
                     >
-                      Retirer
+                      {tx("screens.common.retirer")}
                     </button>
                   </div>
                 )}
@@ -803,31 +800,29 @@ export function AssignmentForm({
                 />
                 {subjectFile && (
                   <p className="text-xs text-muted-foreground">
-                    Fichier sélectionné :{" "}
-                    <span className="font-medium">{subjectFile.name}</span> (
-                    {(subjectFile.size / (1024 * 1024)).toFixed(2)} Mo)
+                    {tx("screens.common.fichierSelectionne")}{" "}
+                    <span className="font-medium">{subjectFile.name}</span> {txn("screens.common.mo", { value: (subjectFile.size / (1024 * 1024)).toFixed(2) })}
                   </p>
                 )}
                 {existingSubjectDocumentUrl && removeExistingDoc && !subjectFile && (
                   <p className="text-xs text-amber-500">
-                    Le fichier sujet sera retiré à l'enregistrement.{" "}
+                    {tx("screens.components.professional.professionalAssignmentsPanel.leFichierSujetSeraRetireA")}{" "}
                     <button
                       type="button"
                       onClick={() => setRemoveExistingDoc(false)}
                       className="underline"
                     >
-                      Annuler
+                      {tx("screens.common.annuler")}
                     </button>
                   </p>
                 )}
                 <p className="text-[11px] text-muted-foreground">
-                  Formats acceptés : PDF, Word (.doc, .docx). Le fichier sera mis à
-                  disposition des étudiants à la lecture (Content-Disposition: inline).
+                  {tx("screens.components.professional.professionalAssignmentsPanel.formatsAcceptesPdfWordDocDocx")}
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Taille max fichier (Mo)</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.tailleMaxFichierMo")}</label>
                   <Input
                     type="number"
                     min={1}
@@ -837,7 +832,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Pénalité retard (%)</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.penaliteRetard")}</label>
                   <Input
                     type="number"
                     min={0}
@@ -853,7 +848,7 @@ export function AssignmentForm({
                     checked={lateSubmissionAllowed}
                     onChange={(e) => setLateSubmissionAllowed(e.target.checked)}
                   />
-                  Autoriser les rendus en retard
+                  {tx("screens.components.professional.professionalAssignmentsPanel.autoriserLesRendusEnRetard")}
                 </label>
               </div>
             </section>
@@ -864,7 +859,7 @@ export function AssignmentForm({
             <section className="space-y-3 border-t border-border pt-4">
               <h4 className="text-sm font-semibold text-purple-500 uppercase tracking-wide flex items-center gap-2">
                 <Brain className="w-4 h-4" />
-                Génération IA des questions
+                {tx("screens.components.professional.professionalAssignmentsPanel.generationIaDesQuestions")}
               </h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div className="space-y-1">
@@ -878,7 +873,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Réponses courtes</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.reponsesCourtes")}</label>
                   <Input
                     type="number"
                     min={0}
@@ -888,7 +883,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Réponses longues</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.reponsesLongues")}</label>
                   <Input
                     type="number"
                     min={0}
@@ -898,7 +893,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Vrai/Faux</label>
+                  <label className="text-sm font-medium">{tx("screens.common.vraiFaux")}</label>
                   <Input
                     type="number"
                     min={0}
@@ -910,7 +905,7 @@ export function AssignmentForm({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Difficulté</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.difficulte")}</label>
                   <Select value={aiDifficulty} onValueChange={setAiDifficulty}>
                     <SelectTrigger>
                       <SelectValue />
@@ -926,7 +921,7 @@ export function AssignmentForm({
                 </div>
                 <div className="space-y-1">
                   <label className="text-sm font-medium flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> Durée (min)
+                    <Clock className="w-3 h-3" /> {tx("screens.components.professional.professionalAssignmentsPanel.dureeMin")}
                   </label>
                   <Input
                     type="number"
@@ -936,7 +931,7 @@ export function AssignmentForm({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">Tentatives max</label>
+                  <label className="text-sm font-medium">{tx("screens.components.professional.professionalAssignmentsPanel.tentativesMax")}</label>
                   <Input
                     type="number"
                     min={1}
@@ -947,19 +942,18 @@ export function AssignmentForm({
               </div>
               <div className="space-y-1">
                 <label className="text-sm font-medium">
-                  Instructions IA (optionnel)
+                  {tx("screens.components.professional.professionalAssignmentsPanel.instructionsIaOptionnel")}
                 </label>
                 <textarea
                   value={aiInstructions}
                   onChange={(e) => setAiInstructions(e.target.value)}
                   rows={2}
-                  placeholder="Focus sur les définitions du chapitre 3, éviter les questions de calcul…"
+                  placeholder={tx("screens.components.professional.professionalAssignmentsPanel.focusSurLesDefinitionsDuChapitre")}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 />
               </div>
               <p className="text-xs text-muted-foreground italic">
-                💡 Les supports de cours de la matière serviront de source pour la génération.
-                La génération elle-même sera lancée lors d'une étape ultérieure.
+                {tx("screens.components.professional.professionalAssignmentsPanel.lesSupportsDeCoursDeLa")}
               </p>
             </section>
           )}
@@ -968,18 +962,18 @@ export function AssignmentForm({
         <div className="flex justify-between items-center gap-2 px-4 py-3 border-t border-border bg-muted/40">
           {!initial ? (
             <Button type="button" variant="outline" onClick={() => setStep(1)}>
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           ) : (
             <div />
           )}
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="submit" disabled={!canSubmit}>
               {isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              {initial ? "Enregistrer" : "Créer l'évaluation"}
+              {initial ? tx("screens.common.enregistrer") : tx("screens.common.creerLEvaluation")}
             </Button>
           </div>
         </div>
@@ -1022,7 +1016,7 @@ export function GradingModal({
     const e = getEdit(row);
     const note = parseFloat(e.note);
     if (Number.isNaN(note)) {
-      setError("Veuillez saisir une note numérique.");
+      setError(tx("screens.components.professional.professionalAssignmentsPanel.veuillezSaisirUneNoteNumerique"));
       return;
     }
     try {
@@ -1033,7 +1027,7 @@ export function GradingModal({
         appreciation: e.appreciation || undefined,
       });
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement de la note.");
+      setError(err?.message ?? tx("screens.components.professional.professionalAssignmentsPanel.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -1042,9 +1036,9 @@ export function GradingModal({
       <div className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
-            <h3 className="font-semibold">Correction — {assignment.titre}</h3>
+            <h3 className="font-semibold">{txn("screens.components.professional.professionalAssignmentsPanel.correction", { titre: assignment.titre })}</h3>
             <p className="text-xs text-muted-foreground">
-              Note sur {assignment.note_max} · Coefficient {assignment.coefficient}
+              {txn("screens.components.professional.professionalAssignmentsPanel.noteSurCoefficient", { note_max: assignment.note_max, coefficient: assignment.coefficient })}
             </p>
           </div>
           <Button size="sm" variant="outline" onClick={onClose}>
@@ -1062,16 +1056,16 @@ export function GradingModal({
               <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
             </div>
           ) : rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucun étudiant inscrit.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.components.professional.professionalAssignmentsPanel.aucunEtudiantInscrit")}</p>
           ) : (
             <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2 pr-2">Étudiant</th>
-                  <th className="py-2 pr-2">Statut</th>
-                  <th className="py-2 pr-2">Soumission</th>
-                  <th className="py-2 pr-2 w-24">Note /{assignment.note_max}</th>
-                  <th className="py-2 pr-2">Appréciation</th>
+                  <th className="py-2 pr-2">{tx("screens.common.etudiant")}</th>
+                  <th className="py-2 pr-2">{tx("screens.common.statut")}</th>
+                  <th className="py-2 pr-2">{tx("screens.components.professional.professionalAssignmentsPanel.soumission")}</th>
+                  <th className="py-2 pr-2 w-24">{txn("screens.components.professional.professionalAssignmentsPanel.note", { note_max: assignment.note_max })}</th>
+                  <th className="py-2 pr-2">{tx("screens.common.appreciation")}</th>
                   <th className="py-2 pr-2"></th>
                 </tr>
               </thead>
@@ -1106,10 +1100,10 @@ export function GradingModal({
                               className="h-7 text-xs"
                             >
                               <ClipboardList className="h-3 w-3 mr-1.5" />
-                              Voir / Corriger les réponses
+                              {tx("screens.components.professional.professionalAssignmentsPanel.voirCorrigerLesReponses")}
                             </Button>
                           ) : (
-                            <span className="text-muted-foreground">(pas encore soumis)</span>
+                            <span className="text-muted-foreground">{tx("screens.components.professional.professionalAssignmentsPanel.pasEncoreSoumis")}</span>
                           )
                         ) : (
                           <>
@@ -1128,7 +1122,7 @@ export function GradingModal({
                                 }
                                 className="text-blue-500 hover:underline"
                               >
-                                Pièce jointe
+                                {tx("screens.components.professional.professionalAssignmentsPanel.pieceJointe")}
                               </button>
                             )}
                             {!r.contenu && !r.file_url && (
@@ -1164,7 +1158,7 @@ export function GradingModal({
                               [r.student_id]: { ...ed, appreciation: e.target.value },
                             }))
                           }
-                          placeholder="Commentaire (optionnel)"
+                          placeholder={tx("screens.common.commentaireOptionnel")}
                           className="h-8"
                         />
                       </td>
@@ -1180,7 +1174,7 @@ export function GradingModal({
                             ) : (
                               <CheckCircle2 className="h-3 w-3 mr-1" />
                             )}
-                            Noter
+                            {tx("screens.common.noter")}
                           </Button>
                         )}
                       </td>

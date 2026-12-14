@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Bulletin d'un étudiant pour un semestre donné.
@@ -116,8 +117,8 @@ export default function BulletinEtudiantPage() {
       setLoading(false);
       setError(
         !semestreId
-          ? "Semestre non précisé dans l'adresse (paramètre « semestre » manquant)."
-          : "Étudiant non précisé dans l'adresse."
+          ? tx("screens.professionnel.admin.bulletins.pStudentId.page.semestreNonPreciseDansLAdresse")
+          : tx("screens.professionnel.admin.bulletins.pStudentId.page.etudiantNonPreciseDansLAdresse")
       );
       return;
     }
@@ -128,7 +129,7 @@ export default function BulletinEtudiantPage() {
         if (!cancelled) setBulletin(data);
       })
       .catch((err: any) => {
-        if (!cancelled) setError(err?.message ?? "Impossible de charger le bulletin.");
+        if (!cancelled) setError(err?.message ?? tx("screens.professionnel.admin.bulletins.pStudentId.page.impossibleDeChargerLeBulletin"));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -168,7 +169,7 @@ export default function BulletinEtudiantPage() {
     const win = typeof window !== "undefined" ? window.open("", "_blank") : null;
     if (!win) {
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setBusyPdf(null);
       return;
@@ -183,7 +184,7 @@ export default function BulletinEtudiantPage() {
       }
     } catch (err: any) {
       win.close();
-      setError(err?.message ?? "Impossible de générer le document.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.pStudentId.page.impossibleDeGenererLeDocument"));
     } finally {
       setBusyPdf(null);
     }
@@ -194,7 +195,7 @@ export default function BulletinEtudiantPage() {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-indigo-500" />
-          <p className="mt-3 text-sm text-muted-foreground">Chargement du bulletin…</p>
+          <p className="mt-3 text-sm text-muted-foreground">{tx("screens.professionnel.admin.bulletins.pStudentId.page.chargementDuBulletin")}</p>
         </div>
       </div>
     );
@@ -207,12 +208,12 @@ export default function BulletinEtudiantPage() {
           <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
             <AlertCircle className="h-10 w-10 text-red-500" />
             <div>
-              <h1 className="text-lg font-semibold">Bulletin indisponible</h1>
+              <h1 className="text-lg font-semibold">{tx("screens.professionnel.admin.bulletins.pStudentId.page.bulletinIndisponible")}</h1>
               <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{error}</p>
             </div>
             <Button variant="outline" onClick={() => router.push("/professionnel/admin/bulletins")}>
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Retour aux bulletins
+              {tx("screens.professionnel.admin.bulletins.pStudentId.page.retourAuxBulletins")}
             </Button>
           </CardContent>
         </Card>
@@ -236,14 +237,14 @@ export default function BulletinEtudiantPage() {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Historique des bulletins
+            {tx("screens.common.historiqueDesBulletins")}
           </Link>
           <h1 className="whitespace-nowrap mt-2 flex items-center gap-2 font-bold text-2xl leading-tight md:text-3xl">
             <FileSpreadsheet className="h-6 w-6 text-indigo-500" />
-            {`${student.last_name ?? ""} ${student.first_name ?? ""}`.trim() || "Étudiant"}
+            {`${student.last_name ?? ""} ${student.first_name ?? ""}`.trim() || tx("screens.common.etudiant")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            {semestre.libelle ?? "Semestre"}
+            {semestre.libelle ?? tx("screens.common.semestre")}
             {filiere.name ? ` · ${filiere.name}` : ""}
             {bulletin?.annee_academique ? ` · ${bulletin.annee_academique}` : ""}
           </p>
@@ -256,21 +257,21 @@ export default function BulletinEtudiantPage() {
             ) : (
               <Download className="mr-2 h-4 w-4" />
             )}
-            Relevé de notes (PDF)
+            {tx("screens.professionnel.admin.bulletins.pStudentId.page.releveDeNotesPdf")}
           </Button>
           {btsEligible && (
             <Button
               variant="outline"
               onClick={() => handlePdf("bts")}
               disabled={busyPdf !== null}
-              title="Disponible pour les classes Licence 1 et 2"
+              title={tx("screens.professionnel.admin.bulletins.pStudentId.page.disponiblePourLesClassesLicence1")}
             >
               {busyPdf === "bts" ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
                 <Award className="mr-2 h-4 w-4" />
               )}
-              Bulletin BTS (PDF)
+              {tx("screens.professionnel.admin.bulletins.pStudentId.page.bulletinBtsPdf")}
             </Button>
           )}
         </div>
@@ -286,35 +287,35 @@ export default function BulletinEtudiantPage() {
       {/* Synthèse */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
-          label="Moyenne du semestre"
+          label={tx("screens.professionnel.admin.bulletins.pStudentId.page.moyenneDuSemestre")}
           value={fmtNote(bulletin?.moyenne_session)}
           hint={appreciation(bulletin?.moyenne_session)}
         />
         <Stat
-          label="Crédits validés"
+          label={tx("screens.common.creditsValides")}
           value={`${creditsValides}/${creditsTotal}`}
           hint={
             creditsTotal > 0
-              ? `${Math.round((creditsValides / creditsTotal) * 100)} % des crédits du semestre`
+              ? tx("screens.professionnel.admin.bulletins.pStudentId.page.desCreditsDuSemestre", { round: Math.round((creditsValides / creditsTotal) * 100) })
               : undefined
           }
         />
         <Stat
-          label="UE validées"
+          label={tx("screens.professionnel.admin.bulletins.pStudentId.page.ueValidees")}
           value={`${bulletin?.nb_ue_validees ?? 0}/${bulletin?.nb_ue_total ?? 0}`}
-          hint={`Validées en ${sessionLabel(bulletin?.session_globale ?? 1).toLowerCase()}`}
+          hint={tx("screens.professionnel.admin.bulletins.pStudentId.page.valideesEn", { sessionLabel: sessionLabel(bulletin?.session_globale ?? 1).toLowerCase() })}
         />
         <Stat
-          label="Rang"
+          label={tx("screens.professionnel.admin.bulletins.pStudentId.page.rang")}
           value={rangLabel(bulletin?.rang)}
-          hint={bulletin?.effectif ? `sur ${bulletin.effectif} étudiants` : undefined}
+          hint={bulletin?.effectif ? tx("screens.professionnel.admin.bulletins.pStudentId.page.surEtudiants", { effectif: bulletin.effectif }) : undefined}
         />
       </div>
 
       {/* Décision + statut */}
       <Card>
         <CardContent className="flex flex-wrap items-center gap-3 p-4">
-          <span className="text-sm text-muted-foreground">Décision du jury :</span>
+          <span className="text-sm text-muted-foreground">{tx("screens.professionnel.admin.bulletins.pStudentId.page.decisionDuJury")}</span>
           <span
             className={`rounded-full px-3 py-1 text-sm font-semibold ring-1 ${decisionClasses(
               bulletin?.decision
@@ -339,13 +340,13 @@ export default function BulletinEtudiantPage() {
               }`}
               title={
                 bulletin.statut === "definitif"
-                  ? "Bulletin définitif"
+                  ? tx("screens.common.bulletinDefinitif")
                   : bulletin.statut_etudiant === "session2"
-                  ? "Bulletin provisoire, en attente de la session 2"
-                  : "Bulletin provisoire : le semestre n'est pas validé"
+                  ? tx("screens.professionnel.admin.bulletins.pStudentId.page.bulletinProvisoireEnAttenteDeLa")
+                  : tx("screens.professionnel.admin.bulletins.pStudentId.page.bulletinProvisoireLeSemestreNEst")
               }
             >
-              {bulletin.statut === "definitif" ? "Définitif" : "Provisoire"}
+              {bulletin.statut === "definitif" ? tx("screens.common.definitif") : tx("screens.common.provisoire")}
             </span>
           )}
         </CardContent>
@@ -354,17 +355,17 @@ export default function BulletinEtudiantPage() {
       {/* Identité */}
       <Card>
         <CardContent className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Info label="Matricule" value={<span className="font-mono">{student.matricule ?? "—"}</span>} />
+          <Info label={tx("screens.common.matricule2")} value={<span className="font-mono">{student.matricule ?? "—"}</span>} />
           <Info
-            label="Né(e) le"
+            label={tx("screens.common.neELe2")}
             value={`${fmtDateLongFr(student.date_of_birth)}${
               student.place_of_birth ? ` à ${student.place_of_birth}` : ""
             }`}
           />
-          <Info label="Niveau" value={niveauOf(filiere.name)} />
-          <Info label="Spécialité" value={filiere.name} />
-          <Info label="Domaine" value={filiere.domaine} />
-          <Info label="Redoublant(e)" value={student.is_repeating ? "Oui" : "Non"} />
+          <Info label={tx("screens.common.niveau")} value={niveauOf(filiere.name)} />
+          <Info label={tx("screens.common.specialite")} value={filiere.name} />
+          <Info label={tx("screens.common.domaine")} value={filiere.domaine} />
+          <Info label={tx("screens.common.redoublantE")} value={student.is_repeating ? "Oui" : "Non"} />
         </CardContent>
       </Card>
 
@@ -374,10 +375,10 @@ export default function BulletinEtudiantPage() {
           <CardContent className="p-0">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3">
               <h2 className="font-semibold">
-                {CATEGORIE_LABEL[cat.key] ?? (cat.key === "_all" ? "Unités d'enseignement" : cat.key)}
+                {CATEGORIE_LABEL[cat.key] ?? (cat.key === "_all" ? tx("screens.common.unitesDEnseignement") : cat.key)}
               </h2>
               <span className="text-sm text-muted-foreground tabular-nums">
-                {cat.credits_obtenus ?? 0}/{cat.credits_ue ?? 0} crédits
+                {txn("screens.common.credits3", { value: cat.credits_obtenus ?? 0, value2: cat.credits_ue ?? 0 })}
               </span>
             </div>
 
@@ -385,18 +386,18 @@ export default function BulletinEtudiantPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/40 text-left">
-                    <th className="px-5 py-2 font-medium">Unité d'enseignement</th>
-                    <th className="px-4 py-2 text-center font-medium">Note</th>
-                    <th className="px-4 py-2 text-center font-medium">Appréciation</th>
-                    <th className="px-4 py-2 text-center font-medium">Crédits</th>
-                    <th className="px-4 py-2 text-center font-medium">Session</th>
+                    <th className="px-5 py-2 font-medium">{tx("screens.common.uniteDEnseignement")}</th>
+                    <th className="px-4 py-2 text-center font-medium">{tx("screens.common.note3")}</th>
+                    <th className="px-4 py-2 text-center font-medium">{tx("screens.common.appreciation")}</th>
+                    <th className="px-4 py-2 text-center font-medium">{tx("screens.common.credits2")}</th>
+                    <th className="px-4 py-2 text-center font-medium">{tx("screens.common.session")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {(cat.ues ?? []).length === 0 && (
                     <tr>
                       <td colSpan={5} className="px-5 py-6 text-center text-muted-foreground">
-                        Aucune UE dans cette catégorie.
+                        {tx("screens.professionnel.admin.bulletins.pStudentId.page.aucuneUeDansCetteCategorie")}
                       </td>
                     </tr>
                   )}
@@ -453,11 +454,11 @@ export default function BulletinEtudiantPage() {
       ))}
 
       <p className="text-xs text-muted-foreground">
-        Cette vue restitue le bulletin tel qu'il a été calculé et enregistré
+        {tx("screens.professionnel.admin.bulletins.pStudentId.page.cetteVueRestitueLeBulletinTel")}
         {bulletin?.generated_at
-          ? ` le ${new Date(bulletin.generated_at).toLocaleDateString(formatLocale())}`
+          ? (" " + tx("screens.professionnel.admin.bulletins.pStudentId.page.le", { value: new Date(bulletin.generated_at).toLocaleDateString(formatLocale()) }))
           : ""}
-        . Le document officiel reste le PDF généré ci-dessus.
+        {tx("screens.professionnel.admin.bulletins.pStudentId.page.leDocumentOfficielResteLePdf")}
       </p>
     </div>
   );

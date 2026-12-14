@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Badge, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
 import { Plus, Filter, Search, Calendar, Clock, FileText, Users, Settings, Trash2, Eye } from "lucide-react";
 import { useState } from "react";
@@ -34,14 +35,14 @@ export default function EvaluationsPage() {
   };
 
   const handleDelete = async (assignment: Assignment) => {
-    if (!confirm(`Êtes-vous sûr de vouloir supprimer "${assignment.title}" ?`)) {
+    if (!confirm(tx("screens.academic.evaluations.page.etesVousSurDeVouloirSupprimer", { assignmentTitle: assignment.title }))) {
       return;
     }
 
     try {
       await deleteAssignmentMutation.mutateAsync(assignment.id);
     } catch (error) {
-      alert('Erreur lors de la suppression: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaSuppression", { error: String(error) }));
     }
   };
 
@@ -53,9 +54,9 @@ export default function EvaluationsPage() {
     } as const;
 
     const labels = {
-      draft: "Brouillon",
-      published: "Publié",
-      archived: "Archivé"
+      draft: tx("screens.common.brouillon"),
+      published: tx("screens.common.publie"),
+      archived: tx("screens.common.archive")
     };
 
     return (
@@ -72,8 +73,8 @@ export default function EvaluationsPage() {
     } as const;
 
     const labels = {
-      evaluation: "Évaluation",
-      homework: "Devoir"
+      evaluation: tx("screens.common.evaluation"),
+      homework: tx("screens.common.devoir")
     };
 
     return (
@@ -87,11 +88,11 @@ export default function EvaluationsPage() {
     return (
       <div className="space-y-6">
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold">Évaluations et Devoirs</h2>
+          <h2 className="text-2xl font-bold">{tx("screens.academic.evaluations.page.evaluationsEtDevoirs")}</h2>
         </div>
         <Card>
           <CardContent className="p-6">
-            <p className="text-red-600">Erreur lors du chargement: {String(error)}</p>
+            <p className="text-red-600">{txn("screens.common.erreurLorsDuChargement", { error: String(error) })}</p>
           </CardContent>
         </Card>
       </div>
@@ -103,15 +104,15 @@ export default function EvaluationsPage() {
       {/* Header */}
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
-          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Évaluations et Devoirs</h2>
+          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.evaluations.page.evaluationsEtDevoirs")}</h2>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez vos évaluations en ligne et devoirs PDF
+            {tx("screens.academic.evaluations.page.gerezVosEvaluationsEnLigneEt")}
           </p>
         </div>
         <Link href="/academic/evaluations/create">
           <Button>
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle évaluation
+            {tx("screens.common.nouvelleEvaluation")}
           </Button>
         </Link>
       </div>
@@ -121,17 +122,17 @@ export default function EvaluationsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Filter className="h-4 w-4" />
-            Filtres
+            {tx("screens.common.filtres")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Recherche</label>
+              <label className="text-sm font-medium">{tx("screens.common.recherche")}</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Titre ou description..."
+                  placeholder={tx("screens.academic.evaluations.page.titreOuDescription")}
                   value={filters.search}
                   onChange={(e) => handleFilterChange("search", e.target.value)}
                   className="pl-10"
@@ -140,42 +141,42 @@ export default function EvaluationsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Type</label>
+              <label className="text-sm font-medium">{tx("screens.common.type2")}</label>
               <Select value={filters.type || "all"} onValueChange={(value) => handleFilterChange("type", value)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les types" />
+                  <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les types</SelectItem>
-                  <SelectItem value="evaluation">Évaluations</SelectItem>
-                  <SelectItem value="homework">Devoirs</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                  <SelectItem value="evaluation">{tx("screens.common.evaluations")}</SelectItem>
+                  <SelectItem value="homework">{tx("screens.common.devoirs")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Statut</label>
+              <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
               <Select value={filters.status || "all"} onValueChange={(value) => handleFilterChange("status", value)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les statuts" />
+                  <SelectValue placeholder={tx("screens.common.tousLesStatuts")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="draft">Brouillon</SelectItem>
-                  <SelectItem value="published">Publié</SelectItem>
-                  <SelectItem value="archived">Archivé</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="draft">{tx("screens.common.brouillon")}</SelectItem>
+                  <SelectItem value="published">{tx("screens.common.publie")}</SelectItem>
+                  <SelectItem value="archived">{tx("screens.common.archive")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Cours</label>
+              <label className="text-sm font-medium">{tx("screens.common.cours")}</label>
               <Select value={filters.course_id || "all"} onValueChange={(value) => handleFilterChange("course_id", value)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les cours" />
+                  <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les cours</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                   {courses.map((course: any) => (
                     <SelectItem key={course.id} value={course.id}>
                       {course.name} ({course.code})
@@ -193,21 +194,21 @@ export default function EvaluationsPage() {
         {isLoading ? (
           <Card>
             <CardContent className="p-6">
-              <p>Chargement...</p>
+              <p>{tx("screens.common.chargement2")}</p>
             </CardContent>
           </Card>
         ) : assignments.length === 0 ? (
           <Card>
             <CardContent className="p-6 text-center">
               <FileText className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="text-lg font-medium mb-2">Aucune évaluation trouvée</h3>
+              <h3 className="text-lg font-medium mb-2">{tx("screens.common.aucuneEvaluationTrouvee")}</h3>
               <p className="text-muted-foreground mb-4">
-                Commencez par créer votre première évaluation ou devoir.
+                {tx("screens.academic.evaluations.page.commencezParCreerVotrePremiereEvaluation")}
               </p>
               <Link href="/academic/evaluations/create">
                 <Button>
                   <Plus className="h-4 w-4 mr-2" />
-                  Créer une évaluation
+                  {tx("screens.common.creerUneEvaluation")}
                 </Button>
               </Link>
             </CardContent>
@@ -224,7 +225,7 @@ export default function EvaluationsPage() {
                       {getStatusBadge(assignment.status)}
                     </div>
                     <CardDescription>
-                      {assignment.description || "Aucune description"}
+                      {assignment.description || tx("screens.common.aucuneDescription")}
                     </CardDescription>
                   </div>
                   <div className="flex items-center gap-2">
@@ -254,14 +255,14 @@ export default function EvaluationsPage() {
                   {assignment.type === 'evaluation' && assignment.duration_minutes && (
                     <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-muted-foreground" />
-                      <span>{assignment.duration_minutes} minutes</span>
+                      <span>{txn("screens.common.minutes", { duration_minutes: assignment.duration_minutes })}</span>
                     </div>
                   )}
                   
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <span>
-                      Échéance: {formatDistanceToNow(new Date(assignment.ends_at), { 
+                      {tx("screens.common.echeance")} {formatDistanceToNow(new Date(assignment.ends_at), { 
                         addSuffix: true, 
                         locale: fr 
                       })}
@@ -271,22 +272,22 @@ export default function EvaluationsPage() {
 
                 {assignment.type === 'evaluation' && (
                   <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
-                    <span>Tentatives: {assignment.max_attempts}</span>
-                    <span>Questions mélangées: {assignment.shuffle_questions ? 'Oui' : 'Non'}</span>
-                    <span>Résultats: {
-                      assignment.show_results_mode === 'immediate' ? 'Immédiat' :
-                      assignment.show_results_mode === 'after_end' ? 'Après la fin' :
-                      'Après correction'
+                    <span>{txn("screens.common.tentatives", { max_attempts: assignment.max_attempts })}</span>
+                    <span>{txn("screens.common.questionsMelangees2", { value: assignment.shuffle_questions ? tx("screens.common.oui") : tx("screens.common.non") })}</span>
+                    <span>{tx("screens.common.resultats")} {
+                      assignment.show_results_mode === 'immediate' ? tx("screens.common.immediat") :
+                      assignment.show_results_mode === 'after_end' ? tx("screens.common.apresLaFin") :
+                      tx("screens.common.apresCorrection")
                     }</span>
                   </div>
                 )}
 
                 {assignment.type === 'homework' && (
                   <div className="mt-4 flex items-center gap-4 text-sm text-muted-foreground">
-                    <span>Taille max: {assignment.max_file_size_mb}MB</span>
-                    <span>Retard autorisé: {assignment.late_submission_allowed ? 'Oui' : 'Non'}</span>
+                    <span>{txn("screens.common.tailleMaxMb", { max_file_size_mb: assignment.max_file_size_mb })}</span>
+                    <span>{txn("screens.common.retardAutorise", { value: assignment.late_submission_allowed ? tx("screens.common.oui") : tx("screens.common.non") })}</span>
                     {assignment.late_submission_allowed && assignment.late_penalty_percent > 0 && (
-                      <span>Pénalité: {assignment.late_penalty_percent}%</span>
+                      <span>{txn("screens.common.penalite", { late_penalty_percent: assignment.late_penalty_percent })}</span>
                     )}
                   </div>
                 )}
@@ -302,7 +303,7 @@ export default function EvaluationsPage() {
           <CardContent className="p-4">
             <div className="flex justify-between items-center">
               <p className="text-sm text-muted-foreground">
-                Affichage de {assignments.length} sur {data.total} évaluations
+                {txn("screens.common.affichageDeSurEvaluations", { assignmentsLength: assignments.length, data: data.total })}
               </p>
               {/* TODO: Add pagination controls */}
             </div>

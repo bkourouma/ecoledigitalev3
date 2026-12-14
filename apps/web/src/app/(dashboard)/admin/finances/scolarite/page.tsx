@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -61,10 +62,10 @@ interface FraisForm {
 }
 
 const CHAMPS: { key: keyof FraisForm; label: string }[] = [
-  { key: "inscription", label: "Inscription" },
-  { key: "scolarite", label: "Scolarité" },
-  { key: "annexes", label: "Frais annexes" },
-  { key: "autres", label: "Autres frais" },
+  { key: "inscription", get label() { return tx("screens.common.inscription"); } },
+  { key: "scolarite", get label() { return tx("screens.common.scolarite"); } },
+  { key: "annexes", get label() { return tx("screens.common.fraisAnnexes"); } },
+  { key: "autres", get label() { return tx("screens.common.autresFrais"); } },
 ];
 
 function toNumber(value: string): number {
@@ -137,7 +138,7 @@ export default function AdminScolaritePage() {
     const cycles = new Map<string, string>();
     for (const classe of classes) cycles.set(classe.cycleId, classe.cycleName);
     return [
-      { value: TOUS, label: "Tous les cycles" },
+      { value: TOUS, label: tx("screens.common.tousLesCycles") },
       ...[...cycles.entries()]
         .map(([value, label]) => ({ value, label }))
         .sort((a, b) => a.label.localeCompare(b.label, "fr")),
@@ -152,7 +153,7 @@ export default function AdminScolaritePage() {
 
   const classeOptions = useMemo(
     () => [
-      { value: TOUS, label: "Toutes les classes" },
+      { value: TOUS, label: tx("screens.common.toutesLesClasses") },
       ...classesDuCycle.map((c) => ({ value: c.programmeId, label: c.programmeName })),
     ],
     [classesDuCycle]
@@ -208,7 +209,7 @@ export default function AdminScolaritePage() {
     } catch (e: any) {
       setErreurs((prev) => ({
         ...prev,
-        [classe.programmeId]: e?.message || "Erreur lors de l'enregistrement",
+        [classe.programmeId]: e?.message || tx("screens.common.erreurLorsDeLEnregistrement"),
       }));
     } finally {
       setSavingId(null);
@@ -217,14 +218,14 @@ export default function AdminScolaritePage() {
 
   return (
     <div className="container mx-auto px-6 py-8 space-y-6">
-      <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Scolarité &mdash; barème par filière</h1>
+      <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.admin.finances.scolarite.page.scolariteBaremeParFiliere")}</h1>
 
       <Card>
         <CardContent className="space-y-4 pt-6">
           {/* La filière occupe toute la largeur : les noms sont longs et se
               couperaient dans une colonne partagée. */}
           <div>
-            <label className="text-sm text-muted-foreground">Filière</label>
+            <label className="text-sm text-muted-foreground">{tx("screens.common.filiere")}</label>
             <SearchableSelect
               className="mt-1 w-full"
               value={filiereId}
@@ -232,37 +233,37 @@ export default function AdminScolaritePage() {
               options={filiereOptions}
               icon={<Layers className="h-4 w-4" />}
               placeholder={
-                filieresLoading ? "Chargement des filières..." : "Sélectionner une filière"
+                filieresLoading ? tx("screens.common.chargementDesFilieres") : tx("screens.common.selectionnerUneFiliere")
               }
-              searchPlaceholder="Rechercher une filière..."
+              searchPlaceholder={tx("screens.gDashboard.admin.finances.scolarite.page.rechercherUneFiliere")}
               disabled={filieresLoading}
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="text-sm text-muted-foreground">Cycle</label>
+              <label className="text-sm text-muted-foreground">{tx("screens.common.cycle")}</label>
               <SearchableSelect
                 className="mt-1 w-full"
                 value={cycleFilter}
                 onChange={setCycleFilter}
                 options={cycleOptions}
                 icon={<GraduationCap className="h-4 w-4" />}
-                placeholder="Tous les cycles"
-                searchPlaceholder="Rechercher un cycle..."
+                placeholder={tx("screens.common.tousLesCycles")}
+                searchPlaceholder={tx("screens.gDashboard.admin.finances.scolarite.page.rechercherUnCycle")}
                 disabled={!filiereId || classes.length === 0}
               />
             </div>
             <div>
-              <label className="text-sm text-muted-foreground">Classe</label>
+              <label className="text-sm text-muted-foreground">{tx("screens.common.classe")}</label>
               <SearchableSelect
                 className="mt-1 w-full"
                 value={classeFilter}
                 onChange={setClasseFilter}
                 options={classeOptions}
                 icon={<BookOpen className="h-4 w-4" />}
-                placeholder="Toutes les classes"
-                searchPlaceholder="Rechercher une classe..."
+                placeholder={tx("screens.common.toutesLesClasses")}
+                searchPlaceholder={tx("screens.common.rechercherUneClasse")}
                 disabled={!filiereId || classesDuCycle.length === 0}
               />
             </div>
@@ -280,7 +281,7 @@ export default function AdminScolaritePage() {
       {filiereId && isLoading ? (
         <div className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Chargement du barème...
+          {tx("screens.gDashboard.admin.finances.scolarite.page.chargementDuBareme")}
         </div>
       ) : null}
 
@@ -288,9 +289,9 @@ export default function AdminScolaritePage() {
         <Alert>
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Aucune classe rattachée à cette filière. Créez-en une depuis{" "}
+            {tx("screens.gDashboard.admin.finances.scolarite.page.aucuneClasseRattacheeACetteFiliere")}{" "}
             <Link href="/academic/classes" className="underline">
-              Classes
+              {tx("screens.common.classes")}
             </Link>
             .
           </AlertDescription>
@@ -299,16 +300,15 @@ export default function AdminScolaritePage() {
 
       {filiereId && !isLoading && classes.length > 0 ? (
         <p className="text-sm text-muted-foreground">
-          {classesAffichees.length} classe{classesAffichees.length > 1 ? "s" : ""} affichée
-          {classesAffichees.length > 1 ? "s" : ""}
-          {classesAffichees.length !== classes.length ? ` sur ${classes.length}` : ""}
+          {txn("screens.gDashboard.admin.finances.scolarite.page.classeAffichee", { classesAfficheesLength: classesAffichees.length, value: classesAffichees.length > 1 ? "s" : "" })}
+          {classesAffichees.length !== classes.length ? (" " + tx("screens.gDashboard.admin.finances.scolarite.page.sur", { classesLength: classes.length })) : ""}
         </p>
       ) : null}
 
       {filiereId && !isLoading && classes.length > 0 && classesAffichees.length === 0 ? (
         <Alert>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>Aucune classe ne correspond aux filtres choisis.</AlertDescription>
+          <AlertDescription>{tx("screens.gDashboard.admin.finances.scolarite.page.aucuneClasseNeCorrespondAuxFiltres")}</AlertDescription>
         </Alert>
       ) : null}
 
@@ -334,13 +334,13 @@ export default function AdminScolaritePage() {
                   <Badge variant="outline">{classe.programmeCode}</Badge>
                   <Badge variant="secondary">{classe.cycleName}</Badge>
                   <span className="text-sm text-muted-foreground">
-                    {classe.semestres.length} semestre{classe.semestres.length > 1 ? "s" : ""}
+                    {txn("screens.gDashboard.admin.finances.scolarite.page.semestre", { semestresLength: classe.semestres.length, value: classe.semestres.length > 1 ? "s" : "" })}
                   </span>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Total à payer
+                  {tx("screens.common.totalAPayer")}
                 </p>
                 <p className="text-2xl font-bold">{formatMontant(total, classe.currency)}</p>
               </div>
@@ -351,9 +351,9 @@ export default function AdminScolaritePage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Semestre</TableHead>
+                      <TableHead>{tx("screens.common.semestre")}</TableHead>
                       <TableHead className="text-right">UE</TableHead>
-                      <TableHead className="text-right">Montant des UE</TableHead>
+                      <TableHead className="text-right">{tx("screens.gDashboard.admin.finances.scolarite.page.montantDesUe")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -368,8 +368,7 @@ export default function AdminScolaritePage() {
                     ))}
                     <TableRow>
                       <TableCell className="font-semibold">
-                        Total scolarité ({classe.semestres.length} semestre
-                        {classe.semestres.length > 1 ? "s" : ""})
+                        {txn("screens.gDashboard.admin.finances.scolarite.page.totalScolariteSemestre", { semestresLength: classe.semestres.length, value: classe.semestres.length > 1 ? "s" : "" })}
                       </TableCell>
                       <TableCell />
                       <TableCell className="text-right font-semibold">
@@ -382,10 +381,9 @@ export default function AdminScolaritePage() {
                 <Alert>
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
-                    Aucun semestre pour cette classe : la scolarité ne peut pas être calculée à
-                    partir des UE. Saisissez le montant à la main, ou créez les semestres depuis{" "}
+                    {tx("screens.gDashboard.admin.finances.scolarite.page.aucunSemestrePourCetteClasseLa")}{" "}
                     <Link href="/professionnel/admin/semestres" className="underline">
-                      Semestres
+                      {tx("screens.common.semestres")}
                     </Link>
                     .
                   </AlertDescription>
@@ -419,21 +417,21 @@ export default function AdminScolaritePage() {
                 <Button onClick={() => enregistrer(classe)} disabled={enCours || !modifie}>
                   {enCours ? (
                     <span className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin" /> Enregistrement...
+                      <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.enregistrement")}
                     </span>
                   ) : (
                     <span className="flex items-center gap-2">
-                      <Save className="h-4 w-4" /> Enregistrer
+                      <Save className="h-4 w-4" /> {tx("screens.common.enregistrer")}
                     </span>
                   )}
                 </Button>
                 {enregistrees[classe.programmeId] && !modifie ? (
                   <span className="flex items-center gap-1 text-sm text-emerald-600">
-                    <Check className="h-4 w-4" /> Enregistré
+                    <Check className="h-4 w-4" /> {tx("screens.common.enregistre")}
                   </span>
                 ) : null}
                 {!classe.fees && !enregistrees[classe.programmeId] ? (
-                  <span className="text-sm text-muted-foreground">Jamais enregistré</span>
+                  <span className="text-sm text-muted-foreground">{tx("screens.gDashboard.admin.finances.scolarite.page.jamaisEnregistre")}</span>
                 ) : null}
               </div>
             </CardContent>

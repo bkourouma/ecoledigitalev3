@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -40,7 +41,7 @@ interface TextResponseSubmissionProps {
 
 export default function TextResponseSubmission({
   assignmentId,
-  placeholder = "Saisissez votre réponse ici...",
+  placeholder = tx("screens.components.assignments.textResponseSubmission.saisissezVotreReponseIci"),
   minLength = 10,
   maxLength = 5000,
   disabled = false,
@@ -212,7 +213,7 @@ export default function TextResponseSubmission({
         <CardContent className="p-6">
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-            <span className="ml-2">Chargement...</span>
+            <span className="ml-2">{tx("screens.common.chargement2")}</span>
           </div>
         </CardContent>
       </Card>
@@ -224,12 +225,10 @@ export default function TextResponseSubmission({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileText className="h-5 w-5 text-emerald-600" />
-          Réponse textuelle
+          {tx("screens.components.assignments.textResponseSubmission.reponseTextuelle")}
         </CardTitle>
         <CardDescription>
-          Rédigez votre réponse dans la zone de texte ci-dessous. 
-          {minLength > 0 && ` Minimum ${minLength} caractères.`}
-          {maxLength > 0 && ` Maximum ${maxLength} caractères.`}
+          {txn("screens.components.assignments.textResponseSubmission.redigezVotreReponseDansLaZone", { value: minLength > 0 && (" " + tx("screens.components.assignments.textResponseSubmission.minimumCaracteres", { minLength })), value2: maxLength > 0 && (" " + tx("screens.components.assignments.textResponseSubmission.maximumCaracteres", { maxLength })) })}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -249,9 +248,9 @@ export default function TextResponseSubmission({
           {/* Character and word count */}
           <div className="flex justify-between items-center text-sm text-gray-600">
             <div className="flex items-center gap-4">
-              <span>{wordCount} mots</span>
+              <span>{txn("screens.components.assignments.textResponseSubmission.mots", { wordCount })}</span>
               <span className={charCount > maxLength ? 'text-red-600' : ''}>
-                {charCount}/{maxLength} caractères
+                {txn("screens.components.assignments.textResponseSubmission.caracteres", { charCount, maxLength })}
               </span>
             </div>
             
@@ -260,14 +259,14 @@ export default function TextResponseSubmission({
               {isSaving && (
                 <div className="flex items-center gap-1 text-blue-600">
                   <Loader2 className="h-3 w-3 animate-spin" />
-                  <span className="text-xs">Sauvegarde...</span>
+                  <span className="text-xs">{tx("screens.common.sauvegarde")}</span>
                 </div>
               )}
               {lastSaved && !isSaving && (
                 <div className="flex items-center gap-1 text-green-600">
                   <CheckCircle className="h-3 w-3" />
                   <span className="text-xs">
-                    Sauvegardé à {lastSaved.toLocaleTimeString(formatLocale(), { 
+                    {tx("screens.components.assignments.textResponseSubmission.sauvegardeA")} {lastSaved.toLocaleTimeString(formatLocale(), { 
                       hour: '2-digit', 
                       minute: '2-digit' 
                     })}
@@ -289,12 +288,12 @@ export default function TextResponseSubmission({
               {isSaving ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Sauvegarde...
+                  {tx("screens.common.sauvegarde")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4 mr-2" />
-                  Sauvegarder maintenant
+                  {tx("screens.components.assignments.textResponseSubmission.sauvegarderMaintenant")}
                 </>
               )}
             </Button>
@@ -319,7 +318,7 @@ export default function TextResponseSubmission({
                       }
                     }}
                   >
-                    Réessayer
+                    {tx("screens.common.reessayer")}
                   </Button>
                 )}
               </div>
@@ -332,8 +331,7 @@ export default function TextResponseSubmission({
           <Alert>
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>
-              Votre réponse doit contenir au moins {minLength} caractères. 
-              Il vous manque {minLength - textContent.length} caractères.
+              {txn("screens.components.assignments.textResponseSubmission.votreReponseDoitContenirAuMoins", { minLength, value: minLength - textContent.length })}
             </AlertDescription>
           </Alert>
         )}
@@ -350,12 +348,12 @@ export default function TextResponseSubmission({
               {submitAssignmentMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Soumission en cours...
+                  {tx("screens.common.soumissionEnCours")}
                 </>
               ) : (
                 <>
                   <CheckCircle className="h-4 w-4 mr-2" />
-                  Soumettre la réponse
+                  {tx("screens.components.assignments.textResponseSubmission.soumettreLaReponse")}
                 </>
               )}
             </Button>
@@ -368,8 +366,8 @@ export default function TextResponseSubmission({
             <CheckCircle className="h-4 w-4" />
             <AlertDescription>
               {submission?.status === 'submitted' 
-                ? 'Votre réponse a été soumise avec succès et est en attente de correction.'
-                : 'Votre réponse a été corrigée. Consultez l\'onglet Feedback pour voir vos résultats.'
+                ? tx("screens.components.assignments.textResponseSubmission.votreReponseAEteSoumiseAvec")
+                : tx("screens.components.assignments.textResponseSubmission.votreReponseAEteCorrigeeConsultez")
               }
             </AlertDescription>
           </Alert>
@@ -379,7 +377,7 @@ export default function TextResponseSubmission({
         {canEdit && (
           <div className="text-xs text-gray-500 flex items-center gap-1">
             <Clock className="h-3 w-3" />
-            Sauvegarde automatique activée
+            {tx("screens.components.assignments.textResponseSubmission.sauvegardeAutomatiqueActivee")}
           </div>
         )}
       </CardContent>

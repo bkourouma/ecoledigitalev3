@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,12 +25,12 @@ import { AcademicCalendarEvent, CreateAcademicCalendarEvent, UpdateAcademicCalen
 import { useAcademicYears } from "@/lib/hooks/use-academic-years";
 
 const academicCalendarEventFormSchema = z.object({
-  academicYearId: z.string().min(1, "L'année académique est requise"),
-  name: z.string().min(1, "Le nom de l'événement est requis").max(255, "Le nom est trop long"),
+  academicYearId: z.string().min(1, tx("screens.common.lAnneeAcademiqueEstRequise")),
+  name: z.string().min(1, tx("screens.components.academic.academicCalendarEventForm.leNomDeLEvenementEst")).max(255, tx("screens.common.leNomEstTropLong")),
   type: z.enum(['semester_start', 'semester_end', 'holiday', 'break', 'special_event', 'academic_milestone'], {
-    required_error: "Le type d'événement est requis",
+    required_error: tx("screens.components.academic.academicCalendarEventForm.leTypeDEvenementEstRequis"),
   }),
-  eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
+  eventDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
   description: z.string().optional(),
   semester: z.number().int().min(1).max(8).optional().or(z.literal('')),
 });
@@ -95,7 +96,7 @@ export function AcademicCalendarEventForm({
       await onSubmit(data);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -107,11 +108,11 @@ export function AcademicCalendarEventForm({
           name="academicYearId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Année Académique *</FormLabel>
+              <FormLabel>{tx("screens.common.anneeAcademique3")}</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner une année académique" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUneAnneeAcademique")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -123,7 +124,7 @@ export function AcademicCalendarEventForm({
                     ))
                   ) : (
                     <SelectItem value="no-year" disabled>
-                      Aucune année académique disponible
+                      {tx("screens.common.aucuneAnneeAcademiqueDisponible")}
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -138,9 +139,9 @@ export function AcademicCalendarEventForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nom de l'événement *</FormLabel>
+              <FormLabel>{tx("screens.components.academic.academicCalendarEventForm.nomDeLEvenement")}</FormLabel>
               <FormControl>
-                <Input placeholder="Ex: Début du Semestre 1" {...field} />
+                <Input placeholder={tx("screens.components.academic.academicCalendarEventForm.exDebutDuSemestre1")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -153,23 +154,23 @@ export function AcademicCalendarEventForm({
             name="type"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Type d'événement *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.academicCalendarEventForm.typeDEvenement")}</FormLabel>
                 <Select onValueChange={(value) => {
                   field.onChange(value);
                   setEventType(value);
                 }} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un type" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="semester_start">Début de Semestre</SelectItem>
-                    <SelectItem value="semester_end">Fin de Semestre</SelectItem>
-                    <SelectItem value="holiday">Vacances</SelectItem>
-                    <SelectItem value="break">Pause</SelectItem>
-                    <SelectItem value="special_event">Événement Spécial</SelectItem>
-                    <SelectItem value="academic_milestone">Étape Académique</SelectItem>
+                    <SelectItem value="semester_start">{tx("screens.common.debutDeSemestre")}</SelectItem>
+                    <SelectItem value="semester_end">{tx("screens.common.finDeSemestre")}</SelectItem>
+                    <SelectItem value="holiday">{tx("screens.common.vacances")}</SelectItem>
+                    <SelectItem value="break">{tx("screens.common.pause")}</SelectItem>
+                    <SelectItem value="special_event">{tx("screens.common.evenementSpecial")}</SelectItem>
+                    <SelectItem value="academic_milestone">{tx("screens.common.etapeAcademique")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -182,7 +183,7 @@ export function AcademicCalendarEventForm({
             name="eventDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date de l'événement *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.academicCalendarEventForm.dateDeLEvenement")}</FormLabel>
                 <FormControl>
                   <Input type="date" {...field} />
                 </FormControl>
@@ -198,7 +199,7 @@ export function AcademicCalendarEventForm({
             name="semester"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Semestre (optionnel)</FormLabel>
+                <FormLabel>{tx("screens.components.academic.academicCalendarEventForm.semestreOptionnel")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -224,10 +225,10 @@ export function AcademicCalendarEventForm({
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description (optionnel)</FormLabel>
+              <FormLabel>{tx("screens.common.descriptionOptionnel")}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Description de l'événement..."
+                  placeholder={tx("screens.components.academic.academicCalendarEventForm.descriptionDeLEvenement")}
                   rows={3}
                   {...field}
                 />
@@ -245,7 +246,7 @@ export function AcademicCalendarEventForm({
             disabled={isLoading}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 disabled:opacity-50"
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -253,7 +254,7 @@ export function AcademicCalendarEventForm({
             className="px-4 py-2 text-sm font-medium text-white bg-purple-600 border border-transparent rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 disabled:opacity-50 flex items-center gap-2"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isEdit ? "Modifier" : "Créer"}
+            {isEdit ? tx("screens.common.modifier") : tx("screens.common.creer")}
           </button>
         </div>
       </form>

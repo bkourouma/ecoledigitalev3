@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
@@ -20,10 +21,10 @@ import { OwnerPageHeader } from "@/components/owner/OwnerPageHeader";
 import type { OwnerFinancesPeriod } from "@ecoledigitale/contracts";
 
 const PERIOD_OPTIONS: { value: OwnerFinancesPeriod; label: string }[] = [
-  { value: "month", label: "Mois en cours" },
-  { value: "quarter", label: "Trimestre en cours" },
-  { value: "year", label: "Année civile en cours" },
-  { value: "academic_year", label: "Année scolaire" },
+  { value: "month", get label() { return tx("screens.common.moisEnCours"); } },
+  { value: "quarter", get label() { return tx("screens.owner.finances.rapport.page.trimestreEnCours"); } },
+  { value: "year", get label() { return tx("screens.owner.finances.rapport.page.anneeCivileEnCours"); } },
+  { value: "academic_year", get label() { return tx("screens.common.anneeScolaire"); } },
 ];
 
 function isUuid(s: string): boolean {
@@ -73,7 +74,7 @@ export default function OwnerFinancialReportPage() {
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(
-          (body as { message?: string }).message || `Erreur ${res.status} lors du téléchargement`
+          (body as { message?: string }).message || tx("screens.owner.finances.rapport.page.erreurLorsDuTelechargement", { status: res.status })
         );
       }
       const blob = await res.blob();
@@ -86,7 +87,7 @@ export default function OwnerFinancialReportPage() {
       a.remove();
       URL.revokeObjectURL(url);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Échec du téléchargement");
+      setErr(e instanceof Error ? e.message : tx("screens.owner.finances.rapport.page.echecDuTelechargement"));
     } finally {
       setBusy(null);
     }
@@ -100,24 +101,24 @@ export default function OwnerFinancialReportPage() {
         les commandent.
       */}
       <OwnerPageHeader
-        title="Rapports"
-        question="Sortir un dossier financier pour la banque, l'associé ou le conseil."
-        precision="Export CSV (données tabulaires) ou PDF (même périmètre, mise en page imprimable). Les identifiants élèves sont masqués dans les listes d'impayés."
+        title={tx("screens.common.rapports")}
+        question={tx("screens.owner.finances.rapport.page.sortirUnDossierFinancierPourLa")}
+        precision={tx("screens.owner.finances.rapport.page.exportCsvDonneesTabulairesOuPdf")}
       />
 
       <div>
         <Button variant="outline" size="sm" asChild>
-          <Link href="/owner/finances">← Retour aux encaissements</Link>
+          <Link href="/owner/finances">{tx("screens.owner.finances.rapport.page.retourAuxEncaissements")}</Link>
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Paramètres d&apos;export</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.finances.rapport.page.parametresDExport")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
           <div className="space-y-2">
-            <Label>Période</Label>
+            <Label>{tx("screens.common.periode")}</Label>
             <Select
               value={period}
               onValueChange={(v) => setPeriod(v as OwnerFinancesPeriod)}
@@ -136,17 +137,17 @@ export default function OwnerFinancialReportPage() {
           </div>
           {period === "academic_year" ? (
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="ay-r">Année scolaire (UUID)</Label>
+              <Label htmlFor="ay-r">{tx("screens.owner.finances.rapport.page.anneeScolaireUuid")}</Label>
               <Input
                 id="ay-r"
-                placeholder="UUID de l&apos;année scolaire"
+                placeholder={tx("screens.owner.finances.rapport.page.uuidDeLAnneeScolaire")}
                 value={academicYearIdInput}
                 onChange={(e) => setAcademicYearIdInput(e.target.value)}
               />
             </div>
           ) : null}
           <div className="space-y-2 md:col-span-3">
-            <Label htmlFor="cycle-r">Cycle (UUID, optionnel)</Label>
+            <Label htmlFor="cycle-r">{tx("screens.owner.finances.rapport.page.cycleUuidOptionnel")}</Label>
             <Input
               id="cycle-r"
               value={cycleIdInput}
@@ -165,7 +166,7 @@ export default function OwnerFinancialReportPage() {
                   CSV…
                 </>
               ) : (
-                "Télécharger CSV"
+                tx("screens.owner.finances.rapport.page.telechargerCsv")
               )}
             </Button>
             <Button
@@ -180,7 +181,7 @@ export default function OwnerFinancialReportPage() {
                   PDF…
                 </>
               ) : (
-                "Télécharger PDF"
+                tx("screens.common.telechargerPdf")
               )}
             </Button>
           </div>

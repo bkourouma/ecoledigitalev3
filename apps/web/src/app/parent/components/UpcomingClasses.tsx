@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -63,16 +64,16 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Prochains Cours
+            {tx("screens.parent.components.upcomingClasses.prochainsCours")}
           </CardTitle>
           <CardDescription>
-            Les 7 prochains jours (maximum 10 cours)
+            {tx("screens.parent.components.upcomingClasses.les7ProchainsJoursMaximum10")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des prochains cours">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.upcomingClasses.chargementDesProchainsCours")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -86,16 +87,16 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Prochains Cours
+            {tx("screens.parent.components.upcomingClasses.prochainsCours")}
           </CardTitle>
           <CardDescription>
-            Les 7 prochains jours (maximum 10 cours)
+            {tx("screens.parent.components.upcomingClasses.les7ProchainsJoursMaximum10")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -110,18 +111,18 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Prochains Cours
+            {tx("screens.parent.components.upcomingClasses.prochainsCours")}
           </CardTitle>
           <CardDescription>
-            Les 7 prochains jours (maximum 10 cours)
+            {tx("screens.parent.components.upcomingClasses.les7ProchainsJoursMaximum10")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
             <Calendar className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun cours à venir</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.upcomingClasses.aucunCoursAVenir")}</h3>
             <p className="text-gray-600">
-              Aucun cours n'est prévu dans les 7 prochains jours.
+              {tx("screens.parent.components.upcomingClasses.aucunCoursNEstPrevuDans")}
             </p>
           </div>
         </CardContent>
@@ -134,10 +135,10 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-emerald-600" />
-          Prochains Cours
+          {tx("screens.parent.components.upcomingClasses.prochainsCours")}
         </CardTitle>
         <CardDescription>
-          Les 7 prochains jours (maximum 10 cours)
+          {tx("screens.parent.components.upcomingClasses.les7ProchainsJoursMaximum10")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -164,7 +165,7 @@ export function UpcomingClasses({ upcomingClasses, isLoading, error }: UpcomingC
                       </span>
                       {today && (
                         <Badge variant="default" className="bg-emerald-600 text-white text-xs">
-                          Aujourd'hui
+                          {tx("screens.common.aujourdHui")}
                         </Badge>
                       )}
                     </div>

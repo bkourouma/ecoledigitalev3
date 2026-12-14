@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -82,16 +83,16 @@ export default function ParentMessagesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2">Messages</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2">{tx("screens.common.messages")}</h1>
               <p className="text-sm sm:text-base text-emerald-100">
-                Consultez les messages des enseignants pour vos enfants
+                {tx("screens.parent.messages.page.consultezLesMessagesDesEnseignantsPour")}
               </p>
             </div>
             <div className="hidden md:flex items-center gap-4">
-              <div className="bg-white/10 rounded-lg p-4 backdrop-blur-sm" role="region" aria-label="Statistiques des messages">
+              <div className="bg-white/10 rounded-lg p-4 backdrop-blur-sm" role="region" aria-label={tx("screens.parent.messages.page.statistiquesDesMessages")}>
                 <div className="flex items-center gap-2 mb-1">
                   <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                  <span className="text-sm font-medium">Messages</span>
+                  <span className="text-sm font-medium">{tx("screens.common.messages")}</span>
                 </div>
                 <div className="text-2xl font-bold" aria-live="polite">
                   {conversationPagination?.total || 0}
@@ -108,11 +109,11 @@ export default function ParentMessagesPage() {
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-2">
             <TabsTrigger value="conversations" className="flex items-center gap-2">
               <Users className="h-4 w-4" />
-              Messages des Enseignants
+              {tx("screens.common.messagesDesEnseignants")}
             </TabsTrigger>
             <TabsTrigger value="school-message" className="flex items-center gap-2">
               <Megaphone className="h-4 w-4" />
-              Annonces de l'École
+              {tx("screens.common.annoncesDeLEcole")}
             </TabsTrigger>
             {/* <TabsTrigger value="notifications" className="flex items-center gap-2">
               <Bell className="h-4 w-4" />

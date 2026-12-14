@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -20,10 +21,10 @@ import { useParent, useUpdateParent, UpdateParentData } from "@/lib/hooks/use-pa
 
 // Form schema for updating parent
 const parentUpdateFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom ne peut pas dépasser 100 caractères"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom ne peut pas dépasser 100 caractères"),
-  email: z.string().email("Email invalide").min(1, "L'email est requis"),
-  phone: z.string().max(20, "Le numéro de téléphone ne peut pas dépasser 20 caractères").optional().or(z.literal("")),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.common.lePrenomNePeutPasDepasser")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomNePeutPasDepasser")),
+  email: z.string().email("Email invalide").min(1, tx("screens.common.lEmailEstRequis")),
+  phone: z.string().max(20, tx("screens.common.leNumeroDeTelephoneNePeut")).optional().or(z.literal("")),
 });
 
 type ParentUpdateFormData = z.infer<typeof parentUpdateFormSchema>;
@@ -84,13 +85,13 @@ export default function EditParentPage() {
                 <X className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Parent introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.parentIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Le parent demandé n'existe pas ou vous n'avez pas les permissions pour le modifier.
+                  {tx("screens.academic.parents.pId.edit.page.leParentDemandeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/parents")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -119,14 +120,14 @@ export default function EditParentPage() {
           onClick={() => router.back()}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier le parent
+            {tx("screens.academic.parents.pId.edit.page.modifierLeParent")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {parent?.firstName} {parent?.lastName}
+            {txn("screens.common.modifiezLesInformationsDe", { firstName: parent?.firstName, lastName: parent?.lastName })}
           </p>
         </div>
       </div>
@@ -135,30 +136,30 @@ export default function EditParentPage() {
         {/* Personal Information */}
         <Card>
           <CardHeader>
-            <CardTitle>Informations personnelles</CardTitle>
+            <CardTitle>{tx("screens.common.informationsPersonnelles")}</CardTitle>
             <CardDescription>
-              Informations de base sur le parent
+              {tx("screens.common.informationsDeBaseSurLeParent")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName">Prénom *</Label>
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
                 <Input
                   id="firstName"
                   {...register("firstName")}
-                  placeholder="Prénom du parent"
+                  placeholder={tx("screens.academic.parents.pId.edit.page.prenomDuParent")}
                 />
                 {errors.firstName && (
                   <p className="text-sm text-red-600">{errors.firstName.message}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Nom *</Label>
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
                 <Input
                   id="lastName"
                   {...register("lastName")}
-                  placeholder="Nom de famille"
+                  placeholder={tx("screens.common.nomDeFamille")}
                 />
                 {errors.lastName && (
                   <p className="text-sm text-red-600">{errors.lastName.message}</p>
@@ -168,7 +169,7 @@ export default function EditParentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email *</Label>
+                <Label htmlFor="email">{tx("screens.common.email")}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -180,7 +181,7 @@ export default function EditParentPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Téléphone</Label>
+                <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
                 <Input
                   id="phone"
                   {...register("phone")}
@@ -202,7 +203,7 @@ export default function EditParentPage() {
             onClick={() => router.back()}
             disabled={isSubmitting}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             type="submit"
@@ -212,12 +213,12 @@ export default function EditParentPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Mise à jour...
+                {tx("screens.common.miseAJour")}
               </>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Sauvegarder
+                {tx("screens.common.sauvegarder")}
               </>
             )}
           </Button>

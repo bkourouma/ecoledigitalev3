@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -76,13 +77,13 @@ export default function FileUploadSubmission({
     // Check file size
     const fileSizeMB = file.size / (1024 * 1024);
     if (fileSizeMB > maxFileSizeMB) {
-      return `Le fichier est trop volumineux. Taille maximum: ${maxFileSizeMB}MB`;
+      return tx("screens.components.assignments.fileUploadSubmission.leFichierEstTropVolumineuxTaille", { maxFileSizeMB });
     }
 
     // Check file type
     const fileExtension = '.' + file.name.split('.').pop()?.toLowerCase();
     if (allowedFileTypes.length > 0 && !allowedFileTypes.includes(fileExtension)) {
-      return `Type de fichier non autorisé. Types acceptés: ${allowedFileTypes.join(', ')}`;
+      return tx("screens.components.assignments.fileUploadSubmission.typeDeFichierNonAutoriseTypes", { allowedFileTypes: allowedFileTypes.join(', ') });
     }
 
     return null;
@@ -132,14 +133,14 @@ export default function FileUploadSubmission({
         });
 
         // Provide more specific error messages based on status code
-        let errorMessage = 'Erreur lors du téléchargement du fichier';
+        let errorMessage = tx("screens.common.erreurLorsDuTelechargementDuFichier");
 
         switch (response.status) {
           case 400:
-            errorMessage = errorData.error || 'Fichier invalide ou données manquantes';
+            errorMessage = errorData.error || tx("screens.common.fichierInvalideOuDonneesManquantes");
             break;
           case 401:
-            errorMessage = errorData.error || errorData.message || 'Authentification requise. Veuillez vous reconnecter.';
+            errorMessage = errorData.error || errorData.message || tx("screens.components.assignments.fileUploadSubmission.authentificationRequiseVeuillezVousReconnect");
             console.error('🔐 Authentication error details:', errorData);
             // Show error message first, then redirect after a delay
             toast.error(errorMessage, { duration: 5000 });
@@ -150,22 +151,22 @@ export default function FileUploadSubmission({
             }, 3000);
             break;
           case 403:
-            errorMessage = errorData.error || 'Vous n\'avez pas les permissions pour télécharger ce fichier';
+            errorMessage = errorData.error || tx("screens.components.assignments.fileUploadSubmission.vousNAvezPasLesPermissions");
             break;
           case 404:
-            errorMessage = errorData.error || 'Devoir non trouvé ou expiré';
+            errorMessage = errorData.error || tx("screens.components.assignments.fileUploadSubmission.devoirNonTrouveOuExpire");
             break;
           case 413:
-            errorMessage = errorData.error || 'Le fichier est trop volumineux';
+            errorMessage = errorData.error || tx("screens.components.assignments.fileUploadSubmission.leFichierEstTropVolumineux");
             break;
           case 415:
-            errorMessage = errorData.error || 'Type de fichier non supporté. Seuls les fichiers PDF sont acceptés.';
+            errorMessage = errorData.error || tx("screens.components.assignments.fileUploadSubmission.typeDeFichierNonSupporteSeuls");
             break;
           case 500:
-            errorMessage = errorData.error || 'Erreur du serveur. Veuillez réessayer dans quelques instants.';
+            errorMessage = errorData.error || tx("screens.common.erreurDuServeurVeuillezReessayerDans");
             break;
           default:
-            errorMessage = errorData.error || errorData.message || `Erreur ${response.status}: ${response.statusText}`;
+            errorMessage = errorData.error || errorData.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
 
         throw new Error(errorMessage);
@@ -175,7 +176,7 @@ export default function FileUploadSubmission({
       console.log('✅ Upload successful:', data);
 
       if (!data.success) {
-        throw new Error(data.error || 'Erreur lors du traitement du fichier');
+        throw new Error(data.error || tx("screens.common.erreurLorsDuTraitementDuFichier"));
       }
 
       return {
@@ -216,7 +217,7 @@ export default function FileUploadSubmission({
 
     // Additional validation for PDF files
     if (allowedFileTypes.includes('.pdf') && file.type !== 'application/pdf') {
-      const pdfError = 'Seuls les fichiers PDF sont acceptés pour ce devoir';
+      const pdfError = tx("screens.components.assignments.fileUploadSubmission.seulsLesFichiersPdfSontAcceptes");
       setUploadError(pdfError);
       logError(pdfError, { assignmentId, fileName: file.name, fileType: file.type });
       return;
@@ -225,7 +226,7 @@ export default function FileUploadSubmission({
     // Check file size in MB
     const fileSizeMB = file.size / (1024 * 1024);
     if (fileSizeMB > maxFileSizeMB) {
-      const sizeError = `Le fichier est trop volumineux (${fileSizeMB.toFixed(2)}MB). Taille maximale autorisée: ${maxFileSizeMB}MB`;
+      const sizeError = tx("screens.components.assignments.fileUploadSubmission.leFichierEstTropVolumineuxMb", { fileSizeMB: fileSizeMB.toFixed(2), maxFileSizeMB });
       setUploadError(sizeError);
       return;
     }
@@ -295,7 +296,7 @@ export default function FileUploadSubmission({
 
   const handleSubmit = async () => {
     if (!submission) {
-      setUploadError('Aucun fichier téléchargé');
+      setUploadError(tx("screens.components.assignments.fileUploadSubmission.aucunFichierTelecharge"));
       return;
     }
 
@@ -315,7 +316,7 @@ export default function FileUploadSubmission({
       await refetchSubmission();
 
       // Show success toast notification
-      toast.success('🎉 Félicitations ! Votre devoir a été soumis avec succès. Votre enseignant pourra le consulter dans la section corrections.', {
+      toast.success(tx("screens.components.assignments.fileUploadSubmission.felicitationsVotreDevoirAEteSoumis"), {
         duration: 5000,
         position: 'top-center'
       });
@@ -327,7 +328,7 @@ export default function FileUploadSubmission({
 
     } catch (error) {
       console.error('❌ Finalize error:', error);
-      setUploadError(error instanceof Error ? error.message : 'Erreur lors de la soumission');
+      setUploadError(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSoumission2"));
     }
   };
 
@@ -388,7 +389,7 @@ export default function FileUploadSubmission({
         <CardContent className="p-6">
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-            <span className="ml-2">Chargement...</span>
+            <span className="ml-2">{tx("screens.common.chargement2")}</span>
           </div>
         </CardContent>
       </Card>
@@ -400,11 +401,10 @@ export default function FileUploadSubmission({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Upload className="h-5 w-5 text-emerald-600" />
-          Soumission de fichier
+          {tx("screens.components.assignments.fileUploadSubmission.soumissionDeFichier")}
         </CardTitle>
         <CardDescription>
-          Téléchargez votre fichier de réponse. Types acceptés: {allowedFileTypes.join(', ')} 
-          (max {maxFileSizeMB}MB)
+          {txn("screens.components.assignments.fileUploadSubmission.telechargezVotreFichierDeReponseTypes", { allowedFileTypes: allowedFileTypes.join(', '), maxFileSizeMB })}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -422,7 +422,7 @@ export default function FileUploadSubmission({
                   </p>
                   <p className="text-sm text-green-600">
                     {submission.submitted_file_size_mb?.toFixed(2)} MB
-                    {submission.submitted_at && ` • Téléchargé le ${new Date(submission.submitted_at).toLocaleDateString(formatLocale())}`}
+                    {submission.submitted_at && (" " + tx("screens.components.assignments.fileUploadSubmission.telechargeLe", { value: new Date(submission.submitted_at).toLocaleDateString(formatLocale()) }))}
                   </p>
                 </div>
               </div>
@@ -460,7 +460,7 @@ export default function FileUploadSubmission({
 
                       if (!response.ok) {
                         // Try to get error details
-                        let errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+                        let errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
                         try {
                           const errorData = await response.clone().json();
                           errorMessage = errorData.error || errorData.message || errorMessage;
@@ -480,7 +480,7 @@ export default function FileUploadSubmission({
                         // Handle 401 specifically
                         if (response.status === 401) {
                           console.error('🔐 Authentication error during download');
-                          toast.error('Authentification requise. Veuillez vous reconnecter.', { duration: 5000 });
+                          toast.error(tx("screens.components.assignments.fileUploadSubmission.authentificationRequiseVeuillezVousReconnect"), { duration: 5000 });
                           setTimeout(() => {
                             if (!window.location.pathname.includes('/login')) {
                               window.location.href = '/login';
@@ -502,20 +502,20 @@ export default function FileUploadSubmission({
                       document.body.removeChild(link);
                       window.URL.revokeObjectURL(url);
                       
-                      toast.success('Fichier téléchargé avec succès !');
+                      toast.success(tx("screens.components.assignments.fileUploadSubmission.fichierTelechargeAvecSucces"));
                     } catch (error) {
                       console.error('Erreur de téléchargement:', error);
-                      toast.error('Erreur lors du téléchargement du fichier');
+                      toast.error(tx("screens.common.erreurLorsDuTelechargementDuFichier"));
                     }
                   }}
                 >
                   <Download className="h-4 w-4 mr-1" />
-                  Télécharger
+                  {tx("screens.common.telecharger")}
                 </Button>
                 {submission.status === 'submitted' && (
                   <div className="flex items-center gap-1 text-green-600">
                     <CheckCircle className="h-4 w-4" />
-                    <span className="text-sm font-medium">Soumis</span>
+                    <span className="text-sm font-medium">{tx("screens.common.soumis")}</span>
                   </div>
                 )}
               </div>
@@ -530,11 +530,11 @@ export default function FileUploadSubmission({
               <Loader2 className="h-5 w-5 text-blue-600 animate-spin" />
               <div className="flex-1">
                 <p className="text-sm font-medium text-blue-900">
-                  Téléchargement en cours...
+                  {tx("screens.common.telechargementEnCours2")}
                 </p>
                 <Progress value={uploadProgress} className="mt-2" />
                 <p className="text-xs text-blue-600 mt-1">
-                  {uploadProgress}% terminé
+                  {txn("screens.components.assignments.fileUploadSubmission.termine", { uploadProgress })}
                 </p>
               </div>
             </div>
@@ -547,9 +547,9 @@ export default function FileUploadSubmission({
             <AlertCircle className="h-4 w-4" />
             <AlertDescription>
               <div className="space-y-2">
-                <p><strong>Limite de soumissions atteinte</strong></p>
-                <p>Vous avez déjà soumis ce devoir {currentAttempts} fois sur {maxAttempts} tentatives autorisées.</p>
-                <p>Vous ne pouvez plus soumettre de nouveau fichier pour ce devoir.</p>
+                <p><strong>{tx("screens.components.assignments.fileUploadSubmission.limiteDeSoumissionsAtteinte")}</strong></p>
+                <p>{txn("screens.components.assignments.fileUploadSubmission.vousAvezDejaSoumisCeDevoir", { currentAttempts, maxAttempts })}</p>
+                <p>{tx("screens.components.assignments.fileUploadSubmission.vousNePouvezPlusSoumettreDe")}</p>
               </div>
             </AlertDescription>
           </Alert>
@@ -597,7 +597,7 @@ export default function FileUploadSubmission({
                   {isUploading && (
                     <div className="space-y-2">
                       <Progress value={uploadProgress} className="w-full" />
-                      <p className="text-sm text-gray-600">Téléchargement... {uploadProgress}%</p>
+                      <p className="text-sm text-gray-600">{txn("screens.components.assignments.fileUploadSubmission.telechargement", { uploadProgress })}</p>
                     </div>
                   )}
                   
@@ -610,12 +610,12 @@ export default function FileUploadSubmission({
                       {createSubmissionMutation.isPending || updateSubmissionMutation.isPending ? (
                         <>
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Téléchargement...
+                          {tx("screens.common.telechargement")}
                         </>
                       ) : (
                         <>
                           <Upload className="h-4 w-4 mr-2" />
-                          Télécharger le fichier
+                          {tx("screens.common.telechargerLeFichier")}
                         </>
                       )}
                     </Button>
@@ -626,10 +626,10 @@ export default function FileUploadSubmission({
                   <Upload className="h-12 w-12 text-gray-400 mx-auto" />
                   <div>
                     <p className="text-lg font-medium text-gray-900">
-                      Glissez votre fichier ici ou cliquez pour sélectionner
+                      {tx("screens.components.assignments.fileUploadSubmission.glissezVotreFichierIciOuCliquez")}
                     </p>
                     <p className="text-sm text-gray-600">
-                      Types acceptés: {allowedFileTypes.join(', ')} (max {maxFileSizeMB}MB)
+                      {txn("screens.components.assignments.fileUploadSubmission.typesAcceptesMaxMb", { allowedFileTypes: allowedFileTypes.join(', '), maxFileSizeMB })}
                     </p>
                   </div>
                   <Button
@@ -638,7 +638,7 @@ export default function FileUploadSubmission({
                     disabled={disabled || isUploading}
                   >
                     <Upload className="h-4 w-4 mr-2" />
-                    Sélectionner un fichier
+                    {tx("screens.components.assignments.fileUploadSubmission.selectionnerUnFichier")}
                   </Button>
                 </div>
               )}
@@ -653,7 +653,7 @@ export default function FileUploadSubmission({
                     <p>{uploadError.userMessage}</p>
                     {uploadError.retryable && retryCount > 0 && (
                       <p className="text-sm">
-                        Tentative {retryCount}/3. {uploadError.retryable ? 'Vous pouvez réessayer.' : ''}
+                        {txn("screens.components.assignments.fileUploadSubmission.tentative3", { retryCount, value: uploadError.retryable ? tx("screens.components.assignments.fileUploadSubmission.vousPouvezReessayer") : '' })}
                       </p>
                     )}
                     {uploadError.retryable && (
@@ -668,7 +668,7 @@ export default function FileUploadSubmission({
                         }}
                         disabled={retryCount >= 3}
                       >
-                        Réessayer
+                        {tx("screens.common.reessayer")}
                       </Button>
                     )}
                   </div>
@@ -690,12 +690,12 @@ export default function FileUploadSubmission({
               {finalizeSubmissionMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Soumission en cours...
+                  {tx("screens.common.soumissionEnCours")}
                 </>
               ) : (
                 <>
                   <CheckCircle className="h-4 w-4 mr-2" />
-                  Soumettre le devoir
+                  {tx("screens.common.soumettreLeDevoir")}
                 </>
               )}
             </Button>
@@ -707,7 +707,7 @@ export default function FileUploadSubmission({
           <Alert className="border-green-200 bg-green-50">
             <CheckCircle className="h-4 w-4 text-green-600" />
             <AlertDescription className="text-green-800">
-              🎉 <strong>Devoir soumis avec succès !</strong> Votre fichier a été envoyé et est maintenant en attente de correction par votre enseignant.
+              🎉 <strong>{tx("screens.components.assignments.fileUploadSubmission.devoirSoumisAvecSucces")}</strong> {tx("screens.components.assignments.fileUploadSubmission.votreFichierAEteEnvoyeEt")}
             </AlertDescription>
           </Alert>
         )}
@@ -718,8 +718,8 @@ export default function FileUploadSubmission({
             <CheckCircle className="h-4 w-4" />
             <AlertDescription>
               {submission?.status === 'submitted'
-                ? 'Votre devoir a été soumis avec succès et est en attente de correction.'
-                : 'Votre devoir a été corrigé. Consultez l\'onglet Feedback pour voir vos résultats.'
+                ? tx("screens.components.assignments.fileUploadSubmission.votreDevoirAEteSoumisAvec")
+                : tx("screens.components.assignments.fileUploadSubmission.votreDevoirAEteCorrigeConsultez")
               }
             </AlertDescription>
           </Alert>

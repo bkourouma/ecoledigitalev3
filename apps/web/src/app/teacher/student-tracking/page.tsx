@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -88,7 +89,7 @@ export default function StudentTrackingPage() {
 
   // Process real data
   const courses = useMemo(() => {
-    const allCourses = [{ id: 'all', name: 'Tous les cours' }];
+    const allCourses = [{ id: 'all', name: tx("screens.common.tousLesCours") }];
     
     if (assignments.length > 0) {
       const uniqueCourses = assignments.reduce((acc: any[], assignment: any) => {
@@ -116,9 +117,9 @@ export default function StudentTrackingPage() {
       lastName: student.last_name || student.lastName,
       email: student.email,
       matricule: student.matricule,
-      course: student.course || 'Non assigné',
+      course: student.course || tx("screens.common.nonAssigne"),
       courseId: student.courseId || student.assignmentId,
-      level: student.level || 'Non défini',
+      level: student.level || tx("screens.common.nonDefini"),
       // Tracking metrics (these would come from real data in production)
       averageGrade: student.averageGrade || Math.floor(Math.random() * 8) + 12, // 12-20
       attendance: student.attendance || Math.floor(Math.random() * 30) + 70, // 70-100%
@@ -191,10 +192,10 @@ export default function StudentTrackingPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Erreur de chargement</h1>
-          <p className="text-gray-600 mb-4 whitespace-nowrap text-sm md:text-base">Impossible de charger les données de suivi. Veuillez réessayer.</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">{tx("screens.common.erreurDeChargement")}</h1>
+          <p className="text-gray-600 mb-4 whitespace-nowrap text-sm md:text-base">{tx("screens.teacher.studentTracking.page.impossibleDeChargerLesDonneesDe")}</p>
           <Button onClick={() => window.location.reload()}>
-            Réessayer
+            {tx("screens.common.reessayer")}
           </Button>
         </div>
       </div>
@@ -210,10 +211,10 @@ export default function StudentTrackingPage() {
             <div>
               <h1 className="font-bold text-gray-900 flex items-center whitespace-nowrap text-2xl leading-tight md:text-3xl">
                 <BarChart3 className="w-8 h-8 text-purple-600 mr-3" />
-                Suivi des Étudiants
+                {tx("screens.teacher.studentTracking.page.suiviDesEtudiants")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Suivez les progrès et performances de vos étudiants
+                {tx("screens.teacher.studentTracking.page.suivezLesProgresEtPerformancesDe")}
               </p>
             </div>
             <div className="flex items-center space-x-4">
@@ -245,7 +246,7 @@ export default function StudentTrackingPage() {
               </div>
               <Button>
                 <Download className="w-4 h-4 mr-2" />
-                Exporter
+                {tx("screens.common.exporter")}
               </Button>
             </div>
           </div>
@@ -259,7 +260,7 @@ export default function StudentTrackingPage() {
                   <Users className="w-6 h-6 text-purple-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Total Étudiants</p>
+                  <p className="text-sm font-medium text-gray-600">{tx("screens.common.totalEtudiants")}</p>
                   <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
                 </div>
               </div>
@@ -273,7 +274,7 @@ export default function StudentTrackingPage() {
                   <AlertTriangle className="w-6 h-6 text-red-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">À Risque</p>
+                  <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.studentTracking.page.aRisque")}</p>
                   <p className="text-2xl font-bold text-gray-900">{stats.atRisk}</p>
                 </div>
               </div>
@@ -287,7 +288,7 @@ export default function StudentTrackingPage() {
                   <Award className="w-6 h-6 text-green-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Excellents</p>
+                  <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.studentTracking.page.excellents")}</p>
                   <p className="text-2xl font-bold text-gray-900">{stats.excellent}</p>
                 </div>
               </div>
@@ -301,7 +302,7 @@ export default function StudentTrackingPage() {
                   <Clock className="w-6 h-6 text-orange-600" />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Faible Présence</p>
+                  <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.studentTracking.page.faiblePresence")}</p>
                   <p className="text-2xl font-bold text-gray-900">{stats.lowAttendance}</p>
                 </div>
               </div>
@@ -315,7 +316,7 @@ export default function StudentTrackingPage() {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <Input
-                placeholder="Rechercher un étudiant..."
+                placeholder={tx("screens.common.rechercherUnEtudiant")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -328,7 +329,7 @@ export default function StudentTrackingPage() {
               onValueChange={(value) => setSelectedCourse(value)}
             >
               <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Tous les cours" />
+                <SelectValue placeholder={tx("screens.common.tousLesCours")} />
               </SelectTrigger>
               <SelectContent>
                 {courses.map((course) => (
@@ -343,13 +344,13 @@ export default function StudentTrackingPage() {
               onValueChange={(value) => setSelectedMetric(value)}
             >
               <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Tous les étudiants" />
+                <SelectValue placeholder={tx("screens.teacher.studentTracking.page.tousLesEtudiants")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous les étudiants</SelectItem>
-                <SelectItem value="at-risk">À risque</SelectItem>
-                <SelectItem value="excellent">Excellents (≥16)</SelectItem>
-                <SelectItem value="low-attendance">Faible présence (&lt;80%)</SelectItem>
+                <SelectItem value="all">{tx("screens.teacher.studentTracking.page.tousLesEtudiants")}</SelectItem>
+                <SelectItem value="at-risk">{tx("screens.common.aRisque")}</SelectItem>
+                <SelectItem value="excellent">{tx("screens.teacher.studentTracking.page.excellents16")}</SelectItem>
+                <SelectItem value="low-attendance">{tx("screens.teacher.studentTracking.page.faiblePresence80")}</SelectItem>
               </SelectContent>
             </Select>
             <Select
@@ -357,13 +358,13 @@ export default function StudentTrackingPage() {
               onValueChange={(value) => setTimeRange(value)}
             >
               <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Période" />
+                <SelectValue placeholder={tx("screens.common.periode")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="week">Cette semaine</SelectItem>
-                <SelectItem value="month">Ce mois</SelectItem>
-                <SelectItem value="semester">Ce semestre</SelectItem>
-                <SelectItem value="year">Cette année</SelectItem>
+                <SelectItem value="week">{tx("screens.common.cetteSemaine")}</SelectItem>
+                <SelectItem value="month">{tx("screens.common.ceMois")}</SelectItem>
+                <SelectItem value="semester">{tx("screens.common.ceSemestre")}</SelectItem>
+                <SelectItem value="year">{tx("screens.common.cetteAnnee")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -374,12 +375,12 @@ export default function StudentTrackingPage() {
           <div className="text-center py-12">
             <BarChart3 className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium text-gray-900 mb-2">
-              {searchTerm || selectedCourse !== 'all' || selectedMetric !== 'all' ? 'Aucun étudiant trouvé' : 'Aucun étudiant assigné'}
+              {searchTerm || selectedCourse !== 'all' || selectedMetric !== 'all' ? tx("screens.common.aucunEtudiantTrouve") : tx("screens.teacher.studentTracking.page.aucunEtudiantAssigne")}
             </h3>
             <p className="text-gray-500 mb-4">
               {searchTerm || selectedCourse !== 'all' || selectedMetric !== 'all'
-                ? 'Aucun étudiant ne correspond à vos critères de recherche.'
-                : "Vous n'avez pas encore d'étudiants assignés."}
+                ? tx("screens.teacher.studentTracking.page.aucunEtudiantNeCorrespondAVos")
+                : tx("screens.teacher.studentTracking.page.vousNAvezPasEncoreD")}
             </p>
           </div>
         ) : viewMode === 'grid' ? (
@@ -398,8 +399,8 @@ export default function StudentTrackingPage() {
                       </CardDescription>
                     </div>
                     <Badge className={getRiskColor(student.riskLevel)}>
-                      {student.riskLevel === 'high' ? 'Élevé' : 
-                       student.riskLevel === 'medium' ? 'Moyen' : 'Faible'}
+                      {student.riskLevel === 'high' ? tx("screens.common.eleve") : 
+                       student.riskLevel === 'medium' ? tx("screens.common.moyen") : tx("screens.common.faible")}
                     </Badge>
                   </div>
                 </CardHeader>
@@ -408,7 +409,7 @@ export default function StudentTrackingPage() {
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600 flex items-center gap-2">
                         <Award className="w-4 h-4" />
-                        Moyenne
+                        {tx("screens.common.moyenne")}
                       </span>
                       <span className="font-semibold text-gray-900">{student.averageGrade}/20</span>
                     </div>
@@ -416,7 +417,7 @@ export default function StudentTrackingPage() {
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600 flex items-center gap-2">
                         <Clock className="w-4 h-4" />
-                        Présence
+                        {tx("screens.common.presence")}
                       </span>
                       <span className="font-semibold text-gray-900">{student.attendance}%</span>
                     </div>
@@ -424,7 +425,7 @@ export default function StudentTrackingPage() {
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-gray-600 flex items-center gap-2">
                         <BookOpen className="w-4 h-4" />
-                        Devoirs
+                        {tx("screens.common.devoirs")}
                       </span>
                       <span className="font-semibold text-gray-900">
                         {student.assignmentsCompleted}/{student.totalAssignments}
@@ -439,7 +440,7 @@ export default function StudentTrackingPage() {
                     </div>
 
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-600">Tendance</span>
+                      <span className="text-gray-600">{tx("screens.teacher.studentTracking.page.tendance")}</span>
                       <div className="flex items-center">
                         {getTrendIcon(student.trend)}
                       </div>
@@ -453,7 +454,7 @@ export default function StudentTrackingPage() {
                       size="sm"
                     >
                       <Eye className="w-4 h-4 mr-2" />
-                      Voir les détails
+                      {tx("screens.common.voirLesDetails")}
                     </Button>
                   </div>
                 </CardContent>
@@ -474,16 +475,16 @@ export default function StudentTrackingPage() {
                         <h3 className="text-lg font-semibold text-gray-900">{student.firstName} {student.lastName}</h3>
                         <p className="text-sm text-gray-600">{student.matricule} • {student.course}</p>
                         <div className="flex items-center gap-4 mt-1 text-xs text-gray-500">
-                          <span>Moyenne: {student.averageGrade}/20</span>
-                          <span>Présence: {student.attendance}%</span>
-                          <span>Devoirs: {student.assignmentsCompleted}/{student.totalAssignments}</span>
+                          <span>{txn("screens.teacher.studentTracking.page.moyenne20", { averageGrade: student.averageGrade })}</span>
+                          <span>{txn("screens.teacher.studentTracking.page.presence", { attendance: student.attendance })}</span>
+                          <span>{txn("screens.teacher.studentTracking.page.devoirs", { assignmentsCompleted: student.assignmentsCompleted, totalAssignments: student.totalAssignments })}</span>
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Badge className={getRiskColor(student.riskLevel)}>
-                        {student.riskLevel === 'high' ? 'Élevé' : 
-                         student.riskLevel === 'medium' ? 'Moyen' : 'Faible'}
+                        {student.riskLevel === 'high' ? tx("screens.common.eleve") : 
+                         student.riskLevel === 'medium' ? tx("screens.common.moyen") : tx("screens.common.faible")}
                       </Badge>
                       <div className="flex items-center">
                         {getTrendIcon(student.trend)}
@@ -494,7 +495,7 @@ export default function StudentTrackingPage() {
                         size="sm"
                       >
                         <Eye className="w-4 h-4 mr-2" />
-                        Voir les détails
+                        {tx("screens.common.voirLesDetails")}
                       </Button>
                     </div>
                   </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -55,7 +56,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 // Helper to format month names in French
 const formatMonth = (monthStr: string): string => {
   const [year, month] = monthStr.split('-');
-  const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+  const monthNames = [tx("screens.common.jan"), tx("screens.common.fev"), tx("screens.common.mar"), tx("screens.common.avr"), tx("screens.common.mai"), tx("screens.common.juin"), tx("screens.common.juil"), tx("screens.common.aou"), tx("screens.common.sep"), tx("screens.common.oct"), tx("screens.common.nov"), tx("screens.common.dec")];
   return monthNames[parseInt(month) - 1] || month;
 };
 
@@ -123,11 +124,11 @@ export default function FinancialAnalyticsPage() {
   const paymentMethodData = useMemo(() => {
     const methods = Object.entries(revenueByPaymentMethod).map(([method, amount]: [string, any]) => {
       const methodNames: Record<string, string> = {
-        orange_money: "Orange Money",
-        mtn_money: "MTN Money",
-        card: "Carte Bancaire",
-        bank_transfer: "Virement",
-        moov_money: "Moov Money",
+        orange_money: tx("screens.common.orangeMoney"),
+        mtn_money: tx("screens.common.mtnMoney"),
+        card: tx("screens.common.carteBancaire"),
+        bank_transfer: tx("screens.common.virement"),
+        moov_money: tx("screens.common.moovMoney"),
       };
       
       return {
@@ -165,7 +166,7 @@ export default function FinancialAnalyticsPage() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Erreur lors du chargement des données: {dashboardError instanceof Error ? dashboardError.message : "Erreur inconnue"}
+            {tx("screens.common.erreurLorsDuChargementDesDonnees")} {dashboardError instanceof Error ? dashboardError.message : tx("screens.common.erreurInconnue")}
           </AlertDescription>
         </Alert>
       </div>
@@ -182,9 +183,9 @@ export default function FinancialAnalyticsPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Analyses Financières</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.admin.finances.analytics.page.analysesFinancieres")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Analyses approfondies et tendances des paiements étudiants
+            {tx("screens.gDashboard.admin.finances.analytics.page.analysesApprofondiesEtTendancesDesPaiements")}
           </p>
         </div>
         <div className="flex gap-3">
@@ -193,14 +194,14 @@ export default function FinancialAnalyticsPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="current_year">Année en cours</SelectItem>
-              <SelectItem value="last_year">Année précédente</SelectItem>
-              <SelectItem value="custom">Période personnalisée</SelectItem>
+              <SelectItem value="current_year">{tx("screens.common.anneeEnCours")}</SelectItem>
+              <SelectItem value="last_year">{tx("screens.common.anneePrecedente")}</SelectItem>
+              <SelectItem value="custom">{tx("screens.gDashboard.admin.finances.analytics.page.periodePersonnalisee")}</SelectItem>
             </SelectContent>
           </Select>
           <Link href="/admin/finances">
             <Button size="sm">
-              Retour au Tableau de Bord
+              {tx("screens.common.retourAuTableauDeBord")}
             </Button>
           </Link>
         </div>
@@ -209,7 +210,7 @@ export default function FinancialAnalyticsPage() {
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">Chargement des données...</span>
+          <span className="ml-2 text-gray-600">{tx("screens.common.chargementDesDonnees")}</span>
         </div>
       ) : (
         <>
@@ -224,13 +225,13 @@ export default function FinancialAnalyticsPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Taux de Collecte</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.tauxDeCollecte")}</p>
                     <p className="text-2xl font-bold text-green-600">
                       {collectionRate.toFixed(1)}%
                     </p>
                     <p className="text-xs text-green-600 flex items-center mt-1">
                       <TrendingUp className="h-3 w-3 mr-1" />
-                      {revenueChange >= 0 ? '+' : ''}{revenueChange.toFixed(1)}% ce mois
+                      {txn("screens.gDashboard.admin.finances.analytics.page.ceMois", { value: revenueChange >= 0 ? '+' : '', revenueChange: revenueChange.toFixed(1) })}
                     </p>
                   </div>
                   <div className="p-3 bg-green-100 rounded-full">
@@ -244,13 +245,13 @@ export default function FinancialAnalyticsPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Revenus Moyens</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.revenusMoyens")}</p>
                     <p className="text-2xl font-bold text-blue-600">
                       {formatCurrency(averageRevenue)}
                     </p>
                     <p className="text-xs text-blue-600 flex items-center mt-1">
                       <TrendingUp className="h-3 w-3 mr-1" />
-                      {revenueChange >= 0 ? '+' : ''}{revenueChange.toFixed(1)}% ce mois
+                      {txn("screens.gDashboard.admin.finances.analytics.page.ceMois", { value: revenueChange >= 0 ? '+' : '', revenueChange: revenueChange.toFixed(1) })}
                     </p>
                   </div>
                   <div className="p-3 bg-blue-100 rounded-full">
@@ -264,13 +265,13 @@ export default function FinancialAnalyticsPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Étudiants Actifs</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.etudiantsActifs")}</p>
                     <p className="text-2xl font-bold text-purple-600">
                       {activeStudentsCount}
                     </p>
                     <p className="text-xs text-purple-600 flex items-center mt-1">
                       <Users className="h-3 w-3 mr-1" />
-                      Total actifs
+                      {tx("screens.gDashboard.admin.finances.analytics.page.totalActifs")}
                     </p>
                   </div>
                   <div className="p-3 bg-purple-100 rounded-full">
@@ -284,13 +285,13 @@ export default function FinancialAnalyticsPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Retards de Paiement</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.analytics.page.retardsDePaiement")}</p>
                     <p className="text-2xl font-bold text-red-600">
                       {overdueCount}
                     </p>
                     <p className="text-xs text-red-600 flex items-center mt-1">
                       <AlertTriangle className="h-3 w-3 mr-1" />
-                      Étudiants en retard
+                      {tx("screens.gDashboard.admin.finances.analytics.page.etudiantsEnRetard")}
                     </p>
                   </div>
                   <div className="p-3 bg-red-100 rounded-full">
@@ -313,10 +314,10 @@ export default function FinancialAnalyticsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
-                Évolution des Revenus
+                {tx("screens.common.evolutionDesRevenus")}
               </CardTitle>
               <CardDescription>
-                Revenus mensuels vs objectifs (en millions XOF)
+                {tx("screens.gDashboard.admin.finances.analytics.page.revenusMensuelsVsObjectifsEnMillions")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -332,7 +333,7 @@ export default function FinancialAnalyticsPage() {
                 </ResponsiveContainer>
               ) : (
                 <div className="flex items-center justify-center h-[300px] text-gray-500">
-                  Aucune donnée disponible
+                  {tx("screens.common.aucuneDonneeDisponible")}
                 </div>
               )}
             </CardContent>
@@ -349,10 +350,10 @@ export default function FinancialAnalyticsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PieChart className="h-5 w-5" />
-                Méthodes de Paiement
+                {tx("screens.common.methodesDePaiement")}
               </CardTitle>
               <CardDescription>
-                Répartition des paiements par méthode
+                {tx("screens.gDashboard.admin.finances.analytics.page.repartitionDesPaiementsParMethode")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -378,7 +379,7 @@ export default function FinancialAnalyticsPage() {
                 </ResponsiveContainer>
               ) : (
                 <div className="flex items-center justify-center h-[300px] text-gray-500">
-                  Aucune donnée disponible
+                  {tx("screens.common.aucuneDonneeDisponible")}
                 </div>
               )}
             </CardContent>
@@ -396,10 +397,10 @@ export default function FinancialAnalyticsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Évolution des Transactions
+              {tx("screens.common.evolutionDesTransactions")}
             </CardTitle>
             <CardDescription>
-              Nombre de transactions par mois
+              {tx("screens.common.nombreDeTransactionsParMois")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -421,7 +422,7 @@ export default function FinancialAnalyticsPage() {
               </ResponsiveContainer>
             ) : (
               <div className="flex items-center justify-center h-[300px] text-gray-500">
-                Aucune donnée disponible
+                {tx("screens.common.aucuneDonneeDisponible")}
               </div>
             )}
           </CardContent>

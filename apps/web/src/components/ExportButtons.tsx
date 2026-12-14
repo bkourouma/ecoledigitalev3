@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Button } from "@ecoledigitale/ui";
 import { FileText, FileType, Loader2 } from "lucide-react";
@@ -39,7 +40,7 @@ export function ExportButtons({
   const [busy, setBusy] = useState<"pdf" | "word" | null>(null);
 
   const signaler = (e: any) => {
-    const message = e?.message ?? "Erreur lors de l'export.";
+    const message = e?.message ?? tx("screens.components.exportButtons.erreurLorsDeLExport");
     if (onError) onError(message);
     else alert(message);
   };
@@ -103,7 +104,7 @@ export function ExportButtons({
           ) : (
             <FileType className="h-4 w-4 mr-2" />
           )}
-          {labels?.word ?? "Word"}
+          {labels?.word ?? tx("screens.common.word")}
         </Button>
       )}
     </>

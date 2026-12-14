@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -56,14 +57,14 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 // Helper to format month names in French
 const formatMonth = (monthStr: string): string => {
   const [year, month] = monthStr.split('-');
-  const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+  const monthNames = [tx("screens.common.janvier"), tx("screens.common.fevrier"), tx("screens.common.mars"), tx("screens.common.avril"), tx("screens.common.mai"), tx("screens.common.juin"), tx("screens.common.juillet"), tx("screens.common.aout"), tx("screens.common.septembre"), tx("screens.common.octobre"), tx("screens.common.novembre"), tx("screens.common.decembre")];
   return `${monthNames[parseInt(month) - 1] || month} ${year}`;
 };
 
 // Helper to format month short names
 const formatMonthShort = (monthStr: string): string => {
   const [year, month] = monthStr.split('-');
-  const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+  const monthNames = [tx("screens.common.jan"), tx("screens.common.fev"), tx("screens.common.mar"), tx("screens.common.avr"), tx("screens.common.mai"), tx("screens.common.juin"), tx("screens.common.juil"), tx("screens.common.aou"), tx("screens.common.sep"), tx("screens.common.oct"), tx("screens.common.nov"), tx("screens.common.dec")];
   return `${monthNames[parseInt(month) - 1] || month} ${year}`;
 };
 
@@ -199,7 +200,7 @@ export default function MonthlyReportPage() {
 
   const handleExport = () => {
     // TODO: Implement export functionality
-    alert("Fonctionnalité d'export à venir");
+    alert(tx("screens.common.fonctionnaliteDExportAVenir"));
   };
 
   if (error) {
@@ -208,7 +209,7 @@ export default function MonthlyReportPage() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Erreur lors du chargement du rapport: {error instanceof Error ? error.message : "Erreur inconnue"}
+            {txn("screens.common.erreurLorsDuChargementDuRapport", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") })}
           </AlertDescription>
         </Alert>
       </div>
@@ -225,20 +226,20 @@ export default function MonthlyReportPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Rapport Mensuel</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.rapportMensuel")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Évolution des paiements par mois
+            {tx("screens.common.evolutionDesPaiementsParMois")}
           </p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
-            Exporter
+            {tx("screens.common.exporter")}
           </Button>
           <Link href="/admin/finances/reports">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           </Link>
         </div>
@@ -254,26 +255,26 @@ export default function MonthlyReportPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Filter className="h-5 w-5" />
-              Filtres
+              {tx("screens.common.filtres")}
             </CardTitle>
             <CardDescription>
-              Filtrez les données du rapport selon vos besoins
+              {tx("screens.common.filtrezLesDonneesDuRapportSelon")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               {/* Academic Year Filter */}
               <div>
-                <Label htmlFor="academicYear">Année Académique</Label>
+                <Label htmlFor="academicYear">{tx("screens.common.anneeAcademique")}</Label>
                 <Select
                   value={filters.academicYearId || "all"}
                   onValueChange={(value) => handleFilterChange("academicYearId", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="academicYear">
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -285,17 +286,17 @@ export default function MonthlyReportPage() {
 
               {/* Class Filter */}
               <div>
-                <Label htmlFor="class">Classe</Label>
+                <Label htmlFor="class">{tx("screens.common.classe")}</Label>
                 <Select
                   value={filters.classId || "all"}
                   onValueChange={(value) => handleFilterChange("classId", value === "all" ? "" : value)}
                   disabled={!filters.academicYearId}
                 >
                   <SelectTrigger id="class">
-                    <SelectValue placeholder="Toutes les classes" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesClasses")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les classes</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                     {classes.map((cls) => (
                       <SelectItem key={cls.id} value={cls.id}>
                         {cls.name}
@@ -307,27 +308,27 @@ export default function MonthlyReportPage() {
 
               {/* Fee Type Filter */}
               <div>
-                <Label htmlFor="feeType">Type de Frais</Label>
+                <Label htmlFor="feeType">{tx("screens.common.typeDeFrais")}</Label>
                 <Select
                   value={filters.feeType || "all"}
                   onValueChange={(value) => handleFilterChange("feeType", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="feeType">
-                    <SelectValue placeholder="Tous les types" />
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="inscription">Inscription</SelectItem>
-                    <SelectItem value="scolarite">Scolarité</SelectItem>
-                    <SelectItem value="annexes">Frais Annexes</SelectItem>
-                    <SelectItem value="autres">Autres</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="inscription">{tx("screens.common.inscription")}</SelectItem>
+                    <SelectItem value="scolarite">{tx("screens.common.scolarite")}</SelectItem>
+                    <SelectItem value="annexes">{tx("screens.common.fraisAnnexes2")}</SelectItem>
+                    <SelectItem value="autres">{tx("screens.common.autres")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {/* From Date Filter */}
               <div>
-                <Label htmlFor="fromDate">Date Début</Label>
+                <Label htmlFor="fromDate">{tx("screens.common.dateDebut")}</Label>
                 <Input
                   id="fromDate"
                   type="date"
@@ -338,7 +339,7 @@ export default function MonthlyReportPage() {
 
               {/* To Date Filter */}
               <div>
-                <Label htmlFor="toDate">Date Fin</Label>
+                <Label htmlFor="toDate">{tx("screens.common.dateFin")}</Label>
                 <Input
                   id="toDate"
                   type="date"
@@ -349,7 +350,7 @@ export default function MonthlyReportPage() {
             </div>
             <div className="mt-4">
               <Button variant="outline" size="sm" onClick={handleResetFilters}>
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           </CardContent>
@@ -359,7 +360,7 @@ export default function MonthlyReportPage() {
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">Chargement du rapport...</span>
+          <span className="ml-2 text-gray-600">{tx("screens.common.chargementDuRapport")}</span>
         </div>
       ) : (
         <>
@@ -374,12 +375,12 @@ export default function MonthlyReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Revenus Totaux</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.revenusTotaux")}</p>
                     <p className="text-2xl font-bold text-green-600">
                       {formatCurrency(stats.totalRevenue)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Sur {monthlyData.length} mois
+                      {txn("screens.gDashboard.admin.finances.reports.monthly.page.surMois", { monthlyDataLength: monthlyData.length })}
                     </p>
                   </div>
                   <div className="p-3 bg-green-100 rounded-full">
@@ -393,12 +394,12 @@ export default function MonthlyReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Revenus Moyens</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.revenusMoyens")}</p>
                     <p className="text-2xl font-bold text-blue-600">
                       {formatCurrency(stats.averageRevenue)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Par mois
+                      {tx("screens.gDashboard.admin.finances.reports.monthly.page.parMois")}
                     </p>
                   </div>
                   <div className="p-3 bg-blue-100 rounded-full">
@@ -412,12 +413,12 @@ export default function MonthlyReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Taux de Croissance</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.reports.monthly.page.tauxDeCroissance")}</p>
                     <p className={`text-2xl font-bold ${stats.growthRate >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                       {stats.growthRate >= 0 ? '+' : ''}{stats.growthRate.toFixed(1)}%
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Premier vs dernier mois
+                      {tx("screens.gDashboard.admin.finances.reports.monthly.page.premierVsDernierMois")}
                     </p>
                   </div>
                   <div className={`p-3 rounded-full ${stats.growthRate >= 0 ? 'bg-green-100' : 'bg-red-100'}`}>
@@ -435,12 +436,12 @@ export default function MonthlyReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Total Transactions</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.reports.monthly.page.totalTransactions")}</p>
                     <p className="text-2xl font-bold text-purple-600">
                       {stats.totalTransactions.toLocaleString()}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Moyenne: {Math.round(stats.averageTransactions)}/mois
+                      {txn("screens.gDashboard.admin.finances.reports.monthly.page.moyenneMois", { averageTransactions: Math.round(stats.averageTransactions) })}
                     </p>
                   </div>
                   <div className="p-3 bg-purple-100 rounded-full">
@@ -463,10 +464,10 @@ export default function MonthlyReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
-                    Évolution des Revenus
+                    {tx("screens.common.evolutionDesRevenus")}
                   </CardTitle>
                   <CardDescription>
-                    Tendances des revenus mensuels
+                    {tx("screens.gDashboard.admin.finances.reports.monthly.page.tendancesDesRevenusMensuels")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -484,7 +485,7 @@ export default function MonthlyReportPage() {
                         <YAxis tickFormatter={(value) => `${(value / 1000000).toFixed(1)}M`} />
                         <Tooltip 
                           formatter={(value: number) => formatCurrency(value)}
-                          labelFormatter={(label) => `Mois: ${label}`}
+                          labelFormatter={(label) => tx("screens.gDashboard.admin.finances.reports.monthly.page.mois", { label })}
                         />
                         <Area 
                           type="monotone" 
@@ -498,7 +499,7 @@ export default function MonthlyReportPage() {
                     </ResponsiveContainer>
                   ) : (
                     <div className="flex items-center justify-center h-[300px] text-gray-500">
-                      Aucune donnée disponible
+                      {tx("screens.common.aucuneDonneeDisponible")}
                     </div>
                   )}
                 </CardContent>
@@ -515,10 +516,10 @@ export default function MonthlyReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
-                    Évolution des Transactions
+                    {tx("screens.common.evolutionDesTransactions")}
                   </CardTitle>
                   <CardDescription>
-                    Nombre de transactions par mois
+                    {tx("screens.common.nombreDeTransactionsParMois")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -534,7 +535,7 @@ export default function MonthlyReportPage() {
                     </ResponsiveContainer>
                   ) : (
                     <div className="flex items-center justify-center h-[300px] text-gray-500">
-                      Aucune donnée disponible
+                      {tx("screens.common.aucuneDonneeDisponible")}
                     </div>
                   )}
                 </CardContent>
@@ -551,9 +552,9 @@ export default function MonthlyReportPage() {
             >
               <Card>
                 <CardHeader>
-                  <CardTitle>Détails Mensuels</CardTitle>
+                  <CardTitle>{tx("screens.gDashboard.admin.finances.reports.monthly.page.detailsMensuels")}</CardTitle>
                   <CardDescription>
-                    Vue détaillée des revenus et transactions par mois
+                    {tx("screens.gDashboard.admin.finances.reports.monthly.page.vueDetailleeDesRevenusEtTransactions")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -561,11 +562,11 @@ export default function MonthlyReportPage() {
                     <table className="w-full border-collapse">
                       <thead>
                         <tr className="border-b">
-                          <th className="text-left p-3 font-semibold">Mois</th>
-                          <th className="text-right p-3 font-semibold">Revenus</th>
-                          <th className="text-right p-3 font-semibold">Transactions</th>
-                          <th className="text-right p-3 font-semibold">Moyenne par Transaction</th>
-                          <th className="text-right p-3 font-semibold">Évolution</th>
+                          <th className="text-left p-3 font-semibold">{tx("screens.common.mois")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.revenus")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.transactions")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.gDashboard.admin.finances.reports.monthly.page.moyenneParTransaction")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.gDashboard.admin.finances.reports.monthly.page.evolution")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -615,14 +616,14 @@ export default function MonthlyReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-green-700">
                     <TrendingUp className="h-5 w-5" />
-                    Meilleur Mois
+                    {tx("screens.gDashboard.admin.finances.reports.monthly.page.meilleurMois")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
                     <p className="text-2xl font-bold text-green-700">{stats.bestMonth.monthFull}</p>
                     <p className="text-lg text-green-600">{formatCurrency(stats.bestMonth.revenue)}</p>
-                    <p className="text-sm text-gray-600">{stats.bestMonth.transactions} transactions</p>
+                    <p className="text-sm text-gray-600">{txn("screens.gDashboard.admin.finances.reports.monthly.page.transactions", { transactions: stats.bestMonth.transactions })}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -631,14 +632,14 @@ export default function MonthlyReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-red-700">
                     <TrendingDown className="h-5 w-5" />
-                    Mois le Plus Faible
+                    {tx("screens.gDashboard.admin.finances.reports.monthly.page.moisLePlusFaible")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
                     <p className="text-2xl font-bold text-red-700">{stats.worstMonth.monthFull}</p>
                     <p className="text-lg text-red-600">{formatCurrency(stats.worstMonth.revenue)}</p>
-                    <p className="text-sm text-gray-600">{stats.worstMonth.transactions} transactions</p>
+                    <p className="text-sm text-gray-600">{txn("screens.gDashboard.admin.finances.reports.monthly.page.transactions", { transactions: stats.worstMonth.transactions })}</p>
                   </div>
                 </CardContent>
               </Card>

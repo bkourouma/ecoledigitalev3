@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Loader2, RotateCcw } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -100,7 +101,7 @@ export function Rattrapages() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement des rattrapages…
+        {tx("screens.owner.pedagogie.rattrapages.chargementDesRattrapages")}
       </div>
     );
   }
@@ -109,7 +110,7 @@ export function Rattrapages() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -127,9 +128,9 @@ export function Rattrapages() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Rattrapages"
-        question="Qui repasse, et est-ce que la session 2 rattrape vraiment ?"
-        precision="Session 2 des unités d'enseignement professionnelles. La conduite en est exclue : elle se note, elle ne se repasse pas."
+        title={tx("screens.common.rattrapages")}
+        question={tx("screens.owner.pedagogie.rattrapages.quiRepasseEtEstCeQue")}
+        precision={tx("screens.owner.pedagogie.rattrapages.session2DesUnitesDEnseignement")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/pedagogie",
@@ -142,39 +143,39 @@ export function Rattrapages() {
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Étudiants en rattrapage
+              {tx("screens.owner.pedagogie.rattrapages.etudiantsEnRattrapage")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">
               {r.etudiantsConcernes}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              {r.notesSession2} note(s) de session 2
+              {txn("screens.owner.pedagogie.rattrapages.noteSDeSession2", { notesSession2: r.notesSession2 })}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Moyenne session 2
+              {tx("screens.owner.pedagogie.rattrapages.moyenneSession2")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">
               {note(r.moyenneSession2)}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              Session 1 : {note(r.moyenneSession1)}
+              {txn("screens.owner.pedagogie.rattrapages.session1", { moyenneSession1: note(r.moyenneSession1) })}
             </div>
           </CardContent>
         </Card>
         <Card className="sm:col-span-2">
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              La session 2 fait-elle progresser ?
+              {tx("screens.owner.pedagogie.rattrapages.laSession2FaitElleProgresser")}
             </div>
             {progresse === null ? (
               /* Ni verdict ni flèche sans les deux moyennes : une couleur seule
                  n'est pas une information. */
               <div className="mt-1 text-sm italic text-muted-foreground">
-                Non mesurable : il faut des notes dans les deux sessions.
+                {tx("screens.owner.pedagogie.rattrapages.nonMesurableIlFautDesNotes")}
               </div>
             ) : (
               <>
@@ -184,13 +185,12 @@ export function Rattrapages() {
                     color: progresse > 0 ? VIZ_STATUS.good : VIZ_STATUS.critical,
                   }}
                 >
-                  {progresse > 0 ? "+" : ""}
-                  {progresse.toFixed(2)} point(s)
+                  {txn("screens.owner.pedagogie.rattrapages.pointS", { value: progresse > 0 ? "+" : "", progresse: progresse.toFixed(2) })}
                 </div>
                 <div className="mt-0.5 text-xs text-muted-foreground">
                   {progresse > 0
-                    ? "La session 2 relève le niveau des étudiants qui la passent."
-                    : "La session 2 ne relève pas le niveau : elle repousse l'échec plutôt qu'elle ne le corrige."}
+                    ? tx("screens.owner.pedagogie.rattrapages.laSession2ReleveLeNiveau")
+                    : tx("screens.owner.pedagogie.rattrapages.laSession2NeRelevePas")}
                 </div>
               </>
             )}
@@ -202,12 +202,10 @@ export function Rattrapages() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <RotateCcw className="h-4 w-4" />
-            ECUE les plus reprises
+            {tx("screens.owner.pedagogie.rattrapages.ecueLesPlusReprises")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            Là où le programme casse. Deux ECUE qui concentrent les rattrapages d&apos;une
-            promotion justifient de revoir leur volume horaire ou leur enseignant, pas
-            d&apos;ajouter une session.
+            {tx("screens.owner.pedagogie.rattrapages.laOuLeProgrammeCasseDeux")}
           </p>
         </CardHeader>
         <CardContent>
@@ -215,16 +213,16 @@ export function Rattrapages() {
             <TableHeader>
               <TableRow>
                 <TableHead>ECUE</TableHead>
-                <TableHead>Classe</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">Moyenne</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.moyenne")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {r.ecueLesPlusReprises.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={4} className="text-sm text-muted-foreground">
-                    Aucune note de session 2 sur ce périmètre.
+                    {tx("screens.owner.pedagogie.rattrapages.aucuneNoteDeSession2Sur")}
                   </TableCell>
                 </TableRow>
               ) : (

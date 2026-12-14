@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -80,33 +81,34 @@ import type {
 const ALL = "__all__";
 
 const STATUS_LABELS: Record<OwnerPayrollStatus, string> = {
-  calculated: "Calculée",
-  approved: "Approuvée",
-  paid: "Versée",
-  disputed: "Contestée",
-  cancelled: "Annulée",
-  unpaid: "Impayée",
+  get calculated() { return tx("screens.owner.remuneration.masseSalariale.calculee"); },
+  get approved() { return tx("screens.owner.remuneration.masseSalariale.approuvee"); },
+  get paid() { return tx("screens.common.versee"); },
+  get disputed() { return tx("screens.owner.remuneration.masseSalariale.contestee"); },
+  get cancelled() { return tx("screens.common.annulee"); },
+  get unpaid() { return tx("screens.owner.remuneration.masseSalariale.impayee"); },
 };
 
 const ARCHIVE_LABELS: Record<OwnerPayrollArchive, string> = {
-  toutes: "Toutes",
-  actives: "Hors archives",
-  archivees: "Archivées seulement",
+  get toutes() { return tx("screens.common.toutes"); },
+  get actives() { return tx("screens.owner.remuneration.masseSalariale.horsArchives"); },
+  get archivees() { return tx("screens.owner.remuneration.masseSalariale.archiveesSeulement"); },
 };
 
-const MOIS = [
-  "janvier",
-  "février",
-  "mars",
-  "avril",
-  "mai",
-  "juin",
-  "juillet",
-  "août",
-  "septembre",
-  "octobre",
-  "novembre",
-  "décembre",
+/** Noms des mois, dans la langue active (évalués à l'appel). */
+const nomsDesMois = (): string[] => [
+  tx("screens.common.janvier2"),
+  tx("screens.common.fevrier2"),
+  tx("screens.common.mars2"),
+  tx("screens.common.avril2"),
+  tx("screens.common.mai2"),
+  tx("screens.common.juin2"),
+  tx("screens.common.juillet2"),
+  tx("screens.common.aout2"),
+  tx("screens.common.septembre2"),
+  tx("screens.common.octobre2"),
+  tx("screens.common.novembre2"),
+  tx("screens.common.decembre2"),
 ];
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -131,11 +133,11 @@ const fmtDate = (d: string | null): string => {
 const libellePeriode = (p: OwnerPayrollPeriodOption): string => {
   const [anD, moisD] = p.periodStart.split("-").map(Number);
   const [anF, moisF] = p.periodEnd.split("-").map(Number);
-  const suffixe = p.anneeScolaire ? ` — année ${p.anneeScolaire}` : "";
+  const suffixe = p.anneeScolaire ? (" " + tx("screens.owner.remuneration.masseSalariale.annee", { anneeScolaire: p.anneeScolaire })) : "";
   if (!anD || !moisD) return p.name + suffixe;
-  const premier = majuscule(`${MOIS[moisD - 1]} ${anD}`);
+  const premier = majuscule(`${nomsDesMois()[moisD - 1]} ${anD}`);
   if (!anF || !moisF || (anD === anF && moisD === moisF)) return premier + suffixe;
-  return `${premier} → ${MOIS[moisF - 1]} ${anF}${suffixe}`;
+  return `${premier} → ${nomsDesMois()[moisF - 1]} ${anF}${suffixe}`;
 };
 
 export function MasseSalariale() {
@@ -182,7 +184,7 @@ export function MasseSalariale() {
    */
   const enseignantsOfferts = useMemo(
     () => [
-      { value: "", label: "Tous les enseignants" },
+      { value: "", label: tx("screens.common.tousLesEnseignants") },
       ...(data?.teachers ?? []).map((t) => ({
         value: t.id,
         label: `${t.name} (${t.bulletins})`,
@@ -237,7 +239,7 @@ export function MasseSalariale() {
       return body;
     },
     onSuccess: async () => {
-      setFeedback({ type: "ok", message: "Paie approuvée." });
+      setFeedback({ type: "ok", message: tx("screens.owner.remuneration.masseSalariale.paieApprouvee") });
       await queryClient.invalidateQueries({ queryKey: ["owner-payroll", tenantId] });
     },
     onError: (e: Error) => setFeedback({ type: "err", message: e.message }),
@@ -448,7 +450,7 @@ export function MasseSalariale() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de la masse salariale…
+        {tx("screens.owner.remuneration.masseSalariale.chargementDeLaMasseSalariale")}
       </div>
     );
   }
@@ -457,10 +459,10 @@ export function MasseSalariale() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Chargement impossible."}
+          {error instanceof Error ? error.message : tx("screens.common.chargementImpossible")}
         </CardContent>
       </Card>
     );
@@ -469,9 +471,9 @@ export function MasseSalariale() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Masse salariale"
-        question="Combien je paie, à qui, et qu'est-ce qui attend ma signature ?"
-        precision="Rémunérations enseignantes, scolaire et professionnel confondus. Les bulletins annulés ou contestés sont exclus du total."
+        title={tx("screens.common.masseSalariale")}
+        question={tx("screens.owner.remuneration.masseSalariale.combienJePaieAQuiEt")}
+        precision={tx("screens.owner.remuneration.masseSalariale.remunerationsEnseignantesScolaireEtProfessio")}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/payroll",
@@ -482,25 +484,24 @@ export function MasseSalariale() {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Filtres</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.filtres")}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <div className="space-y-2">
-            <Label>Enseignant</Label>
+            <Label>{tx("screens.common.enseignant")}</Label>
             <SearchableSelect
               value={enseignantId}
               onChange={setEnseignantId}
-              placeholder="Tous les enseignants"
-              searchPlaceholder="Rechercher un enseignant…"
+              placeholder={tx("screens.common.tousLesEnseignants")}
+              searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
               options={enseignantsOfferts}
             />
             <p className="text-xs text-muted-foreground">
-              Seuls les enseignants ayant au moins un bulletin sont proposés ; le nombre
-              entre parenthèses est le leur.
+              {tx("screens.owner.remuneration.masseSalariale.seulsLesEnseignantsAyantAuMoins")}
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Année scolaire</Label>
+            <Label>{tx("screens.common.anneeScolaire")}</Label>
             <Select
               value={annee}
               // Changer d'année remet la période à « toutes » : garder une
@@ -515,7 +516,7 @@ export function MasseSalariale() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>Toutes les années</SelectItem>
+                <SelectItem value={ALL}>{tx("screens.common.toutesLesAnnees")}</SelectItem>
                 {data.anneesScolaires.map((a) => (
                   <SelectItem key={a} value={a}>
                     {a}
@@ -524,19 +525,17 @@ export function MasseSalariale() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              Année rattachée à la période de paie ; à défaut de rattachement en base, elle
-              est déduite du milieu de l&apos;intervalle, l&apos;année démarrant en
-              septembre — la même règle que la page administrateur des bulletins archivés.
+              {tx("screens.owner.remuneration.masseSalariale.anneeRattacheeALaPeriodeDe")}
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Période de paie</Label>
+            <Label>{tx("screens.owner.remuneration.masseSalariale.periodeDePaie")}</Label>
             <Select value={periodId} onValueChange={setPeriodId}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>Toutes les périodes</SelectItem>
+                <SelectItem value={ALL}>{tx("screens.common.toutesLesPeriodes")}</SelectItem>
                 {periodesOffertes.map((p) => (
                   <SelectItem key={p.id} value={p.id}>
                     {libellePeriode(p)}
@@ -545,18 +544,17 @@ export function MasseSalariale() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              Le mois et l&apos;année sont déduits de l&apos;intervalle de dates : le nom de
-              la période est saisi à la main et ne dit pas toujours ce qu&apos;il couvre.
+              {tx("screens.owner.remuneration.masseSalariale.leMoisEtLAnneeSont")}
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Statut de paie</Label>
+            <Label>{tx("screens.owner.remuneration.masseSalariale.statutDePaie")}</Label>
             <Select value={status} onValueChange={setStatus}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>Tous les statuts</SelectItem>
+                <SelectItem value={ALL}>{tx("screens.common.tousLesStatuts")}</SelectItem>
                 {statutsOfferts.map((s) => (
                   <SelectItem key={s.value} value={s.value}>
                     {s.label}
@@ -565,11 +563,11 @@ export function MasseSalariale() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              Seuls les statuts portés par au moins un bulletin du périmètre sont proposés.
+              {tx("screens.owner.remuneration.masseSalariale.seulsLesStatutsPortesParAu")}
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Archivage</Label>
+            <Label>{tx("screens.owner.remuneration.masseSalariale.archivage")}</Label>
             <Select
               value={archive}
               onValueChange={(v) => setArchive(v as OwnerPayrollArchive)}
@@ -593,8 +591,7 @@ export function MasseSalariale() {
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              Archiver classe un exercice clos ; ce n&apos;est pas une annulation, le
-              montant reste dans la masse salariale.
+              {tx("screens.owner.remuneration.masseSalariale.archiverClasseUnExerciceClosCe")}
             </p>
           </div>
         </CardContent>
@@ -602,29 +599,29 @@ export function MasseSalariale() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Masse salariale"
+          label={tx("screens.common.masseSalariale")}
           value={formatFcfa(data.kpis.masseSalariale)}
           icon={Banknote}
-          hint={`${data.kpis.bulletins} bulletin(s)`}
+          hint={tx("screens.owner.remuneration.masseSalariale.bulletinS", { bulletins: data.kpis.bulletins })}
         />
         <StatCard
-          label="Enseignants payés"
+          label={tx("screens.owner.remuneration.masseSalariale.enseignantsPayes")}
           value={String(data.kpis.enseignantsPayes)}
           icon={Users}
           hint={
             data.kpis.coutMoyenParEnseignant === null
-              ? "Coût moyen non mesuré"
-              : `${formatFcfa(data.kpis.coutMoyenParEnseignant)} en moyenne`
+              ? tx("screens.owner.remuneration.masseSalariale.coutMoyenNonMesure")
+              : tx("screens.owner.remuneration.masseSalariale.enMoyenne", { coutMoyenParEnseignant: formatFcfa(data.kpis.coutMoyenParEnseignant) })
           }
         />
         <StatCard
-          label="En attente de validation"
+          label={tx("screens.common.enAttenteDeValidation")}
           value={String(data.kpis.enAttenteValidation)}
           icon={FileSignature}
           hint={formatFcfa(data.kpis.montantEnAttente)}
         />
         <StatCard
-          label="Approuvé, non versé"
+          label={tx("screens.owner.remuneration.masseSalariale.approuveNonVerse")}
           value={String(data.kpis.approuveNonVerse)}
           icon={Wallet}
           hint={formatFcfa(data.kpis.montantApprouveNonVerse)}
@@ -635,28 +632,27 @@ export function MasseSalariale() {
       {data.kpis.montantHorsTotal > 0 && (
         <Card className="border-amber-300/70 bg-amber-50/50 dark:bg-amber-950/20">
           <CardContent className="py-3 text-sm">
-            {formatFcfa(data.kpis.montantHorsTotal)} de bulletins annulés ou contestés sont
-            exclus de la masse salariale affichée.
+            {txn("screens.owner.remuneration.masseSalariale.deBulletinsAnnulesOuContestesSont", { montantHorsTotal: formatFcfa(data.kpis.montantHorsTotal) })}
           </CardContent>
         </Card>
       )}
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Décomposition</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.remuneration.masseSalariale.decomposition")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Poste</TableHead>
-                <TableHead className="text-right">Montant</TableHead>
+                <TableHead>{tx("screens.common.poste")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {[
                 ["Base", data.breakdown.base],
-                ["Heures supplémentaires", data.breakdown.heuresSup],
+                [tx("screens.common.heuresSupplementaires"), data.breakdown.heuresSup],
                 ["Primes", data.breakdown.primes],
                 ["Retenues", data.breakdown.retenues],
               ].map(([label, montant]) => (
@@ -668,7 +664,7 @@ export function MasseSalariale() {
                 </TableRow>
               ))}
               <TableRow>
-                <TableCell className="font-semibold">Total</TableCell>
+                <TableCell className="font-semibold">{tx("screens.common.total")}</TableCell>
                 <TableCell className="text-right font-semibold tabular-nums">
                   {formatFcfa(data.breakdown.total)}
                 </TableCell>
@@ -680,10 +676,9 @@ export function MasseSalariale() {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Paies en attente de votre validation</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.remuneration.masseSalariale.paiesEnAttenteDeVotreValidation")}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Bulletins calculés, pas encore approuvés. Valider fait passer la paie au statut
-            « approuvée » ; le versement reste une étape distincte.
+            {tx("screens.owner.remuneration.masseSalariale.bulletinsCalculesPasEncoreApprouvesValider")}
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -700,10 +695,10 @@ export function MasseSalariale() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead>Période</TableHead>
-                <TableHead className="text-right">Calculée le</TableHead>
-                <TableHead className="text-right">Montant</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead>{tx("screens.common.periode")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.remuneration.masseSalariale.calculeeLe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
                 <TableHead className="w-[1%]" />
               </TableRow>
             </TableHeader>
@@ -711,7 +706,7 @@ export function MasseSalariale() {
               {data.pending.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-sm text-muted-foreground">
-                    Aucune paie en attente de validation.
+                    {tx("screens.owner.remuneration.masseSalariale.aucunePaieEnAttenteDeValidation")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -739,7 +734,7 @@ export function MasseSalariale() {
                         {valider.isPending && valider.variables === p.id ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
-                          "Valider"
+                          tx("screens.common.valider")
                         )}
                       </Button>
                     </TableCell>
@@ -752,42 +747,40 @@ export function MasseSalariale() {
       </Card>
 
       <BarChartCard
-        title="Évolution par période de paie"
-        subtitle="Les bulletins sont rattachés à des exercices, pas à des mois : la date de calcul ne dit pas quand le travail a été fait."
+        title={tx("screens.owner.remuneration.masseSalariale.evolutionParPeriodeDePaie")}
+        subtitle={tx("screens.owner.remuneration.masseSalariale.lesBulletinsSontRattachesADes")}
         data={evolution}
         categoryKey="periode"
-        series={[{ key: "montant", label: "Masse salariale", color: VIZ_SEQUENTIAL[2] }]}
+        series={[{ key: "montant", label: tx("screens.common.masseSalariale"), color: VIZ_SEQUENTIAL[2] }]}
         valueFormatter={formatFcfa}
         axisFormatter={formatFcfaCompact}
       />
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Coût par enseignant</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.remuneration.masseSalariale.coutParEnseignant")}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Somme réelle des bulletins sur le périmètre choisi. Aucun taux horaire
-            n&apos;est affiché : la table des heures d&apos;enseignement est vide, un coût
-            horaire calculé dessus vaudrait zéro.
+            {tx("screens.owner.remuneration.masseSalariale.sommeReelleDesBulletinsSurLe")}
           </p>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead className="text-right">Bulletins</TableHead>
-                <TableHead className="text-right">Base</TableHead>
-                <TableHead className="text-right">Heures sup.</TableHead>
-                <TableHead className="text-right">Primes</TableHead>
-                <TableHead className="text-right">Retenues</TableHead>
-                <TableHead className="text-right">Total</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.bulletins")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.base")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.heuresSup")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.remuneration.masseSalariale.primes")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.remuneration.masseSalariale.retenues")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.total")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.byTeacher.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    Aucune paie sur ce périmètre.
+                    {tx("screens.owner.remuneration.masseSalariale.aucunePaieSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -821,15 +814,12 @@ export function MasseSalariale() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base">
-            Bulletins — {data.bulletinsTotal}
+            {txn("screens.owner.remuneration.masseSalariale.bulletins", { bulletinsTotal: data.bulletinsTotal })}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Les lignes qui composent les totaux ci-dessus, telles que les montre la page
-            administrateur des bulletins archivés. Deux dates, deux actes :
-            «&nbsp;archivé&nbsp;» dit quand le montant a été arrêté, «&nbsp;versé&nbsp;»
-            quand l&apos;argent est parti.
+            {tx("screens.owner.remuneration.masseSalariale.lesLignesQuiComposentLesTotaux")}
             {data.bulletins.length < data.bulletinsTotal
-              ? ` Extrait : ${data.bulletins.length} lignes affichées.`
+              ? (" " + tx("screens.owner.remuneration.masseSalariale.extraitLignesAffichees", { bulletinsLength: data.bulletins.length }))
               : ""}
           </p>
         </CardHeader>
@@ -837,19 +827,19 @@ export function MasseSalariale() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead>Période</TableHead>
-                <TableHead>Statut</TableHead>
-                <TableHead className="text-right">Archivé le</TableHead>
-                <TableHead className="text-right">Versé le</TableHead>
-                <TableHead className="text-right">Montant</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead>{tx("screens.common.periode")}</TableHead>
+                <TableHead>{tx("screens.common.statut")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.archiveLe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.verseLe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.bulletins.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-sm text-muted-foreground">
-                    Aucun bulletin sur ce périmètre.
+                    {tx("screens.owner.remuneration.masseSalariale.aucunBulletinSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -893,8 +883,8 @@ export function MasseSalariale() {
                 onClick={() => setToutAfficher((v) => !v)}
               >
                 {toutAfficher
-                  ? `Réduire à ${BULLETINS_VISIBLES} lignes`
-                  : `Afficher les ${data.bulletins.length} lignes`}
+                  ? tx("screens.owner.remuneration.masseSalariale.reduireALignes", { bulletinsVisibles: BULLETINS_VISIBLES })
+                  : tx("screens.owner.remuneration.masseSalariale.afficherLesLignes", { bulletinsLength: data.bulletins.length })}
               </Button>
             </div>
           )}
@@ -904,21 +894,18 @@ export function MasseSalariale() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base">
-            Cours sans titulaire actif — {data.coursesWithoutTeacherTotal}
+            {txn("screens.owner.remuneration.masseSalariale.coursSansTitulaireActif", { coursesWithoutTeacherTotal: data.coursesWithoutTeacherTotal })}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Chacun est une heure qui sera assurée sans être rattachée à personne, donc sans
-            être payée à personne.
+            {tx("screens.owner.remuneration.masseSalariale.chacunEstUneHeureQuiSera")}
             {data.coursesWithoutTeacher.length < data.coursesWithoutTeacherTotal
-              ? ` Extrait : ${data.coursesWithoutTeacher.length} lignes affichées.`
+              ? (" " + tx("screens.owner.remuneration.masseSalariale.extraitLignesAffichees2", { coursesWithoutTeacherLength: data.coursesWithoutTeacher.length }))
               : ""}
           </p>
           {/* Nommer le défaut de données plutôt que gonfler le compteur avec. */}
           {data.coursesWithoutTeacherOrphaned > 0 && (
             <p className="text-sm text-amber-700 dark:text-amber-500">
-              {data.coursesWithoutTeacherOrphaned} rattachement(s) classe–matière sans
-              titulaire ne sont pas listables : la classe ou la matière référencée n&apos;existe
-              plus en base. Ce sont des données à réparer, pas des cours à pourvoir.
+              {txn("screens.owner.remuneration.masseSalariale.rattachementSClasseMatiereSansTitulaire", { coursesWithoutTeacherOrphaned: data.coursesWithoutTeacherOrphaned })}
             </p>
           )}
         </CardHeader>
@@ -926,8 +913,8 @@ export function MasseSalariale() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Classe</TableHead>
-                <TableHead>Cours</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead>{tx("screens.common.cours")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -935,8 +922,8 @@ export function MasseSalariale() {
                 <TableRow>
                   <TableCell colSpan={2} className="text-sm text-muted-foreground">
                     {data.coursesWithoutTeacherOrphaned > 0
-                      ? "Aucun cours listable sans titulaire. Les rattachements orphelins ci-dessus ne peuvent pas figurer dans ce tableau."
-                      : "Tous les cours ont un titulaire actif."}
+                      ? tx("screens.owner.remuneration.masseSalariale.aucunCoursListableSansTitulaireLes")
+                      : tx("screens.owner.remuneration.masseSalariale.tousLesCoursOntUnTitulaire")}
                   </TableCell>
                 </TableRow>
               ) : (

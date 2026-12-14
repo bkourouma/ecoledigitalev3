@@ -242,6 +242,9 @@ describe("sw.js — prédicats exportés", () => {
     expect(api.isVersionedStaticAsset(u("/_next/static/media/5a7b2c9d1e-s.p.woff2"))).toBe(true);
     expect(api.isVersionedStaticAsset(u("/_next/static/chunks/main-app.js"))).toBe(false);
     expect(api.isVersionedStaticAsset(u("/api/v1/x-0123456789abcdef.js"))).toBe(false);
+    // Catalogues de traduction : versionnés par leur contenu, donc mis en cache comme les fichiers de Next.
+    expect(api.isVersionedStaticAsset(u("/i18n/ar-0123456789abcdef.js"))).toBe(true);
+    expect(api.isVersionedStaticAsset(u("/i18n/ar.js"))).toBe(false);
   });
 
   it("le pré-cache ne contient aucune route d'API ni page privée", () => {

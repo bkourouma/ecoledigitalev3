@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -52,16 +53,16 @@ import {
  */
 
 const STATUT_PRESENCE: Record<string, { label: string; className: string }> = {
-  present: { label: "Présent", className: "bg-green-100 text-green-700" },
-  absent: { label: "Absence non justifiée", className: "bg-red-100 text-red-700" },
-  retard: { label: "Retard", className: "bg-amber-100 text-amber-700" },
-  excuse: { label: "Absence justifiée", className: "bg-blue-100 text-blue-700" },
+  present: { get label() { return tx("screens.common.present"); }, className: "bg-green-100 text-green-700" },
+  absent: { get label() { return tx("screens.professionnel.admin.presences.pSeanceId.page.absenceNonJustifiee"); }, className: "bg-red-100 text-red-700" },
+  retard: { get label() { return tx("screens.common.retard"); }, className: "bg-amber-100 text-amber-700" },
+  excuse: { get label() { return tx("screens.professionnel.admin.presences.pSeanceId.page.absenceJustifiee"); }, className: "bg-blue-100 text-blue-700" },
 };
 
 const ENSEIGNANT_SOURCE_LABEL: Record<string, string> = {
-  seance: "enseignant de la séance",
-  ecue: "enseignant affecté à l'ECUE dans la session",
-  session: "enseignant de la session",
+  get seance() { return tx("screens.common.enseignantDeLaSeance"); },
+  get ecue() { return tx("screens.professionnel.admin.presences.pSeanceId.page.enseignantAffecteALEcueDans"); },
+  get session() { return tx("screens.common.enseignantDeLaSession"); },
 };
 
 function fmtHeures(h: number | null | undefined): string {
@@ -196,7 +197,7 @@ export default function SeanceDetailPage() {
       }
       fermerModal();
     } catch (e) {
-      setActionError((e as Error)?.message ?? "Impossible d'enregistrer la justification.");
+      setActionError((e as Error)?.message ?? tx("screens.professionnel.admin.presences.pSeanceId.page.impossibleDEnregistrerLaJustification"));
     } finally {
       setPendingStudentId(null);
     }
@@ -208,7 +209,7 @@ export default function SeanceDetailPage() {
     try {
       await deleteJustificatifMut.mutateAsync({ seanceId, studentId });
     } catch (e) {
-      setActionError((e as Error)?.message ?? "Impossible de retirer le justificatif.");
+      setActionError((e as Error)?.message ?? tx("screens.professionnel.admin.presences.pSeanceId.page.impossibleDeRetirerLeJustificatif"));
     }
   }
 
@@ -220,7 +221,7 @@ export default function SeanceDetailPage() {
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (e) {
-      setActionError((e as Error)?.message ?? "Impossible d'ouvrir le justificatif.");
+      setActionError((e as Error)?.message ?? tx("screens.professionnel.admin.presences.pSeanceId.page.impossibleDOuvrirLeJustificatif"));
     }
   }
 
@@ -244,7 +245,7 @@ export default function SeanceDetailPage() {
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
-        Retour
+        {tx("screens.common.retour")}
       </button>
 
       {isLoading ? (
@@ -255,7 +256,7 @@ export default function SeanceDetailPage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Séance introuvable."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.common.seanceIntrouvable")}</p>
           </CardContent>
         </Card>
       ) : (
@@ -265,15 +266,15 @@ export default function SeanceDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               <ClipboardCheck className="h-7 w-7 text-indigo-500" />
               <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                {seance.seance_libelle || seance.libelle || "Séance"}
+                {seance.seance_libelle || seance.libelle || tx("screens.common.seance")}
               </h1>
               {nbMarques > 0 ? (
                 <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700">
-                  Appel effectué
+                  {tx("screens.common.appelEffectue")}
                 </span>
               ) : (
                 <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-                  Appel à faire
+                  {tx("screens.common.appelAFaire")}
                 </span>
               )}
             </div>
@@ -290,7 +291,7 @@ export default function SeanceDetailPage() {
           {/* Identité de la séance */}
           <Card className="shadow-sm">
             <CardContent className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2 xl:grid-cols-3">
-              <InfoBlock icon={<BookOpen className="h-4 w-4" />} label="Matière (ECUE)">
+              <InfoBlock icon={<BookOpen className="h-4 w-4" />} label={tx("screens.common.matiereEcue")}>
                 <div className="flex items-center gap-2">
                   {seance.ecue_code && (
                     <span className="rounded bg-indigo-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700">
@@ -301,14 +302,14 @@ export default function SeanceDetailPage() {
                 </div>
               </InfoBlock>
 
-              <InfoBlock icon={<Layers className="h-4 w-4" />} label="Unité d'enseignement (UE)">
+              <InfoBlock icon={<Layers className="h-4 w-4" />} label={tx("screens.common.uniteDEnseignementUe")}>
                 <span className="font-medium">{seance.ue_libelle ?? "—"}</span>
                 {seance.ue_code && (
                   <div className="font-mono text-xs text-muted-foreground">{seance.ue_code}</div>
                 )}
               </InfoBlock>
 
-              <InfoBlock icon={<CalendarRange className="h-4 w-4" />} label="Semestre · Session">
+              <InfoBlock icon={<CalendarRange className="h-4 w-4" />} label={tx("screens.professionnel.admin.presences.pSeanceId.page.semestreSession")}>
                 <span className="font-medium">{seance.semestre_libelle ?? "—"}</span>
                 <div className="text-xs text-muted-foreground">
                   {seance.session_libelle ?? "—"}
@@ -316,7 +317,7 @@ export default function SeanceDetailPage() {
                 </div>
               </InfoBlock>
 
-              <InfoBlock icon={<UserRound className="h-4 w-4" />} label="Enseignant">
+              <InfoBlock icon={<UserRound className="h-4 w-4" />} label={tx("screens.common.enseignant")}>
                 <span className="font-medium">{seance.enseignant_nom ?? "—"}</span>
                 {seance.enseignant_source && (
                   <div className="text-xs text-muted-foreground">
@@ -328,14 +329,14 @@ export default function SeanceDetailPage() {
                 )}
               </InfoBlock>
 
-              <InfoBlock icon={<Clock className="h-4 w-4" />} label="Appel enregistré par">
+              <InfoBlock icon={<Clock className="h-4 w-4" />} label={tx("screens.professionnel.admin.presences.pSeanceId.page.appelEnregistrePar")}>
                 <span className="font-medium">{seance.marque_par ?? "—"}</span>
                 <div className="text-xs text-muted-foreground">
-                  {seance.marque_le ? fmtDateHeureFr(seance.marque_le) : "aucun pointage"}
+                  {seance.marque_le ? fmtDateHeureFr(seance.marque_le) : tx("screens.professionnel.admin.presences.pSeanceId.page.aucunPointage")}
                 </div>
               </InfoBlock>
 
-              <InfoBlock icon={<MapPin className="h-4 w-4" />} label="Salle">
+              <InfoBlock icon={<MapPin className="h-4 w-4" />} label={tx("screens.common.salle")}>
                 <span className="font-medium">{seance.salle ?? "—"}</span>
               </InfoBlock>
             </CardContent>
@@ -344,16 +345,16 @@ export default function SeanceDetailPage() {
           {/* Décomptes */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
             <StatCard
-              label="Pointés"
+              label={tx("screens.professionnel.admin.presences.pSeanceId.page.pointes")}
               value={`${nbMarques}/${seance.nb_inscrits ?? items.length}`}
               color="from-indigo-500 to-blue-600"
             />
-            <StatCard label="Présents" value={nbPresent} color="from-emerald-500 to-green-600" />
-            <StatCard label="Absences non justifiées" value={nbAbsent} color="from-red-500 to-rose-600" />
-            <StatCard label="Absences justifiées" value={nbExcuse} color="from-blue-500 to-indigo-600" />
-            <StatCard label="Retards" value={nbRetard} color="from-amber-500 to-orange-600" />
+            <StatCard label={tx("screens.common.presents2")} value={nbPresent} color="from-emerald-500 to-green-600" />
+            <StatCard label={tx("screens.professionnel.admin.presences.pSeanceId.page.absencesNonJustifiees")} value={nbAbsent} color="from-red-500 to-rose-600" />
+            <StatCard label={tx("screens.common.absencesJustifiees")} value={nbExcuse} color="from-blue-500 to-indigo-600" />
+            <StatCard label={tx("screens.common.retards")} value={nbRetard} color="from-amber-500 to-orange-600" />
             <StatCard
-              label="Taux de présence"
+              label={tx("screens.common.tauxDePresence")}
               value={taux == null ? "—" : `${taux}%`}
               color="from-sky-500 to-cyan-600"
             />
@@ -366,7 +367,7 @@ export default function SeanceDetailPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher un étudiant…"
+                placeholder={tx("screens.common.rechercherUnEtudiant3")}
                 className="pl-9"
               />
             </div>
@@ -379,29 +380,27 @@ export default function SeanceDetailPage() {
               {focusStudentId ? (
                 <>
                   <span className="font-semibold">
-                    Pointage de{" "}
+                    {tx("screens.professionnel.admin.presences.pSeanceId.page.pointageDe")}{" "}
                     {focusItem
                       ? `${focusItem.first_name} ${focusItem.last_name}`
-                      : "l'étudiant consulté"}
+                      : tx("screens.professionnel.admin.presences.pSeanceId.page.lEtudiantConsulte")}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    · une absence justifiée est comptée comme telle dans le bulletin du semestre
+                    {tx("screens.professionnel.admin.presences.pSeanceId.page.uneAbsenceJustifieeEstCompteeComme")}
                   </span>
                   <Link
                     href={`/professionnel/admin/presences/${seanceId}`}
                     className="ml-auto shrink-0 rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted"
-                    title="Afficher le pointage de tous les étudiants de la séance"
+                    title={tx("screens.professionnel.admin.presences.pSeanceId.page.afficherLePointageDeTousLes")}
                   >
-                    Voir toute la séance
+                    {tx("screens.professionnel.admin.presences.pSeanceId.page.voirTouteLaSeance")}
                   </Link>
                 </>
               ) : (
                 <>
-                  <span className="font-semibold">Pointage de la séance</span>
+                  <span className="font-semibold">{tx("screens.professionnel.admin.presences.pSeanceId.page.pointageDeLaSeance")}</span>
                   <span className="text-xs text-muted-foreground">
-                    · {filteredItems.length} étudiant{filteredItems.length > 1 ? "s" : ""} inscrit
-                    {filteredItems.length > 1 ? "s" : ""} à la session · une absence justifiée est
-                    comptée comme telle dans le bulletin du semestre
+                    {txn("screens.professionnel.admin.presences.pSeanceId.page.etudiantInscritALaSessionUne", { filteredItemsLength: filteredItems.length, value: filteredItems.length > 1 ? "s" : "" })}
                   </span>
                 </>
               )}
@@ -415,29 +414,29 @@ export default function SeanceDetailPage() {
             <CardContent className="p-0 overflow-auto max-h-[65vh]">
               {focusIntrouvable ? (
                 <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
-                  <p>Cet étudiant n&apos;est pas inscrit au pointage de cette séance.</p>
+                  <p>{tx("screens.professionnel.admin.presences.pSeanceId.page.cetEtudiantNEstPasInscrit")}</p>
                   <Link
                     href={`/professionnel/admin/presences/${seanceId}`}
                     className="font-medium text-indigo-600 underline underline-offset-2"
                   >
-                    Voir le pointage complet
+                    {tx("screens.professionnel.admin.presences.pSeanceId.page.voirLePointageComplet")}
                   </Link>
                 </div>
               ) : filteredItems.length === 0 ? (
                 <p className="py-10 text-center text-muted-foreground text-sm">
-                  Aucun étudiant pour cette séance.
+                  {tx("screens.professionnel.admin.presences.pSeanceId.page.aucunEtudiantPourCetteSeance")}
                 </p>
               ) : (
                 <table className="min-w-full text-sm border-collapse">
                   <thead>
                     <tr className="bg-muted/50 border-b border-border text-left text-muted-foreground">
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Étudiant</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Matricule</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Statut</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Pointé le</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Pointé par</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.common.etudiant")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.common.matricule2")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.common.statut")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.professionnel.admin.presences.pSeanceId.page.pointeLe")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.professionnel.admin.presences.pSeanceId.page.pointePar")}</th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium text-right">
-                        Justification
+                        {tx("screens.professionnel.admin.presences.pSeanceId.page.justification")}
                       </th>
                     </tr>
                   </thead>
@@ -463,12 +462,12 @@ export default function SeanceDetailPage() {
                                 st?.className ?? "bg-gray-100 text-gray-600"
                               }`}
                             >
-                              {st?.label ?? "Non pointé"}
+                              {st?.label ?? tx("screens.common.nonPointe")}
                             </span>
                             {it.justificatif && (
                               <span
                                 className="ml-1.5 inline-flex items-center text-blue-600"
-                                title="Justificatif PDF joint"
+                                title={tx("screens.professionnel.admin.presences.pSeanceId.page.justificatifPdfJoint")}
                               >
                                 <Paperclip className="h-3.5 w-3.5" />
                               </span>
@@ -484,27 +483,27 @@ export default function SeanceDetailPage() {
                             {pendingStudentId === it.student_id ? (
                               <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                Enregistrement…
+                                {tx("screens.common.enregistrement2")}
                               </span>
                             ) : it.attendance_statut === "absent" ? (
                               <button
                                 onClick={() => ouvrirModal(it)}
                                 disabled={justifyMut.isPending}
                                 className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100 disabled:opacity-50"
-                                title="Compter cette absence comme justifiée dans le bulletin"
+                                title={tx("screens.professionnel.admin.presences.pSeanceId.page.compterCetteAbsenceCommeJustifieeDans")}
                               >
                                 <ShieldCheck className="h-3.5 w-3.5" />
-                                Justifier
+                                {tx("screens.professionnel.admin.presences.pSeanceId.page.justifier")}
                               </button>
                             ) : it.attendance_statut === "excuse" ? (
                               <button
                                 onClick={() => ouvrirModal(it)}
                                 disabled={justifyMut.isPending}
                                 className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100 disabled:opacity-50"
-                                title="Voir le motif, le justificatif et l'auteur de la justification"
+                                title={tx("screens.professionnel.admin.presences.pSeanceId.page.voirLeMotifLeJustificatifEt")}
                               >
                                 <FileText className="h-3.5 w-3.5" />
-                                Motif
+                                {tx("screens.common.motif")}
                               </button>
                             ) : (
                               <span className="text-muted-foreground">—</span>
@@ -524,7 +523,7 @@ export default function SeanceDetailPage() {
             className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
-            Revenir aux présences
+            {tx("screens.professionnel.admin.presences.pSeanceId.page.revenirAuxPresences")}
           </Link>
 
           {/* Justification : consultation du motif, du justificatif et de l'auteur */}
@@ -540,26 +539,24 @@ export default function SeanceDetailPage() {
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
                   <ShieldCheck className="h-5 w-5 text-blue-500" />
                   {justifying.attendance_statut === "excuse"
-                    ? "Justification de l'absence"
-                    : "Justifier l'absence"}
+                    ? tx("screens.professionnel.admin.presences.pSeanceId.page.justificationDeLAbsence")
+                    : tx("screens.professionnel.admin.presences.pSeanceId.page.justifierLAbsence")}
                 </h2>
                 <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                  {justifying.first_name} {justifying.last_name}
-                  {justifying.matricule ? ` · ${justifying.matricule}` : ""} — séance du{" "}
-                  {fmtDateLongueFr(seance?.date)}
+                  {txn("screens.professionnel.admin.presences.pSeanceId.page.seanceDu", { first_name: justifying.first_name, last_name: justifying.last_name, value: justifying.matricule ? ` · ${justifying.matricule}` : "", date: fmtDateLongueFr(seance?.date) })}
                 </p>
 
                 {/* Ce qui est déjà enregistré */}
                 {justifying.attendance_statut === "excuse" && (
                   <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-3 text-sm">
                     <p>
-                      <span className="font-medium">Motif enregistré : </span>
+                      <span className="font-medium">{tx("screens.professionnel.admin.presences.pSeanceId.page.motifEnregistre")} </span>
                       {justifying.justification || (
-                        <span className="text-muted-foreground">non renseigné</span>
+                        <span className="text-muted-foreground">{tx("screens.professionnel.admin.presences.pSeanceId.page.nonRenseigne")}</span>
                       )}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Justifiée par {justifying.justifie_par ?? "—"}
+                      {txn("screens.professionnel.admin.presences.pSeanceId.page.justifieePar", { value: justifying.justifie_par ?? "—" })}
                       {justifying.justifie_le ? ` — ${fmtDateHeureFr(justifying.justifie_le)}` : ""}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -570,7 +567,7 @@ export default function SeanceDetailPage() {
                             className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-100"
                           >
                             <FileText className="h-3.5 w-3.5" />
-                            Ouvrir le justificatif
+                            {tx("screens.professionnel.admin.presences.pSeanceId.page.ouvrirLeJustificatif")}
                           </button>
                           <span className="text-xs text-muted-foreground">
                             {justifying.justificatif_nom}
@@ -584,12 +581,12 @@ export default function SeanceDetailPage() {
                             className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground hover:bg-muted disabled:opacity-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
-                            Retirer le PDF
+                            {tx("screens.professionnel.admin.presences.pSeanceId.page.retirerLePdf")}
                           </button>
                         </>
                       ) : (
                         <span className="text-xs text-muted-foreground">
-                          Aucun justificatif joint.
+                          {tx("screens.professionnel.admin.presences.pSeanceId.page.aucunJustificatifJoint")}
                         </span>
                       )}
                     </div>
@@ -597,7 +594,7 @@ export default function SeanceDetailPage() {
                 )}
 
                 <label className="mt-4 block text-sm font-medium" htmlFor="motif-justification">
-                  Motif
+                  {tx("screens.common.motif")}
                 </label>
                 <textarea
                   id="motif-justification"
@@ -606,16 +603,16 @@ export default function SeanceDetailPage() {
                   maxLength={500}
                   rows={3}
                   autoFocus
-                  placeholder="Certificat médical, convocation officielle, décès dans la famille…"
+                  placeholder={tx("screens.professionnel.admin.presences.pSeanceId.page.certificatMedicalConvocationOfficielleDecesD")}
                   className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-indigo-400"
                 />
                 <p className="mt-1 text-xs text-muted-foreground">{motif.length}/500</p>
 
                 <label className="mt-4 block text-sm font-medium" htmlFor="justificatif-pdf">
-                  Justificatif (PDF)
+                  {tx("screens.professionnel.admin.presences.pSeanceId.page.justificatifPdf")}
                   {justifying.justificatif && (
                     <span className="ml-1 font-normal text-muted-foreground">
-                      — en déposer un nouveau remplacera celui déjà joint
+                      {tx("screens.professionnel.admin.presences.pSeanceId.page.enDeposerUnNouveauRemplaceraCelui")}
                     </span>
                   )}
                 </label>
@@ -629,9 +626,8 @@ export default function SeanceDetailPage() {
                 <p className="mt-1 text-xs text-muted-foreground">
                   {fichier
                     ? `${fichier.name} · ${fmtTaille(fichier.size)}`
-                    : "Facultatif · PDF uniquement"}
-                  {" · "}le motif est enregistré avec votre nom et la date. L'absence est comptée
-                  comme justifiée dans le bulletin du semestre.
+                    : tx("screens.professionnel.admin.presences.pSeanceId.page.facultatifPdfUniquement")}
+                  {" "}{tx("screens.professionnel.admin.presences.pSeanceId.page.leMotifEstEnregistreAvecVotre")}
                 </p>
 
                 {actionError && (
@@ -647,17 +643,17 @@ export default function SeanceDetailPage() {
                       onClick={() => setJustification(justifying.student_id, false)}
                       disabled={justifyMut.isPending}
                       className="mr-auto inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted disabled:opacity-50"
-                      title="Repasser cette absence en non justifiée (le justificatif est supprimé)"
+                      title={tx("screens.professionnel.admin.presences.pSeanceId.page.repasserCetteAbsenceEnNonJustifiee")}
                     >
                       <Undo2 className="h-4 w-4" />
-                      Retirer la justification
+                      {tx("screens.professionnel.admin.presences.pSeanceId.page.retirerLaJustification")}
                     </button>
                   )}
                   <button
                     onClick={fermerModal}
                     className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted"
                   >
-                    Fermer
+                    {tx("screens.common.fermer")}
                   </button>
                   <button
                     onClick={() => setJustification(justifying.student_id, true, motif)}
@@ -669,7 +665,7 @@ export default function SeanceDetailPage() {
                     ) : (
                       <ShieldCheck className="h-4 w-4" />
                     )}
-                    Enregistrer
+                    {tx("screens.common.enregistrer")}
                   </button>
                 </div>
               </div>

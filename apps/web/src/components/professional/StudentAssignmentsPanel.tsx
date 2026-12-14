@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import {
@@ -35,8 +36,8 @@ import {
 import { OnlineEvaluationPlayer } from "@/components/professional/OnlineEvaluationPlayer";
 
 const EVALUATION_TYPE_LABEL: Record<string, string> = {
-  online: "En ligne",
-  pdf: "Sujet PDF",
+  get online() { return tx("screens.common.enLigne"); },
+  get pdf() { return tx("screens.common.sujetPdf"); },
   ai_generated: "IA",
 };
 
@@ -70,11 +71,11 @@ const STATUT_BADGE: Record<string, string> = {
 };
 
 const STATUT_LABEL: Record<string, string> = {
-  en_attente: "À faire",
-  soumis: "Soumis",
-  en_correction: "En correction",
-  note: "Noté",
-  rejete: "Rejeté",
+  get en_attente() { return tx("screens.common.aFaire"); },
+  get soumis() { return tx("screens.common.soumis"); },
+  get en_correction() { return tx("screens.common.enCorrection"); },
+  get note() { return tx("screens.common.note2"); },
+  get rejete() { return tx("screens.common.rejete"); },
 };
 
 function fmtDateTime(s?: string | null): string {
@@ -107,7 +108,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
     return (
       <Card>
         <CardContent className="py-6 text-sm text-red-700">
-          {(assignmentsQuery.error as Error)?.message ?? "Erreur de chargement."}
+          {(assignmentsQuery.error as Error)?.message ?? tx("screens.common.erreurDeChargement3")}
         </CardContent>
       </Card>
     );
@@ -116,15 +117,15 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Évaluations & notes</CardTitle>
+        <CardTitle>{tx("screens.common.evaluationsNotes")}</CardTitle>
         <CardDescription>
-          Devoirs, contrôles et examens de cette matière. Cliquez sur une évaluation pour la rendre.
+          {tx("screens.components.professional.studentAssignmentsPanel.devoirsControlesEtExamensDeCette")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {items.length === 0 ? (
           <p className="text-sm text-muted-foreground py-4">
-            Aucune évaluation publiée pour cette matière.
+            {tx("screens.components.professional.studentAssignmentsPanel.aucuneEvaluationPublieePourCetteMatiere")}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -176,7 +177,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                       <div className="flex flex-wrap gap-2 mt-1.5 text-[11px]">
                         <EvaluationTypeBadge type={a.evaluation_type} />
                         <span className="text-muted-foreground">
-                          Note&nbsp;/{a.note_max} · Coef.&nbsp;{a.coefficient}
+                          {txn("screens.components.professional.studentAssignmentsPanel.noteCoef", { note_max: a.note_max, coefficient: a.coefficient })}
                         </span>
                         {a.due_at && (
                           <span
@@ -186,7 +187,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                           >
                             <Clock className="h-3 w-3" />
                             {fmtDateTime(a.due_at)}
-                            {overdue && " (en retard)"}
+                            {overdue && (" " + tx("screens.components.professional.studentAssignmentsPanel.enRetard"))}
                           </span>
                         )}
                         <span
@@ -200,7 +201,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                       {a.subject_content && (
                         <details className="mt-2 rounded-md border border-border bg-background/60 px-2.5 py-1.5 text-xs">
                           <summary className="cursor-pointer text-foreground font-medium">
-                            📄 Voir l'énoncé
+                            {tx("screens.components.professional.studentAssignmentsPanel.voirLEnonce")}
                           </summary>
                           <p className="mt-2 whitespace-pre-line text-muted-foreground">
                             {a.subject_content}
@@ -220,7 +221,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                           className="mt-2 inline-flex items-center gap-1.5 text-xs text-blue-500 hover:underline"
                         >
                           <Download className="h-3.5 w-3.5" />
-                          Récupérer le sujet (PDF / Word)
+                          {tx("screens.components.professional.studentAssignmentsPanel.recupererLeSujetPdfWord")}
                         </button>
                       )}
 
@@ -244,14 +245,14 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                     {!isSubmitted && a.statut !== "cloture" && (
                       <Button size="sm" onClick={() => setSubmitting(a)}>
                         <Send className="h-3.5 w-3.5 mr-1.5" />
-                        Rendre
+                        {tx("screens.components.professional.studentAssignmentsPanel.rendre")}
                       </Button>
                     )}
                     {/* Évaluation clôturée par l'enseignant et étudiant n'a pas rendu */}
                     {a.statut === "cloture" && !isSubmitted && (
                       <span className="text-xs text-red-600 inline-flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" />
-                        Clôturé
+                        {tx("screens.common.cloture")}
                       </span>
                     )}
                     {/* Déjà soumis : étiquette + bouton « Voir » (consultation seule) */}
@@ -265,7 +266,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                           }`}
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          {isGraded ? "Noté" : "Devoir soumis"}
+                          {isGraded ? tx("screens.common.note2") : tx("screens.components.professional.studentAssignmentsPanel.devoirSoumis")}
                         </span>
                         <Button
                           size="sm"
@@ -273,7 +274,7 @@ export function StudentAssignmentsPanel({ subjectId }: Props) {
                           onClick={() => setSubmitting(a)}
                         >
                           <FileText className="h-3.5 w-3.5 mr-1.5" />
-                          Voir ma copie
+                          {tx("screens.components.professional.studentAssignmentsPanel.voirMaCopie")}
                         </Button>
                       </>
                     )}
@@ -342,7 +343,7 @@ function SubmissionModal({
     const hasFile = !!file;
     const keepsExisting = !!existingSubmissionFileUrl && !removeExistingFile && !hasFile;
     if (!contenu.trim() && !hasFile && !keepsExisting) {
-      setError("Saisissez une réponse texte ou joignez un fichier.");
+      setError(tx("screens.components.professional.studentAssignmentsPanel.saisissezUneReponseTexteOuJoignez"));
       return;
     }
     try {
@@ -362,7 +363,7 @@ function SubmissionModal({
       }
       onSubmitted();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la soumission.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSoumission3"));
     }
   }
 
@@ -377,13 +378,13 @@ function SubmissionModal({
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
             <h3 className="font-semibold">
-              {readOnly ? "Ma copie — " : "Rendre — "}
+              {readOnly ? (tx("screens.common.maCopie") + " ") : (tx("screens.components.professional.studentAssignmentsPanel.rendre2") + " ")}
               {assignment.titre}
             </h3>
             <p className="text-xs text-muted-foreground">
-              /{assignment.note_max} · Coef. {assignment.coefficient}
+              {txn("screens.components.professional.studentAssignmentsPanel.coef", { note_max: assignment.note_max, coefficient: assignment.coefficient })}
               {assignment.due_at && (
-                <> · Échéance {fmtDateTime(assignment.due_at)}</>
+                <> {txn("screens.components.professional.studentAssignmentsPanel.echeance", { due_at: fmtDateTime(assignment.due_at) })}</>
               )}
             </p>
           </div>
@@ -396,23 +397,23 @@ function SubmissionModal({
             <div className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-sm flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-blue-500 shrink-0" />
               <span>
-                Votre copie a déjà été <span className="font-medium">soumise</span>.{" "}
+                {tx("screens.components.professional.studentAssignmentsPanel.votreCopieADejaEte")} <span className="font-medium">{tx("screens.components.professional.studentAssignmentsPanel.soumise")}</span>.{" "}
                 {subStatut === "note"
-                  ? `Notée ${assignment.note}/${assignment.note_max}.`
-                  : "Vous ne pouvez plus la modifier."}
+                  ? tx("screens.components.professional.studentAssignmentsPanel.notee", { note: assignment.note, note_max: assignment.note_max })
+                  : tx("screens.components.professional.studentAssignmentsPanel.vousNePouvezPlusLaModifier")}
               </span>
             </div>
           )}
           {assignment.description && (
             <div className="rounded-md bg-blue-500/10 border border-blue-500/30 p-3 text-sm">
-              <p className="font-medium text-blue-500 mb-1">Consigne</p>
+              <p className="font-medium text-blue-500 mb-1">{tx("screens.components.professional.studentAssignmentsPanel.consigne")}</p>
               <p className="whitespace-pre-line">{assignment.description}</p>
             </div>
           )}
           {assignment.subject_content && (
             <div className="rounded-md bg-muted/40 border border-border p-3 text-sm">
               <p className="font-medium mb-1 flex items-center gap-1.5">
-                <FileText className="h-4 w-4" /> Énoncé du sujet
+                <FileText className="h-4 w-4" /> {tx("screens.components.professional.studentAssignmentsPanel.enonceDuSujet")}
               </p>
               <p className="whitespace-pre-line text-muted-foreground">
                 {assignment.subject_content}
@@ -424,13 +425,13 @@ function SubmissionModal({
               type="button"
               onClick={() =>
                 openAssignmentSubjectDocument(assignment.subject_document_url).catch((err) =>
-                  setError(err?.message ?? "Erreur lors de l'ouverture du sujet.")
+                  setError(err?.message ?? tx("screens.components.professional.studentAssignmentsPanel.erreurLorsDeLOuvertureDu"))
                 )
               }
               className="inline-flex items-center gap-2 rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-sm text-blue-500 hover:bg-blue-500/20 transition-colors"
             >
               <Download className="h-4 w-4" />
-              Récupérer le sujet (PDF / Word)
+              {tx("screens.components.professional.studentAssignmentsPanel.recupererLeSujetPdfWord")}
             </button>
           )}
           {error && (
@@ -439,7 +440,7 @@ function SubmissionModal({
             </div>
           )}
           <div className="space-y-1">
-            <label className="text-sm font-medium">Votre réponse</label>
+            <label className="text-sm font-medium">{tx("screens.common.votreReponse")}</label>
             <textarea
               value={contenu}
               onChange={(e) => setContenu(e.target.value)}
@@ -447,12 +448,12 @@ function SubmissionModal({
               disabled={readOnly}
               readOnly={readOnly}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm disabled:opacity-70"
-              placeholder="Tapez votre réponse, votre dissertation ou les liens vers vos productions."
+              placeholder={tx("screens.components.professional.studentAssignmentsPanel.tapezVotreReponseVotreDissertationOu")}
             />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium flex items-center gap-1">
-              <Download className="w-3 h-3 rotate-180" /> Joindre un fichier (PDF, Word, image…)
+              <Download className="w-3 h-3 rotate-180" /> {tx("screens.components.professional.studentAssignmentsPanel.joindreUnFichierPdfWordImage")}
             </label>
             {existingSubmissionFileUrl && !file && !removeExistingFile && (
               <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm">
@@ -460,13 +461,13 @@ function SubmissionModal({
                   type="button"
                   onClick={() =>
                     openSubmissionFile(existingSubmissionFileUrl).catch((err) =>
-                      setError(err?.message ?? "Erreur lors de l'ouverture.")
+                      setError(err?.message ?? tx("screens.components.professional.studentAssignmentsPanel.erreurLorsDeLOuverture"))
                     )
                   }
                   className="flex items-center gap-2 text-blue-500 hover:underline truncate"
                 >
                   <FileText className="w-4 h-4 shrink-0" />
-                  Pièce jointe actuelle — ouvrir
+                  {tx("screens.components.professional.studentAssignmentsPanel.pieceJointeActuelleOuvrir")}
                 </button>
                 {!readOnly && (
                   <button
@@ -474,7 +475,7 @@ function SubmissionModal({
                     onClick={() => setRemoveExistingFile(true)}
                     className="text-xs text-red-500 hover:underline"
                   >
-                    Retirer
+                    {tx("screens.common.retirer")}
                   </button>
                 )}
               </div>
@@ -493,31 +494,30 @@ function SubmissionModal({
             )}
             {file && (
               <p className="text-xs text-muted-foreground">
-                Fichier sélectionné :{" "}
-                <span className="font-medium">{file.name}</span> (
-                {(file.size / (1024 * 1024)).toFixed(2)} Mo)
+                {tx("screens.common.fichierSelectionne")}{" "}
+                <span className="font-medium">{file.name}</span> {txn("screens.common.mo", { value: (file.size / (1024 * 1024)).toFixed(2) })}
               </p>
             )}
             {existingSubmissionFileUrl && removeExistingFile && !file && (
               <p className="text-xs text-amber-500">
-                Le fichier sera retiré à l'enregistrement.{" "}
+                {tx("screens.components.professional.studentAssignmentsPanel.leFichierSeraRetireAL")}{" "}
                 <button
                   type="button"
                   onClick={() => setRemoveExistingFile(false)}
                   className="underline"
                 >
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </button>
               </p>
             )}
             <p className="text-[11px] text-muted-foreground">
-              Formats acceptés : PDF, Word (.doc, .docx), image, archive ZIP.
+              {tx("screens.components.professional.studentAssignmentsPanel.formatsAcceptesPdfWordDocDocx")}
             </p>
           </div>
         </div>
         <div className="flex justify-end gap-2 px-4 py-3 border-t border-border bg-muted/40">
           <Button type="button" variant="outline" onClick={onClose}>
-            {readOnly ? "Fermer" : "Annuler"}
+            {readOnly ? tx("screens.common.fermer") : tx("screens.common.annuler")}
           </Button>
           {!readOnly && (
             <Button type="submit" disabled={isPending}>
@@ -526,7 +526,7 @@ function SubmissionModal({
               ) : (
                 <CheckCircle2 className="h-4 w-4 mr-2" />
               )}
-              Soumettre
+              {tx("screens.common.soumettre")}
             </Button>
           )}
         </div>

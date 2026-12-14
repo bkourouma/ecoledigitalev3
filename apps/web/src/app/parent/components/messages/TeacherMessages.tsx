@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, memo, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -94,13 +95,13 @@ export const TeacherMessages = memo(function TeacherMessages({
     
     switch (priorityLevel) {
       case 'urgent':
-        return <Badge className="bg-red-100 text-red-800">Urgent</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.urgent")}</Badge>;
       case 'high':
-        return <Badge className="bg-orange-100 text-orange-800">Élevé</Badge>;
+        return <Badge className="bg-orange-100 text-orange-800">{tx("screens.common.eleve")}</Badge>;
       case 'normal':
-        return <Badge className="bg-blue-100 text-blue-800">Normal</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.normal")}</Badge>;
       case 'low':
-        return <Badge className="bg-green-100 text-green-800">Faible</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.faible")}</Badge>;
       default:
         return null;
     }
@@ -128,8 +129,8 @@ export const TeacherMessages = memo(function TeacherMessages({
   if (isLoading) {
     return (
       <MessageListSkeleton
-        title="Messages des Enseignants"
-        description="Messages reçus des enseignants pour vos enfants"
+        title={tx("screens.common.messagesDesEnseignants")}
+        description={tx("screens.parent.components.messages.teacherMessages.messagesRecusDesEnseignantsPourVos")}
         itemCount={3}
       />
     );
@@ -142,17 +143,17 @@ export const TeacherMessages = memo(function TeacherMessages({
         <CardHeader>
           <CardTitle className="flex items-center gap-2" id="error-title">
             <MessageSquare className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-            Messages des Enseignants
+            {tx("screens.common.messagesDesEnseignants")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center" role="alert" aria-labelledby="error-title">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium mb-2">Erreur lors du chargement des messages</p>
+            <p className="text-red-600 font-medium mb-2">{tx("screens.common.erreurLorsDuChargementDesMessages")}</p>
             <p className="text-gray-600 text-sm mb-4">{error.message}</p>
             <Button onClick={handleRetry} variant="outline" className="flex items-center gap-2">
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -167,10 +168,10 @@ export const TeacherMessages = memo(function TeacherMessages({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-emerald-600" />
-            Messages des Enseignants
+            {tx("screens.common.messagesDesEnseignants")}
           </CardTitle>
           <CardDescription>
-            Messages reçus des enseignants pour vos enfants
+            {tx("screens.parent.components.messages.teacherMessages.messagesRecusDesEnseignantsPourVos")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -178,7 +179,7 @@ export const TeacherMessages = memo(function TeacherMessages({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {children && children.length > 0 && (
@@ -187,10 +188,10 @@ export const TeacherMessages = memo(function TeacherMessages({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`teacher-messages-child-${index}`} value={child.id}>
                         {child.name}
@@ -204,37 +205,37 @@ export const TeacherMessages = memo(function TeacherMessages({
                 onValueChange={(value) => handleFilterChange('readStatus', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Statut de lecture" />
+                  <SelectValue placeholder={tx("screens.common.statutDeLecture")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="read">Lu</SelectItem>
-                  <SelectItem value="unread">Non lu</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="read">{tx("screens.common.lu")}</SelectItem>
+                  <SelectItem value="unread">{tx("screens.common.nonLu")}</SelectItem>
                 </SelectContent>
               </Select>
               <Input
                 type="date"
-                placeholder="Date de début"
+                placeholder={tx("screens.common.dateDeDebut2")}
                 value={filters.startDate || ''}
                 onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
               />
               <Input
                 type="date"
-                placeholder="Date de fin"
+                placeholder={tx("screens.common.dateDeFin")}
                 value={filters.endDate || ''}
                 onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
               />
             </div>
             {(filters.childId || filters.readStatus || filters.startDate || filters.endDate) && (
               <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             )}
           </div>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Mail className="h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 font-medium mb-2">Aucun message</p>
-            <p className="text-gray-500 text-sm">Vous n'avez pas encore reçu de messages des enseignants</p>
+            <p className="text-gray-600 font-medium mb-2">{tx("screens.common.aucunMessage")}</p>
+            <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.teacherMessages.vousNAvezPasEncoreRecu")}</p>
           </div>
         </CardContent>
       </Card>
@@ -246,18 +247,18 @@ export const TeacherMessages = memo(function TeacherMessages({
       <CardHeader>
         <CardTitle className="flex items-center gap-2" id="messages-title">
           <MessageSquare className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-          Messages des Enseignants
+          {tx("screens.common.messagesDesEnseignants")}
         </CardTitle>
         <CardDescription>
-          Messages reçus des enseignants pour vos enfants
+          {tx("screens.parent.components.messages.teacherMessages.messagesRecusDesEnseignantsPourVos")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {/* Filters */}
-        <div className="mb-6 space-y-4" role="search" aria-label="Filtres des messages">
+        <div className="mb-6 space-y-4" role="search" aria-label={tx("screens.parent.components.messages.teacherMessages.filtresDesMessages")}>
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-gray-500" aria-hidden="true" />
-            <span className="text-sm font-medium text-gray-700">Filtres</span>
+            <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {children && children.length > 0 && (
@@ -266,10 +267,10 @@ export const TeacherMessages = memo(function TeacherMessages({
                 onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les enfants" />
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={`teacher-messages-child-${index}`} value={child.id}>
                       {child.name}
@@ -283,36 +284,36 @@ export const TeacherMessages = memo(function TeacherMessages({
               onValueChange={(value) => handleFilterChange('readStatus', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Statut de lecture" />
+                <SelectValue placeholder={tx("screens.common.statutDeLecture")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous</SelectItem>
-                <SelectItem value="read">Lu</SelectItem>
-                <SelectItem value="unread">Non lu</SelectItem>
+                <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                <SelectItem value="read">{tx("screens.common.lu")}</SelectItem>
+                <SelectItem value="unread">{tx("screens.common.nonLu")}</SelectItem>
               </SelectContent>
             </Select>
             <Input
               type="date"
-              placeholder="Date de début"
+              placeholder={tx("screens.common.dateDeDebut2")}
               value={filters.startDate || ''}
               onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
             />
             <Input
               type="date"
-              placeholder="Date de fin"
+              placeholder={tx("screens.common.dateDeFin")}
               value={filters.endDate || ''}
               onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
             />
           </div>
           {(filters.childId || filters.readStatus || filters.startDate || filters.endDate) && (
             <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-              Réinitialiser les filtres
+              {tx("screens.common.reinitialiserLesFiltres")}
             </Button>
           )}
         </div>
 
         {/* Messages List */}
-        <div className="space-y-4" role="list" aria-label="Liste des messages">
+        <div className="space-y-4" role="list" aria-label={tx("screens.parent.components.messages.teacherMessages.listeDesMessages")}>
           {messages.map((message) => (
             <div
               key={message.id}
@@ -325,7 +326,7 @@ export const TeacherMessages = memo(function TeacherMessages({
               }}
               tabIndex={0}
               role="listitem"
-              aria-label={`Message de ${message.teacherName} pour ${message.childName}`}
+              aria-label={tx("screens.parent.components.messages.teacherMessages.messageDePour", { teacherName: message.teacherName, childName: message.childName })}
               className={`p-4 border rounded-lg cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
                 message.isRead
                   ? 'bg-white border-gray-200 hover:border-gray-300'
@@ -337,7 +338,7 @@ export const TeacherMessages = memo(function TeacherMessages({
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-gray-900">{message.subject}</h3>
                     {!message.isRead && (
-                      <Badge className="bg-blue-100 text-blue-800">Nouveau</Badge>
+                      <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.nouveau")}</Badge>
                     )}
                     {getPriorityBadge(message.priorityLevel)}
                   </div>
@@ -366,7 +367,7 @@ export const TeacherMessages = memo(function TeacherMessages({
         {pagination && pagination.totalPages > 1 && (
           <div className="flex items-center justify-between mt-6 pt-4 border-t">
             <div className="text-sm text-gray-600">
-              Page {pagination.page} sur {pagination.totalPages} ({pagination.total} messages)
+              {txn("screens.common.pageSurMessages", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
             </div>
             <div className="flex gap-2">
               <Button
@@ -375,7 +376,7 @@ export const TeacherMessages = memo(function TeacherMessages({
                 onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                 disabled={pagination.page === 1}
               >
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <Button
                 variant="outline"
@@ -383,7 +384,7 @@ export const TeacherMessages = memo(function TeacherMessages({
                 onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                 disabled={pagination.page === pagination.totalPages}
               >
-                Suivant
+                {tx("screens.common.suivant")}
               </Button>
             </div>
           </div>
@@ -400,11 +401,11 @@ export const TeacherMessages = memo(function TeacherMessages({
                     <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>De: {selectedMessage.teacherName}</span>
+                        <span>{txn("screens.common.de", { teacherName: selectedMessage.teacherName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Pour: {selectedMessage.childName}</span>
+                        <span>{txn("screens.common.pour", { childName: selectedMessage.childName })}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />

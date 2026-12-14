@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
 import { RotateCcw, Loader2, AlertTriangle, CheckCircle2, CalendarRange } from "lucide-react";
@@ -47,29 +48,27 @@ export interface RattrapageRow {
 }
 
 const ETATS: Record<string, { label: string; cls: string }> = {
-  a_repasser: { label: "À repasser", cls: "bg-amber-500/15 text-amber-500 border-amber-500/40" },
+  a_repasser: { get label() { return tx("screens.components.rattrapagesView.aRepasser"); }, cls: "bg-amber-500/15 text-amber-500 border-amber-500/40" },
   non_validee: {
-    label: "Toujours non validée",
+    get label() { return tx("screens.components.rattrapagesView.toujoursNonValidee"); },
     cls: "bg-red-500/15 text-red-500 border-red-500/40",
   },
-  validee: { label: "Rattrapée", cls: "bg-green-500/15 text-green-600 border-green-500/40" },
+  validee: { get label() { return tx("screens.components.rattrapagesView.rattrapee"); }, cls: "bg-green-500/15 text-green-600 border-green-500/40" },
 };
 
 /** Formulations dépendant de qui regarde : l'étudiant, ou son parent. */
 const MOTS = {
   moi: {
-    erreur: "Impossible de charger vos rattrapages",
-    aucunTitre: "Vous n'êtes pas en session de rattrapage.",
-    aucunDetail:
-      "Toutes vos ECUE notées sont validées. Si un examen n'est pas encore corrigé, il n'apparaît pas ici tant que la note n'est pas saisie.",
-    convoque: "Vous êtes convoqué(e) en Session 2",
+    get erreur() { return tx("screens.components.rattrapagesView.impossibleDeChargerVosRattrapages"); },
+    get aucunTitre() { return tx("screens.components.rattrapagesView.vousNEtesPasEnSession"); },
+    get aucunDetail() { return tx("screens.components.rattrapagesView.toutesVosEcueNoteesSontValidees"); },
+    get convoque() { return tx("screens.components.rattrapagesView.vousEtesConvoqueEEnSession"); },
   },
   enfant: {
-    erreur: "Impossible de charger les rattrapages de votre enfant",
-    aucunTitre: "Votre enfant n'est pas en session de rattrapage.",
-    aucunDetail:
-      "Toutes ses ECUE notées sont validées. Si un examen n'est pas encore corrigé, il n'apparaît pas ici tant que la note n'est pas saisie.",
-    convoque: "Votre enfant est convoqué(e) en Session 2",
+    get erreur() { return tx("screens.components.rattrapagesView.impossibleDeChargerLesRattrapagesDe"); },
+    get aucunTitre() { return tx("screens.components.rattrapagesView.votreEnfantNEstPasEn"); },
+    get aucunDetail() { return tx("screens.components.rattrapagesView.toutesSesEcueNoteesSontValidees"); },
+    get convoque() { return tx("screens.components.rattrapagesView.votreEnfantEstConvoqueEEn"); },
   },
 } as const;
 
@@ -120,7 +119,7 @@ export function RattrapagesView({
       if (!g) {
         g = {
           key,
-          titre: r.semestre_libelle ?? "Semestre non rattaché",
+          titre: r.semestre_libelle ?? tx("screens.components.rattrapagesView.semestreNonRattache"),
           contexte: [r.classe_nom || r.filiere_nom, r.annee_scolaire].filter(Boolean).join(" · "),
           rows: [],
         };
@@ -149,11 +148,11 @@ export function RattrapagesView({
             <AlertTriangle className="h-8 w-8 text-red-500" />
           </div>
           <p className="text-red-700 max-w-md">
-            {mots.erreur} : {errorMessage ?? "erreur inconnue"}
+            {mots.erreur} : {errorMessage ?? tx("screens.common.erreurInconnue2")}
           </p>
           {onRetry && (
             <Button variant="outline" onClick={onRetry}>
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           )}
         </CardContent>
@@ -183,9 +182,8 @@ export function RattrapagesView({
       <div className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 text-sm text-amber-600">
         <RotateCcw className="h-5 w-5 shrink-0 mt-0.5" />
         <p>
-          <strong>{mots.convoque}</strong> pour{" "}
-          <strong>{rows.length} ECUE à repasser</strong>. Les dates d&apos;examen sont communiquées
-          par l&apos;administration.
+          <strong>{mots.convoque}</strong> {tx("screens.components.rattrapagesView.pour")}{" "}
+          <strong>{txn("screens.components.rattrapagesView.ecueARepasser", { rowsLength: rows.length })}</strong>{tx("screens.components.rattrapagesView.lesDatesDExamenSontCommuniquees")}
         </p>
       </div>
 
@@ -194,7 +192,7 @@ export function RattrapagesView({
       {groupes.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucun rattrapage pour les filtres sélectionnés.
+            {tx("screens.components.rattrapagesView.aucunRattrapagePourLesFiltresSelectionnes")}
           </CardContent>
         </Card>
       ) : (
@@ -206,7 +204,7 @@ export function RattrapagesView({
                 <span className="font-semibold">{g.titre}</span>
                 {g.contexte && <span className="text-xs text-muted-foreground">{g.contexte}</span>}
                 <span className="ml-auto rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">
-                  {g.rows.length} ECUE à repasser
+                  {txn("screens.components.rattrapagesView.ecueARepasser", { rowsLength: g.rows.length })}
                 </span>
               </div>
               <CardContent className="p-0 overflow-x-auto">
@@ -216,19 +214,19 @@ export function RattrapagesView({
                       <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">UE</th>
                       <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">ECUE</th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Devoirs (/20)
+                        {tx("screens.common.devoirs20")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Examen S1 (/20)
+                        {tx("screens.common.examenS120")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Examen S2 (/20)
+                        {tx("screens.common.examenS220")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Note ECUE
+                        {tx("screens.components.rattrapagesView.noteEcue")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        État
+                        {tx("screens.common.etat")}
                       </th>
                     </tr>
                   </thead>
@@ -249,7 +247,7 @@ export function RattrapagesView({
                           <td className="px-4 py-2.5 min-w-[16rem]">
                             <div className="font-mono text-xs text-muted-foreground">
                               {r.ecue_code}
-                              {r.credits != null && <span className="ml-1">· {r.credits} cr.</span>}
+                              {r.credits != null && <span className="ml-1">{txn("screens.common.cr", { credits: r.credits })}</span>}
                             </div>
                             <div className="text-foreground">{r.ecue_libelle}</div>
                           </td>
@@ -272,7 +270,7 @@ export function RattrapagesView({
                               r.note_examen_s2,
                             )}`}
                           >
-                            {r.note_examen_s2 == null ? "En attente" : fmt(r.note_examen_s2)}
+                            {r.note_examen_s2 == null ? tx("screens.common.enAttente2") : fmt(r.note_examen_s2)}
                           </td>
                           <td
                             className={`px-4 py-2.5 text-center tabular-nums font-semibold ${noteColor(
@@ -282,7 +280,7 @@ export function RattrapagesView({
                             {fmt(r.moyenne)}
                             {r.eliminee && (
                               <span className="ml-1 text-[10px] font-medium text-red-500">
-                                éliminatoire
+                                {tx("screens.components.rattrapagesView.eliminatoire")}
                               </span>
                             )}
                           </td>
@@ -305,10 +303,7 @@ export function RattrapagesView({
       )}
 
       <p className="text-xs text-muted-foreground">
-        La note de <span className="font-medium">Session 2</span> remplace celle de Session 1 dans
-        le calcul de l&apos;ECUE : une ECUE est acquise à partir de 10/20, et une note &lt; 5/20
-        reste éliminatoire pour l&apos;UE. Les notes sont saisies par l&apos;administration ; cette
-        page est en lecture seule.
+        {tx("screens.components.rattrapagesView.laNoteDe")} <span className="font-medium">{tx("screens.common.session2")}</span> {tx("screens.components.rattrapagesView.remplaceCelleDeSession1Dans")}
       </p>
     </div>
   );

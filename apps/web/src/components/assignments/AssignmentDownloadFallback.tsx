@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, ExternalLink } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadFallback({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -46,7 +47,7 @@ export default function AssignmentDownloadFallback({
         
         window.open(fullUrl, '_blank');
         success = true;
-        toast.success('Ouverture du fichier dans un nouvel onglet');
+        toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
       } catch (error) {
         console.log('Window.open failed:', error);
       }
@@ -75,7 +76,7 @@ export default function AssignmentDownloadFallback({
             window.URL.revokeObjectURL(url);
             
             success = true;
-            toast.success('Téléchargement via Next API réussi !');
+            toast.success(tx("screens.common.telechargementViaNextApiReussi"));
           } else {
             const errorData = await response.json().catch(() => ({}));
             console.error('Next API error:', errorData);
@@ -112,7 +113,7 @@ export default function AssignmentDownloadFallback({
             window.URL.revokeObjectURL(url);
             
             success = true;
-            toast.success('Téléchargement direct réussi !');
+            toast.success(tx("screens.common.telechargementDirectReussi"));
           }
         } catch (error) {
           console.error('Direct fetch failed:', error);
@@ -120,12 +121,12 @@ export default function AssignmentDownloadFallback({
       }
       
       if (!success) {
-        throw new Error('Toutes les méthodes de téléchargement ont échoué');
+        throw new Error(tx("screens.common.toutesLesMethodesDeTelechargementOnt"));
       }
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.common.erreur9", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
     }
@@ -145,7 +146,7 @@ export default function AssignmentDownloadFallback({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger (Fallback)'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadFallback.telechargerFallback")}
       </Button>
       
       {fileUrl && (

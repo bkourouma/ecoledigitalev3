@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -48,7 +49,7 @@ export default function EditTeacherAssignmentPage() {
             <div className="bg-gradient-to-br from-red-100 to-rose-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-red-600" />
             </div>
-            <p className="text-foreground/80 text-lg">Chargement des informations de l'affectation...</p>
+            <p className="text-foreground/80 text-lg">{tx("screens.academic.assignments.pId.edit.page.chargementDesInformationsDeLAffectation")}</p>
           </div>
         </div>
       </div>
@@ -65,13 +66,13 @@ export default function EditTeacherAssignmentPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Affectation introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.academic.assignments.pId.edit.page.affectationIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  L'affectation demandée n'existe pas ou vous n'avez pas les permissions pour la modifier.
+                  {tx("screens.academic.assignments.pId.edit.page.lAffectationDemandeeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/assignments")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -92,23 +93,23 @@ export default function EditTeacherAssignmentPage() {
           onClick={() => router.push("/academic/assignments")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'affectation
+            {tx("screens.academic.assignments.pId.edit.page.modifierLAffectation")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de l'affectation de {assignment.teacherName || 'l\'enseignant'}
+            {txn("screens.academic.assignments.pId.edit.page.modifiezLesInformationsDeLAffectation", { value: assignment.teacherName || tx("screens.academic.assignments.pId.edit.page.lEnseignant") })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de l'affectation</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLAffectation")}</CardTitle>
           <CardDescription>
-            Modifiez les informations de l'affectation
+            {tx("screens.academic.assignments.pId.edit.page.modifiezLesInformationsDeLAffectation2")}
           </CardDescription>
         </CardHeader>
         <CardContent>

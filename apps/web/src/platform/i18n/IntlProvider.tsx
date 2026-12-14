@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { DEFAULT_TIME_ZONE, resolveLocale } from "./config";
 import { getMessages } from "./messages";
+import { setActiveMessages, TxContext } from "./tx";
 
 /**
  * Fournit les traductions aux composants clients (`useTranslations`). Branché dans `app/providers.tsx` ;
@@ -11,10 +12,13 @@ import { getMessages } from "./messages";
  */
 export function IntlProvider({ children, locale: requested }: { children: ReactNode; locale?: string }) {
   const locale = resolveLocale(requested);
-  return (
+  const messages = getMessages(locale);
+  // `tx()` (écrans historiques) lit la langue active hors des hooks : on la pose avant le rendu des enfants.
+  setActiveMessages(messages);
+  const tree = (
     <NextIntlClientProvider
       locale={locale}
-      messages={getMessages(locale)}
+      messages={messages}
       timeZone={DEFAULT_TIME_ZONE}
       onError={(error) => {
         // Une clé manquante ne doit jamais casser une page : on journalise en développement seulement.
@@ -24,4 +28,5 @@ export function IntlProvider({ children, locale: requested }: { children: ReactN
       {children}
     </NextIntlClientProvider>
   );
+  return TxContext ? <TxContext.Provider value={messages}>{tree}</TxContext.Provider> : tree;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -61,10 +62,10 @@ interface HourDetail {
 }
 
 const statusConfig = {
-  calculated: { label: 'Calculé', color: 'bg-blue-100 text-blue-800', icon: Clock },
-  approved: { label: 'Approuvé', color: 'bg-green-100 text-green-800', icon: CheckCircle },
-  paid: { label: 'Payé', color: 'bg-gray-100 text-gray-800', icon: DollarSign },
-  cancelled: { label: 'Annulé', color: 'bg-red-100 text-red-800', icon: Clock },
+  calculated: { get label() { return tx("screens.common.calcule"); }, color: 'bg-blue-100 text-blue-800', icon: Clock },
+  approved: { get label() { return tx("screens.common.approuve"); }, color: 'bg-green-100 text-green-800', icon: CheckCircle },
+  paid: { get label() { return tx("screens.common.paye"); }, color: 'bg-gray-100 text-gray-800', icon: DollarSign },
+  cancelled: { get label() { return tx("screens.common.annule"); }, color: 'bg-red-100 text-red-800', icon: Clock },
 };
 
 async function fetchPayment(id: string): Promise<Payment> {
@@ -150,7 +151,7 @@ export default function PaymentDetailsPage() {
             <div className="bg-gradient-to-br from-blue-100 to-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des détails du paiement...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.payments.manage.pId.page.chargementDesDetailsDuPaiement")}</p>
           </div>
         </div>
       </div>
@@ -167,7 +168,7 @@ export default function PaymentDetailsPage() {
             onClick={() => router.push("/payments/manage")}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
         </div>
         <Card className="border-red-200 bg-red-50">
@@ -175,9 +176,9 @@ export default function PaymentDetailsPage() {
             <div className="flex items-center gap-4">
               <AlertCircle className="h-8 w-8 text-red-600" />
               <div>
-                <h3 className="text-lg font-semibold text-red-900">Erreur</h3>
+                <h3 className="text-lg font-semibold text-red-900">{tx("screens.common.erreur")}</h3>
                 <p className="text-red-700">
-                  {error instanceof Error ? error.message : "Paiement introuvable. Le paiement demandé n'existe pas ou vous n'avez pas les permissions pour le consulter."}
+                  {error instanceof Error ? error.message : tx("screens.payments.manage.pId.page.paiementIntrouvableLePaiementDemandeN")}
                 </p>
               </div>
             </div>
@@ -199,14 +200,14 @@ export default function PaymentDetailsPage() {
           onClick={() => router.push("/payments/manage")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Détails du paiement
+            {tx("screens.payments.manage.pId.page.detailsDuPaiement")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Informations détaillées du paiement
+            {tx("screens.payments.manage.pId.page.informationsDetailleesDuPaiement")}
           </p>
         </div>
       </div>
@@ -216,25 +217,25 @@ export default function PaymentDetailsPage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <span>Informations de l'enseignant</span>
+              <span>{tx("screens.payments.manage.pId.page.informationsDeLEnseignant")}</span>
             </CardTitle>
             <CardDescription>
-              Informations personnelles de l'enseignant concerné
+              {tx("screens.payments.manage.pId.page.informationsPersonnellesDeLEnseignantConcern")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <span className="text-sm font-medium text-gray-600">Nom:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.common.nom3")}</span>
                 <p className="text-gray-900 text-lg font-semibold">{payment.teacher_name}</p>
               </div>
               <div>
-                <span className="text-sm font-medium text-gray-600">Email:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.common.email2")}</span>
                 <p className="text-gray-900 text-lg">
                   {payment.teacher_email && payment.teacher_email.trim() ? (
                     payment.teacher_email
                   ) : (
-                    <span className="text-gray-400 italic">Non renseigné</span>
+                    <span className="text-gray-400 italic">{tx("screens.common.nonRenseigne")}</span>
                   )}
                 </p>
               </div>
@@ -246,24 +247,24 @@ export default function PaymentDetailsPage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <span>Informations du paiement</span>
+              <span>{tx("screens.payments.manage.pId.page.informationsDuPaiement")}</span>
             </CardTitle>
             <CardDescription>
-              Détails généraux du paiement
+              {tx("screens.payments.manage.pId.page.detailsGenerauxDuPaiement")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <span className="text-sm font-medium text-gray-600">Période:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.common.periode3")}</span>
                 <p className="text-gray-900 text-lg font-semibold">{payment.period_name}</p>
               </div>
               <div>
-                <span className="text-sm font-medium text-gray-600">Type de paiement:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.payments.manage.pId.page.typeDePaiement")}</span>
                 <p className="text-gray-900 text-lg font-semibold">{payment.payment_type}</p>
               </div>
               <div>
-                <span className="text-sm font-medium text-gray-600">Statut:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.common.statut2")}</span>
                 <div className="mt-1">
                   <Badge className={statusConfig[payment.status].color}>
                     <StatusIcon className="w-3 h-3 mr-1" />
@@ -272,7 +273,7 @@ export default function PaymentDetailsPage() {
                 </div>
               </div>
               <div>
-                <span className="text-sm font-medium text-gray-600">ID du paiement:</span>
+                <span className="text-sm font-medium text-gray-600">{tx("screens.payments.manage.pId.page.idDuPaiement")}</span>
                 <p className="text-gray-900 text-sm font-mono">{payment.id}</p>
               </div>
             </div>
@@ -284,40 +285,40 @@ export default function PaymentDetailsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <DollarSign className="h-5 w-5" />
-              <span>Détail des montants</span>
+              <span>{tx("screens.payments.manage.pId.page.detailDesMontants")}</span>
             </CardTitle>
             <CardDescription>
-              Répartition détaillée des montants du paiement
+              {tx("screens.payments.manage.pId.page.repartitionDetailleeDesMontantsDuPaiement")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Montant de base:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.montantDeBase")}</span>
                 <span className="font-semibold text-gray-900 text-lg">
                   {formatCurrency(payment.base_amount, payment.currency)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Heures supplémentaires:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.heuresSupplementaires")}</span>
                 <span className="font-semibold text-gray-900 text-lg">
                   {formatCurrency(payment.overtime_amount, payment.currency)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Bonus:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.bonus")}</span>
                 <span className="font-semibold text-gray-900 text-lg">
                   {formatCurrency(payment.bonus_amount, payment.currency)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Déductions:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.deductions")}</span>
                 <span className="font-semibold text-red-600 text-lg">
                   -{formatCurrency(payment.deductions, payment.currency)}
                 </span>
               </div>
               <div className="flex justify-between items-center py-3 mt-4 pt-4 border-t-2 border-gray-300">
-                <span className="text-gray-900 font-bold text-xl">Total:</span>
+                <span className="text-gray-900 font-bold text-xl">{tx("screens.common.total2")}</span>
                 <span className="text-green-600 font-bold text-2xl">
                   {formatCurrency(payment.total_amount, payment.currency)}
                 </span>
@@ -333,11 +334,10 @@ export default function PaymentDetailsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5" />
-                <span>Détail des heures</span>
+                <span>{tx("screens.payments.manage.pId.page.detailDesHeures")}</span>
               </CardTitle>
               <CardDescription>
-                Chaque ligne justifie une part du montant. Le tarif affiché est celui appliqué au
-                moment du calcul.
+                {tx("screens.payments.manage.pId.page.chaqueLigneJustifieUnePartDu")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -345,13 +345,13 @@ export default function PaymentDetailsPage() {
                 <table className="w-full text-sm">
                   <thead className="bg-gray-50 text-gray-600">
                     <tr>
-                      <th className="px-3 py-2 text-left font-medium">Date</th>
-                      <th className="px-3 py-2 text-left font-medium">Origine</th>
-                      <th className="px-3 py-2 text-left font-medium">Intitulé</th>
-                      <th className="px-3 py-2 text-left font-medium">Cohorte</th>
-                      <th className="px-3 py-2 text-right font-medium">Heures</th>
-                      <th className="px-3 py-2 text-right font-medium">Tarif</th>
-                      <th className="px-3 py-2 text-right font-medium">Montant</th>
+                      <th className="px-3 py-2 text-left font-medium">{tx("screens.common.date")}</th>
+                      <th className="px-3 py-2 text-left font-medium">{tx("screens.payments.manage.pId.page.origine")}</th>
+                      <th className="px-3 py-2 text-left font-medium">{tx("screens.payments.manage.pId.page.intitule")}</th>
+                      <th className="px-3 py-2 text-left font-medium">{tx("screens.common.cohorte")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{tx("screens.common.heures")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{tx("screens.payments.manage.pId.page.tarif")}</th>
+                      <th className="px-3 py-2 text-right font-medium">{tx("screens.common.montant")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y">
@@ -370,10 +370,10 @@ export default function PaymentDetailsPage() {
                                 : 'bg-slate-100 text-slate-700'
                             }`}
                           >
-                            {d.source === 'professionnel' ? 'Professionnel' : 'Académique'}
+                            {d.source === 'professionnel' ? tx("screens.common.professionnel") : tx("screens.common.academique")}
                           </span>
                           {d.isOvertime && (
-                            <span className="ml-1 text-xs text-amber-700">h. sup</span>
+                            <span className="ml-1 text-xs text-amber-700">{tx("screens.payments.manage.pId.page.hSup")}</span>
                           )}
                         </td>
                         <td className="px-3 py-2">
@@ -402,34 +402,34 @@ export default function PaymentDetailsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              <span>Statut et dates</span>
+              <span>{tx("screens.payments.manage.pId.page.statutEtDates")}</span>
             </CardTitle>
             <CardDescription>
-              Historique des statuts et dates importantes
+              {tx("screens.payments.manage.pId.page.historiqueDesStatutsEtDatesImportantes")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Statut actuel:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.statutActuel")}</span>
                 <Badge className={statusConfig[payment.status].color}>
                   <StatusIcon className="w-3 h-3 mr-1" />
                   {statusConfig[payment.status].label}
                 </Badge>
               </div>
               <div className="flex justify-between items-center py-2 border-b">
-                <span className="text-gray-600 font-medium">Calculé le:</span>
+                <span className="text-gray-600 font-medium">{tx("screens.common.calculeLe")}</span>
                 <span className="text-gray-900 font-semibold">{formatDate(payment.calculated_at)}</span>
               </div>
               {payment.approved_at && (
                 <div className="flex justify-between items-center py-2 border-b">
-                  <span className="text-gray-600 font-medium">Approuvé le:</span>
+                  <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.approuveLe")}</span>
                   <span className="text-gray-900 font-semibold">{formatDate(payment.approved_at)}</span>
                 </div>
               )}
               {payment.paid_at && (
                 <div className="flex justify-between items-center py-2">
-                  <span className="text-gray-600 font-medium">Payé le:</span>
+                  <span className="text-gray-600 font-medium">{tx("screens.payments.manage.pId.page.payeLe")}</span>
                   <span className="text-gray-900 font-semibold">{formatDate(payment.paid_at)}</span>
                 </div>
               )}
@@ -448,7 +448,7 @@ export default function PaymentDetailsPage() {
                 className="bg-indigo-600 hover:bg-indigo-700 text-white"
               >
                 <FileText className="w-4 h-4 mr-2" />
-                Bulletin de paie (PDF)
+                {tx("screens.payments.manage.pId.page.bulletinDePaiePdf")}
               </Button>
               <Button
                 variant="outline"
@@ -458,19 +458,19 @@ export default function PaymentDetailsPage() {
                     teacherName: payment.teacher_name,
                     teacherEmail: payment.teacher_email,
                     payments: [payment],
-                    organisationName: 'Imhotep Academy - Bulletin de paie détaillé'
+                    organisationName: tx("screens.payments.manage.pId.page.imhotepAcademyBulletinDePaieDetaille")
                   });
                 }}
                 className="bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
               >
                 <FileText className="w-4 h-4 mr-2" />
-                Générer Bulletin Word
+                {tx("screens.payments.manage.pId.page.genererBulletinWord")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => router.push("/payments/manage")}
               >
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>

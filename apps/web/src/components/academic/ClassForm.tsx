@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,19 +27,19 @@ import { useAvailableCourses } from "@/lib/hooks/use-classes";
 
 // Schema for creating a new class
 const createClassFormSchema = z.object({
-  programmeId: z.string().min(1, "Le programme est requis"),
-  name: z.string().min(1, "Le nom est requis").max(255, "Le nom est trop long"),
+  programmeId: z.string().min(1, tx("screens.common.leProgrammeEstRequis")),
+  name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(255, tx("screens.common.leNomEstTropLong")),
   courseIds: z.array(z.string()).default([]),
 });
 
 // Schema for editing a class (programmeId is optional)
 const editClassFormSchema = z.object({
   programmeId: z.string().optional(),
-  name: z.string().min(1, "Le nom est requis").max(255, "Le nom est trop long"),
-  code: z.string().min(1, "Le code est requis").max(50, "Le code est trop long"),
-  maxStudents: z.number().int().positive("Le nombre maximum d'étudiants doit être positif"),
+  name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(255, tx("screens.common.leNomEstTropLong")),
+  code: z.string().min(1, tx("screens.common.leCodeEstRequis")).max(50, tx("screens.common.leCodeEstTropLong")),
+  maxStudents: z.number().int().positive(tx("screens.components.academic.classForm.leNombreMaximumDEtudiantsDoit")),
   courseIds: z.array(z.string()).default([]),
-  classroomId: z.string().uuid({ message: "La salle de classe est requise" }),
+  classroomId: z.string().uuid({ message: tx("screens.components.academic.classForm.laSalleDeClasseEstRequise") }),
 });
 
 type CreateClassFormData = z.infer<typeof createClassFormSchema>;
@@ -140,7 +141,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
       await onSubmit(submitData);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -153,7 +154,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
           name="programmeId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Programme {!isEdit && "*"}</FormLabel>
+              <FormLabel>{txn("screens.components.academic.classForm.programme", { value: !isEdit && "*" })}</FormLabel>
               <Select
                 onValueChange={(value) => {
                   field.onChange(value);
@@ -168,7 +169,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
               >
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un programme" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnProgramme")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -180,7 +181,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
                     ))
                   ) : (
                     <SelectItem value="no-programme" disabled>
-                      Aucun programme disponible
+                      {tx("screens.common.aucunProgrammeDisponible")}
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -197,7 +198,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
             name="classroomId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Salle de classe *</FormLabel>
+                <FormLabel>{tx("screens.components.academic.classForm.salleDeClasse")}</FormLabel>
                 <Select
                   onValueChange={field.onChange}
                   defaultValue={field.value}
@@ -205,19 +206,19 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner une salle" />
+                      <SelectValue placeholder={tx("screens.components.academic.classForm.selectionnerUneSalle")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
                     {classrooms.length > 0 ? (
                       classrooms.map((room: any) => (
                         <SelectItem key={room.id} value={room.id}>
-                          {room.name} ({room.code}) • {room.capacity} pl.
+                          {txn("screens.components.academic.classForm.pl", { roomName: room.name, code: room.code, capacity: room.capacity })}
                         </SelectItem>
                       ))
                     ) : (
                       <SelectItem value="no-classroom" disabled>
-                        Aucune salle disponible
+                        {tx("screens.components.academic.classForm.aucuneSalleDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -235,9 +236,9 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nom de la classe *</FormLabel>
+                <FormLabel>{tx("screens.common.nomDeLaClasse2")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="ex: Classe A 1ère Année" {...field} />
+                  <Input placeholder={tx("screens.components.academic.classForm.exClasseA1ereAnnee")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -251,9 +252,9 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
                 name="code"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Code de la classe *</FormLabel>
+                    <FormLabel>{tx("screens.components.academic.classForm.codeDeLaClasse")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="ex: BTS-COMP-A1" {...field} />
+                      <Input placeholder={tx("screens.components.academic.classForm.exBtsCompA1")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -265,7 +266,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
                 name="maxStudents"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nombre maximum d'étudiants *</FormLabel>
+                    <FormLabel>{tx("screens.components.academic.classForm.nombreMaximumDEtudiants")}</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -285,11 +286,11 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
         {/* Course Selection (édition uniquement) */}
         {isEdit && selectedProgrammeId && (
           <div>
-            <h3 className="text-foreground font-semibold mb-4">Cours du programme</h3>
+            <h3 className="text-foreground font-semibold mb-4">{tx("screens.components.academic.classForm.coursDuProgramme")}</h3>
             {courses.length === 0 ? (
               <div className="text-center py-8 border-2 border-dashed border-muted rounded-lg">
                 <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <p className="text-muted-foreground">Aucun cours trouvé pour ce programme</p>
+                <p className="text-muted-foreground">{tx("screens.components.academic.classForm.aucunCoursTrouvePourCeProgramme")}</p>
               </div>
             ) : (
               <div className="max-h-64 overflow-y-auto border rounded-lg p-4">
@@ -312,7 +313,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
                       >
                         <div className="font-medium text-foreground">{course.name}</div>
                         <div className="text-sm text-muted-foreground">
-                          {course.code} • {course.teachingUnitName} • {course.credits} crédits
+                          {txn("screens.components.academic.classForm.credits", { code: course.code, teachingUnitName: course.teachingUnitName, credits: course.credits })}
                         </div>
                       </label>
                     </div>
@@ -323,7 +324,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
 
             {selectedCourses.length > 0 && (
               <p className="text-sm text-green-600 mt-2">
-                {selectedCourses.length} cours sélectionné(s)
+                {txn("screens.components.academic.classForm.coursSelectionneS", { selectedCoursesLength: selectedCourses.length })}
               </p>
             )}
           </div>
@@ -337,7 +338,7 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
             className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-all duration-200 font-medium"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -347,10 +348,10 @@ export function ClassForm({ classItem, onSubmit, onCancel, isLoading = false, is
             {isLoading ? (
               <span className="flex items-center justify-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement...
+                {tx("screens.common.enregistrement")}
               </span>
             ) : (
-              isEdit ? "Modifier la classe" : "Créer la classe"
+              isEdit ? tx("screens.common.modifierLaClasse") : tx("screens.components.academic.classForm.creerLaClasse")
             )}
           </button>
         </div>

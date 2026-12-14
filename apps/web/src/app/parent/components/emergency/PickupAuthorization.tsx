@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,9 +14,9 @@ import {
 } from '@/lib/hooks/use-parent-emergency';
 
 const RELATIONSHIP_TYPE_LABELS: Record<string, string> = {
-  parent: 'Parent',
-  guardian: 'Tuteur',
-  emergency_contact: 'Contact d\'urgence',
+  get parent() { return tx("screens.common.parent"); },
+  get guardian() { return tx("screens.common.tuteur"); },
+  get emergency_contact() { return tx("screens.common.contactDUrgence"); },
 };
 
 export function PickupAuthorizationComponent() {
@@ -72,8 +73,8 @@ export function PickupAuthorizationComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Autorisation de récupération</CardTitle>
-          <CardDescription>Gérez les autorisations de récupération pour vos enfants</CardDescription>
+          <CardTitle>{tx("screens.common.autorisationDeRecuperation")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.emergency.pickupAuthorization.gerezLesAutorisationsDeRecuperationPour")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -90,13 +91,13 @@ export function PickupAuthorizationComponent() {
     return (
       <Card role="alert" aria-live="polite">
         <CardHeader>
-          <CardTitle>Autorisation de récupération</CardTitle>
-          <CardDescription>Gérez les autorisations de récupération pour vos enfants</CardDescription>
+          <CardTitle>{tx("screens.common.autorisationDeRecuperation")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.emergency.pickupAuthorization.gerezLesAutorisationsDeRecuperationPour")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -109,8 +110,8 @@ export function PickupAuthorizationComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Autorisation de récupération</CardTitle>
-            <CardDescription>Gérez les autorisations de récupération pour vos enfants</CardDescription>
+            <CardTitle>{tx("screens.common.autorisationDeRecuperation")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.emergency.pickupAuthorization.gerezLesAutorisationsDeRecuperationPour")}</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -119,9 +120,9 @@ export function PickupAuthorizationComponent() {
         {relationships.length === 0 ? (
           <div className="text-center py-12">
             <Users className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune relation</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucuneRelation")}</h3>
             <p className="text-gray-600 text-sm">
-              Vous n'avez pas encore de relations liées à votre compte.
+              {tx("screens.common.vousNAvezPasEncoreDe")}
             </p>
           </div>
         ) : (
@@ -148,12 +149,12 @@ export function PickupAuthorizationComponent() {
                         {relationship.canPickup ? (
                           <>
                             <CheckCircle className="h-4 w-4 text-green-600" />
-                            <span className="text-sm text-green-600 font-medium">Autorisé à récupérer</span>
+                            <span className="text-sm text-green-600 font-medium">{tx("screens.common.autoriseARecuperer")}</span>
                           </>
                         ) : (
                           <>
                             <XCircle className="h-4 w-4 text-gray-400" />
-                            <span className="text-sm text-gray-600">Non autorisé à récupérer</span>
+                            <span className="text-sm text-gray-600">{tx("screens.parent.components.emergency.pickupAuthorization.nonAutoriseARecuperer")}</span>
                           </>
                         )}
                       </div>
@@ -166,22 +167,22 @@ export function PickupAuthorizationComponent() {
                           onClick={() => handleToggle(relationship)}
                           disabled={isUpdating}
                           className="flex items-center gap-2"
-                          aria-label={`${relationship.canPickup ? 'Désactiver' : 'Activer'} l'autorisation de récupération pour ${relationship.childName}`}
+                          aria-label={tx("screens.parent.components.emergency.pickupAuthorization.lAutorisationDeRecuperationPour", { value: relationship.canPickup ? tx("screens.parent.components.emergency.pickupAuthorization.desactiver") : tx("screens.common.activer"), childName: relationship.childName })}
                         >
                           {isUpdating ? (
                             <>
                               <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-600"></div>
-                              Mise à jour...
+                              {tx("screens.common.miseAJour")}
                             </>
                           ) : relationship.canPickup ? (
                             <>
                               <XCircle className="h-4 w-4" />
-                              Désactiver
+                              {tx("screens.parent.components.emergency.pickupAuthorization.desactiver")}
                             </>
                           ) : (
                             <>
                               <CheckCircle className="h-4 w-4" />
-                              Activer
+                              {tx("screens.common.activer")}
                             </>
                           )}
                         </Button>
@@ -196,11 +197,10 @@ export function PickupAuthorizationComponent() {
                         <AlertTriangle className="h-5 w-5 text-yellow-600 mt-0.5" />
                         <div className="flex-1">
                           <p className="text-sm text-yellow-900 font-medium mb-1">
-                            Confirmer la désactivation
+                            {tx("screens.parent.components.emergency.pickupAuthorization.confirmerLaDesactivation")}
                           </p>
                           <p className="text-sm text-yellow-700 mb-3">
-                            Êtes-vous sûr de vouloir désactiver l'autorisation de récupération pour {relationship.childName} ?
-                            Cette action peut affecter la capacité de récupération de l'enfant.
+                            {txn("screens.parent.components.emergency.pickupAuthorization.etesVousSurDeVouloirDesactiver", { childName: relationship.childName })}
                           </p>
                           <div className="flex items-center gap-3">
                             <Button
@@ -209,7 +209,7 @@ export function PickupAuthorizationComponent() {
                               onClick={handleCancelDisable}
                               disabled={isUpdating}
                             >
-                              Annuler
+                              {tx("screens.common.annuler")}
                             </Button>
                             <Button
                               variant="destructive"
@@ -217,7 +217,7 @@ export function PickupAuthorizationComponent() {
                               onClick={() => handleConfirmDisable(relationship.id)}
                               disabled={isUpdating}
                             >
-                              Confirmer
+                              {tx("screens.common.confirmer")}
                             </Button>
                           </div>
                         </div>
@@ -230,9 +230,9 @@ export function PickupAuthorizationComponent() {
                     <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3">
                       <AlertCircle className="h-5 w-5 text-red-600 mt-0.5" />
                       <div className="flex-1">
-                        <p className="text-sm text-red-900 font-medium">Erreur</p>
+                        <p className="text-sm text-red-900 font-medium">{tx("screens.common.erreur")}</p>
                         <p className="text-sm text-red-700 mt-1">
-                          {updateHook.error?.message || 'Une erreur est survenue lors de la mise à jour'}
+                          {updateHook.error?.message || tx("screens.common.uneErreurEstSurvenueLorsDe3")}
                         </p>
                         <Button
                           variant="outline"
@@ -243,7 +243,7 @@ export function PickupAuthorizationComponent() {
                           }}
                           className="mt-2"
                         >
-                          Fermer
+                          {tx("screens.common.fermer")}
                         </Button>
                       </div>
                     </div>

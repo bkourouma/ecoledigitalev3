@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -47,11 +48,11 @@ import {
  */
 
 const ECUE_STATUT: Record<string, { label: string; cls: string }> = {
-  valide: { label: "Validé", cls: "bg-green-100 text-green-700" },
-  compense: { label: "Compensé", cls: "bg-blue-100 text-blue-700" },
-  insuffisant: { label: "Insuffisant", cls: "bg-amber-100 text-amber-700" },
-  eliminatoire: { label: "Éliminatoire", cls: "bg-red-100 text-red-700" },
-  en_cours: { label: "En attente", cls: "bg-gray-100 text-gray-600" },
+  valide: { get label() { return tx("screens.common.valide"); }, cls: "bg-green-100 text-green-700" },
+  compense: { get label() { return tx("screens.common.compense"); }, cls: "bg-blue-100 text-blue-700" },
+  insuffisant: { get label() { return tx("screens.common.insuffisant"); }, cls: "bg-amber-100 text-amber-700" },
+  eliminatoire: { get label() { return tx("screens.common.eliminatoire"); }, cls: "bg-red-100 text-red-700" },
+  en_cours: { get label() { return tx("screens.common.enAttente2"); }, cls: "bg-gray-100 text-gray-600" },
 };
 
 function fmt(x: number | null | undefined): string {
@@ -232,7 +233,7 @@ export default function NotesHistoriquePage() {
     );
   })();
 
-  const semestreLabel = visibleSemestres.find((s) => s.id === semestreId)?.libelle ?? "Semestre";
+  const semestreLabel = visibleSemestres.find((s) => s.id === semestreId)?.libelle ?? tx("screens.common.semestre");
 
   /**
    * Périmètre exporté : toutes les UE terminées du semestre choisi — c'est
@@ -281,10 +282,10 @@ export default function NotesHistoriquePage() {
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 text-2xl leading-tight md:text-3xl">
             <History className="h-7 w-7 text-indigo-500" />
-            Historique des notes
+            {tx("screens.common.historiqueDesNotes")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Toutes les UE terminées du semestre dans une seule grille — consultation seule.
+            {tx("screens.professionnel.admin.notes.historique.page.toutesLesUeTermineesDuSemestre")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -297,16 +298,16 @@ export default function NotesHistoriquePage() {
           <Link href="/professionnel/admin/notes/rattrapages">
             <Button
               variant="outline"
-              title="Saisir les examens de Session 2 des étudiants non validés"
+              title={tx("screens.common.saisirLesExamensDeSession2")}
             >
               <RotateCcw className="h-4 w-4 mr-2" />
-              Rattrapages
+              {tx("screens.common.rattrapages")}
             </Button>
           </Link>
           <Link href="/professionnel/admin/notes">
             <Button variant="outline">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour à la saisie
+              {tx("screens.professionnel.admin.notes.historique.page.retourALaSaisie")}
             </Button>
           </Link>
         </div>
@@ -331,8 +332,8 @@ export default function NotesHistoriquePage() {
                 setSemestreId("");
               }}
               icon={<Calendar className="h-4 w-4 text-gray-400" />}
-              placeholder={nomsQuery.isLoading ? "Chargement…" : "Année scolaire"}
-              searchPlaceholder="Rechercher une année…"
+              placeholder={nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
               options={anneeOptions}
             />
             <SearchableSelect
@@ -343,8 +344,8 @@ export default function NotesHistoriquePage() {
               }}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               disabled={!annee}
-              placeholder="Nom de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.nomDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
             <SearchableSelect
@@ -352,8 +353,8 @@ export default function NotesHistoriquePage() {
               onChange={setSemestreId}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               disabled={!nomKey}
-              placeholder="Semestre"
-              searchPlaceholder="Rechercher un semestre…"
+              placeholder={tx("screens.common.semestre")}
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={visibleSemestres.map((sm) => ({ value: sm.id, label: sm.libelle }))}
             />
           </div>
@@ -368,7 +369,7 @@ export default function NotesHistoriquePage() {
               <GraduationCap className="h-8 w-8 text-indigo-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une classe puis un semestre pour consulter les notes de toutes ses UE.
+              {tx("screens.professionnel.admin.notes.historique.page.choisissezUneClassePuisUnSemestre")}
             </p>
           </CardContent>
         </Card>
@@ -379,13 +380,13 @@ export default function NotesHistoriquePage() {
       ) : blocks.length === 0 && !hasConduite ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucune UE terminée sur ce semestre.
+            {tx("screens.professionnel.admin.notes.historique.page.aucuneUeTermineeSurCeSemestre")}
           </CardContent>
         </Card>
       ) : students.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucun étudiant inscrit (confirmé) sur ce semestre.
+            {tx("screens.professionnel.admin.notes.historique.page.aucunEtudiantInscritConfirmeSurCe")}
           </CardContent>
         </Card>
       ) : (
@@ -395,9 +396,7 @@ export default function NotesHistoriquePage() {
               <BookOpen className="h-4 w-4 text-indigo-500 shrink-0" />
               <span className="font-semibold">{semestreLabel}</span>
               <span className="text-xs text-muted-foreground whitespace-nowrap">
-                · {blocks.length} UE · {students.length} étudiant
-                {students.length > 1 ? "s" : ""}
-                {hasConduite ? " · conduite incluse" : ""}
+                {txn("screens.professionnel.admin.notes.historique.page.ueEtudiant", { blocksLength: blocks.length, studentsLength: students.length, value: students.length > 1 ? "s" : "", value2: hasConduite ? (" " + tx("screens.common.conduiteIncluse")) : "" })}
               </span>
             </div>
             <CardContent className="p-0 overflow-x-auto">
@@ -409,7 +408,7 @@ export default function NotesHistoriquePage() {
                       rowSpan={3}
                       className="sticky left-0 z-20 bg-muted/70 px-5 py-3 text-left font-medium border-r-2 border-border whitespace-nowrap"
                     >
-                      Étudiant
+                      {tx("screens.common.etudiant")}
                     </th>
                     {blocks.map((b) => (
                       <th
@@ -429,7 +428,7 @@ export default function NotesHistoriquePage() {
                       >
                         <span className="inline-flex items-center gap-1.5">
                           <Smile className="h-4 w-4 text-rose-500" />
-                          Conduite (/20)
+                          {tx("screens.common.conduite20")}
                         </span>
                       </th>
                     )}
@@ -460,13 +459,13 @@ export default function NotesHistoriquePage() {
                               i === 0 ? UE_SEP : "border-l border-border"
                             }`}
                           >
-                            Devoirs (/20)
+                            {tx("screens.common.devoirs20")}
                           </th>
                           <th className="px-4 py-2.5 font-medium whitespace-nowrap">
-                            Examen (/20)
+                            {tx("screens.common.examen20")}
                           </th>
                           <th className="px-4 py-2.5 font-medium text-center whitespace-nowrap">
-                            Note
+                            {tx("screens.common.note3")}
                           </th>
                         </Fragment>
                       ))
@@ -512,9 +511,9 @@ export default function NotesHistoriquePage() {
                                   key={key}
                                   colSpan={3}
                                   className={`px-4 py-3 text-center align-middle text-xs text-muted-foreground bg-muted/20 whitespace-nowrap ${sep}`}
-                                  title="Étudiant non inscrit à cette UE"
+                                  title={tx("screens.professionnel.admin.notes.historique.page.etudiantNonInscritACetteUe")}
                                 >
-                                  non inscrit
+                                  {tx("screens.professionnel.admin.notes.historique.page.nonInscrit")}
                                 </td>
                               );
                             }
@@ -590,32 +589,27 @@ export default function NotesHistoriquePage() {
           </Card>
 
           <p className="text-xs text-muted-foreground">
-            Toutes les UE terminées du semestre sont affichées côte à côte :{" "}
-            <strong>faites défiler la grille horizontalement</strong> pour atteindre les dernières
-            UE et la conduite, la colonne « Étudiant » restant visible à gauche. Les notes des
-            sessions terminées ne sont plus modifiables : cette page est en{" "}
-            <strong>consultation seule</strong>. La saisie se fait sur la page{" "}
+            {tx("screens.professionnel.admin.notes.historique.page.toutesLesUeTermineesDuSemestre2")}{" "}
+            <strong>{tx("screens.professionnel.admin.notes.historique.page.faitesDefilerLaGrilleHorizontalement")}</strong> {tx("screens.professionnel.admin.notes.historique.page.pourAtteindreLesDernieresUeEt")}{" "}
+            <strong>{tx("screens.professionnel.admin.notes.historique.page.consultationSeule")}</strong>{tx("screens.professionnel.admin.notes.historique.page.laSaisieSeFaitSurLa")}{" "}
             <Link
               href="/professionnel/admin/notes"
               className="font-medium underline underline-offset-2"
             >
-              Notes
+              {tx("screens.common.notes")}
             </Link>
-            , qui ne propose que les sessions encore ouvertes. Le badge{" "}
+            {tx("screens.professionnel.admin.notes.historique.page.quiNeProposeQueLesSessions")}{" "}
             <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
               S2
-            </span>{" "}
-            signale une note d&apos;examen issue du rattrapage.
+            </span>{" "}{tx("screens.professionnel.admin.notes.historique.page.signaleUneNoteDExamenIssue")}
             {hasConduite && (
               <>
-                {" "}
-                La colonne <strong>Conduite</strong>, en fin de grille, reprend la note du semestre
-                saisie sur la page{" "}
+                {" "}{tx("screens.professionnel.admin.notes.historique.page.laColonne")} <strong>{tx("screens.common.conduite")}</strong>{tx("screens.professionnel.admin.notes.historique.page.enFinDeGrilleReprendLa")}{" "}
                 <Link
                   href="/professionnel/admin/conduite"
                   className="font-medium underline underline-offset-2"
                 >
-                  Conduite
+                  {tx("screens.common.conduite")}
                 </Link>
                 .
               </>

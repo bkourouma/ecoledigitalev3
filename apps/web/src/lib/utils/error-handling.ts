@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Comprehensive error handling utilities for the assignment submission system
@@ -32,136 +33,136 @@ export const ERROR_CODES = {
   // Network errors
   NETWORK_ERROR: {
     code: 'NETWORK_ERROR',
-    userMessage: 'Problème de connexion. Vérifiez votre connexion internet et réessayez.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.problemeDeConnexionVerifiezVotreConnexion"); },
     retryable: true,
   },
   TIMEOUT_ERROR: {
     code: 'TIMEOUT_ERROR',
-    userMessage: 'La requête a pris trop de temps. Veuillez réessayer.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.laRequeteAPrisTropDe"); },
     retryable: true,
   },
   SERVER_ERROR: {
     code: 'SERVER_ERROR',
-    userMessage: 'Erreur du serveur. Veuillez réessayer dans quelques instants.',
+    get userMessage() { return tx("screens.common.erreurDuServeurVeuillezReessayerDans"); },
     retryable: true,
   },
 
   // Authentication errors
   UNAUTHORIZED: {
     code: 'UNAUTHORIZED',
-    userMessage: 'Votre session a expiré. Veuillez vous reconnecter.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.votreSessionAExpireVeuillezVous"); },
     retryable: false,
   },
   FORBIDDEN: {
     code: 'FORBIDDEN',
-    userMessage: 'Vous n\'avez pas les permissions nécessaires pour cette action.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.vousNAvezPasLesPermissions"); },
     retryable: false,
   },
 
   // Assignment errors
   ASSIGNMENT_NOT_FOUND: {
     code: 'ASSIGNMENT_NOT_FOUND',
-    userMessage: 'Ce devoir n\'existe pas ou vous n\'y avez pas accès.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.ceDevoirNExistePasOu"); },
     retryable: false,
   },
   ASSIGNMENT_EXPIRED: {
     code: 'ASSIGNMENT_EXPIRED',
-    userMessage: 'La date limite de ce devoir est dépassée.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.laDateLimiteDeCeDevoir"); },
     retryable: false,
   },
   ASSIGNMENT_NOT_PUBLISHED: {
     code: 'ASSIGNMENT_NOT_PUBLISHED',
-    userMessage: 'Ce devoir n\'est pas encore disponible.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.ceDevoirNEstPasEncore"); },
     retryable: false,
   },
 
   // Submission errors
   SUBMISSION_NOT_FOUND: {
     code: 'SUBMISSION_NOT_FOUND',
-    userMessage: 'Aucune soumission trouvée pour ce devoir.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.aucuneSoumissionTrouveePourCeDevoir"); },
     retryable: false,
   },
   SUBMISSION_ALREADY_SUBMITTED: {
     code: 'SUBMISSION_ALREADY_SUBMITTED',
-    userMessage: 'Ce devoir a déjà été soumis et ne peut plus être modifié.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.ceDevoirADejaEteSoumis"); },
     retryable: false,
   },
   SUBMISSION_LIMIT_EXCEEDED: {
     code: 'SUBMISSION_LIMIT_EXCEEDED',
-    userMessage: 'Vous avez atteint le nombre maximum de tentatives pour ce devoir.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.vousAvezAtteintLeNombreMaximum"); },
     retryable: false,
   },
   LATE_SUBMISSION_NOT_ALLOWED: {
     code: 'LATE_SUBMISSION_NOT_ALLOWED',
-    userMessage: 'Les soumissions en retard ne sont pas autorisées pour ce devoir.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.lesSoumissionsEnRetardNeSont"); },
     retryable: false,
   },
 
   // File upload errors
   FILE_TOO_LARGE: {
     code: 'FILE_TOO_LARGE',
-    userMessage: 'Le fichier est trop volumineux. Taille maximale autorisée dépassée.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.leFichierEstTropVolumineuxTaille"); },
     retryable: false,
   },
   FILE_TYPE_NOT_ALLOWED: {
     code: 'FILE_TYPE_NOT_ALLOWED',
-    userMessage: 'Type de fichier non autorisé. Vérifiez les formats acceptés.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.typeDeFichierNonAutoriseVerifiez"); },
     retryable: false,
   },
   FILE_UPLOAD_FAILED: {
     code: 'FILE_UPLOAD_FAILED',
-    userMessage: 'Échec du téléchargement du fichier. Veuillez réessayer.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.echecDuTelechargementDuFichierVeuillez"); },
     retryable: true,
   },
   FILE_CORRUPTED: {
     code: 'FILE_CORRUPTED',
-    userMessage: 'Le fichier semble être corrompu. Veuillez sélectionner un autre fichier.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.leFichierSembleEtreCorrompuVeuillez"); },
     retryable: false,
   },
 
   // Validation errors
   VALIDATION_ERROR: {
     code: 'VALIDATION_ERROR',
-    userMessage: 'Les données saisies ne sont pas valides. Veuillez vérifier et corriger.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.lesDonneesSaisiesNeSontPas"); },
     retryable: false,
   },
   TEXT_TOO_SHORT: {
     code: 'TEXT_TOO_SHORT',
-    userMessage: 'Le texte est trop court. Respectez la longueur minimale requise.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.leTexteEstTropCourtRespectez"); },
     retryable: false,
   },
   TEXT_TOO_LONG: {
     code: 'TEXT_TOO_LONG',
-    userMessage: 'Le texte est trop long. Respectez la longueur maximale autorisée.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.leTexteEstTropLongRespectez"); },
     retryable: false,
   },
   REQUIRED_FIELD_MISSING: {
     code: 'REQUIRED_FIELD_MISSING',
-    userMessage: 'Certains champs obligatoires ne sont pas remplis.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.certainsChampsObligatoiresNeSontPas"); },
     retryable: false,
   },
 
   // Evaluation errors
   EVALUATION_TIME_EXPIRED: {
     code: 'EVALUATION_TIME_EXPIRED',
-    userMessage: 'Le temps imparti pour cette évaluation est écoulé.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.leTempsImpartiPourCetteEvaluation"); },
     retryable: false,
   },
   EVALUATION_NOT_STARTED: {
     code: 'EVALUATION_NOT_STARTED',
-    userMessage: 'L\'évaluation n\'a pas encore commencé.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.lEvaluationNAPasEncore"); },
     retryable: false,
   },
   INVALID_ANSWER_FORMAT: {
     code: 'INVALID_ANSWER_FORMAT',
-    userMessage: 'Format de réponse invalide pour cette question.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.formatDeReponseInvalidePourCette"); },
     retryable: false,
   },
 
   // Generic errors
   UNKNOWN_ERROR: {
     code: 'UNKNOWN_ERROR',
-    userMessage: 'Une erreur inattendue s\'est produite. Veuillez réessayer.',
+    get userMessage() { return tx("screens.lib.utils.errorHandling.uneErreurInattendueSEstProduite"); },
     retryable: true,
   },
 } as const;
@@ -333,7 +334,7 @@ export function validateFile(
     return new AssignmentError(
       ERROR_CODES.FILE_TOO_LARGE.code,
       `File size ${file.size} exceeds maximum ${maxSizeBytes}`,
-      `Le fichier est trop volumineux (${(file.size / 1024 / 1024).toFixed(1)}MB). Taille maximale: ${maxSizeMB}MB.`,
+      tx("screens.lib.utils.errorHandling.leFichierEstTropVolumineuxMb", { value: (file.size / 1024 / 1024).toFixed(1), maxSizeMB }),
       false,
       { fileSize: file.size, maxSize: maxSizeBytes }
     );
@@ -345,7 +346,7 @@ export function validateFile(
     return new AssignmentError(
       ERROR_CODES.FILE_TYPE_NOT_ALLOWED.code,
       `File type ${fileExtension} not allowed`,
-      `Type de fichier non autorisé (${fileExtension}). Types acceptés: ${allowedTypes.join(', ')}.`,
+      tx("screens.lib.utils.errorHandling.typeDeFichierNonAutoriseTypes", { fileExtension, allowedTypes: allowedTypes.join(', ') }),
       false,
       { fileType: fileExtension, allowedTypes }
     );
@@ -368,7 +369,7 @@ export function validateTextResponse(
     return new AssignmentError(
       ERROR_CODES.TEXT_TOO_SHORT.code,
       `Text length ${trimmedText.length} is below minimum ${minLength}`,
-      `Le texte est trop court (${trimmedText.length} caractères). Minimum requis: ${minLength} caractères.`,
+      tx("screens.lib.utils.errorHandling.leTexteEstTropCourtCaracteres", { trimmedTextLength: trimmedText.length, minLength }),
       false,
       { textLength: trimmedText.length, minLength }
     );
@@ -378,7 +379,7 @@ export function validateTextResponse(
     return new AssignmentError(
       ERROR_CODES.TEXT_TOO_LONG.code,
       `Text length ${trimmedText.length} exceeds maximum ${maxLength}`,
-      `Le texte est trop long (${trimmedText.length} caractères). Maximum autorisé: ${maxLength} caractères.`,
+      tx("screens.lib.utils.errorHandling.leTexteEstTropLongCaracteres", { trimmedTextLength: trimmedText.length, maxLength }),
       false,
       { textLength: trimmedText.length, maxLength }
     );
@@ -401,7 +402,7 @@ export function checkAssignmentDeadline(
     return new AssignmentError(
       ERROR_CODES.LATE_SUBMISSION_NOT_ALLOWED.code,
       `Assignment deadline ${dueDate} has passed`,
-      `La date limite de soumission est dépassée (${deadline.toLocaleDateString(formatLocale())}). Les soumissions en retard ne sont pas autorisées.`,
+      tx("screens.lib.utils.errorHandling.laDateLimiteDeSoumissionEst", { deadline: deadline.toLocaleDateString(formatLocale()) }),
       false,
       { deadline: dueDate, currentTime: now.toISOString() }
     );

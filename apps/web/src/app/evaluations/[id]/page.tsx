@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Badge } from "@ecoledigitale/ui";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ArrowLeft, Clock, FileText, Play, AlertTriangle, CheckCircle, Download } from "lucide-react";
@@ -24,11 +25,11 @@ export default function StudentAssignmentPage() {
           <Link href="/evaluations">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Chargement...</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.chargement2")}</h2>
           </div>
         </div>
       </div>
@@ -42,13 +43,13 @@ export default function StudentAssignmentPage() {
           <Link href="/evaluations">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Erreur</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.erreur")}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              {assignmentError ? String(assignmentError) : "Évaluation non trouvée"}
+              {assignmentError ? String(assignmentError) : tx("screens.common.evaluationNonTrouvee")}
             </p>
           </div>
         </div>
@@ -62,18 +63,18 @@ export default function StudentAssignmentPage() {
     const endsAt = new Date(assignment.ends_at);
 
     if (assignment.status !== 'published') {
-      return { status: 'unavailable', label: 'Non disponible', canStart: false };
+      return { status: 'unavailable', label: tx("screens.common.nonDisponible"), canStart: false };
     }
 
     if (startsAt && isBefore(now, startsAt)) {
-      return { status: 'upcoming', label: 'À venir', canStart: false };
+      return { status: 'upcoming', label: tx("screens.common.aVenir"), canStart: false };
     }
 
     if (isAfter(now, endsAt)) {
-      return { status: 'expired', label: 'Expiré', canStart: false };
+      return { status: 'expired', label: tx("screens.common.expire"), canStart: false };
     }
 
-    return { status: 'available', label: 'Disponible', canStart: true };
+    return { status: 'available', label: tx("screens.common.disponible"), canStart: true };
   };
 
   const getTypeBadge = (type: string) => {
@@ -83,8 +84,8 @@ export default function StudentAssignmentPage() {
     } as const;
 
     const labels = {
-      evaluation: "Évaluation",
-      homework: "Devoir"
+      evaluation: tx("screens.common.evaluation"),
+      homework: tx("screens.common.devoir")
     };
 
     return (
@@ -96,7 +97,7 @@ export default function StudentAssignmentPage() {
 
   const getSubmissionStatusBadge = () => {
     if (!submission) {
-      return <Badge variant="outline">Non commencé</Badge>;
+      return <Badge variant="outline">{tx("screens.common.nonCommence")}</Badge>;
     }
 
     const variants = {
@@ -106,9 +107,9 @@ export default function StudentAssignmentPage() {
     } as const;
 
     const labels = {
-      in_progress: "En cours",
-      submitted: "Soumis",
-      graded: "Corrigé"
+      in_progress: tx("screens.common.enCours"),
+      submitted: tx("screens.common.soumis"),
+      graded: tx("screens.common.corrige")
     };
 
     return (
@@ -141,7 +142,7 @@ export default function StudentAssignmentPage() {
         <Link href="/evaluations">
           <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         </Link>
         <div className="flex-1">
@@ -165,13 +166,13 @@ export default function StudentAssignmentPage() {
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
             {status === 'upcoming' && assignment.starts_at && (
-              <>Cette évaluation sera disponible le {format(new Date(assignment.starts_at), "PPP à HH:mm", { locale: fr })}</>
+              <>{txn("screens.evaluations.pId.page.cetteEvaluationSeraDisponibleLe", { format: format(new Date(assignment.starts_at), "PPP à HH:mm", { locale: fr }) })}</>
             )}
             {status === 'expired' && (
-              <>Cette évaluation a expiré le {format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr })}</>
+              <>{txn("screens.evaluations.pId.page.cetteEvaluationAExpireLe", { format: format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr }) })}</>
             )}
             {status === 'unavailable' && (
-              <>Cette évaluation n'est pas encore publiée</>
+              <>{tx("screens.evaluations.pId.page.cetteEvaluationNEstPasEncore")}</>
             )}
           </AlertDescription>
         </Alert>
@@ -182,10 +183,10 @@ export default function StudentAssignmentPage() {
           <CheckCircle className="h-4 w-4" />
           <AlertDescription>
             {submission?.status === 'submitted' && (
-              <>Votre travail a été soumis le {submission.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}. En attente de correction.</>
+              <>{tx("screens.evaluations.pId.page.votreTravailAEteSoumisLe")} {submission.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}{tx("screens.evaluations.pId.page.enAttenteDeCorrection")}</>
             )}
             {submission?.status === 'graded' && (
-              <>Votre travail a été corrigé. Note: {submission.final_score || submission.manual_score || submission.auto_score}/20</>
+              <>{tx("screens.evaluations.pId.page.votreTravailAEteCorrigeNote")} {submission.final_score || submission.manual_score || submission.auto_score}/20</>
             )}
           </AlertDescription>
         </Alert>
@@ -195,7 +196,7 @@ export default function StudentAssignmentPage() {
         <Alert>
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Vous avez utilisé toutes vos tentatives ({assignment.max_attempts}) pour cette évaluation.
+            {txn("screens.evaluations.pId.page.vousAvezUtiliseToutesVosTentatives", { max_attempts: assignment.max_attempts })}
           </AlertDescription>
         </Alert>
       )}
@@ -207,7 +208,7 @@ export default function StudentAssignmentPage() {
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium">Échéance</p>
+                <p className="text-sm font-medium">{tx("screens.common.echeance2")}</p>
                 <p className="text-sm text-muted-foreground">
                   {format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr })}
                 </p>
@@ -225,9 +226,9 @@ export default function StudentAssignmentPage() {
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <div>
-                  <p className="text-sm font-medium">Durée</p>
+                  <p className="text-sm font-medium">{tx("screens.common.duree")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {assignment.duration_minutes} minutes
+                    {txn("screens.common.minutes", { duration_minutes: assignment.duration_minutes })}
                   </p>
                 </div>
               </div>
@@ -240,7 +241,7 @@ export default function StudentAssignmentPage() {
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium">Tentatives</p>
+                <p className="text-sm font-medium">{tx("screens.common.tentatives2")}</p>
                 <p className="text-sm text-muted-foreground">
                   {submission ? submission.attempt_number : 0} / {assignment.max_attempts}
                 </p>
@@ -254,36 +255,36 @@ export default function StudentAssignmentPage() {
       <Card>
         <CardHeader>
           <CardTitle>
-            {isEvaluation ? 'Instructions de l\'évaluation' : 'Sujet du devoir'}
+            {isEvaluation ? tx("screens.evaluations.pId.page.instructionsDeLEvaluation") : tx("screens.common.sujetDuDevoir")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             {assignment.description && (
               <div>
-                <h4 className="font-medium mb-2">Description</h4>
+                <h4 className="font-medium mb-2">{tx("screens.common.description")}</h4>
                 <p className="text-muted-foreground">{assignment.description}</p>
               </div>
             )}
 
             {isEvaluation && (
               <div className="space-y-2">
-                <h4 className="font-medium">Paramètres de l'évaluation</h4>
+                <h4 className="font-medium">{tx("screens.common.parametresDeLEvaluation")}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="font-medium">Tentatives autorisées:</span>
+                    <span className="font-medium">{tx("screens.evaluations.pId.page.tentativesAutorisees")}</span>
                     <span className="ml-2 text-muted-foreground">{assignment.max_attempts}</span>
                   </div>
                   <div>
-                    <span className="font-medium">Questions mélangées:</span>
-                    <span className="ml-2 text-muted-foreground">{assignment.shuffle_questions ? 'Oui' : 'Non'}</span>
+                    <span className="font-medium">{tx("screens.evaluations.pId.page.questionsMelangees")}</span>
+                    <span className="ml-2 text-muted-foreground">{assignment.shuffle_questions ? tx("screens.common.oui") : tx("screens.common.non")}</span>
                   </div>
                   <div>
-                    <span className="font-medium">Affichage des résultats:</span>
+                    <span className="font-medium">{tx("screens.evaluations.pId.page.affichageDesResultats")}</span>
                     <span className="ml-2 text-muted-foreground">
-                      {assignment.show_results_mode === 'immediate' ? 'Immédiat' :
-                       assignment.show_results_mode === 'after_end' ? 'Après la fin' :
-                       'Après correction'}
+                      {assignment.show_results_mode === 'immediate' ? tx("screens.common.immediat") :
+                       assignment.show_results_mode === 'after_end' ? tx("screens.common.apresLaFin") :
+                       tx("screens.common.apresCorrection")}
                     </span>
                   </div>
                 </div>
@@ -294,7 +295,7 @@ export default function StudentAssignmentPage() {
               <div className="space-y-4">
                 {assignment.subject_content && (
                   <div>
-                    <h4 className="font-medium mb-2">Consignes</h4>
+                    <h4 className="font-medium mb-2">{tx("screens.common.consignes")}</h4>
                     <div className="bg-muted p-4 rounded-md">
                       <pre className="whitespace-pre-wrap text-sm">
                         {assignment.subject_content}
@@ -305,7 +306,7 @@ export default function StudentAssignmentPage() {
                 
                 {assignment.subject_document_url && (
                   <div>
-                    <h4 className="font-medium mb-2">Document joint</h4>
+                    <h4 className="font-medium mb-2">{tx("screens.common.documentJoint")}</h4>
                     <Button
                       variant="outline"
                       onClick={async () => {
@@ -323,7 +324,7 @@ export default function StudentAssignmentPage() {
                           });
 
                           if (!response.ok) {
-                            throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                            throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                           }
 
                           // Create blob and download
@@ -338,24 +339,24 @@ export default function StudentAssignmentPage() {
                           window.URL.revokeObjectURL(url);
                         } catch (error) {
                           console.error('Erreur lors du téléchargement:', error);
-                          alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                          alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                         }
                       }}
                     >
                       <Download className="h-4 w-4 mr-2" />
-                      Télécharger le sujet
+                      {tx("screens.common.telechargerLeSujet")}
                     </Button>
                   </div>
                 )}
 
                 <div>
-                  <h4 className="font-medium mb-2">Instructions de soumission</h4>
+                  <h4 className="font-medium mb-2">{tx("screens.evaluations.pId.page.instructionsDeSoumission")}</h4>
                   <div className="text-sm text-muted-foreground space-y-1">
-                    <p>• Format accepté: PDF uniquement</p>
-                    <p>• Taille maximale: {assignment.max_file_size_mb}MB</p>
-                    <p>• Retard autorisé: {assignment.late_submission_allowed ? 'Oui' : 'Non'}</p>
+                    <p>{tx("screens.common.formatAcceptePdfUniquement")}</p>
+                    <p>{txn("screens.common.tailleMaximaleMb", { max_file_size_mb: assignment.max_file_size_mb })}</p>
+                    <p>{txn("screens.evaluations.pId.page.retardAutorise", { value: assignment.late_submission_allowed ? tx("screens.common.oui") : tx("screens.common.non") })}</p>
                     {assignment.late_submission_allowed && assignment.late_penalty_percent > 0 && (
-                      <p>• Pénalité de retard: {assignment.late_penalty_percent}%</p>
+                      <p>{txn("screens.evaluations.pId.page.penaliteDeRetard", { late_penalty_percent: assignment.late_penalty_percent })}</p>
                     )}
                   </div>
                 </div>
@@ -368,15 +369,15 @@ export default function StudentAssignmentPage() {
       {/* Action Buttons */}
       <div className="flex justify-end gap-4">
         <Link href="/evaluations">
-          <Button variant="outline">Retour à la liste</Button>
+          <Button variant="outline">{tx("screens.common.retourALaListe")}</Button>
         </Link>
         
         {canStart && hasAttempts && (
           <Button onClick={handleStartAssignment} disabled={!canStart}>
             <Play className="h-4 w-4 mr-2" />
-            {canContinue ? 'Continuer' : 
-             isEvaluation ? 'Commencer l\'évaluation' : 
-             'Soumettre le devoir'}
+            {canContinue ? tx("screens.common.continuer") : 
+             isEvaluation ? tx("screens.common.commencerLEvaluation") : 
+             tx("screens.common.soumettreLeDevoir")}
           </Button>
         )}
       </div>
@@ -385,30 +386,30 @@ export default function StudentAssignmentPage() {
       {submission && (
         <Card>
           <CardHeader>
-            <CardTitle>Historique des soumissions</CardTitle>
+            <CardTitle>{tx("screens.evaluations.pId.page.historiqueDesSoumissions")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               <div className="flex justify-between items-center text-sm">
-                <span>Tentative {submission.attempt_number}</span>
+                <span>{txn("screens.common.tentative2", { attempt_number: submission.attempt_number })}</span>
                 <span className="text-muted-foreground">
                   {submission.submitted_at ? 
-                    `Soumis le ${format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}` :
-                    'En cours'
+                    tx("screens.evaluations.pId.page.soumisLe", { format: format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr }) }) :
+                    tx("screens.common.enCours")
                   }
                 </span>
               </div>
               
               {submission.final_score !== undefined && (
                 <div className="flex justify-between items-center text-sm">
-                  <span>Note finale</span>
+                  <span>{tx("screens.common.noteFinale")}</span>
                   <span className="font-medium">{submission.final_score}/20</span>
                 </div>
               )}
               
               {submission.feedback && (
                 <div className="mt-4">
-                  <h5 className="font-medium mb-2">Commentaires</h5>
+                  <h5 className="font-medium mb-2">{tx("screens.common.commentaires")}</h5>
                   <div className="bg-muted p-3 rounded-md text-sm">
                     {submission.feedback}
                   </div>

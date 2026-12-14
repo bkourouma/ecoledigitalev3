@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -58,7 +59,7 @@ export function UpcomingDeadlines({
       if (days === 0) {
         return `${weeks} semaine${weeks > 1 ? 's' : ''}`;
       } else {
-        return `${weeks} semaine${weeks > 1 ? 's' : ''} et ${days} jour${days > 1 ? 's' : ''}`;
+        return tx("screens.parent.components.homework.upcomingDeadlines.semaineEtJour", { weeks, value: weeks > 1 ? 's' : '', days, value2: days > 1 ? 's' : '' });
       }
     }
   };
@@ -70,21 +71,21 @@ export function UpcomingDeadlines({
         return (
           <Badge className="bg-red-100 text-red-800 border-red-300 flex items-center gap-1">
             <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-            Urgent
+            {tx("screens.common.urgent")}
           </Badge>
         );
       case 'medium':
         return (
           <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300 flex items-center gap-1">
             <Clock className="h-3 w-3" aria-hidden="true" />
-            Moyen
+            {tx("screens.common.moyen")}
           </Badge>
         );
       case 'low':
         return (
           <Badge className="bg-green-100 text-green-800 border-green-300 flex items-center gap-1">
             <Calendar className="h-3 w-3" aria-hidden="true" />
-            Faible
+            {tx("screens.common.faible")}
           </Badge>
         );
       default:
@@ -96,15 +97,15 @@ export function UpcomingDeadlines({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge className="bg-gray-100 text-gray-800">En attente</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800">{tx("screens.common.enAttente2")}</Badge>;
       case 'in_progress':
-        return <Badge className="bg-blue-100 text-blue-800">En cours</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.enCours")}</Badge>;
       case 'submitted':
-        return <Badge className="bg-green-100 text-green-800">Soumis</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.soumis")}</Badge>;
       case 'graded':
-        return <Badge className="bg-purple-100 text-purple-800">Noté</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800">{tx("screens.common.note2")}</Badge>;
       case 'expired':
-        return <Badge className="bg-red-100 text-red-800">Expiré</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.expire")}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -117,16 +118,16 @@ export function UpcomingDeadlines({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-orange-600" />
-            Échéances à Venir
+            {tx("screens.parent.components.homework.upcomingDeadlines.echeancesAVenir")}
           </CardTitle>
           <CardDescription>
-            Liste des devoirs avec échéances dans les 30 prochains jours
+            {tx("screens.parent.components.homework.upcomingDeadlines.listeDesDevoirsAvecEcheancesDans")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des échéances à venir">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.homework.upcomingDeadlines.chargementDesEcheancesAVenir")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -140,16 +141,16 @@ export function UpcomingDeadlines({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-orange-600" />
-            Échéances à Venir
+            {tx("screens.parent.components.homework.upcomingDeadlines.echeancesAVenir")}
           </CardTitle>
           <CardDescription>
-            Liste des devoirs avec échéances dans les 30 prochains jours
+            {tx("screens.parent.components.homework.upcomingDeadlines.listeDesDevoirsAvecEcheancesDans")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -164,10 +165,10 @@ export function UpcomingDeadlines({
           <div>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-orange-600" />
-              Échéances à Venir
+              {tx("screens.parent.components.homework.upcomingDeadlines.echeancesAVenir")}
             </CardTitle>
             <CardDescription>
-              Liste des devoirs avec échéances dans les 30 prochains jours
+              {tx("screens.parent.components.homework.upcomingDeadlines.listeDesDevoirsAvecEcheancesDans")}
             </CardDescription>
           </div>
           {/* Child Filter */}
@@ -177,11 +178,11 @@ export function UpcomingDeadlines({
                 value={selectedChildId || 'all'}
                 onValueChange={handleChildChange}
               >
-                <SelectTrigger className="w-full sm:w-[200px]" aria-label="Filtrer par enfant">
-                  <SelectValue placeholder="Tous les enfants" />
+                <SelectTrigger className="w-full sm:w-[200px]" aria-label={tx("screens.common.filtrerParEnfant")}>
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={`deadlines-child-${index}`} value={child.id}>
                       {child.name}
@@ -197,9 +198,9 @@ export function UpcomingDeadlines({
         {!deadlines || deadlines.length === 0 ? (
           <div className="text-center py-12 border border-gray-300 rounded-lg bg-white" role="status" aria-live="polite">
             <Clock className="mx-auto h-16 w-16 text-gray-400 mb-4" aria-hidden="true" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune échéance à venir</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.homework.upcomingDeadlines.aucuneEcheanceAVenir")}</h3>
             <p className="text-gray-600">
-              Aucun devoir avec échéance dans les 30 prochains jours.
+              {tx("screens.parent.components.homework.upcomingDeadlines.aucunDevoirAvecEcheanceDansLes")}
             </p>
           </div>
         ) : (
@@ -236,7 +237,7 @@ export function UpcomingDeadlines({
                         )}
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="font-medium">Enfant:</span>
+                        <span className="font-medium">{tx("screens.common.enfant")}</span>
                         <span>{deadline.childName}</span>
                       </div>
                     </div>
@@ -252,7 +253,7 @@ export function UpcomingDeadlines({
                     <div className="flex items-center gap-4 text-sm flex-wrap">
                       <div className="flex items-center gap-1 text-gray-600">
                         <Calendar className="h-4 w-4" aria-hidden="true" />
-                        <span className="font-medium">Échéance:</span>
+                        <span className="font-medium">{tx("screens.common.echeance")}</span>
                         <span>{formatDate(deadline.dueDate)}</span>
                       </div>
                       <div className={`flex items-center gap-1 font-medium ${
@@ -263,7 +264,7 @@ export function UpcomingDeadlines({
                           : 'text-green-600'
                       }`}>
                         <Clock className="h-4 w-4" aria-hidden="true" />
-                        <span>Dans {formatTimeRemaining(deadline.daysRemaining)}</span>
+                        <span>{txn("screens.parent.components.homework.upcomingDeadlines.dans", { daysRemaining: formatTimeRemaining(deadline.daysRemaining) })}</span>
                       </div>
                     </div>
                   </div>

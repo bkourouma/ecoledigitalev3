@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -36,9 +37,9 @@ import { openBulletinBtsPdf } from "@/lib/bulletin-pdf-bts";
 import { isLicenceUnOuDeux } from "@/lib/bulletin-format";
 
 const DECISION: Record<string, { label: string; cls: string; Icon: any }> = {
-  admis: { label: "Admis", cls: "bg-green-100 text-green-700", Icon: CheckCircle2 },
-  rattrapage: { label: "Rattrapage", cls: "bg-amber-100 text-amber-700", Icon: AlertTriangle },
-  ajourne: { label: "Ajourné", cls: "bg-red-100 text-red-700", Icon: XCircle },
+  admis: { get label() { return tx("screens.common.admis"); }, cls: "bg-green-100 text-green-700", Icon: CheckCircle2 },
+  rattrapage: { get label() { return tx("screens.common.rattrapage"); }, cls: "bg-amber-100 text-amber-700", Icon: AlertTriangle },
+  ajourne: { get label() { return tx("screens.common.ajourne"); }, cls: "bg-red-100 text-red-700", Icon: XCircle },
 };
 
 function fmt(x: number | null | undefined): string {
@@ -118,7 +119,7 @@ export default function BulletinsPage() {
     try {
       await recomputeMut.mutateAsync(semestreId);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors du recalcul.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDuRecalcul"));
     }
   }
 
@@ -130,13 +131,12 @@ export default function BulletinsPage() {
       const r: any = await generateMut.mutateAsync(semestreId);
       const ignores = Number(r.ignores ?? 0);
       setGenInfo(
-        `${r.generated} bulletin(s) généré(s) — ${r.definitifs} définitif(s), ${r.provisoires} provisoire(s).` +
-          (ignores > 0
-            ? ` ${ignores} étudiant(s) en attente de Session 2 non généré(s) : leur décision n'est pas arrêtée.`
-            : "")
+        tx("screens.professionnel.admin.bulletins.page.bulletinSGenereSDefinitifS", { generated: r.generated, definitifs: r.definitifs, provisoires: r.provisoires, value: (ignores > 0
+            ? (" " + tx("screens.professionnel.admin.bulletins.page.etudiantSEnAttenteDeSession", { ignores }))
+            : "") })
       );
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la génération des bulletins.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.page.erreurLorsDeLaGenerationDes"));
     }
   }
 
@@ -146,7 +146,7 @@ export default function BulletinsPage() {
    * l'interface — d'où la confirmation.
    */
   const libelleSemestreCloture =
-    semestres.find((s: any) => s.id === semestreId)?.libelle ?? "ce semestre";
+    semestres.find((s: any) => s.id === semestreId)?.libelle ?? tx("screens.common.ceSemestre2");
 
   async function handleCloturer() {
     setConfirmerCloture(false);
@@ -157,7 +157,7 @@ export default function BulletinsPage() {
       // Le semestre n'est plus dans cette liste : on repart d'une sélection vide.
       setSemestreId("");
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la clôture des bulletins.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.page.erreurLorsDeLaClotureDes"));
     }
   }
 
@@ -169,7 +169,7 @@ export default function BulletinsPage() {
     const win = typeof window !== "undefined" ? window.open("", "_blank") : null;
     if (!win) {
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       return;
     }
@@ -180,15 +180,15 @@ export default function BulletinsPage() {
         win?.close();
         setError(
           nbSession2 > 0
-            ? "Aucun bulletin à ouvrir : les étudiants en attente de Session 2 en sont exclus tant que leur décision n'est pas arrêtée."
-            : "Aucun bulletin à ouvrir pour ce semestre."
+            ? tx("screens.professionnel.admin.bulletins.page.aucunBulletinAOuvrirLesEtudiants")
+            : tx("screens.common.aucunBulletinAOuvrirPourCe")
         );
         return;
       }
       await openAllBulletinsPdf(list, win);
     } catch (err: any) {
       win?.close();
-      setError(err?.message ?? "Impossible d'ouvrir les bulletins.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.page.impossibleDOuvrirLesBulletins"));
     } finally {
       setOpeningAll(false);
     }
@@ -206,7 +206,7 @@ export default function BulletinsPage() {
     const win = typeof window !== "undefined" ? window.open("", "_blank") : null;
     if (!win) {
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setBusyStudentId(null);
       return;
@@ -216,7 +216,7 @@ export default function BulletinsPage() {
       await openBulletinPdf(bulletin, win);
     } catch (err: any) {
       win?.close();
-      setError(err?.message ?? "Impossible d'ouvrir le bulletin.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.page.impossibleDOuvrirLeBulletin"));
     } finally {
       setBusyStudentId(null);
     }
@@ -230,7 +230,7 @@ export default function BulletinsPage() {
     const win = typeof window !== "undefined" ? window.open("", "_blank") : null;
     if (!win) {
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setBusyBtsStudentId(null);
       return;
@@ -240,7 +240,7 @@ export default function BulletinsPage() {
       await openBulletinBtsPdf(data, win);
     } catch (err: any) {
       win?.close();
-      setError(err?.message ?? "Impossible d'ouvrir le bulletin BTS.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.page.impossibleDOuvrirLeBulletinBts"));
     } finally {
       setBusyBtsStudentId(null);
     }
@@ -251,12 +251,12 @@ export default function BulletinsPage() {
       <ConfirmationDialog
         open={confirmerCloture}
         onOpenChange={setConfirmerCloture}
-        title={`Clôturer les bulletins de « ${libelleSemestreCloture} » ?`}
+        title={tx("screens.professionnel.admin.bulletins.page.cloturerLesBulletinsDe", { libelleSemestreCloture })}
         description={
-          "Ils ne pourront plus être régénérés et le semestre basculera dans " +
-          "l'Historique des bulletins, en lecture seule."
+          (tx("screens.professionnel.admin.bulletins.page.ilsNePourrontPlusEtreRegeneres") + " ") +
+          tx("screens.professionnel.admin.bulletins.page.lHistoriqueDesBulletinsEnLecture")
         }
-        confirmText="Clôturer"
+        confirmText={tx("screens.common.cloturer")}
         variant="destructive"
         loading={cloturerMut.isPending}
         onConfirm={() => void handleCloturer()}
@@ -266,36 +266,36 @@ export default function BulletinsPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <FileSpreadsheet className="h-7 w-7 text-indigo-500" />
-            Bulletins & moyennes
+            {tx("screens.professionnel.admin.bulletins.page.bulletinsMoyennes")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Sélectionnez une classe et un semestre pour consulter les bulletins des étudiants.
+            {tx("screens.professionnel.admin.bulletins.page.selectionnezUneClasseEtUnSemestre")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/professionnel/admin/bulletins/historique">
             <Button variant="outline">
               <FileSpreadsheet className="h-4 w-4 mr-2" />
-              Historique
+              {tx("screens.common.historique")}
             </Button>
           </Link>
           <Button
             onClick={handleOpenAll}
             disabled={!semestreId || openingAll}
             variant="outline"
-            title={!semestreId ? "Sélectionnez une classe et un semestre" : undefined}
+            title={!semestreId ? tx("screens.professionnel.admin.bulletins.page.selectionnezUneClasseEtUnSemestre2") : undefined}
           >
             {openingAll ? (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
             ) : (
               <FileSpreadsheet className="h-4 w-4 mr-2" />
             )}
-            Tous les bulletins
+            {tx("screens.professionnel.admin.bulletins.page.tousLesBulletins")}
           </Button>
           <Link href="/professionnel/admin/notes">
             <Button variant="outline">
               <GraduationCap className="h-4 w-4 mr-2" />
-              Saisie des notes
+              {tx("screens.common.saisieDesNotes")}
             </Button>
           </Link>
           <Button
@@ -308,7 +308,7 @@ export default function BulletinsPage() {
             ) : (
               <RefreshCw className="h-4 w-4 mr-2" />
             )}
-            Recalculer
+            {tx("screens.common.recalculer")}
           </Button>
           <Button
             onClick={handleGenerate}
@@ -320,7 +320,7 @@ export default function BulletinsPage() {
             ) : (
               <FileSpreadsheet className="h-4 w-4 mr-2" />
             )}
-            Générer les bulletins
+            {tx("screens.common.genererLesBulletins")}
           </Button>
           {/* Clôture : archive le semestre. L'API la refuse tant qu'aucun
               bulletin n'est généré, le bouton le dit avant le clic. */}
@@ -330,10 +330,10 @@ export default function BulletinsPage() {
             disabled={!semestreId || cloturerMut.isPending || nbSession2 > 0}
             title={
               !semestreId
-                ? "Sélectionnez une classe et un semestre"
+                ? tx("screens.professionnel.admin.bulletins.page.selectionnezUneClasseEtUnSemestre2")
                 : nbSession2 > 0
-                  ? `Clôture bloquée : ${nbSession2} étudiant(s) en attente de Session 2.`
-                  : "Clôturer les bulletins et basculer le semestre dans l'Historique"
+                  ? tx("screens.professionnel.admin.bulletins.page.clotureBloqueeEtudiantSEnAttente", { nbSession2 })
+                  : tx("screens.professionnel.admin.bulletins.page.cloturerLesBulletinsEtBasculerLe")
             }
             className="bg-amber-50 border-amber-200 hover:bg-amber-100 text-amber-700 hover:text-amber-800"
           >
@@ -342,7 +342,7 @@ export default function BulletinsPage() {
             ) : (
               <Lock className="h-4 w-4 mr-2" />
             )}
-            Clôturer
+            {tx("screens.common.cloturer")}
           </Button>
         </div>
       </div>
@@ -370,9 +370,9 @@ export default function BulletinsPage() {
               }}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               placeholder={
-                nomsQuery.isLoading ? "Chargement…" : "Sélectionner un nom de classe"
+                nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.selectionnerUnNomDeClasse")
               }
-              searchPlaceholder="Rechercher un nom de classe…"
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
           </div>
@@ -383,12 +383,12 @@ export default function BulletinsPage() {
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !nomKey
-                  ? "Choisir d'abord un nom de classe"
+                  ? tx("screens.common.choisirDAbordUnNomDe")
                   : semestresQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : semestres.length === 0
-                  ? "Aucun semestre"
-                  : "Sélectionner un semestre"
+                  ? tx("screens.common.aucunSemestre")
+                  : tx("screens.common.selectionnerUnSemestre")
               }
               options={semestres.map((s) => ({ value: s.id, label: s.libelle }))}
             />
@@ -399,10 +399,10 @@ export default function BulletinsPage() {
       {/* Stats */}
       {semestreId && !rosterQuery.isLoading && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Étudiants" value={stats.total} color="from-indigo-500 to-blue-600" />
-          <StatCard label="Admis" value={stats.admis} color="from-green-500 to-emerald-600" />
-          <StatCard label="Rattrapage" value={stats.rattr} color="from-amber-500 to-orange-600" />
-          <StatCard label="Ajournés" value={stats.ajour} color="from-red-500 to-rose-600" />
+          <StatCard label={tx("screens.common.etudiants")} value={stats.total} color="from-indigo-500 to-blue-600" />
+          <StatCard label={tx("screens.common.admis")} value={stats.admis} color="from-green-500 to-emerald-600" />
+          <StatCard label={tx("screens.common.rattrapage")} value={stats.rattr} color="from-amber-500 to-orange-600" />
+          <StatCard label={tx("screens.professionnel.admin.bulletins.page.ajournes")} value={stats.ajour} color="from-red-500 to-rose-600" />
         </div>
       )}
 
@@ -414,7 +414,7 @@ export default function BulletinsPage() {
               <FileSpreadsheet className="h-8 w-8 text-indigo-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une classe puis un semestre pour afficher la liste des bulletins.
+              {tx("screens.professionnel.admin.bulletins.page.choisissezUneClassePuisUnSemestre")}
             </p>
           </CardContent>
         </Card>
@@ -425,7 +425,7 @@ export default function BulletinsPage() {
       ) : students.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucun étudiant inscrit sur ce semestre.
+            {tx("screens.professionnel.admin.bulletins.page.aucunEtudiantInscritSurCeSemestre")}
           </CardContent>
         </Card>
       ) : (
@@ -434,14 +434,14 @@ export default function BulletinsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-muted-foreground border-b border-border bg-muted/30">
-                  <th className="px-4 py-3 font-medium whitespace-nowrap">Étudiant</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap">Matricule</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">Moyenne</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">Crédits</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">Décision</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">Statut bulletin</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">Généré le</th>
-                  <th className="px-4 py-3 font-medium whitespace-nowrap text-right">Bulletin</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap">{tx("screens.common.etudiant")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap">{tx("screens.common.matricule2")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">{tx("screens.common.moyenne")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">{tx("screens.common.credits2")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">{tx("screens.professionnel.admin.bulletins.page.decision")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">{tx("screens.professionnel.admin.bulletins.page.statutBulletin")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-center">{tx("screens.professionnel.admin.bulletins.page.genereLe")}</th>
+                  <th className="px-4 py-3 font-medium whitespace-nowrap text-right">{tx("screens.common.bulletin")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -480,10 +480,10 @@ export default function BulletinsPage() {
                               : "bg-red-100 text-red-700";
                           const label =
                             st === "valide"
-                              ? "Validé"
+                              ? tx("screens.common.valide")
                               : st === "session2"
-                              ? "Non validé — Session 2"
-                              : "En dette";
+                              ? tx("screens.professionnel.admin.bulletins.page.nonValideSession2")
+                              : tx("screens.professionnel.admin.bulletins.page.enDette");
                           return (
                             <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>
                               {label}
@@ -502,13 +502,13 @@ export default function BulletinsPage() {
                           // consultable ni généré (l'API refuse également).
                           <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
                             <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-                            <span>En attente de Session 2</span>
+                            <span>{tx("screens.professionnel.admin.bulletins.page.enAttenteDeSession2")}</span>
                             <Link
                               href="/professionnel/admin/notes/rattrapages"
                               className="font-medium text-amber-700 underline underline-offset-2"
-                              title="Saisir la note de rattrapage pour arrêter la décision"
+                              title={tx("screens.professionnel.admin.bulletins.page.saisirLaNoteDeRattrapagePour")}
                             >
-                              Rattrapages
+                              {tx("screens.common.rattrapages")}
                             </Link>
                           </div>
                         ) : (
@@ -525,7 +525,7 @@ export default function BulletinsPage() {
                               ) : (
                                 <Eye className="h-3.5 w-3.5 mr-1.5" />
                               )}
-                              Consulter
+                              {tx("screens.common.consulter")}
                             </Button>
                             {isBtsEligible && (
                               <Button
@@ -534,14 +534,14 @@ export default function BulletinsPage() {
                                 className="h-8"
                                 disabled={busyBtsStudentId === s.student_id}
                                 onClick={() => handleConsulterBts(s.student_id)}
-                                title="Bulletin de style BTS"
+                                title={tx("screens.professionnel.admin.bulletins.page.bulletinDeStyleBts")}
                               >
                                 {busyBtsStudentId === s.student_id ? (
                                   <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                                 ) : (
                                   <Award className="h-3.5 w-3.5 mr-1.5" />
                                 )}
-                                Bulletin BTS
+                                {tx("screens.professionnel.admin.bulletins.page.bulletinBts")}
                               </Button>
                             )}
                           </div>

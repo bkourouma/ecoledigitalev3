@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
@@ -38,7 +39,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <span className="text-white font-bold text-lg">ED</span>
           </div>
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
-          <p className="text-muted-foreground">Chargement...</p>
+          <p className="text-muted-foreground">{tx("screens.common.chargement2")}</p>
         </div>
       </div>
     );

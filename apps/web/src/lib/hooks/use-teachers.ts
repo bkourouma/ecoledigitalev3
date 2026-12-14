@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { createApiHeaders } from "@/lib/api-utils";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
@@ -191,7 +192,7 @@ async function fetchCredentialsTemplate(): Promise<TeacherCredentialsTemplateRes
   });
 
   if (!response.ok) {
-    throw new Error("Impossible de charger le modèle d'email");
+    throw new Error(tx("screens.lib.hooks.useTeachers.impossibleDeChargerLeModeleD"));
   }
 
   return response.json();
@@ -209,7 +210,7 @@ async function saveCredentialsTemplate(template: {
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || "Impossible d'enregistrer le modèle d'email");
+    throw new Error(error.message || tx("screens.lib.hooks.useTeachers.impossibleDEnregistrerLeModeleD"));
   }
 
   return response.json();
@@ -227,7 +228,7 @@ async function sendTeacherCredentials(
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || error.error || "Échec de l'envoi de l'email");
+    throw new Error(error.message || error.error || tx("screens.lib.hooks.useTeachers.echecDeLEnvoiDeL"));
   }
 
   return response.json();
@@ -244,7 +245,7 @@ async function resetTeacherPassword(
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || error.error || "Impossible de réinitialiser le mot de passe");
+    throw new Error(error.message || error.error || tx("screens.common.impossibleDeReinitialiserLeMotDe"));
   }
 
   return response.json();
@@ -260,28 +261,28 @@ async function deleteTeacher(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de supprimer l'enseignant";
+    let errorMessage = tx("screens.lib.hooks.useTeachers.impossibleDeSupprimerLEnseignant");
     try {
       const error = await response.json();
       const backendMessage = error.message || error.error || "";
       
       // Provide user-friendly messages for specific errors
       if (response.status === 404) {
-        errorMessage = "Enseignant introuvable. La liste va être actualisée.";
+        errorMessage = tx("screens.lib.hooks.useTeachers.enseignantIntrouvableLaListeVaEtre");
       } else if (response.status === 409) {
         if (backendMessage.includes("courses") || backendMessage.includes("cours")) {
-          errorMessage = "Impossible de supprimer l'enseignant car il est associé à des cours.\n\nVeuillez d'abord retirer l'enseignant de tous les cours avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useTeachers.impossibleDeSupprimerLEnseignantCar");
         } else if (backendMessage.includes("assignments") || backendMessage.includes("devoirs")) {
-          errorMessage = "Impossible de supprimer l'enseignant car il contient des devoirs associés.\n\nVeuillez d'abord supprimer tous les devoirs de l'enseignant avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useTeachers.impossibleDeSupprimerLEnseignantCar2");
         } else {
-          errorMessage = backendMessage || "L'enseignant ne peut pas être supprimé car il contient des éléments associés.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useTeachers.lEnseignantNePeutPasEtre");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
       // If response is not JSON, use status text
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
     throw new Error(errorMessage);
   }
@@ -695,9 +696,9 @@ export function useTeacherStudents() {
         
         return students.map((student: any) => ({
           ...student,
-          course: assignment.courseName || assignment.course?.name || 'Non assigné',
+          course: assignment.courseName || assignment.course?.name || tx("screens.common.nonAssigne"),
           courseId: assignment.id,
-          level: assignment.className || assignment.class?.name || 'Non défini',
+          level: assignment.className || assignment.class?.name || tx("screens.common.nonDefini"),
           assignmentId: assignment.id
         }));
       });

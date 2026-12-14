@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,21 +25,21 @@ import { Programme } from "@/lib/hooks/use-programmes";
 import { useCycles } from "@/lib/hooks/use-cycles";
 
 const programmeFormSchema = z.object({
-  name: z.string().max(100, "Le nom est trop long").optional().or(z.literal("")),
-  code: z.string().max(20, "Le code est trop long").optional().or(z.literal("")),
+  name: z.string().max(100, tx("screens.common.leNomEstTropLong")).optional().or(z.literal("")),
+  code: z.string().max(20, tx("screens.common.leCodeEstTropLong")).optional().or(z.literal("")),
   description: z.string().optional(),
-  domaine: z.string().max(255, "Le domaine est trop long").optional().or(z.literal("")),
-  cycleId: z.string().min(1, "Le cycle est requis").refine(
+  domaine: z.string().max(255, tx("screens.components.academic.programmeForm.leDomaineEstTropLong")).optional().or(z.literal("")),
+  cycleId: z.string().min(1, tx("screens.common.leCycleEstRequis")).refine(
     (value) => value !== "no-cycles",
-    "Veuillez sélectionner un cycle valide"
+    tx("screens.components.academic.programmeForm.veuillezSelectionnerUnCycleValide")
   ),
   status: z.enum(["draft", "review", "approved", "active", "archived"], {
-    required_error: "Le statut est requis",
+    required_error: tx("screens.common.leStatutEstRequis"),
   }).default("active"),
   bulkItems: z.array(z.object({
-    name: z.string().max(100, "Le nom est trop long").optional().or(z.literal("")),
-    code: z.string().max(20, "Le code est trop long").optional().or(z.literal("")),
-    domaine: z.string().max(255, "Le domaine est trop long").optional().or(z.literal("")),
+    name: z.string().max(100, tx("screens.common.leNomEstTropLong")).optional().or(z.literal("")),
+    code: z.string().max(20, tx("screens.common.leCodeEstTropLong")).optional().or(z.literal("")),
+    domaine: z.string().max(255, tx("screens.components.academic.programmeForm.leDomaineEstTropLong")).optional().or(z.literal("")),
   })).optional(),
 });
 
@@ -55,11 +56,11 @@ interface ProgrammeFormProps {
 }
 
 const programmeStatuses: { value: string; label: string }[] = [
-  { value: "active", label: "Actif" },
-  { value: "draft", label: "Brouillon" },
-  { value: "review", label: "En révision" },
-  { value: "approved", label: "Approuvé" },
-  { value: "archived", label: "Archivé" },
+  { value: "active", get label() { return tx("screens.common.actif"); } },
+  { value: "draft", get label() { return tx("screens.common.brouillon"); } },
+  { value: "review", get label() { return tx("screens.common.enRevision"); } },
+  { value: "approved", get label() { return tx("screens.common.approuve"); } },
+  { value: "archived", get label() { return tx("screens.common.archive"); } },
 ];
 
 export function ProgrammeForm({
@@ -113,7 +114,7 @@ export function ProgrammeForm({
 
         if (normalized.length === 0) {
           form.setError("bulkItems.0.name" as never, {
-            message: "Ajoutez au moins une filière (nom et code remplis).",
+            message: tx("screens.components.academic.programmeForm.ajoutezAuMoinsUneFiliereNom"),
           });
           return;
         }
@@ -139,11 +140,11 @@ export function ProgrammeForm({
       const programmeName = data.name?.trim();
       const programmeCode = data.code?.trim();
       if (!programmeName) {
-        form.setError("name", { message: "Le nom est requis" });
+        form.setError("name", { message: tx("screens.common.leNomEstRequis") });
         return;
       }
       if (!programmeCode) {
-        form.setError("code", { message: "Le code est requis" });
+        form.setError("code", { message: tx("screens.common.leCodeEstRequis") });
         return;
       }
 
@@ -169,7 +170,7 @@ export function ProgrammeForm({
       await onSubmit(dataToSubmit);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -179,11 +180,11 @@ export function ProgrammeForm({
       name="cycleId"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Cycle</FormLabel>
+          <FormLabel>{tx("screens.common.cycle")}</FormLabel>
           <Select onValueChange={field.onChange} value={field.value}>
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder="Sélectionner un cycle" />
+                <SelectValue placeholder={tx("screens.common.selectionnerUnCycle")} />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
@@ -195,7 +196,7 @@ export function ProgrammeForm({
                 ))
               ) : (
                 <SelectItem value="no-cycles" disabled>
-                  Aucun cycle disponible
+                  {tx("screens.common.aucunCycleDisponible")}
                 </SelectItem>
               )}
             </SelectContent>
@@ -227,9 +228,9 @@ export function ProgrammeForm({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nom de la filière</FormLabel>
+                    <FormLabel>{tx("screens.components.academic.programmeForm.nomDeLaFiliere")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex. : SLAM — Solutions logicielles" {...field} />
+                      <Input placeholder={tx("screens.components.academic.programmeForm.exSlamSolutionsLogicielles")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -241,9 +242,9 @@ export function ProgrammeForm({
                 name="code"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Code</FormLabel>
+                    <FormLabel>{tx("screens.common.code")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex. : SLAM" {...field} />
+                      <Input placeholder={tx("screens.components.academic.programmeForm.exSlam")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -258,10 +259,10 @@ export function ProgrammeForm({
               name="domaine"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Domaine (optionnel)</FormLabel>
+                  <FormLabel>{tx("screens.common.domaineOptionnel")}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Ex. : Sciences de Gestion des entreprises"
+                      placeholder={tx("screens.common.exSciencesDeGestionDesEntreprises")}
                       list="domaine-suggestions"
                       {...field}
                       value={field.value ?? ""}
@@ -277,10 +278,10 @@ export function ProgrammeForm({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{tx("screens.common.description")}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Description de la filière…"
+                      placeholder={tx("screens.components.academic.programmeForm.descriptionDeLaFiliere")}
                       className="min-h-[80px]"
                       {...field}
                     />
@@ -297,11 +298,11 @@ export function ProgrammeForm({
                 const statusValue = field.value || "active";
                 return (
                   <FormItem>
-                    <FormLabel>Statut</FormLabel>
+                    <FormLabel>{tx("screens.common.statut")}</FormLabel>
                     <Select onValueChange={field.onChange} value={statusValue} key={statusValue}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner un statut" />
+                          <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -320,12 +321,12 @@ export function ProgrammeForm({
           </>
         ) : (
           <div className="space-y-4">
-            <h3 className="text-sm font-medium">Filières à créer (même cycle)</h3>
+            <h3 className="text-sm font-medium">{tx("screens.components.academic.programmeForm.filieresACreerMemeCycle")}</h3>
 
             {fields.map((item, index) => (
               <div key={item.id} className="rounded-lg border p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold">Filière {index + 1}</h4>
+                  <h4 className="text-sm font-semibold">{txn("screens.components.academic.programmeForm.filiere", { value: index + 1 })}</h4>
                   <button
                     type="button"
                     onClick={() => remove(index)}
@@ -333,7 +334,7 @@ export function ProgrammeForm({
                     disabled={fields.length === 1 || isLoading}
                   >
                     <Trash2 className="h-4 w-4" />
-                    Retirer
+                    {tx("screens.common.retirer")}
                   </button>
                 </div>
 
@@ -343,10 +344,10 @@ export function ProgrammeForm({
                     name={`bulkItems.${index}.name`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Nom de la filière</FormLabel>
+                        <FormLabel>{tx("screens.components.academic.programmeForm.nomDeLaFiliere")}</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="Ex. : SLAM — Solutions logicielles"
+                            placeholder={tx("screens.components.academic.programmeForm.exSlamSolutionsLogicielles")}
                             {...field}
                             value={field.value ?? ""}
                           />
@@ -361,9 +362,9 @@ export function ProgrammeForm({
                     name={`bulkItems.${index}.code`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Code</FormLabel>
+                        <FormLabel>{tx("screens.common.code")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex. : SLAM" {...field} value={field.value ?? ""} />
+                          <Input placeholder={tx("screens.components.academic.programmeForm.exSlam")} {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -376,10 +377,10 @@ export function ProgrammeForm({
                   name={`bulkItems.${index}.domaine`}
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Domaine (optionnel)</FormLabel>
+                      <FormLabel>{tx("screens.common.domaineOptionnel")}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Ex. : Sciences de Gestion des entreprises"
+                          placeholder={tx("screens.common.exSciencesDeGestionDesEntreprises")}
                           list="domaine-suggestions"
                           {...field}
                           value={field.value ?? ""}
@@ -400,7 +401,7 @@ export function ProgrammeForm({
                 disabled={isLoading}
               >
                 <Plus className="h-4 w-4" />
-                Ajouter une filière
+                {tx("screens.components.academic.programmeForm.ajouterUneFiliere")}
               </button>
             </div>
           </div>
@@ -413,14 +414,14 @@ export function ProgrammeForm({
             className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
             className="flex-1 px-4 py-2 bg-gradient-to-r from-pink-500 to-orange-600 text-white rounded-md hover:from-pink-600 hover:to-orange-700 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            {isLoading ? "Enregistrement…" : "Enregistrer"}
+            {isLoading ? tx("screens.common.enregistrement2") : tx("screens.common.enregistrer")}
           </button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Dialog,
@@ -71,9 +72,9 @@ export function ExportOptions({
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Options d'export {exportType === 'pdf' ? 'PDF' : 'Word'}</DialogTitle>
+          <DialogTitle>{txn("screens.components.rso.exports.exportOptions.optionsDExport", { value: exportType === 'pdf' ? 'PDF' : tx("screens.common.word") })}</DialogTitle>
           <DialogDescription>
-            Configurez les options de génération du document
+            {tx("screens.components.rso.exports.exportOptions.configurezLesOptionsDeGenerationDu")}
           </DialogDescription>
         </DialogHeader>
 
@@ -83,15 +84,15 @@ export function ExportOptions({
             <>
               {/* Format */}
               <div className="space-y-2">
-                <Label htmlFor="format">Format de page</Label>
+                <Label htmlFor="format">{tx("screens.components.rso.exports.exportOptions.formatDePage")}</Label>
                 <Select value={formatPage} onValueChange={(v) => setFormatPage(v as any)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="A4">A4</SelectItem>
-                    <SelectItem value="Letter">Letter</SelectItem>
-                    <SelectItem value="Legal">Legal</SelectItem>
+                    <SelectItem value="Letter">{tx("screens.components.rso.exports.exportOptions.letter")}</SelectItem>
+                    <SelectItem value="Legal">{tx("screens.components.rso.exports.exportOptions.legal")}</SelectItem>
                     <SelectItem value="A3">A3</SelectItem>
                   </SelectContent>
                 </Select>
@@ -99,14 +100,14 @@ export function ExportOptions({
 
               {/* Orientation */}
               <div className="space-y-2">
-                <Label htmlFor="orientation">Orientation</Label>
+                <Label htmlFor="orientation">{tx("screens.components.rso.exports.exportOptions.orientation")}</Label>
                 <Select value={orientation} onValueChange={(v) => setOrientation(v as any)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="portrait">Portrait</SelectItem>
-                    <SelectItem value="landscape">Paysage</SelectItem>
+                    <SelectItem value="portrait">{tx("screens.components.rso.exports.exportOptions.portrait")}</SelectItem>
+                    <SelectItem value="landscape">{tx("screens.components.rso.exports.exportOptions.paysage")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -121,7 +122,7 @@ export function ExportOptions({
               onCheckedChange={(checked) => setIncludeImages(checked === true)}
             />
             <Label htmlFor="includeImages" className="cursor-pointer">
-              Inclure les images de la galerie
+              {tx("screens.components.rso.exports.exportOptions.inclureLesImagesDeLaGalerie")}
             </Label>
           </div>
 
@@ -133,7 +134,7 @@ export function ExportOptions({
               onCheckedChange={(checked) => setIncludeRecommendations(checked === true)}
             />
             <Label htmlFor="includeRecommendations" className="cursor-pointer">
-              Inclure les recommandations
+              {tx("screens.components.rso.exports.exportOptions.inclureLesRecommandations")}
             </Label>
           </div>
 
@@ -146,7 +147,7 @@ export function ExportOptions({
                 onCheckedChange={(checked) => setWatermark(checked === true)}
               />
               <Label htmlFor="watermark" className="cursor-pointer">
-                Ajouter un filigrane "CONFIDENTIEL"
+                {tx("screens.components.rso.exports.exportOptions.ajouterUnFiligraneConfidentiel")}
               </Label>
             </div>
           )}
@@ -154,9 +155,9 @@ export function ExportOptions({
           {/* Actions */}
           <div className="flex justify-end gap-2 pt-4">
             <Button variant="outline" onClick={onClose}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
-            <Button onClick={handleExport}>Exporter</Button>
+            <Button onClick={handleExport}>{tx("screens.common.exporter")}</Button>
           </div>
         </div>
       </DialogContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -180,11 +181,11 @@ const formatFCFA = (amount: number) => {
  * d'afficher « ignoré ».
  */
 const SKIP_REASON_LABELS: Record<string, string> = {
-  NO_CONFIG: "Sans configuration",
-  NO_HOURS: "Aucune heure",
-  OUT_OF_SCOPE: "Hors périmètre",
-  PAYMENT_LOCKED: "Paiement verrouillé",
-  NO_RATE_RESOLVED: "Tarif introuvable",
+  get NO_CONFIG() { return tx("screens.payments.calculate.page.sansConfiguration"); },
+  get NO_HOURS() { return tx("screens.payments.calculate.page.aucuneHeure"); },
+  get OUT_OF_SCOPE() { return tx("screens.payments.calculate.page.horsPerimetre"); },
+  get PAYMENT_LOCKED() { return tx("screens.payments.calculate.page.paiementVerrouille"); },
+  get NO_RATE_RESOLVED() { return tx("screens.payments.calculate.page.tarifIntrouvable"); },
 };
 
 const toNumber = (value: unknown) => {
@@ -235,16 +236,16 @@ export default function CalculatePaymentsPage() {
           setPeriods(p.data || []);
           if (!selectedPeriodId && p.data?.length) setSelectedPeriodId(p.data[0].id);
         } else {
-          toast({ title: "Erreur", description: "Impossible de charger les périodes", variant: "destructive" });
+          toast({ title: tx("screens.common.erreur"), description: tx("screens.payments.calculate.page.impossibleDeChargerLesPeriodes"), variant: "destructive" });
         }
         if (tRes.ok) {
           const t = await tRes.json();
           setTeachers(t.data || []);
         } else {
-          toast({ title: "Erreur", description: "Impossible de charger les enseignants", variant: "destructive" });
+          toast({ title: tx("screens.common.erreur"), description: tx("screens.common.impossibleDeChargerLesEnseignants"), variant: "destructive" });
         }
       } catch (e) {
-        toast({ title: "Erreur", description: "Erreur de connexion", variant: "destructive" });
+        toast({ title: tx("screens.common.erreur"), description: tx("screens.common.erreurDeConnexion"), variant: "destructive" });
       } finally {
         setLoading(false);
       }
@@ -342,7 +343,7 @@ export default function CalculatePaymentsPage() {
               id: session.id || `session-${index}`,
               teacherId,
               courseId: session.courseId || session.assignmentId,
-              courseName: session.courseName || "Cours non défini",
+              courseName: session.courseName || tx("screens.common.coursNonDefini"),
               courseCode: session.courseCode || "",
               hoursValidated: duration,
               hourlyRate,
@@ -476,7 +477,7 @@ export default function CalculatePaymentsPage() {
       // Get selected period dates
       const selectedPeriod = periods.find(p => p.id === selectedPeriodId);
       if (!selectedPeriod) {
-        toast({ title: "Erreur", description: "Période non trouvée", variant: "destructive" });
+        toast({ title: tx("screens.common.erreur"), description: tx("screens.payments.calculate.page.periodeNonTrouvee"), variant: "destructive" });
         return;
       }
 
@@ -493,7 +494,7 @@ export default function CalculatePaymentsPage() {
 
       // Check if config response is successful (required for payment calculation)
       if (!configRes.ok) {
-        toast({ title: "Erreur", description: "Impossible de charger la configuration de paiement", variant: "destructive" });
+        toast({ title: tx("screens.common.erreur"), description: tx("screens.payments.calculate.page.impossibleDeChargerLaConfigurationDe"), variant: "destructive" });
         return;
       }
 
@@ -502,7 +503,7 @@ export default function CalculatePaymentsPage() {
       const teacher = teachers.find(t => t.id === selectedTeacherId);
 
       if (!teacher) {
-        toast({ title: "Erreur", description: "Enseignant non trouvé", variant: "destructive" });
+        toast({ title: tx("screens.common.erreur"), description: tx("screens.payments.calculate.page.enseignantNonTrouve"), variant: "destructive" });
         return;
       }
 
@@ -521,8 +522,8 @@ export default function CalculatePaymentsPage() {
           });
         
         toast({ 
-          title: "Configuration manquante", 
-          description: `${teacher.firstName} ${teacher.lastName} n'a pas de configuration de paiement. Veuillez en créer une dans la section Configurations.`,
+          title: tx("screens.payments.calculate.page.configurationManquante"), 
+          description: tx("screens.payments.calculate.page.nAPasDeConfigurationDe", { firstName: teacher.firstName, lastName: teacher.lastName }),
           variant: "destructive",
           duration: 8000
         });
@@ -552,8 +553,8 @@ export default function CalculatePaymentsPage() {
       if (!previewRes.ok) {
         const err = await previewRes.json().catch(() => ({}));
         toast({
-          title: "Calcul impossible",
-          description: err.message || "Le moteur n'a pas pu calculer ce paiement.",
+          title: tx("screens.payments.calculate.page.calculImpossible"),
+          description: err.message || tx("screens.payments.calculate.page.leMoteurNAPasPu"),
           variant: "destructive",
         });
         return;
@@ -579,11 +580,11 @@ export default function CalculatePaymentsPage() {
           totalAmount: 0,
         });
         toast({
-          title: "Aucun montant calculé",
+          title: tx("screens.payments.calculate.page.aucunMontantCalcule"),
           description:
             ligne?.message ||
             (ligne?.skipReason ? SKIP_REASON_LABELS[ligne.skipReason] : undefined) ||
-            "Aucune heure validée pour cet enseignant sur cette période.",
+            tx("screens.payments.calculate.page.aucuneHeureValideePourCetEnseignant"),
           variant: "destructive",
           duration: 8000,
         });
@@ -596,7 +597,7 @@ export default function CalculatePaymentsPage() {
         id: d.seanceId || d.attendanceSessionId || `ligne-${i}`,
         teacherId: selectedTeacherId,
         courseId: d.seanceId || d.attendanceSessionId || "",
-        courseName: d.intitule || "Séance",
+        courseName: d.intitule || tx("screens.common.seance"),
         courseCode: d.code || "",
         hoursValidated: toNumber(d.hoursCount),
         hourlyRate: toNumber(d.hourlyRate),
@@ -625,7 +626,7 @@ export default function CalculatePaymentsPage() {
       });
     } catch (e) {
       console.error('Error loading payment calculation:', e);
-      toast({ title: "Erreur", description: "Erreur de connexion", variant: "destructive" });
+      toast({ title: tx("screens.common.erreur"), description: tx("screens.common.erreurDeConnexion"), variant: "destructive" });
     } finally {
       setCalculating(false);
     }
@@ -633,12 +634,12 @@ export default function CalculatePaymentsPage() {
 
   const handleCalculate = async () => {
     if (!selectedPeriodId) {
-      toast({ title: "Sélection requise", description: "Veuillez choisir une période.", variant: "destructive" });
+      toast({ title: tx("screens.common.selectionRequise"), description: tx("screens.payments.calculate.page.veuillezChoisirUnePeriode"), variant: "destructive" });
       return;
     }
     
     if (teachersToCalculate.length === 0) {
-      toast({ title: "Aucun enseignant disponible", description: "Tous les enseignants ont déjà des paiements ou n'ont pas de configuration.", variant: "destructive" });
+      toast({ title: tx("screens.common.aucunEnseignantDisponible"), description: tx("screens.payments.calculate.page.tousLesEnseignantsOntDejaDes"), variant: "destructive" });
       return;
     }
     
@@ -668,21 +669,21 @@ export default function CalculatePaymentsPage() {
         
         if (data.data.calculated === 0 && data.data.skipped === 0 && data.data.errors === 0) {
           toast({ 
-            title: "Aucun calcul effectué", 
-            description: "Aucun paiement n'a pu être calculé. Vérifiez que les enseignants ont des configurations et des heures validées.", 
+            title: tx("screens.payments.calculate.page.aucunCalculEffectue"), 
+            description: tx("screens.payments.calculate.page.aucunPaiementNAPuEtre"), 
             variant: "destructive",
             duration: 8000
           });
         } else {
           toast({ 
-            title: "Calcul terminé", 
-            description: `${data.data.calculated} calculé(s), ${data.data.skipped} ignoré(s), ${data.data.errors} erreur(s)` 
+            title: tx("screens.payments.calculate.page.calculTermine"), 
+            description: tx("screens.payments.calculate.page.calculeSIgnoreSErreurS", { calculated: data.data.calculated, skipped: data.data.skipped, errors: data.data.errors }) 
           });
         }
       } else {
         const errorText = await res.text();
         console.error('Calculation error:', res.status, errorText);
-        let errorMessage = "Le calcul a échoué";
+        let errorMessage = tx("screens.payments.calculate.page.leCalculAEchoue");
         try {
           const err = JSON.parse(errorText);
           errorMessage = err.message || err.error || errorMessage;
@@ -692,7 +693,7 @@ export default function CalculatePaymentsPage() {
           console.error('Error text (not JSON):', errorText);
         }
         toast({ 
-          title: "Erreur de calcul", 
+          title: tx("screens.payments.calculate.page.erreurDeCalcul"), 
           description: errorMessage, 
           variant: "destructive",
           duration: 10000
@@ -700,9 +701,9 @@ export default function CalculatePaymentsPage() {
       }
     } catch (e) {
       console.error('Calculation exception:', e);
-      const errorMessage = e instanceof Error ? e.message : "Erreur de connexion";
+      const errorMessage = e instanceof Error ? e.message : tx("screens.common.erreurDeConnexion");
       toast({ 
-        title: "Erreur", 
+        title: tx("screens.common.erreur"), 
         description: errorMessage, 
         variant: "destructive",
         duration: 8000
@@ -782,7 +783,7 @@ export default function CalculatePaymentsPage() {
 
   const handleValidatePayment = async () => {
     if (!paymentCalculation || !selectedPeriodId) {
-      toast({ title: "Erreur", description: "Données de paiement manquantes", variant: "destructive" });
+      toast({ title: tx("screens.common.erreur"), description: tx("screens.payments.calculate.page.donneesDePaiementManquantes"), variant: "destructive" });
       return;
     }
 
@@ -813,11 +814,11 @@ export default function CalculatePaymentsPage() {
 
       if (res.ok && ligne?.status !== "calculated") {
         toast({
-          title: "Paiement non enregistré",
+          title: tx("screens.payments.calculate.page.paiementNonEnregistre"),
           description:
             ligne?.message ||
             (ligne?.skipReason ? SKIP_REASON_LABELS[ligne.skipReason] : undefined) ||
-            "Le moteur n'a produit aucun paiement pour cet enseignant.",
+            tx("screens.payments.calculate.page.leMoteurNAProduitAucun"),
           variant: "destructive",
           duration: 8000,
         });
@@ -854,8 +855,8 @@ export default function CalculatePaymentsPage() {
         if (!adjRes.ok) {
           const err = await adjRes.json().catch(() => ({}));
           toast({
-            title: "Paiement créé, ajustements refusés",
-            description: err.message || "Primes et retenues n'ont pas pu être appliquées.",
+            title: tx("screens.payments.calculate.page.paiementCreeAjustementsRefuses"),
+            description: err.message || tx("screens.payments.calculate.page.primesEtRetenuesNOntPas"),
             variant: "destructive",
             duration: 8000,
           });
@@ -864,8 +865,8 @@ export default function CalculatePaymentsPage() {
 
       if (res.ok) {
         toast({
-          title: "✅ Paiement validé",
-          description: `Paiement de ${formatFCFA(paymentCalculation.totalAmount)} créé pour ${paymentCalculation.teacherName}`,
+          title: tx("screens.payments.calculate.page.paiementValide"),
+          description: tx("screens.payments.calculate.page.paiementDeCreePour", { totalAmount: formatFCFA(paymentCalculation.totalAmount), teacherName: paymentCalculation.teacherName }),
           duration: 5000
         });
         setPaymentCalculation(null);
@@ -883,10 +884,10 @@ export default function CalculatePaymentsPage() {
         }
       } else {
         const err = await res.json().catch(() => ({}));
-        toast({ title: "Erreur", description: err.message || "Impossible de créer le paiement", variant: "destructive" });
+        toast({ title: tx("screens.common.erreur"), description: err.message || tx("screens.payments.calculate.page.impossibleDeCreerLePaiement"), variant: "destructive" });
       }
     } catch (e) {
-      toast({ title: "Erreur", description: "Erreur de connexion", variant: "destructive" });
+      toast({ title: tx("screens.common.erreur"), description: tx("screens.common.erreurDeConnexion"), variant: "destructive" });
     } finally {
       setCalculating(false);
     }
@@ -904,9 +905,9 @@ export default function CalculatePaymentsPage() {
     return (
       <Card>
         <CardContent className="py-10 text-center">
-          <p className="mb-4 text-gray-700">Aucune période de paiement trouvée.</p>
+          <p className="mb-4 text-gray-700">{tx("screens.payments.calculate.page.aucunePeriodeDePaiementTrouvee")}</p>
           <Button asChild>
-            <Link href="/payments/periods">Créer une période</Link>
+            <Link href="/payments/periods">{tx("screens.payments.calculate.page.creerUnePeriode")}</Link>
           </Button>
         </CardContent>
       </Card>
@@ -987,9 +988,9 @@ export default function CalculatePaymentsPage() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Calculator className="w-6 h-6" /> Calcul des Paiements
+            <Calculator className="w-6 h-6" /> {tx("screens.payments.calculate.page.calculDesPaiements")}
           </h1>
-          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">Sélectionnez une période et un enseignant pour calculer son paiement, ou calculez tous les enseignants.</p>
+          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{tx("screens.payments.calculate.page.selectionnezUnePeriodeEtUnEnseignant")}</p>
         </div>
         <div className="flex gap-2">
           <Button 
@@ -1004,46 +1005,46 @@ export default function CalculatePaymentsPage() {
                   const refreshData = await refreshRes.json();
                   const teachersWithPayments = new Set<string>((refreshData.data || []).map((p: any) => p.teacherId).filter(Boolean));
                   setTeachersWithExistingPayments(Array.from(teachersWithPayments));
-                  toast({ title: "Liste mise à jour", description: "Liste des enseignants mise à jour" });
+                  toast({ title: tx("screens.payments.calculate.page.listeMiseAJour"), description: tx("screens.payments.calculate.page.listeDesEnseignantsMiseAJour") });
                 }
               }
             }}
           >
-            <RefreshCcw className="w-4 h-4 mr-2" /> Mettre à jour la liste
+            <RefreshCcw className="w-4 h-4 mr-2" /> {tx("screens.payments.calculate.page.mettreAJourLaListe")}
           </Button>
           <Button variant="outline" onClick={() => location.reload()}>
-            <RefreshCcw className="w-4 h-4 mr-2" /> Rafraîchir tout
+            <RefreshCcw className="w-4 h-4 mr-2" /> {tx("screens.payments.calculate.page.rafraichirTout")}
           </Button>
         </div>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Paramètres</CardTitle>
-          <CardDescription>Choisissez la période et l'enseignant pour calculer le paiement.</CardDescription>
+          <CardTitle>{tx("screens.common.parametres")}</CardTitle>
+          <CardDescription>{tx("screens.payments.calculate.page.choisissezLaPeriodeEtLEnseignant")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           
           {/* Summary of teacher status for the selected period */}
           {teachers.length > 0 && selectedPeriodId && (
             <div className="p-4 bg-gray-50 border rounded-lg">
-              <h3 className="font-medium text-gray-900 mb-3">Résumé pour la période sélectionnée</h3>
+              <h3 className="font-medium text-gray-900 mb-3">{tx("screens.payments.calculate.page.resumePourLaPeriodeSelectionnee")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-gray-900">{teachers.length}</div>
-                  <div className="text-gray-600">Total enseignants</div>
+                  <div className="text-gray-600">{tx("screens.common.totalEnseignants")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-green-600">{availableTeachers.length}</div>
-                  <div className="text-gray-600">Disponibles</div>
+                  <div className="text-gray-600">{tx("screens.payments.calculate.page.disponibles")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-blue-600">{teachersWithExistingPayments.length}</div>
-                  <div className="text-gray-600">Déjà payés</div>
+                  <div className="text-gray-600">{tx("screens.payments.calculate.page.dejaPayes")}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-yellow-600">{teachersWithoutConfigs.length}</div>
-                  <div className="text-gray-600">Sans config</div>
+                  <div className="text-gray-600">{tx("screens.payments.calculate.page.sansConfig")}</div>
                 </div>
               </div>
             </div>
@@ -1056,10 +1057,9 @@ export default function CalculatePaymentsPage() {
               {teachersWithoutConfigs.length > 0 && (
                 <div className="p-3 border rounded-lg bg-yellow-50 border-yellow-200">
                   <p className="text-sm text-yellow-700">
-                    ⚠️ <strong>Attention:</strong> {teachersWithoutConfigs.length} enseignant(s) n'ont pas de configuration de paiement. 
-                    Ils n'apparaîtront pas dans les calculs. 
+                    ⚠️ <strong>{tx("screens.payments.calculate.page.attention")}</strong> {txn("screens.payments.calculate.page.enseignantSNOntPasDe", { teachersWithoutConfigsLength: teachersWithoutConfigs.length })} 
                     <Link href="/payments/teacher-configs" className="underline ml-1 hover:text-yellow-900">
-                      Configurer maintenant
+                      {tx("screens.payments.calculate.page.configurerMaintenant")}
                     </Link>
                   </p>
                 </div>
@@ -1069,8 +1069,7 @@ export default function CalculatePaymentsPage() {
               {teachersWithExistingPayments.length > 0 && (
                 <div className="p-3 border rounded-lg bg-blue-50 border-blue-200">
                   <p className="text-sm text-blue-700">
-                    ℹ️ <strong>Information:</strong> {teachersWithExistingPayments.length} enseignant(s) ont déjà des paiements pour cette période. 
-                    Ils n'apparaîtront plus dans la liste de sélection.
+                    ℹ️ <strong>{tx("screens.payments.calculate.page.information")}</strong> {txn("screens.payments.calculate.page.enseignantSOntDejaDesPaiements", { teachersWithExistingPaymentsLength: teachersWithExistingPayments.length })}
                   </p>
                 </div>
               )}
@@ -1079,7 +1078,7 @@ export default function CalculatePaymentsPage() {
               {teachersWithoutConfigs.length === 0 && teachersWithExistingPayments.length === 0 && (
                 <div className="p-3 border rounded-lg bg-green-50 border-green-200">
                   <p className="text-sm text-green-700">
-                    ✅ <strong>Parfait:</strong> Tous les enseignants sont prêts pour le calcul des paiements.
+                    ✅ <strong>{tx("screens.payments.calculate.page.parfait")}</strong> {tx("screens.payments.calculate.page.tousLesEnseignantsSontPretsPour")}
                   </p>
                 </div>
               )}
@@ -1087,11 +1086,11 @@ export default function CalculatePaymentsPage() {
           )}
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <Label>Période</Label>
+              <Label>{tx("screens.common.periode")}</Label>
               <div className="mt-2">
                 <Select value={selectedPeriodId} onValueChange={setSelectedPeriodId}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner une période" />
+                    <SelectValue placeholder={tx("screens.payments.calculate.page.selectionnerUnePeriode")} />
                   </SelectTrigger>
                   <SelectContent>
                     {periods.map((p) => (
@@ -1105,21 +1104,20 @@ export default function CalculatePaymentsPage() {
               </div>
               {selectedPeriod && (
                 <p className="text-sm text-gray-500 mt-1">
-                  Période du {new Date(selectedPeriod.periodStart).toLocaleDateString()} au {" "}
-                  {new Date(selectedPeriod.periodEnd).toLocaleDateString()}
+                  {txn("screens.payments.calculate.page.periodeDuAu", { value: new Date(selectedPeriod.periodStart).toLocaleDateString(), value2: new Date(selectedPeriod.periodEnd).toLocaleDateString() })}
                 </p>
               )}
             </div>
 
             <div>
-              <Label>Enseignant</Label>
+              <Label>{tx("screens.common.enseignant")}</Label>
               <div className="mt-2">
                 <Select value={selectedTeacherId} onValueChange={setSelectedTeacherId}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un enseignant" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnEnseignant")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ALL">Tous les enseignants</SelectItem>
+                    <SelectItem value="ALL">{tx("screens.common.tousLesEnseignants")}</SelectItem>
                     {availableTeachers.map((t) => (
                       <SelectItem key={t.id} value={t.id}>
                         {t.firstName} {t.lastName} ({t.email})
@@ -1129,7 +1127,7 @@ export default function CalculatePaymentsPage() {
                 </Select>
               </div>
               <p className="text-sm text-gray-500 mt-1">
-                Sélectionnez un enseignant pour voir le détail ou "Tous" pour calculer en masse.
+                {tx("screens.payments.calculate.page.selectionnezUnEnseignantPourVoirLe")}
               </p>
             </div>
 
@@ -1137,7 +1135,7 @@ export default function CalculatePaymentsPage() {
                 intervenant dans les deux modules reçoit un seul bulletin
                 cumulant les deux origines, d'où « Tous » par défaut. */}
             <div>
-              <Label className="text-sm font-medium">Périmètre des heures</Label>
+              <Label className="text-sm font-medium">{tx("screens.payments.calculate.page.perimetreDesHeures")}</Label>
               <Select
                 value={calculationScope}
                 onValueChange={(v) => setCalculationScope(v as "all" | "academique" | "professionnel")}
@@ -1146,17 +1144,17 @@ export default function CalculatePaymentsPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les modules</SelectItem>
-                  <SelectItem value="academique">Académique uniquement</SelectItem>
-                  <SelectItem value="professionnel">Professionnel uniquement</SelectItem>
+                  <SelectItem value="all">{tx("screens.payments.calculate.page.tousLesModules")}</SelectItem>
+                  <SelectItem value="academique">{tx("screens.payments.calculate.page.academiqueUniquement")}</SelectItem>
+                  <SelectItem value="professionnel">{tx("screens.payments.calculate.page.professionnelUniquement")}</SelectItem>
                 </SelectContent>
               </Select>
               <p className="text-sm text-gray-500 mt-1">
                 {calculationScope === "all"
-                  ? "Heures académiques et professionnelles cumulées sur un seul bulletin."
+                  ? tx("screens.payments.calculate.page.heuresAcademiquesEtProfessionnellesCumuleesS")
                   : calculationScope === "academique"
-                    ? "Séances de présence enseignant uniquement."
-                    : "Séances d'ECUE validées uniquement."}
+                    ? tx("screens.payments.calculate.page.seancesDePresenceEnseignantUniquement")
+                    : tx("screens.payments.calculate.page.seancesDEcueValideesUniquement")}
               </p>
             </div>
           </div>
@@ -1171,19 +1169,19 @@ export default function CalculatePaymentsPage() {
                     onCheckedChange={(checked) => setRecalculateExisting(checked === true)}
                   />
                   <Label htmlFor="recalculate-existing" className="text-sm text-yellow-800 dark:text-yellow-200 cursor-pointer">
-                    Recalculer les paiements existants ({teachersWithExistingPayments.length} enseignant(s) ont déjà un paiement)
+                    {txn("screens.payments.calculate.page.recalculerLesPaiementsExistantsEnseignantS", { teachersWithExistingPaymentsLength: teachersWithExistingPayments.length })}
                   </Label>
                 </div>
               )}
               <div className="flex justify-between items-center">
                 <p className="text-sm text-gray-600">
-                  {teachersToCalculate.length} enseignant(s) inclus dans le calcul
+                  {txn("screens.payments.calculate.page.enseignantSInclusDansLeCalcul", { teachersToCalculateLength: teachersToCalculate.length })}
                 </p>
                 <Button onClick={handleCalculate} disabled={calculating || teachersToCalculate.length === 0}>
                   {calculating ? (
-                    <span className="flex items-center"><span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>Calcul en cours…</span>
+                    <span className="flex items-center"><span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>{tx("screens.common.calculEnCours")}</span>
                   ) : (
-                    <span className="flex items-center"><Calculator className="w-4 h-4 mr-2" />Calculer {teachersToCalculate.length} enseignant(s)</span>
+                    <span className="flex items-center"><Calculator className="w-4 h-4 mr-2" />{txn("screens.payments.calculate.page.calculerEnseignantS", { teachersToCalculateLength: teachersToCalculate.length })}</span>
                   )}
                 </Button>
               </div>
@@ -1195,29 +1193,29 @@ export default function CalculatePaymentsPage() {
       {selectedTeacherId === "ALL" && (
         <Card>
           <CardHeader>
-            <CardTitle>Aperçu tous les enseignants</CardTitle>
-            <CardDescription>Détails des heures validées, salaires, bonus et totaux pour la période sélectionnée.</CardDescription>
+            <CardTitle>{tx("screens.payments.calculate.page.apercuTousLesEnseignants")}</CardTitle>
+            <CardDescription>{tx("screens.payments.calculate.page.detailsDesHeuresValideesSalairesBonus")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="overflow-auto rounded-lg border border-border/70">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b border-border/70 bg-muted/30">
-                    <th className="py-3 px-3">Enseignant</th>
-                    <th className="py-3 px-3">Type</th>
-                    <th className="py-3 px-3 text-right">Heures validées</th>
-                    <th className="py-3 px-3 text-right">Salaire / base</th>
-                    <th className="py-3 px-3 text-right">Heures</th>
-                    <th className="py-3 px-3 text-right">Bonus</th>
-                    <th className="py-3 px-3 text-right">Déductions</th>
-                    <th className="py-3 px-3 text-right">Total</th>
+                    <th className="py-3 px-3">{tx("screens.common.enseignant")}</th>
+                    <th className="py-3 px-3">{tx("screens.common.type2")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.heuresValidees")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.payments.calculate.page.salaireBase")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.heures")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.bonus")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.deductions")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.total")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loadingAllTeachersPreview && (
                     <tr>
                       <td colSpan={8} className="py-6 text-center text-muted-foreground">
-                        Chargement des détails de rémunération...
+                        {tx("screens.payments.calculate.page.chargementDesDetailsDeRemuneration")}
                       </td>
                     </tr>
                   )}
@@ -1242,7 +1240,7 @@ export default function CalculatePaymentsPage() {
                   {!loadingAllTeachersPreview && allTeachersPreview.length === 0 && (
                     <tr>
                       <td colSpan={8} className="py-6 text-center text-muted-foreground">
-                        Aucun détail disponible pour les enseignants sélectionnés.
+                        {tx("screens.payments.calculate.page.aucunDetailDisponiblePourLesEnseignants")}
                       </td>
                     </tr>
                   )}
@@ -1250,7 +1248,7 @@ export default function CalculatePaymentsPage() {
                 {!loadingAllTeachersPreview && allTeachersPreview.length > 0 && (
                   <tfoot>
                     <tr className="border-t border-border bg-muted/40 font-semibold">
-                      <td className="py-3 px-3" colSpan={2}>Totaux</td>
+                      <td className="py-3 px-3" colSpan={2}>{tx("screens.payments.calculate.page.totaux")}</td>
                       <td className="py-3 px-3 text-right font-mono">{allTeachersPreviewTotals.hours.toFixed(2)}h</td>
                       <td className="py-3 px-3 text-right font-mono">{formatFCFA(allTeachersPreviewTotals.salaryAmount)}</td>
                       <td className="py-3 px-3 text-right font-mono">{formatFCFA(allTeachersPreviewTotals.totalHourlyAmount)}</td>
@@ -1272,10 +1270,10 @@ export default function CalculatePaymentsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <DollarSign className="w-5 h-5" />
-              Calcul de Paiement - {paymentCalculation.teacherName}
+              {txn("screens.payments.calculate.page.calculDePaiement", { teacherName: paymentCalculation.teacherName })}
             </CardTitle>
             <CardDescription>
-              Type: {paymentCalculation.configType === 'salary' ? 'Salarié' : paymentCalculation.configType === 'hourly' ? 'Horaire' : 'Mixte'}
+              {tx("screens.common.type")} {paymentCalculation.configType === 'salary' ? tx("screens.common.salarie") : paymentCalculation.configType === 'hourly' ? tx("screens.common.horaire") : tx("screens.common.mixte")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -1285,15 +1283,15 @@ export default function CalculatePaymentsPage() {
               <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                 <div className="flex items-center gap-2 mb-2">
                   <Settings className="w-5 h-5 text-yellow-600" />
-                  <Label className="text-lg font-medium text-yellow-800">Configuration de paiement requise</Label>
+                  <Label className="text-lg font-medium text-yellow-800">{tx("screens.payments.calculate.page.configurationDePaiementRequise")}</Label>
                 </div>
                 <p className="text-sm text-yellow-700 mb-3">
-                  Cet enseignant n'a pas de configuration de paiement. Veuillez créer une configuration pour définir son salaire.
+                  {tx("screens.payments.calculate.page.cetEnseignantNAPasDe")}
                 </p>
                 <Button asChild variant="outline" size="sm">
                   <Link href="/payments/teacher-configs">
                     <Settings className="w-4 h-4 mr-2" />
-                    Configurer le Paiement
+                    {tx("screens.payments.calculate.page.configurerLePaiement")}
                   </Link>
                 </Button>
               </div>
@@ -1302,8 +1300,8 @@ export default function CalculatePaymentsPage() {
             {(paymentCalculation.configType === 'salary' || paymentCalculation.configType === 'mixed') && (
               <div className="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <Label className="text-lg font-medium text-gray-900">Salaire Mensuel</Label>
-                  <Badge variant="secondary">Salarié</Badge>
+                  <Label className="text-lg font-medium text-gray-900">{tx("screens.common.salaireMensuel")}</Label>
+                  <Badge variant="secondary">{tx("screens.common.salarie")}</Badge>
                 </div>
                 <div className="flex items-center gap-2">
                   <Input
@@ -1325,19 +1323,19 @@ export default function CalculatePaymentsPage() {
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <Clock className="w-5 h-5" />
-                    <Label className="text-lg font-medium">Heures Validées</Label>
-                    <Badge variant="outline">{paymentCalculation.hourlyDetails.length} séance(s)</Badge>
+                    <Label className="text-lg font-medium">{tx("screens.common.heuresValidees2")}</Label>
+                    <Badge variant="outline">{txn("screens.payments.calculate.page.seanceS", { hourlyDetailsLength: paymentCalculation.hourlyDetails.length })}</Badge>
                   </div>
 
                   <div className="overflow-auto rounded-lg border border-border/70 bg-card/40">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="text-left text-muted-foreground border-b border-border/70 bg-muted/30">
-                          <th className="py-2 pr-3">Cours</th>
-                          <th className="py-2 pr-3">Date</th>
-                          <th className="py-2 pr-3">Heures</th>
-                          <th className="py-2 pr-3">Taux Horaire</th>
-                          <th className="py-2 pr-3">Montant</th>
+                          <th className="py-2 pr-3">{tx("screens.common.cours")}</th>
+                          <th className="py-2 pr-3">{tx("screens.common.date")}</th>
+                          <th className="py-2 pr-3">{tx("screens.common.heures")}</th>
+                          <th className="py-2 pr-3">{tx("screens.payments.calculate.page.tauxHoraire")}</th>
+                          <th className="py-2 pr-3">{tx("screens.common.montant")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1363,7 +1361,7 @@ export default function CalculatePaymentsPage() {
                                   onChange={(e) => updateHourlyRate(hour.id, parseFloat(e.target.value) || 0)}
                                   className="w-24 h-8 text-right bg-background/80"
                                 />
-                                <span className="text-xs text-muted-foreground">FCFA/h</span>
+                                <span className="text-xs text-muted-foreground">{tx("screens.payments.calculate.page.fcfaH")}</span>
                               </div>
                             </td>
                             <td className="py-2 pr-3">
@@ -1390,10 +1388,10 @@ export default function CalculatePaymentsPage() {
                 <div className="p-4 bg-gray-50 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
                     <Clock className="w-5 h-5 text-gray-400" />
-                    <Label className="text-lg font-medium text-gray-600">Aucune heure validée</Label>
+                    <Label className="text-lg font-medium text-gray-600">{tx("screens.payments.calculate.page.aucuneHeureValidee")}</Label>
                   </div>
                   <p className="text-sm text-gray-500">
-                    Aucune heure de cours n'a été validée pour cette période. Les heures validées apparaîtront ici une fois approuvées.
+                    {tx("screens.payments.calculate.page.aucuneHeureDeCoursNA")}
                   </p>
                 </div>
               )
@@ -1401,10 +1399,10 @@ export default function CalculatePaymentsPage() {
 
             {/* Bonus and Deductions Input */}
             <div className="pt-4 border-t border-border/70">
-              <h4 className="text-lg font-semibold text-white mb-3">Ajustements Finaux</h4>
+              <h4 className="text-lg font-semibold text-white mb-3">{tx("screens.payments.calculate.page.ajustementsFinaux")}</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div className="p-4 rounded-lg border border-purple-500/25 bg-purple-500/10">
-                  <Label className="text-sm font-medium text-purple-300 mb-2 block">Bonus</Label>
+                  <Label className="text-sm font-medium text-purple-300 mb-2 block">{tx("screens.common.bonus")}</Label>
                   <div className="flex items-center gap-2">
                     <Input
                       type="number"
@@ -1417,11 +1415,11 @@ export default function CalculatePaymentsPage() {
                     />
                     <span className="text-sm text-muted-foreground">FCFA</span>
                   </div>
-                  <p className="text-xs text-purple-200/90 mt-1">Montant bonus à ajouter</p>
+                  <p className="text-xs text-purple-200/90 mt-1">{tx("screens.payments.calculate.page.montantBonusAAjouter")}</p>
                 </div>
                 
                 <div className="p-4 rounded-lg border border-red-500/25 bg-red-500/10">
-                  <Label className="text-sm font-medium text-red-300 mb-2 block">Déductions</Label>
+                  <Label className="text-sm font-medium text-red-300 mb-2 block">{tx("screens.common.deductions")}</Label>
                   <div className="flex items-center gap-2">
                     <Input
                       type="number"
@@ -1434,7 +1432,7 @@ export default function CalculatePaymentsPage() {
                     />
                     <span className="text-sm text-muted-foreground">FCFA</span>
                   </div>
-                  <p className="text-xs text-red-200/90 mt-1">Montant à déduire</p>
+                  <p className="text-xs text-red-200/90 mt-1">{tx("screens.payments.calculate.page.montantADeduire")}</p>
                 </div>
               </div>
             </div>
@@ -1445,38 +1443,38 @@ export default function CalculatePaymentsPage() {
                 <div className="space-y-1">
                   {paymentCalculation.salaryAmount && (
                     <div className="text-sm text-muted-foreground">
-                      Salaire: {formatFCFA(paymentCalculation.salaryAmount)}
+                      {txn("screens.payments.calculate.page.salaire", { salaryAmount: formatFCFA(paymentCalculation.salaryAmount) })}
                     </div>
                   )}
                   {paymentCalculation.totalHourlyAmount > 0 && (
                     <div className="text-sm text-muted-foreground">
-                      Heures: {formatFCFA(paymentCalculation.totalHourlyAmount)}
+                      {txn("screens.payments.calculate.page.heures", { totalHourlyAmount: formatFCFA(paymentCalculation.totalHourlyAmount) })}
                     </div>
                   )}
                   {paymentCalculation.bonusAmount > 0 && (
                     <div className="text-sm text-purple-300">
-                      Bonus: +{formatFCFA(paymentCalculation.bonusAmount)}
+                      {txn("screens.payments.calculate.page.bonus", { bonusAmount: formatFCFA(paymentCalculation.bonusAmount) })}
                     </div>
                   )}
                   {paymentCalculation.deductions > 0 && (
                     <div className="text-sm text-red-300">
-                      Déductions: -{formatFCFA(paymentCalculation.deductions)}
+                      {txn("screens.payments.calculate.page.deductions", { deductions: formatFCFA(paymentCalculation.deductions) })}
                     </div>
                   )}
                   <div className="text-2xl font-bold text-foreground">
-                    Total: {formatFCFA(paymentCalculation.totalAmount)}
+                    {txn("screens.payments.calculate.page.total", { totalAmount: formatFCFA(paymentCalculation.totalAmount) })}
                   </div>
                 </div>
                 <Button onClick={handleValidatePayment} disabled={calculating}>
                   {calculating ? (
                     <span className="flex items-center">
                       <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                      Validation...
+                      {tx("screens.common.validation2")}
                     </span>
                   ) : (
                     <span className="flex items-center">
                       <DollarSign className="w-4 h-4 mr-2" />
-                      Valider le Paiement
+                      {tx("screens.payments.calculate.page.validerLePaiement")}
                     </span>
                   )}
                 </Button>
@@ -1486,37 +1484,37 @@ export default function CalculatePaymentsPage() {
             {/* Detailed Payment Breakdown */}
             <div className="pt-4 border-t">
               <div className="mb-4">
-                <h4 className="text-lg font-semibold text-white mb-3">Détails du Paiement</h4>
+                <h4 className="text-lg font-semibold text-white mb-3">{tx("screens.common.detailsDuPaiement")}</h4>
                 
                 {/* Payment Summary Card */}
                 <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
                     <div>
-                      <div className="font-medium text-gray-700">Montant de base</div>
+                      <div className="font-medium text-gray-700">{tx("screens.common.montantDeBase")}</div>
                       <div className="text-lg font-bold text-green-700">
                         {formatFCFA(paymentCalculation.salaryAmount || 0)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-medium text-gray-700">Heures supplémentaires</div>
+                      <div className="font-medium text-gray-700">{tx("screens.common.heuresSupplementaires")}</div>
                       <div className="text-lg font-bold text-blue-700">
                         {formatFCFA(paymentCalculation.totalHourlyAmount)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-medium text-gray-700">Bonus</div>
+                      <div className="font-medium text-gray-700">{tx("screens.common.bonus")}</div>
                       <div className="text-lg font-bold text-purple-700">
                         {formatFCFA(paymentCalculation.bonusAmount)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-medium text-gray-700">Déductions</div>
+                      <div className="font-medium text-gray-700">{tx("screens.common.deductions")}</div>
                       <div className="text-lg font-bold text-red-700">
                         {formatFCFA(paymentCalculation.deductions)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-medium text-gray-700">Total net à payer</div>
+                      <div className="font-medium text-gray-700">{tx("screens.payments.calculate.page.totalNetAPayer")}</div>
                       <div className="text-xl font-bold text-green-800">
                         {formatFCFA(paymentCalculation.totalAmount)}
                       </div>
@@ -1529,29 +1527,29 @@ export default function CalculatePaymentsPage() {
                   <table className="w-full text-sm border border-gray-200 rounded-lg">
                     <thead>
                       <tr className="bg-gray-50 text-left text-gray-700">
-                        <th className="py-3 px-4 border-b">Période</th>
-                        <th className="py-3 px-4 border-b">Type</th>
-                        <th className="py-3 px-4 border-b">Base</th>
-                        <th className="py-3 px-4 border-b">H. Sup.</th>
-                        <th className="py-3 px-4 border-b">Bonus</th>
-                        <th className="py-3 px-4 border-b">Déductions</th>
-                        <th className="py-3 px-4 border-b">Total</th>
-                        <th className="py-3 px-4 border-b">Statut</th>
-                        <th className="py-3 px-4 border-b">Date calcul</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.periode")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.type2")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.base")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.payments.calculate.page.hSup")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.bonus")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.deductions")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.total")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.common.statut")}</th>
+                        <th className="py-3 px-4 border-b">{tx("screens.payments.calculate.page.dateCalcul")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr className="border-b">
                         <td className="py-3 px-4 font-medium">
-                          {selectedPeriod ? selectedPeriod.name : 'Période sélectionnée'}
+                          {selectedPeriod ? selectedPeriod.name : tx("screens.payments.calculate.page.periodeSelectionnee")}
                         </td>
                         <td className="py-3 px-4">
                           <Badge variant={
                             paymentCalculation.configType === 'salary' ? 'secondary' :
                             paymentCalculation.configType === 'hourly' ? 'outline' : 'default'
                           }>
-                            {paymentCalculation.configType === 'salary' ? 'salary' :
-                             paymentCalculation.configType === 'hourly' ? 'hourly' : 'mixed'}
+                            {paymentCalculation.configType === 'salary' ? tx("screens.payments.calculate.page.salary") :
+                             paymentCalculation.configType === 'hourly' ? tx("screens.payments.calculate.page.hourly") : tx("screens.payments.calculate.page.mixed")}
                           </Badge>
                         </td>
                         <td className="py-3 px-4 text-right font-mono">
@@ -1571,7 +1569,7 @@ export default function CalculatePaymentsPage() {
                         </td>
                         <td className="py-3 px-4">
                           <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200">
-                            Calculé
+                            {tx("screens.common.calcule")}
                           </Badge>
                         </td>
                         <td className="py-3 px-4 text-gray-600">
@@ -1585,23 +1583,23 @@ export default function CalculatePaymentsPage() {
                 {/* Additional Payment Information */}
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-gray-50 rounded-lg p-4">
-                    <h5 className="font-medium text-gray-900 mb-2">Informations de l'Enseignant</h5>
+                    <h5 className="font-medium text-gray-900 mb-2">{tx("screens.payments.calculate.page.informationsDeLEnseignant")}</h5>
                     <div className="space-y-1 text-sm text-gray-600">
-                      <div><span className="font-medium">Nom:</span> {paymentCalculation.teacherName}</div>
-                      <div><span className="font-medium">Type de contrat:</span> {
-                        paymentCalculation.configType === 'salary' ? 'Salarié' :
-                        paymentCalculation.configType === 'hourly' ? 'Horaire' : 'Mixte'
+                      <div><span className="font-medium">{tx("screens.common.nom3")}</span> {paymentCalculation.teacherName}</div>
+                      <div><span className="font-medium">{tx("screens.payments.calculate.page.typeDeContrat")}</span> {
+                        paymentCalculation.configType === 'salary' ? tx("screens.common.salarie") :
+                        paymentCalculation.configType === 'hourly' ? tx("screens.common.horaire") : tx("screens.common.mixte")
                       }</div>
-                      <div><span className="font-medium">Période:</span> {selectedPeriod ? selectedPeriod.name : 'Non définie'}</div>
+                      <div><span className="font-medium">{tx("screens.common.periode3")}</span> {selectedPeriod ? selectedPeriod.name : tx("screens.common.nonDefinie")}</div>
                     </div>
                   </div>
                   
                   <div className="bg-gray-50 rounded-lg p-4">
-                    <h5 className="font-medium text-gray-900 mb-2">Détails du Calcul</h5>
+                    <h5 className="font-medium text-gray-900 mb-2">{tx("screens.payments.calculate.page.detailsDuCalcul")}</h5>
                     <div className="space-y-1 text-sm text-gray-600">
-                      <div><span className="font-medium">Salaire de base:</span> {formatFCFA(paymentCalculation.salaryAmount || 0)}</div>
-                      <div><span className="font-medium">Heures validées:</span> {paymentCalculation.hourlyDetails.length} cours</div>
-                      <div><span className="font-medium">Taux horaire moyen:</span> {
+                      <div><span className="font-medium">{tx("screens.payments.calculate.page.salaireDeBase")}</span> {formatFCFA(paymentCalculation.salaryAmount || 0)}</div>
+                      <div><span className="font-medium">{tx("screens.payments.calculate.page.heuresValidees")}</span> {txn("screens.payments.calculate.page.cours", { hourlyDetailsLength: paymentCalculation.hourlyDetails.length })}</div>
+                      <div><span className="font-medium">{tx("screens.payments.calculate.page.tauxHoraireMoyen")}</span> {
                         paymentCalculation.hourlyDetails.length > 0 
                           ? formatFCFA(paymentCalculation.hourlyDetails.reduce((sum, h) => sum + (h.hourlyRate || 0), 0) / paymentCalculation.hourlyDetails.length)
                           : 'N/A'
@@ -1613,52 +1611,52 @@ export default function CalculatePaymentsPage() {
                 {/* Payment Summary for Payslip */}
                 <div className="mt-4 bg-white border border-gray-300 rounded-lg p-6">
                   <div className="text-center mb-4">
-                    <h3 className="text-xl font-bold text-gray-900">Imhotep Academy - Bulletin de paie</h3>
-                    <p className="text-sm text-gray-600">Généré le {new Date().toLocaleDateString(formatLocale())}</p>
+                    <h3 className="text-xl font-bold text-gray-900">{tx("screens.common.imhotepAcademyBulletinDePaie")}</h3>
+                    <p className="text-sm text-gray-600">{txn("screens.payments.calculate.page.genereLe", { value: new Date().toLocaleDateString(formatLocale()) })}</p>
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                     <div>
-                      <p className="text-sm text-gray-600"><span className="font-medium">Enseignant:</span> {paymentCalculation.teacherName}</p>
-                      <p className="text-sm text-gray-600"><span className="font-medium">Périodes concernées:</span> {selectedPeriod ? selectedPeriod.name : 'Non définie'}</p>
+                      <p className="text-sm text-gray-600"><span className="font-medium">{tx("screens.common.enseignant2")}</span> {paymentCalculation.teacherName}</p>
+                      <p className="text-sm text-gray-600"><span className="font-medium">{tx("screens.payments.calculate.page.periodesConcernees")}</span> {selectedPeriod ? selectedPeriod.name : tx("screens.common.nonDefinie")}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-600"><span className="font-medium">Type:</span> {
-                        paymentCalculation.configType === 'salary' ? 'Salarié' :
-                        paymentCalculation.configType === 'hourly' ? 'Horaire' : 'Mixte'
+                      <p className="text-sm text-gray-600"><span className="font-medium">{tx("screens.common.type")}</span> {
+                        paymentCalculation.configType === 'salary' ? tx("screens.common.salarie") :
+                        paymentCalculation.configType === 'hourly' ? tx("screens.common.horaire") : tx("screens.common.mixte")
                       }</p>
-                      <p className="text-sm text-gray-600"><span className="font-medium">Statut:</span> Calculé</p>
+                      <p className="text-sm text-gray-600"><span className="font-medium">{tx("screens.common.statut2")}</span> {tx("screens.common.calcule")}</p>
                     </div>
                   </div>
                   
                   <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
                     <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
                       <div>
-                        <div className="font-medium text-gray-700">Montant de base</div>
+                        <div className="font-medium text-gray-700">{tx("screens.common.montantDeBase")}</div>
                         <div className="text-lg font-bold text-green-700">
                           {formatFCFA(paymentCalculation.salaryAmount || 0)}
                         </div>
                       </div>
                       <div>
-                        <div className="font-medium text-gray-700">Heures supplémentaires</div>
+                        <div className="font-medium text-gray-700">{tx("screens.common.heuresSupplementaires")}</div>
                         <div className="text-lg font-bold text-blue-700">
                           {formatFCFA(paymentCalculation.totalHourlyAmount)}
                         </div>
                       </div>
                       <div>
-                        <div className="font-medium text-gray-700">Bonus</div>
+                        <div className="font-medium text-gray-700">{tx("screens.common.bonus")}</div>
                         <div className="text-lg font-bold text-purple-700">
                           {formatFCFA(paymentCalculation.bonusAmount)}
                         </div>
                       </div>
                       <div>
-                        <div className="font-medium text-gray-700">Déductions</div>
+                        <div className="font-medium text-gray-700">{tx("screens.common.deductions")}</div>
                         <div className="text-lg font-bold text-red-700">
                           {formatFCFA(paymentCalculation.deductions)}
                         </div>
                       </div>
                       <div>
-                        <div className="font-medium text-gray-700">Total net à payer</div>
+                        <div className="font-medium text-gray-700">{tx("screens.payments.calculate.page.totalNetAPayer")}</div>
                         <div className="text-xl font-bold text-green-800">
                           {formatFCFA(paymentCalculation.totalAmount)}
                         </div>
@@ -1670,7 +1668,7 @@ export default function CalculatePaymentsPage() {
                 {/* Disclaimer */}
                 <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-xs text-blue-700 text-center">
-                    Document généré automatiquement. Valide sans signature.
+                    {tx("screens.payments.calculate.page.documentGenereAutomatiquementValideSansSigna")}
                   </p>
                 </div>
               </div>
@@ -1682,9 +1680,9 @@ export default function CalculatePaymentsPage() {
       {result && (
         <Card>
           <CardHeader>
-            <CardTitle>Résultats détaillés par enseignant</CardTitle>
+            <CardTitle>{tx("screens.payments.calculate.page.resultatsDetaillesParEnseignant")}</CardTitle>
             <CardDescription>
-              {result.calculated} calculé(s), {result.skipped} ignoré(s), {result.errors} erreur(s). Les totaux sont affichés en bas du tableau.
+              {txn("screens.payments.calculate.page.calculeSIgnoreSErreurS2", { calculated: result.calculated, skipped: result.skipped, errors: result.errors })}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -1692,17 +1690,17 @@ export default function CalculatePaymentsPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b border-border/70 bg-muted/30">
-                    <th className="py-3 px-3">Enseignant</th>
-                    <th className="py-3 px-3">Statut</th>
-                    <th className="py-3 px-3">Type</th>
-                    <th className="py-3 px-3 text-right">Heures validées</th>
-                    <th className="py-3 px-3 text-right">Heures sup.</th>
-                    <th className="py-3 px-3 text-right">Salaire / base</th>
-                    <th className="py-3 px-3 text-right">Heures</th>
-                    <th className="py-3 px-3 text-right">Bonus</th>
-                    <th className="py-3 px-3 text-right">Déductions</th>
-                    <th className="py-3 px-3 text-right">Total</th>
-                    <th className="py-3 px-3">Info</th>
+                    <th className="py-3 px-3">{tx("screens.common.enseignant")}</th>
+                    <th className="py-3 px-3">{tx("screens.common.statut")}</th>
+                    <th className="py-3 px-3">{tx("screens.common.type2")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.heuresValidees")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.heuresSup")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.payments.calculate.page.salaireBase")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.heures")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.bonus")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.deductions")}</th>
+                    <th className="py-3 px-3 text-right">{tx("screens.common.total")}</th>
+                    <th className="py-3 px-3">{tx("screens.payments.calculate.page.info")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1725,7 +1723,7 @@ export default function CalculatePaymentsPage() {
                             variant={r.status === "calculated" ? "default" : r.status === "skipped" ? "secondary" : "destructive"}
                             className="capitalize"
                           >
-                            {r.status === "calculated" ? "Calculé" : r.status === "skipped" ? "Ignoré" : r.status}
+                            {r.status === "calculated" ? tx("screens.common.calcule") : r.status === "skipped" ? tx("screens.payments.calculate.page.ignore") : r.status}
                           </Badge>
                         </td>
                         <td className="py-2 pr-3">{formatPaymentType(r.paymentType)}</td>
@@ -1739,12 +1737,12 @@ export default function CalculatePaymentsPage() {
                               toNumber(r.hoursBySource.professionnel) > 0) && (
                               <div className="text-[11px] text-gray-500 font-sans">
                                 {toNumber(r.hoursBySource.academique) > 0 &&
-                                  `acad. ${toNumber(r.hoursBySource.academique).toFixed(1)}h`}
+                                  tx("screens.payments.calculate.page.acadH", { academique: toNumber(r.hoursBySource.academique).toFixed(1) })}
                                 {toNumber(r.hoursBySource.academique) > 0 &&
                                   toNumber(r.hoursBySource.professionnel) > 0 &&
                                   " · "}
                                 {toNumber(r.hoursBySource.professionnel) > 0 &&
-                                  `pro. ${toNumber(r.hoursBySource.professionnel).toFixed(1)}h`}
+                                  tx("screens.payments.calculate.page.proH", { professionnel: toNumber(r.hoursBySource.professionnel).toFixed(1) })}
                               </div>
                             )}
                         </td>
@@ -1771,14 +1769,14 @@ export default function CalculatePaymentsPage() {
                   })}
                   {result.results.length === 0 && (
                     <tr>
-                      <td colSpan={11} className="py-4 text-center text-gray-500">Aucun résultat</td>
+                      <td colSpan={11} className="py-4 text-center text-gray-500">{tx("screens.common.aucunResultat")}</td>
                     </tr>
                   )}
                 </tbody>
                 {batchRows.length > 0 && (
                   <tfoot>
                     <tr className="border-t border-border bg-muted/40 font-semibold">
-                      <td className="py-3 px-3" colSpan={3}>Totaux</td>
+                      <td className="py-3 px-3" colSpan={3}>{tx("screens.payments.calculate.page.totaux")}</td>
                       <td className="py-3 px-3 text-right font-mono">{batchTotals.totalHours.toFixed(2)}h</td>
                       <td className="py-3 px-3 text-right font-mono">{batchTotals.overtimeHours.toFixed(2)}h</td>
                       <td className="py-3 px-3 text-right font-mono">{formatFCFA(batchTotals.baseAmount)}</td>

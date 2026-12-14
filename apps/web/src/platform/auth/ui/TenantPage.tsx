@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { getSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -59,46 +60,46 @@ export function TenantPage() {
     setError("");
     try {
       if (pending.kind === "mfa_enrollment_required") {
-        setError("Ce rôle exige la vérification en deux étapes : activez-la depuis la page Sécurité de l'établissement d'origine.");
+        setError(tx("screens.platform.auth.ui.tenantPage.ceRoleExigeLaVerificationEn"));
         return;
       }
       const result = await signIn("iam-mfa", { challengeToken: pending.token, code: code.replace(/\s+/g, ""), redirect: false });
       setCode("");
-      if (result?.error) setError("Code invalide. Vérifiez l'heure de votre téléphone.");
+      if (result?.error) setError(tx("screens.common.codeInvalideVerifiezLHeureDe"));
       else await land();
     } finally {
       setBusy(null);
     }
   };
 
-  if (status !== "authenticated") return <AuthShell title="Mes établissements">{null}</AuthShell>;
+  if (status !== "authenticated") return <AuthShell title={tx("screens.platform.auth.ui.tenantPage.mesEtablissements")}>{null}</AuthShell>;
 
   return (
-    <AuthShell title="Mes établissements" description="Choisissez l'établissement dans lequel travailler. Votre session actuelle sera remplacée." wide>
+    <AuthShell title={tx("screens.platform.auth.ui.tenantPage.mesEtablissements")} description={tx("screens.platform.auth.ui.tenantPage.choisissezLEtablissementDansLequelTravailler")} wide>
       {error ? <FormAlert>{error}</FormAlert> : null}
       {pending && pending.kind === "mfa_required" ? (
         <form onSubmit={verify} className="space-y-3 rounded-lg border p-4" noValidate>
-          <p className="text-sm">Ce changement demande votre code de vérification en deux étapes.</p>
-          <TextField label="Code à 6 chiffres" inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
+          <p className="text-sm">{tx("screens.platform.auth.ui.tenantPage.ceChangementDemandeVotreCodeDe")}</p>
+          <TextField label={tx("screens.common.codeA6Chiffres")} inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={code} onChange={(e) => setCode(e.target.value)} required />
           <Button type="submit" className="h-11" disabled={busy !== null || code.replace(/\s+/g, "").length !== 6}>
-            Valider
+            {tx("screens.common.valider")}
           </Button>
         </form>
       ) : null}
-      <ul className="space-y-2" aria-label="Établissements">
+      <ul className="space-y-2" aria-label={tx("screens.platform.auth.ui.tenantPage.etablissements")}>
         {tenants.map((t) => {
           const current = t.id === session?.tenantId;
           return (
             <li key={t.id}>
               <Button type="button" variant={current ? "default" : "outline"} className="h-12 w-full justify-between" disabled={current || busy !== null} onClick={() => void choose(t.id)} aria-current={current ? "true" : undefined}>
                 <span className="truncate">{t.name || t.slug}</span>
-                <span className="text-xs">{current ? "Actuel" : busy === t.id ? "…" : "Choisir"}</span>
+                <span className="text-xs">{current ? tx("screens.common.actuel") : busy === t.id ? "…" : tx("screens.common.choisir")}</span>
               </Button>
             </li>
           );
         })}
       </ul>
-      {tenants.length <= 1 ? <p className="text-sm text-muted-foreground">Votre compte n&apos;a accès qu&apos;à un seul établissement.</p> : null}
+      {tenants.length <= 1 ? <p className="text-sm text-muted-foreground">{tx("screens.platform.auth.ui.tenantPage.votreCompteNAAccesQu")}</p> : null}
     </AuthShell>
   );
 }

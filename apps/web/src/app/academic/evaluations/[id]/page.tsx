@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Badge } from "@ecoledigitale/ui";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Edit, Settings, Users, BarChart3, Plus, FileText, Clock, Calendar } from "lucide-react";
@@ -74,29 +75,29 @@ function GeneratePlaceholdersDialog({ assignmentId }: { assignmentId: string }) 
       } catch {}
       location.reload();
     } catch {
-      alert('Echec création placeholders');
+      alert(tx("screens.academic.evaluations.pId.page.echecCreationPlaceholders"));
     } finally {
       setLoading(false);
     }
   };
 
   const fields: Array<{ key: keyof typeof counts; label: string }> = [
-    { key: 'single_choice', label: 'QCM (choix unique)' },
-    { key: 'multiple_choice', label: 'Choix multiple' },
-    { key: 'true_false', label: 'Vrai/Faux' },
-    { key: 'short_text', label: 'Réponse courte' },
-    { key: 'fill_blank', label: 'Texte à trou' },
+    { key: 'single_choice', label: tx("screens.academic.evaluations.pId.page.qcmChoixUnique") },
+    { key: 'multiple_choice', label: tx("screens.academic.evaluations.pId.page.choixMultiple") },
+    { key: 'true_false', label: tx("screens.common.vraiFaux") },
+    { key: 'short_text', label: tx("screens.common.reponseCourte") },
+    { key: 'fill_blank', label: tx("screens.academic.evaluations.pId.page.texteATrou") },
   ];
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)}>Générer des placeholders</Button>
+      <Button variant="outline" onClick={() => setOpen(true)}>{tx("screens.academic.evaluations.pId.page.genererDesPlaceholders")}</Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Générer des placeholders</DialogTitle>
+            <DialogTitle>{tx("screens.academic.evaluations.pId.page.genererDesPlaceholders")}</DialogTitle>
             <DialogDescription>
-              Indiquez combien de questions de chaque type vous souhaitez créer. Des placeholders seront ajoutés et vous pourrez les éditer ensuite.
+              {tx("screens.academic.evaluations.pId.page.indiquezCombienDeQuestionsDeChaque")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
@@ -109,15 +110,15 @@ function GeneratePlaceholdersDialog({ assignmentId }: { assignmentId: string }) 
               </div>
             ))}
             <div className="flex items-center gap-3">
-              <label className="w-48 text-sm">Points par défaut</label>
+              <label className="w-48 text-sm">{tx("screens.academic.evaluations.pId.page.pointsParDefaut")}</label>
               <Input type="number" min={0} value={Number(counts.points)}
                 onChange={(e) => setCounts(prev => ({ ...prev, points: Math.max(0, Number(e.target.value||0)) }))}
                 className="w-32" />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-4">
-            <Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
-            <Button onClick={submit} disabled={loading}>{loading ? 'Création...' : 'Créer'}</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>{tx("screens.common.annuler")}</Button>
+            <Button onClick={submit} disabled={loading}>{loading ? tx("screens.common.creation") : tx("screens.common.creer")}</Button>
           </div>
         </DialogContent>
       </Dialog>
@@ -188,11 +189,11 @@ export default function EvaluationDetailPage() {
           <Link href="/academic/evaluations">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Chargement...</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.chargement2")}</h2>
           </div>
         </div>
       </div>
@@ -206,13 +207,13 @@ export default function EvaluationDetailPage() {
           <Link href="/academic/evaluations">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Erreur</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.erreur")}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              {error ? String(error) : "Évaluation non trouvée"}
+              {error ? String(error) : tx("screens.common.evaluationNonTrouvee")}
             </p>
           </div>
         </div>
@@ -228,9 +229,9 @@ export default function EvaluationDetailPage() {
     } as const;
 
     const labels = {
-      draft: "Brouillon",
-      published: "Publié",
-      archived: "Archivé"
+      draft: tx("screens.common.brouillon"),
+      published: tx("screens.common.publie"),
+      archived: tx("screens.common.archive")
     };
 
     return (
@@ -247,8 +248,8 @@ export default function EvaluationDetailPage() {
     } as const;
 
     const labels = {
-      evaluation: "Évaluation",
-      homework: "Devoir"
+      evaluation: tx("screens.common.evaluation"),
+      homework: tx("screens.common.devoir")
     };
 
     return (
@@ -266,7 +267,7 @@ export default function EvaluationDetailPage() {
           <Link href="/academic/evaluations">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
@@ -284,12 +285,12 @@ export default function EvaluationDetailPage() {
           <Link href={`/academic/evaluations/${assignmentId}/edit`}>
             <Button variant="outline">
               <Edit className="h-4 w-4 mr-2" />
-              Modifier
+              {tx("screens.common.modifier")}
             </Button>
           </Link>
           <Button variant="outline">
             <Settings className="h-4 w-4 mr-2" />
-            Paramètres
+            {tx("screens.common.parametres")}
           </Button>
         </div>
       </div>
@@ -301,7 +302,7 @@ export default function EvaluationDetailPage() {
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium">Échéance</p>
+                <p className="text-sm font-medium">{tx("screens.common.echeance2")}</p>
                 <p className="text-sm text-muted-foreground">
                   {format(new Date(assignment.ends_at), "PPP à HH:mm", { locale: fr })}
                 </p>
@@ -320,9 +321,9 @@ export default function EvaluationDetailPage() {
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-muted-foreground" />
                   <div>
-                    <p className="text-sm font-medium">Durée</p>
+                    <p className="text-sm font-medium">{tx("screens.common.duree")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {assignment.duration_minutes} minutes
+                      {txn("screens.common.minutes", { duration_minutes: assignment.duration_minutes })}
                     </p>
                   </div>
                 </div>
@@ -334,9 +335,9 @@ export default function EvaluationDetailPage() {
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-muted-foreground" />
                   <div>
-                    <p className="text-sm font-medium">Questions</p>
+                    <p className="text-sm font-medium">{tx("screens.common.questions")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {questions.length} question{questions.length > 1 ? 's' : ''}
+                      {txn("screens.academic.evaluations.pId.page.question", { questionsLength: questions.length, value: questions.length > 1 ? 's' : '' })}
                     </p>
                   </div>
                 </div>
@@ -352,7 +353,7 @@ export default function EvaluationDetailPage() {
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-muted-foreground" />
                   <div>
-                    <p className="text-sm font-medium">Taille max</p>
+                    <p className="text-sm font-medium">{tx("screens.common.tailleMax")}</p>
                     <p className="text-sm text-muted-foreground">
                       {assignment.max_file_size_mb} MB
                     </p>
@@ -366,11 +367,11 @@ export default function EvaluationDetailPage() {
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-muted-foreground" />
                   <div>
-                    <p className="text-sm font-medium">Retard autorisé</p>
+                    <p className="text-sm font-medium">{tx("screens.academic.evaluations.pId.page.retardAutorise")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {assignment.late_submission_allowed ? 'Oui' : 'Non'}
+                      {assignment.late_submission_allowed ? tx("screens.common.oui") : tx("screens.common.non")}
                       {assignment.late_submission_allowed && assignment.late_penalty_percent > 0 &&
-                        ` (${assignment.late_penalty_percent}% pénalité)`
+                        (" " + tx("screens.academic.evaluations.pId.page.penalite", { late_penalty_percent: assignment.late_penalty_percent }))
                       }
                     </p>
                   </div>
@@ -384,21 +385,21 @@ export default function EvaluationDetailPage() {
       {/* Main Content */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
         <TabsList>
-          <TabsTrigger value="overview">Aperçu</TabsTrigger>
-          {isEvaluation && <TabsTrigger value="questions">Questions</TabsTrigger>}
-          <TabsTrigger value="submissions">Soumissions</TabsTrigger>
-          <TabsTrigger value="grading">Correction</TabsTrigger>
-          <TabsTrigger value="analytics">Statistiques</TabsTrigger>
+          <TabsTrigger value="overview">{tx("screens.common.apercu")}</TabsTrigger>
+          {isEvaluation && <TabsTrigger value="questions">{tx("screens.common.questions")}</TabsTrigger>}
+          <TabsTrigger value="submissions">{tx("screens.common.soumissions")}</TabsTrigger>
+          <TabsTrigger value="grading">{tx("screens.common.correction")}</TabsTrigger>
+          <TabsTrigger value="analytics">{tx("screens.common.statistiques")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Description</CardTitle>
+              <CardTitle>{tx("screens.common.description")}</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                {assignment.description || "Aucune description fournie."}
+                {assignment.description || tx("screens.common.aucuneDescriptionFournie")}
               </p>
             </CardContent>
           </Card>
@@ -409,7 +410,7 @@ export default function EvaluationDetailPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5" />
-                  Document du sujet
+                  {tx("screens.academic.evaluations.pId.page.documentDuSujet")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -417,9 +418,9 @@ export default function EvaluationDetailPage() {
                   <div className="flex items-center gap-3">
                     <FileText className="h-8 w-8 text-blue-600" />
                     <div>
-                      <p className="font-medium text-blue-800">Document PDF du devoir</p>
+                      <p className="font-medium text-blue-800">{tx("screens.common.documentPdfDuDevoir")}</p>
                       <p className="text-sm text-blue-600">
-                        Cliquez pour télécharger et consulter le sujet
+                        {tx("screens.academic.evaluations.pId.page.cliquezPourTelechargerEtConsulterLe")}
                       </p>
                     </div>
                   </div>
@@ -441,7 +442,7 @@ export default function EvaluationDetailPage() {
                         });
 
                         if (!response.ok) {
-                          throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                          throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                         }
 
                         // Create blob and download
@@ -456,12 +457,12 @@ export default function EvaluationDetailPage() {
                         window.URL.revokeObjectURL(url);
                       } catch (error) {
                         console.error('Erreur lors du téléchargement:', error);
-                        alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                        alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                       }
                     }}
                   >
                     <FileText className="h-4 w-4 mr-2" />
-                    Télécharger PDF
+                    {tx("screens.common.telechargerPdf")}
                   </Button>
                 </div>
               </CardContent>
@@ -472,7 +473,7 @@ export default function EvaluationDetailPage() {
           {isHomework && assignment.subject_content && !assignment.subject_document_url && (
             <Card>
               <CardHeader>
-                <CardTitle>Contenu du sujet</CardTitle>
+                <CardTitle>{tx("screens.academic.evaluations.pId.page.contenuDuSujet")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="prose max-w-none">
@@ -489,7 +490,7 @@ export default function EvaluationDetailPage() {
                   });
                   if (res.ok) location.reload();
                 } catch {}
-              }}>Grouper par type</Button>
+              }}>{tx("screens.academic.evaluations.pId.page.grouperParType")}</Button>
 
                   </p>
                 </div>
@@ -500,31 +501,31 @@ export default function EvaluationDetailPage() {
           {isEvaluation && (
             <Card>
               <CardHeader>
-                <CardTitle>Paramètres de l'évaluation</CardTitle>
+                <CardTitle>{tx("screens.common.parametresDeLEvaluation")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm font-medium">Tentatives autorisées</p>
+                    <p className="text-sm font-medium">{tx("screens.common.tentativesAutorisees")}</p>
                     <p className="text-sm text-muted-foreground">{assignment.max_attempts}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Questions mélangées</p>
+                    <p className="text-sm font-medium">{tx("screens.common.questionsMelangees")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {assignment.shuffle_questions ? 'Oui' : 'Non'}
+                      {assignment.shuffle_questions ? tx("screens.common.oui") : tx("screens.common.non")}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Affichage des résultats</p>
+                    <p className="text-sm font-medium">{tx("screens.common.affichageDesResultats")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {assignment.show_results_mode === 'immediate' ? 'Immédiat' :
-                       assignment.show_results_mode === 'after_end' ? 'Après la fin' :
-                       'Après correction'}
+                      {assignment.show_results_mode === 'immediate' ? tx("screens.common.immediat") :
+                       assignment.show_results_mode === 'after_end' ? tx("screens.common.apresLaFin") :
+                       tx("screens.common.apresCorrection")}
                     </p>
                   </div>
                   {assignment.starts_at && (
                     <div>
-                      <p className="text-sm font-medium">Date de début</p>
+                      <p className="text-sm font-medium">{tx("screens.common.dateDeDebut2")}</p>
                       <p className="text-sm text-muted-foreground">
                         {format(new Date(assignment.starts_at), "PPP à HH:mm", { locale: fr })}
                       </p>
@@ -538,13 +539,13 @@ export default function EvaluationDetailPage() {
           {isHomework && (
             <Card>
               <CardHeader>
-                <CardTitle>Sujet du devoir</CardTitle>
+                <CardTitle>{tx("screens.common.sujetDuDevoir")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {assignment.subject_content && (
                     <div>
-                      <p className="text-sm font-medium mb-2">Contenu</p>
+                      <p className="text-sm font-medium mb-2">{tx("screens.common.contenu")}</p>
                       <div className="bg-muted p-4 rounded-md">
                         <pre className="whitespace-pre-wrap text-sm">
                           {assignment.subject_content}
@@ -555,7 +556,7 @@ export default function EvaluationDetailPage() {
 
                   {assignment.subject_document_url && (
                     <div>
-                      <p className="text-sm font-medium mb-2">Document joint</p>
+                      <p className="text-sm font-medium mb-2">{tx("screens.common.documentJoint")}</p>
                       <Button
                         variant="outline"
                         onClick={async () => {
@@ -573,7 +574,7 @@ export default function EvaluationDetailPage() {
                             });
 
                             if (!response.ok) {
-                              throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                              throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                             }
 
                             // Create blob and download
@@ -588,12 +589,12 @@ export default function EvaluationDetailPage() {
                             window.URL.revokeObjectURL(url);
                           } catch (error) {
                             console.error('Erreur lors du téléchargement:', error);
-                            alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                            alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                           }
                         }}
                       >
                         <FileText className="h-4 w-4 mr-2" />
-                        Télécharger le sujet
+                        {tx("screens.common.telechargerLeSujet")}
                       </Button>
                     </div>
                   )}
@@ -607,9 +608,9 @@ export default function EvaluationDetailPage() {
           <TabsContent value="questions" className="space-y-4">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-lg font-medium">Questions ({questions.length})</h3>
+                <h3 className="text-lg font-medium">{txn("screens.common.questions2", { questionsLength: questions.length })}</h3>
                 <p className="text-sm text-muted-foreground">
-                  Gérez les questions de votre évaluation
+                  {tx("screens.common.gerezLesQuestionsDeVotreEvaluation")}
                 </p>
               </div>
             <GeneratePlaceholdersDialog assignmentId={assignmentId} />
@@ -617,7 +618,7 @@ export default function EvaluationDetailPage() {
               <Link href={`/academic/evaluations/${assignmentId}/questions/create`}>
                 <Button>
                   <Plus className="h-4 w-4 mr-2" />
-                  Ajouter une question
+                  {tx("screens.common.ajouterUneQuestion")}
                 </Button>
               </Link>
             </div>
@@ -631,10 +632,10 @@ export default function EvaluationDetailPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
-                Soumissions ({submissions.length})
+                {txn("screens.academic.evaluations.pId.page.soumissions", { submissionsLength: submissions.length })}
               </CardTitle>
               <CardDescription>
-                Consultez les soumissions des étudiants
+                {tx("screens.academic.evaluations.pId.page.consultezLesSoumissionsDesEtudiants")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -647,7 +648,7 @@ export default function EvaluationDetailPage() {
                 <div className="mt-4 text-center">
                   <Link href={`/academic/evaluations/${assignmentId}/grading`}>
                     <Button variant="outline">
-                      Voir toutes les soumissions
+                      {tx("screens.academic.evaluations.pId.page.voirToutesLesSoumissions")}
                     </Button>
                   </Link>
                 </div>
@@ -659,14 +660,14 @@ export default function EvaluationDetailPage() {
         <TabsContent value="grading" className="space-y-4">
           <div className="flex justify-between items-center">
             <div>
-              <h3 className="text-lg font-medium">Correction et notation</h3>
+              <h3 className="text-lg font-medium">{tx("screens.academic.evaluations.pId.page.correctionEtNotation")}</h3>
               <p className="text-sm text-muted-foreground">
-                Corrigez et notez les soumissions des étudiants
+                {tx("screens.academic.evaluations.pId.page.corrigezEtNotezLesSoumissionsDes")}
               </p>
             </div>
             <Link href={`/academic/evaluations/${assignmentId}/grading`}>
               <Button>
-                Interface de correction
+                {tx("screens.common.interfaceDeCorrection")}
               </Button>
             </Link>
           </div>
@@ -683,15 +684,15 @@ export default function EvaluationDetailPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-4 w-4" />
-                Statistiques
+                {tx("screens.common.statistiques")}
               </CardTitle>
               <CardDescription>
-                Analysez les performances et les résultats
+                {tx("screens.academic.evaluations.pId.page.analysezLesPerformancesEtLesResultats")}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                Fonctionnalité en cours de développement...
+                {tx("screens.academic.evaluations.pId.page.fonctionnaliteEnCoursDeDeveloppement")}
               </p>
             </CardContent>
           </Card>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import {
@@ -64,7 +65,7 @@ export function useClassroomReservations(params: ReservationsQueryParams = {}) {
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des réservations");
+        throw new Error(tx("screens.lib.hooks.useClassroomReservations.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();
@@ -117,7 +118,7 @@ export function useCreateReservation() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Erreur lors de la création de la réservation");
+        throw new Error(error.message || tx("screens.lib.hooks.useClassroomReservations.erreurLorsDeLaCreationDe"));
       }
 
       return response.json();
@@ -165,7 +166,7 @@ export function useUpdateReservation() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Erreur lors de la mise à jour de la réservation");
+        throw new Error(error.message || tx("screens.lib.hooks.useClassroomReservations.erreurLorsDeLaMiseA"));
       }
 
       return response.json();
@@ -196,7 +197,7 @@ export function useCancelReservation() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Erreur lors de l'annulation de la réservation");
+        throw new Error(error.message || tx("screens.lib.hooks.useClassroomReservations.erreurLorsDeLAnnulationDe"));
       }
     },
     onSuccess: () => {
@@ -271,7 +272,7 @@ export function useReservationStats() {
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des statistiques");
+        throw new Error(tx("screens.common.erreurLorsDeLaRecuperationDes2"));
       }
 
       const data: ReservationsResponse = await response.json();

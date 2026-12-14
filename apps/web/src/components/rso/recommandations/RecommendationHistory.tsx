@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
 import { useRecommendationHistory } from "@/lib/rso/recommandations";
 import { format } from "date-fns";
@@ -12,12 +13,12 @@ interface RecommendationHistoryProps {
 }
 
 const actionLabels: Record<string, string> = {
-  creation: "Création",
-  modification: "Modification",
-  changement_statut: "Changement de statut",
-  commentaire: "Commentaire",
-  validation: "Validation",
-  cloture: "Clôture",
+  get creation() { return tx("screens.components.rso.recommandations.recommendationHistory.creation"); },
+  get modification() { return tx("screens.components.rso.recommandations.recommendationHistory.modification"); },
+  get changement_statut() { return tx("screens.components.rso.recommandations.recommendationHistory.changementDeStatut"); },
+  get commentaire() { return tx("screens.common.commentaire"); },
+  get validation() { return tx("screens.common.validation"); },
+  get cloture() { return tx("screens.components.rso.recommandations.recommendationHistory.cloture"); },
 };
 
 const actionIcons: Record<string, any> = {
@@ -38,7 +39,7 @@ export function RecommendationHistory({ recommendationId }: RecommendationHistor
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <History className="h-5 w-5" />
-            Historique
+            {tx("screens.common.historique")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -56,12 +57,12 @@ export function RecommendationHistory({ recommendationId }: RecommendationHistor
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <History className="h-5 w-5" />
-            Historique
+            {tx("screens.common.historique")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Erreur lors du chargement de l'historique
+            {tx("screens.components.rso.recommandations.recommendationHistory.erreurLorsDuChargementDeL")}
           </p>
         </CardContent>
       </Card>
@@ -76,12 +77,12 @@ export function RecommendationHistory({ recommendationId }: RecommendationHistor
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <History className="h-5 w-5" />
-            Historique
+            {tx("screens.common.historique")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Aucun historique disponible pour cette recommandation
+            {tx("screens.components.rso.recommandations.recommendationHistory.aucunHistoriqueDisponiblePourCetteRecommanda")}
           </p>
         </CardContent>
       </Card>
@@ -93,7 +94,7 @@ export function RecommendationHistory({ recommendationId }: RecommendationHistor
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <History className="h-5 w-5" />
-          Historique ({history.length})
+          {txn("screens.components.rso.recommandations.recommendationHistory.historique", { historyLength: history.length })}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -126,7 +127,7 @@ export function RecommendationHistory({ recommendationId }: RecommendationHistor
                       </div>
                       {entry.ancienStatut && entry.nouveauStatut && (
                         <div className="text-sm text-muted-foreground mb-1">
-                          Statut: <span className="line-through">{entry.ancienStatut}</span> →{" "}
+                          {tx("screens.common.statut2")} <span className="line-through">{entry.ancienStatut}</span> →{" "}
                           <span className="font-medium">{entry.nouveauStatut}</span>
                         </div>
                       )}

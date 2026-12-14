@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -44,7 +45,7 @@ export default function EditPaymentPeriodPage() {
             <div className="bg-gradient-to-br from-orange-100 to-amber-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-orange-600" />
             </div>
-            <p className="text-muted-foreground text-lg">Chargement des informations de la période...</p>
+            <p className="text-muted-foreground text-lg">{tx("screens.payments.periods.pId.edit.page.chargementDesInformationsDeLaPeriode")}</p>
           </div>
         </div>
       </div>
@@ -61,13 +62,13 @@ export default function EditPaymentPeriodPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-foreground">Période introuvable</h3>
+                <h3 className="text-lg font-medium text-foreground">{tx("screens.payments.periods.pId.edit.page.periodeIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  La période demandée n'existe pas ou vous n'avez pas les permissions pour la modifier.
+                  {tx("screens.payments.periods.pId.edit.page.laPeriodeDemandeeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/payments/periods")} className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white">
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -87,23 +88,23 @@ export default function EditPaymentPeriodPage() {
           className="bg-background hover:bg-accent border-border text-foreground"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier la période
+            {tx("screens.common.modifierLaPeriode")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {period.name}
+            {txn("screens.payments.periods.pId.edit.page.modifiezLesInformationsDe", { periodName: period.name })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg bg-card border-border">
         <CardHeader>
-          <CardTitle className="text-foreground">Informations de la période</CardTitle>
+          <CardTitle className="text-foreground">{tx("screens.common.informationsDeLaPeriode")}</CardTitle>
           <CardDescription className="text-muted-foreground">
-            Modifiez les informations de la période de paiement
+            {tx("screens.payments.periods.pId.edit.page.modifiezLesInformationsDeLaPeriode")}
           </CardDescription>
         </CardHeader>
         <CardContent>

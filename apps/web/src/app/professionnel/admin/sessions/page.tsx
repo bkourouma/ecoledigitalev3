@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -48,12 +49,12 @@ const STATUT_GRADIENT: Record<string, string> = {
 
 /** Libellés accentués des statuts de session. */
 const STATUT_LABEL: Record<string, string> = {
-  brouillon: "Brouillon",
-  ouvert: "Ouvert",
-  complet: "Complet",
-  en_cours: "En cours",
-  termine: "Terminé",
-  annule: "Annulé",
+  get brouillon() { return tx("screens.common.brouillon"); },
+  get ouvert() { return tx("screens.common.ouvert"); },
+  get complet() { return tx("screens.common.complet"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.termine"); },
+  get annule() { return tx("screens.common.annule"); },
 };
 
 function fmtDate(value?: string | null): string {
@@ -299,7 +300,7 @@ export default function ProfessionalSessionsListPage() {
         win
       );
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'export de ce semestre.");
+      setError(err?.message ?? tx("screens.professionnel.admin.sessions.page.erreurLorsDeLExportDe"));
     } finally {
       setExportEnCours(null);
     }
@@ -311,7 +312,7 @@ export default function ProfessionalSessionsListPage() {
     if (
       typeof window !== "undefined" &&
       !window.confirm(
-        `Supprimer ce lot « ${g.title} » ?\n\n${g.items.length} classe(s) d'UE seront supprimées (supports et présences liés inclus). Action irréversible.`
+        tx("screens.professionnel.admin.sessions.page.supprimerCeLotClasseSD", { gTitle: g.title, itemsLength: g.items.length })
       )
     ) {
       return;
@@ -321,7 +322,7 @@ export default function ProfessionalSessionsListPage() {
         await deleteMut.mutateAsync(s.id);
       }
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression du lot.");
+      setError(err?.message ?? tx("screens.professionnel.admin.sessions.page.erreurLorsDeLaSuppressionDu"));
     }
   }
 
@@ -331,10 +332,10 @@ export default function ProfessionalSessionsListPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Ouvertures de classe
+            {tx("screens.common.ouverturesDeClasse")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Une classe ouverte sur un semestre, avec ses dates et son équipe enseignante.
+            {tx("screens.professionnel.admin.sessions.page.uneClasseOuverteSurUnSemestre")}
           </p>
         </div>
         <Button
@@ -342,7 +343,7 @@ export default function ProfessionalSessionsListPage() {
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Ouvrir une classe
+          {tx("screens.common.ouvrirUneClasse")}
         </Button>
       </div>
 
@@ -358,7 +359,7 @@ export default function ProfessionalSessionsListPage() {
           <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total classes</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.common.totalClasses")}</p>
                 <p className="text-3xl font-bold mt-1">{sessions.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -369,7 +370,7 @@ export default function ProfessionalSessionsListPage() {
           <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Classes ouvertes</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.professionnel.admin.sessions.page.classesOuvertes")}</p>
                 <p className="text-3xl font-bold mt-1">{nbOuvertes}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -384,8 +385,8 @@ export default function ProfessionalSessionsListPage() {
       <div className="border-b border-border">
         <nav className="flex flex-wrap gap-2">
           {[
-            { id: "actives" as const, label: "Classes ouvertes", count: groups.length - nbTermines },
-            { id: "historique" as const, label: "Historique (terminées)", count: nbTermines },
+            { id: "actives" as const, label: tx("screens.professionnel.admin.sessions.page.classesOuvertes"), count: groups.length - nbTermines },
+            { id: "historique" as const, label: tx("screens.professionnel.admin.sessions.page.historiqueTerminees"), count: nbTermines },
           ].map((t) => {
             const isActive = tab === t.id;
             return (
@@ -423,10 +424,10 @@ export default function ProfessionalSessionsListPage() {
                   value={filiereFilter}
                   onChange={setFiliereFilter}
                   icon={<BookOpen className="h-4 w-4 text-gray-400" />}
-                  placeholder="Filtrer par classe"
-                  searchPlaceholder="Rechercher une classe…"
+                  placeholder={tx("screens.common.filtrerParClasse")}
+                  searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
                   options={[
-                    { value: "all", label: "Toutes les classes" },
+                    { value: "all", label: tx("screens.common.toutesLesClasses") },
                     ...filiereOptions,
                   ]}
                 />
@@ -437,10 +438,10 @@ export default function ProfessionalSessionsListPage() {
                     value={anneeFilter}
                     onChange={setAnneeFilter}
                     icon={<Calendar className="h-4 w-4 text-gray-400" />}
-                    placeholder="Filtrer par année scolaire"
-                    searchPlaceholder="Rechercher une année…"
+                    placeholder={tx("screens.common.filtrerParAnneeScolaire")}
+                    searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
                     options={[
-                      { value: "all", label: "Toutes les années" },
+                      { value: "all", label: tx("screens.common.toutesLesAnnees") },
                       ...anneeOptions,
                     ]}
                   />
@@ -459,7 +460,7 @@ export default function ProfessionalSessionsListPage() {
               <div className="bg-gradient-to-br from-green-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-green-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des classes…</p>
+              <p className="text-gray-600 text-lg">{tx("screens.professionnel.admin.sessions.page.chargementDesClasses")}</p>
             </div>
           </CardContent>
         </Card>
@@ -475,7 +476,7 @@ export default function ProfessionalSessionsListPage() {
               </div>
               <p className="text-muted-foreground">
                 {(sessionsQuery.error as Error)?.message ??
-                  "Impossible de charger les classes."}
+                  tx("screens.professionnel.admin.sessions.page.impossibleDeChargerLesClasses")}
               </p>
             </div>
           </CardContent>
@@ -512,10 +513,9 @@ export default function ProfessionalSessionsListPage() {
 
                     {/* Avancement du nom sur sa portée. */}
                     <p className="text-white/90">
-                      <span className="font-medium">Semestres :</span>{" "}
-                      {g.nb_semestres_ouverts}/{g.nb_semestres_attendus} ouverts
+                      <span className="font-medium">{tx("screens.professionnel.admin.sessions.page.semestres")}</span>{" "}{txn("screens.professionnel.admin.sessions.page.ouverts", { nb_semestres_ouverts: g.nb_semestres_ouverts, nb_semestres_attendus: g.nb_semestres_attendus })}
                       {!g.portee_declaree && (
-                        <span className="text-white/70"> · portée non déclarée</span>
+                        <span className="text-white/70"> {tx("screens.professionnel.admin.sessions.page.porteeNonDeclaree")}</span>
                       )}
                     </p>
 
@@ -538,11 +538,11 @@ export default function ProfessionalSessionsListPage() {
                                 )
                               }
                               className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded px-2 py-1 text-left text-xs hover:bg-white/15 transition-colors"
-                              title="Voir le détail de ce semestre"
+                              title={tx("screens.professionnel.admin.sessions.page.voirLeDetailDeCeSemestre")}
                             >
                               <span className="min-w-0">
                                 <span className="block font-medium truncate">
-                                  {sm.semestre_libelle ?? "Sans semestre"}
+                                  {sm.semestre_libelle ?? tx("screens.professionnel.admin.sessions.page.sansSemestre")}
                                 </span>
                                 <span className="block text-white/75">
                                   {fmtDate(sm.date_debut)} → {fmtDate(sm.date_fin)} ·{" "}
@@ -559,9 +559,7 @@ export default function ProfessionalSessionsListPage() {
                               type="button"
                               onClick={() => handleExportSemestre(g, sm)}
                               disabled={exportEnCours !== null}
-                              title={`Exporter en PDF la fiche de ${
-                                sm.semestre_libelle ?? "ce semestre"
-                              }`}
+                              title={tx("screens.professionnel.admin.sessions.page.exporterEnPdfLaFicheDe", { value: sm.semestre_libelle ?? tx("screens.common.ceSemestre2") })}
                               className="shrink-0 rounded bg-white/20 p-1.5 hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                             >
                               {exportEnCours === cle ? (
@@ -576,7 +574,7 @@ export default function ProfessionalSessionsListPage() {
                     </div>
 
                     <p className="text-white/80 text-xs">
-                      {g.items.length} UE au total · {totalUv} crédits
+                      {txn("screens.professionnel.admin.sessions.page.ueAuTotalCredits", { itemsLength: g.items.length, totalUv })}
                     </p>
                   </div>
 
@@ -593,7 +591,7 @@ export default function ProfessionalSessionsListPage() {
                             : `/professionnel/admin/sessions/${g.first_id}`
                         )
                       }
-                      title="Voir le détail"
+                      title={tx("screens.common.voirLeDetail")}
                     >
                       <Eye className="w-4 h-4" />
                     </Button>
@@ -609,7 +607,7 @@ export default function ProfessionalSessionsListPage() {
                               : `/professionnel/admin/sessions/${g.first_id}/edit`
                           )
                         }
-                        title="Modifier"
+                        title={tx("screens.common.modifier")}
                       >
                         <Edit className="w-4 h-4" />
                       </Button>
@@ -620,7 +618,7 @@ export default function ProfessionalSessionsListPage() {
                       className="bg-red-50 hover:bg-red-100 text-red-600 border-red-100 transition-all duration-200 p-2"
                       onClick={() => handleDeleteBatch(g)}
                       disabled={deleteMut.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteMut.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -648,11 +646,11 @@ export default function ProfessionalSessionsListPage() {
             disabled={currentPage <= 1}
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
-            Précédent
+            {tx("screens.common.precedent")}
           </Button>
           <span className="text-sm text-gray-600">
-            Page <span className="font-medium">{currentPage}</span> / {pageCount}
-            <span className="ml-2 text-gray-400">({visibleGroups.length} lots)</span>
+            {tx("screens.common.page3")} <span className="font-medium">{currentPage}</span> / {pageCount}
+            <span className="ml-2 text-gray-400">{txn("screens.professionnel.admin.sessions.page.lots", { visibleGroupsLength: visibleGroups.length })}</span>
           </span>
           <Button
             variant="outline"
@@ -660,7 +658,7 @@ export default function ProfessionalSessionsListPage() {
             onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
             disabled={currentPage >= pageCount}
           >
-            Suivant
+            {tx("screens.common.suivant")}
             <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
@@ -677,22 +675,22 @@ export default function ProfessionalSessionsListPage() {
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {tab === "historique"
-                    ? "Aucune classe terminée"
-                    : "Aucune classe ouverte"}
+                    ? tx("screens.common.aucuneClasseTerminee")
+                    : tx("screens.professionnel.admin.sessions.page.aucuneClasseOuverte")}
                 </h3>
                 <p className="text-gray-600 text-lg">
                   {tab === "historique"
-                    ? "Les classes dont la date de fin est passée apparaîtront ici."
+                    ? tx("screens.professionnel.admin.sessions.page.lesClassesDontLaDateDe")
                     : filiereFilter === "all"
-                    ? "Commencez par créer votre première classe."
-                    : "Aucun résultat pour la classe sélectionnée."}
+                    ? tx("screens.common.commencezParCreerVotrePremiereClasse")
+                    : tx("screens.professionnel.admin.sessions.page.aucunResultatPourLaClasseSelectionnee")}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
                 {filiereFilter !== "all" && (
                   <Button variant="outline" onClick={() => setFiliereFilter("all")}>
                     <X className="h-4 w-4 mr-2" />
-                    Effacer le filtre
+                    {tx("screens.common.effacerLeFiltre")}
                   </Button>
                 )}
                 {tab === "actives" && (
@@ -701,7 +699,7 @@ export default function ProfessionalSessionsListPage() {
                     className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
                   >
                     <Plus className="h-4 w-4 mr-2" />
-                    Ouvrir une classe
+                    {tx("screens.common.ouvrirUneClasse")}
                   </Button>
                 )}
               </div>

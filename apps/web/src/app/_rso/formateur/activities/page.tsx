@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -80,7 +81,7 @@ export default function RSOFormateurActivitiesPage() {
       setInstallations(installationsList.installations);
     } catch (error: any) {
       console.error("Error loading installations:", error);
-      setError(error.message || "Erreur lors du chargement des installations");
+      setError(error.message || tx("screens.rso.formateur.activities.page.erreurLorsDuChargementDesInstallations"));
       setInstallations([]); // Ensure installations is always an array
     }
   };
@@ -95,7 +96,7 @@ export default function RSOFormateurActivitiesPage() {
       setPagination(result.pagination);
     } catch (error: any) {
       console.error("Error loading activities:", error);
-      setError(error.message || "Erreur lors du chargement des activités");
+      setError(error.message || tx("screens.rso.formateur.activities.page.erreurLorsDuChargementDesActivites"));
       setActivities([]);
     } finally {
       setLoading(false);
@@ -103,17 +104,17 @@ export default function RSOFormateurActivitiesPage() {
   };
 
   const handleDelete = async (activity: RSOActivity) => {
-    if (!confirm(`Êtes-vous sûr de vouloir supprimer l'activité "${activity.titre}" ?`)) {
+    if (!confirm(tx("screens.rso.formateur.activities.page.etesVousSurDeVouloirSupprimer", { titre: activity.titre }))) {
       return;
     }
 
     try {
       await deleteRSOActivity(activity.id);
-      toast.success("Activité supprimée avec succès");
+      toast.success(tx("screens.rso.formateur.activities.page.activiteSupprimeeAvecSucces"));
       loadActivities();
     } catch (error: any) {
       console.error("Error deleting activity:", error);
-      toast.error(error.message || "Erreur lors de la suppression de l'activité");
+      toast.error(error.message || tx("screens.rso.formateur.activities.page.erreurLorsDeLaSuppressionDe"));
     }
   };
 
@@ -131,7 +132,7 @@ export default function RSOFormateurActivitiesPage() {
     try {
       const token = getRSOToken();
       if (!token) {
-        throw new Error("Non authentifié");
+        throw new Error(tx("screens.common.nonAuthentifie"));
       }
 
       const response = await fetch(`/api/v1/rso/activities/${activity.id}/pdf`, {
@@ -143,7 +144,7 @@ export default function RSOFormateurActivitiesPage() {
       });
 
       if (!response.ok) {
-        throw new Error("Erreur lors du téléchargement");
+        throw new Error(tx("screens.common.erreurLorsDuTelechargement"));
       }
 
       const blob = await response.blob();
@@ -157,7 +158,7 @@ export default function RSOFormateurActivitiesPage() {
       URL.revokeObjectURL(url);
     } catch (error: any) {
       console.error("Error downloading report:", error);
-      toast.error(error.message || "Erreur lors du téléchargement du rapport");
+      toast.error(error.message || tx("screens.rso.formateur.activities.page.erreurLorsDuTelechargementDuRapport"));
     }
   };
 
@@ -165,7 +166,7 @@ export default function RSOFormateurActivitiesPage() {
     try {
       const printWindow = window.open("", "_blank");
       if (!printWindow) {
-        throw new Error("Impossible d'ouvrir la fenêtre d'impression");
+        throw new Error(tx("screens.rso.formateur.activities.page.impossibleDOuvrirLaFenetreD"));
       }
 
       printWindow.document.write(`
@@ -207,7 +208,7 @@ export default function RSOFormateurActivitiesPage() {
       }, 250);
     } catch (error: any) {
       console.error("Error printing report:", error);
-      toast.error(error.message || "Erreur lors de l'impression du rapport");
+      toast.error(error.message || tx("screens.rso.formateur.activities.page.erreurLorsDeLImpressionDu"));
     }
   };
 
@@ -225,14 +226,14 @@ export default function RSOFormateurActivitiesPage() {
     <div className="container mx-auto py-8">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Gestion des activités</h1>
+          <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.rso.formateur.activities.page.gestionDesActivites")}</h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Créez et gérez les activités de sûreté portuaire
+            {tx("screens.rso.formateur.activities.page.creezEtGerezLesActivitesDe")}
           </p>
         </div>
         <Button onClick={() => router.push("/rso/formateur/activites/creer")}>
           <Plus className="mr-2 h-4 w-4" />
-          Nouvelle activité
+          {tx("screens.rso.formateur.activities.page.nouvelleActivite")}
         </Button>
       </div>
 
@@ -246,11 +247,11 @@ export default function RSOFormateurActivitiesPage() {
       {/* Filters */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Filtres</CardTitle>
+          <CardTitle>{tx("screens.common.filtres")}</CardTitle>
         </CardHeader>
         <CardContent className="flex gap-4">
           <div className="flex-1">
-            <label className="text-sm font-medium mb-2 block">Année</label>
+            <label className="text-sm font-medium mb-2 block">{tx("screens.common.annee2")}</label>
             <Select
               value={filters.year?.toString() || currentYear.toString()}
               onValueChange={(value) =>
@@ -270,7 +271,7 @@ export default function RSOFormateurActivitiesPage() {
             </Select>
           </div>
           <div className="flex-1">
-            <label className="text-sm font-medium mb-2 block">Installation</label>
+            <label className="text-sm font-medium mb-2 block">{tx("screens.common.installation")}</label>
             <Select
               value={filters.installationId?.toString() || "all"}
               onValueChange={(value) =>
@@ -284,7 +285,7 @@ export default function RSOFormateurActivitiesPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Toutes les installations</SelectItem>
+                <SelectItem value="all">{tx("screens.rso.formateur.activities.page.toutesLesInstallations")}</SelectItem>
                 {installations.map((installation) => (
                   <SelectItem key={installation.id} value={installation.id.toString()}>
                     {installation.nomPort} ({installation.codeInstallation})
@@ -294,7 +295,7 @@ export default function RSOFormateurActivitiesPage() {
             </Select>
           </div>
           <div className="flex items-end">
-            <Button onClick={loadActivities}>Rechercher</Button>
+            <Button onClick={loadActivities}>{tx("screens.common.rechercher2")}</Button>
           </div>
         </CardContent>
       </Card>
@@ -304,11 +305,11 @@ export default function RSOFormateurActivitiesPage() {
         <Card>
           <CardContent className="py-8">
             <div className="text-center text-muted-foreground">
-              <p className="text-lg font-medium mb-2">Aucune activité trouvée</p>
+              <p className="text-lg font-medium mb-2">{tx("screens.rso.formateur.activities.page.aucuneActiviteTrouvee")}</p>
               <p className="text-sm">
                 {filters.year || filters.installationId
-                  ? "Aucune activité ne correspond aux filtres sélectionnés."
-                  : "Commencez par créer une nouvelle activité."}
+                  ? tx("screens.rso.formateur.activities.page.aucuneActiviteNeCorrespondAuxFiltres")
+                  : tx("screens.rso.formateur.activities.page.commencezParCreerUneNouvelleActivite")}
               </p>
             </div>
           </CardContent>
@@ -371,8 +372,7 @@ export default function RSOFormateurActivitiesPage() {
           <CardContent className="py-4">
             <div className="flex items-center justify-between">
               <div className="text-sm text-muted-foreground">
-                Page {pagination.page} sur {pagination.totalPages} (
-                {pagination.total} activité{pagination.total > 1 ? "s" : ""})
+                {txn("screens.rso.formateur.activities.page.pageSurActivite", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total, value: pagination.total > 1 ? "s" : "" })}
               </div>
               <div className="flex gap-2">
                 <Button
@@ -383,7 +383,7 @@ export default function RSOFormateurActivitiesPage() {
                   }}
                   disabled={pagination.page === 1}
                 >
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <Button
                   variant="outline"
@@ -393,7 +393,7 @@ export default function RSOFormateurActivitiesPage() {
                   }}
                   disabled={pagination.page >= pagination.totalPages}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                 </Button>
               </div>
             </div>

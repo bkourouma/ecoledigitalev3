@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
@@ -45,7 +46,7 @@ export default function NewCoursePage() {
           : [];
 
       if (coursesToCreate.length === 0) {
-        throw new Error("Ajoutez au moins une matière à créer.");
+        throw new Error(tx("screens.academic.courses.new.page.ajoutezAuMoinsUneMatiereA"));
       }
 
       const failedNames: string[] = [];
@@ -88,14 +89,14 @@ export default function NewCoursePage() {
 
       if (failedNames.length > 0) {
         throw new Error(
-          `${failedNames.length} matière(s) n'ont pas pu être créées: ${failedNames.join(", ")}`
+          tx("screens.academic.courses.new.page.matiereSNOntPasPu", { failedNamesLength: failedNames.length, failedNames: failedNames.join(", ") })
         );
       }
 
       router.push("/academic/courses");
     } catch (error) {
       console.error("Error creating course:", error);
-      alert(error instanceof Error ? error.message : "Erreur lors de la création des matières.");
+      alert(error instanceof Error ? error.message : tx("screens.academic.courses.new.page.erreurLorsDeLaCreationDes"));
     } finally {
       setIsBulkSubmitting(false);
     }
@@ -116,14 +117,14 @@ export default function NewCoursePage() {
             onClick={() => router.push("/academic/courses")}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
-              Nouvelle matière
+              {tx("screens.common.nouvelleMatiere")}
             </h1>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Créez une nouvelle matière avec toutes les informations nécessaires
+              {tx("screens.academic.courses.new.page.creezUneNouvelleMatiereAvecToutes")}
             </p>
           </div>
         </div>
@@ -132,9 +133,9 @@ export default function NewCoursePage() {
       <div className="max-w-4xl mx-auto">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de la matière</CardTitle>
+            <CardTitle>{tx("screens.academic.courses.new.page.informationsDeLaMatiere")}</CardTitle>
             <CardDescription>
-              Remplissez les informations pour créer une nouvelle matière
+              {tx("screens.academic.courses.new.page.remplissezLesInformationsPourCreerUne")}
             </CardDescription>
           </CardHeader>
           <CardContent>

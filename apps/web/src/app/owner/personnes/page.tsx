@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Loader2, Users, GraduationCap, UserCog, Scale, KeyRound } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,22 +24,22 @@ import { FiliereFilter } from "@/components/owner/charts/FiliereFilter";
 import { VIZ_SEQUENTIAL, formatFcfa } from "@/components/owner/charts/palette";
 
 const GENDER_LABELS: Record<string, string> = {
-  masculin: "Masculin",
-  feminin: "Féminin",
-  m: "Masculin",
-  f: "Féminin",
-  male: "Masculin",
-  female: "Féminin",
+  get masculin() { return tx("screens.common.masculin"); },
+  get feminin() { return tx("screens.common.feminin"); },
+  get m() { return tx("screens.common.masculin"); },
+  get f() { return tx("screens.common.feminin"); },
+  get male() { return tx("screens.common.masculin"); },
+  get female() { return tx("screens.common.feminin"); },
 };
 
 const CONTRACT_LABELS: Record<string, string> = {
-  permanent: "Permanent",
-  temporary: "Temporaire",
-  freelance: "Vacataire",
+  get permanent() { return tx("screens.owner.personnes.page.permanent"); },
+  get temporary() { return tx("screens.owner.personnes.page.temporaire"); },
+  get freelance() { return tx("screens.common.vacataire"); },
 };
 
 function genderLabel(g: string | null): string {
-  if (!g) return "Non renseigné";
+  if (!g) return tx("screens.common.nonRenseigne");
   return GENDER_LABELS[g] ?? g;
 }
 
@@ -227,7 +228,7 @@ export default function OwnerPersonnesPage() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de la démographie…
+        {tx("screens.owner.personnes.page.chargementDeLaDemographie")}
       </div>
     );
   }
@@ -236,10 +237,10 @@ export default function OwnerPersonnesPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -248,13 +249,11 @@ export default function OwnerPersonnesPage() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Personnes"
-        question="Combien d'élèves, qui sont-ils, où sont-ils ?"
-        precision={`Les totaux portent sur l'ensemble de l'établissement, contrairement aux compteurs des écrans Étudiants et Parents, calculés sur la page affichée. ${
-          anneeScolaire
-            ? `Périmètre : ${anneeScolaire}.`
-            : "Toutes années cumulées : un étudiant passé par plusieurs promotions compte dans chacune, la somme des effectifs par filière dépasse donc le nombre de personnes."
-        }`}
+        title={tx("screens.common.personnes")}
+        question={tx("screens.owner.personnes.page.combienDElevesQuiSontIls")}
+        precision={tx("screens.owner.personnes.page.lesTotauxPortentSurLEnsemble", { value: anneeScolaire
+            ? tx("screens.owner.personnes.page.perimetre", { anneeScolaire })
+            : tx("screens.owner.personnes.page.toutesAnneesCumuleesUnEtudiantPasse") })}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/personnes/export",
@@ -265,18 +264,18 @@ export default function OwnerPersonnesPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          label="Étudiants actifs"
+          label={tx("screens.common.etudiantsActifs2")}
           value={String(data.kpis.activeStudents)}
           icon={GraduationCap}
         />
         <StatCard
-          label="Enseignants actifs"
+          label={tx("screens.owner.personnes.page.enseignantsActifs")}
           value={String(data.kpis.activeTeachers)}
           icon={UserCog}
         />
-        <StatCard label="Parents" value={String(data.kpis.parents)} icon={Users} />
+        <StatCard label={tx("screens.common.parents")} value={String(data.kpis.parents)} icon={Users} />
         <StatCard
-          label="Ratio étudiants / enseignant"
+          label={tx("screens.owner.personnes.page.ratioEtudiantsEnseignant")}
           value={
             data.kpis.studentTeacherRatio === null
               ? "—"
@@ -285,9 +284,9 @@ export default function OwnerPersonnesPage() {
           icon={Scale}
         />
         <StatCard
-          label="Comptes sans identifiants"
+          label={tx("screens.owner.personnes.page.comptesSansIdentifiants")}
           value={String(data.kpis.accountsWithoutCredentials)}
-          hint="Étudiants, parents et enseignants du périmètre"
+          hint={tx("screens.owner.personnes.page.etudiantsParentsEtEnseignantsDuPerimetre")}
           icon={KeyRound}
           deltaPolarity="lower-is-better"
         />
@@ -296,36 +295,29 @@ export default function OwnerPersonnesPage() {
       <Card className="border-border bg-muted/30">
         <CardContent className="py-4 text-sm text-muted-foreground">
           <p>
-            <span className="font-medium text-foreground">Portée du dernier indicateur.</span>{" "}
-            Aucune colonne de la base ne trace l&apos;<em>envoi</em> des identifiants : ce
-            compteur mesure les comptes dont le mot de passe initial n&apos;a pas été
-            généré. Un compte doté d&apos;un mot de passe peut malgré tout ne jamais avoir
-            reçu ses accès. Il ne porte que sur les personnes de cet écran —
-            étudiants du périmètre, leurs parents, enseignants — et non sur les comptes
-            d&apos;administration.
+            <span className="font-medium text-foreground">{tx("screens.owner.personnes.page.porteeDuDernierIndicateur")}</span>{" "}{tx("screens.owner.personnes.page.aucuneColonneDeLaBaseNe")}<em>{tx("screens.owner.personnes.page.envoi")}</em> {tx("screens.owner.personnes.page.desIdentifiantsCeCompteurMesureLes")}
           </p>
           <p className="mt-2">
-            L&apos;indicateur « étudiants redoublants » du cahier des charges n&apos;est pas
-            affiché : la colonne correspondante n&apos;existe pas sur les profils étudiants.
+            {tx("screens.owner.personnes.page.lIndicateurEtudiantsRedoublantsDuCahier")}
           </p>
         </CardContent>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <DonutChartCard
-          title="Répartition par sexe"
-          subtitle="Étudiants actifs du périmètre."
+          title={tx("screens.owner.personnes.page.repartitionParSexe")}
+          subtitle={tx("screens.owner.personnes.page.etudiantsActifsDuPerimetre")}
           slices={data.genderDistribution.map((g) => ({
             key: g.gender ?? "inconnu",
             label: genderLabel(g.gender),
             value: g.count,
           }))}
-          centerLabel="étudiants"
+          centerLabel={tx("screens.common.etudiants3")}
           centerValue={String(data.kpis.activeStudents)}
         />
 
         <DonutChartCard
-          title="Enseignants par type de contrat"
+          title={tx("screens.owner.personnes.page.enseignantsParTypeDeContrat")}
           slices={data.teachersByContract.map((c) => ({
             key: c.contractType,
             label: CONTRACT_LABELS[c.contractType] ?? c.contractType,
@@ -337,24 +329,24 @@ export default function OwnerPersonnesPage() {
 
         <BarChartCard
           className="lg:col-span-2"
-          title="Pyramide des âges"
-          subtitle="Tranches de 2 ans, calculées depuis la date de naissance. Les dates aberrantes (âge hors 5–100 ans) sont écartées."
+          title={tx("screens.owner.personnes.page.pyramideDesAges")}
+          subtitle={tx("screens.owner.personnes.page.tranchesDe2AnsCalculeesDepuis")}
           data={data.agePyramid.map((a) => ({
             tranche: `${a.bucketStart}-${a.bucketStart + 1} ans`,
             effectif: a.count,
           }))}
           categoryKey="tranche"
           height={260}
-          series={[{ key: "effectif", label: "Étudiants", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "effectif", label: tx("screens.common.etudiants"), color: VIZ_SEQUENTIAL[2] }]}
           footnote={
             data.coverage.studentsWithoutBirthDate > 0
-              ? `${data.coverage.studentsWithoutBirthDate} étudiant${data.coverage.studentsWithoutBirthDate > 1 ? "s" : ""} sans date de naissance ne figure${data.coverage.studentsWithoutBirthDate > 1 ? "nt" : ""} pas dans cette pyramide.`
+              ? tx("screens.owner.personnes.page.etudiantSansDateDeNaissanceNe", { studentsWithoutBirthDate: data.coverage.studentsWithoutBirthDate, value: data.coverage.studentsWithoutBirthDate > 1 ? "s" : "", value2: data.coverage.studentsWithoutBirthDate > 1 ? "nt" : "" })
               : undefined
           }
         />
 
         <BarChartCard
-          title="Effectifs par filière"
+          title={tx("screens.owner.personnes.page.effectifsParFiliere")}
           data={data.headcountByFiliere.map((h) => ({
             filiere: h.filiereName,
             effectif: h.count,
@@ -362,12 +354,12 @@ export default function OwnerPersonnesPage() {
           categoryKey="filiere"
           orientation="horizontal"
           height={Math.max(220, data.headcountByFiliere.length * 26 + 60)}
-          series={[{ key: "effectif", label: "Étudiants", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "effectif", label: tx("screens.common.etudiants"), color: VIZ_SEQUENTIAL[2] }]}
         />
 
         <BarChartCard
-          title="Nationalités"
-          subtitle="Dix nationalités les plus représentées."
+          title={tx("screens.owner.personnes.page.nationalites")}
+          subtitle={tx("screens.owner.personnes.page.dixNationalitesLesPlusRepresentees")}
           data={data.topNationalities.map((n) => ({
             nationalite: n.nationality,
             effectif: n.count,
@@ -375,7 +367,7 @@ export default function OwnerPersonnesPage() {
           categoryKey="nationalite"
           orientation="horizontal"
           height={Math.max(220, data.topNationalities.length * 26 + 60)}
-          series={[{ key: "effectif", label: "Étudiants", color: VIZ_SEQUENTIAL[1] }]}
+          series={[{ key: "effectif", label: tx("screens.common.etudiants"), color: VIZ_SEQUENTIAL[1] }]}
         />
       </div>
 
@@ -389,29 +381,27 @@ export default function OwnerPersonnesPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              À réinscrire
+              {tx("screens.owner.personnes.page.aReinscrire")}
               <span className="ml-2 text-sm font-normal text-muted-foreground">
                 {data.relances.etudiantsARelancer}
               </span>
             </CardTitle>
             <p className="text-xs font-normal text-muted-foreground">
-              Anciens étudiants sans inscription sur {anneeScolaire ?? "l'année en cours"}. Ils
-              connaissent l&apos;école : c&apos;est du chiffre d&apos;affaires récupérable à
-              coût quasi nul.
+              {txn("screens.owner.personnes.page.anciensEtudiantsSansInscriptionSurIls", { value: anneeScolaire ?? tx("screens.owner.personnes.page.lAnneeEnCours") })}
             </p>
           </CardHeader>
           <CardContent>
             {data.aRelancer.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Tous les anciens étudiants sont réinscrits sur cette année.
+                {tx("screens.owner.personnes.page.tousLesAnciensEtudiantsSontReinscrits")}
               </p>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Étudiant</TableHead>
-                    <TableHead>Dernière classe</TableHead>
-                    <TableHead>Contact</TableHead>
+                    <TableHead>{tx("screens.common.etudiant")}</TableHead>
+                    <TableHead>{tx("screens.owner.personnes.page.derniereClasse")}</TableHead>
+                    <TableHead>{tx("screens.common.contact")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -433,7 +423,7 @@ export default function OwnerPersonnesPage() {
                       </TableCell>
                       <TableCell className="text-sm">
                         {e.telephone ?? e.email ?? (
-                          <span className="text-muted-foreground">aucun contact</span>
+                          <span className="text-muted-foreground">{tx("screens.owner.personnes.page.aucunContact")}</span>
                         )}
                       </TableCell>
                     </TableRow>
@@ -443,7 +433,7 @@ export default function OwnerPersonnesPage() {
             )}
             {data.relances.etudiantsARelancer > data.aRelancer.length && (
               <p className="mt-2 text-xs text-muted-foreground">
-                … et {data.relances.etudiantsARelancer - data.aRelancer.length} autre(s).
+                {txn("screens.owner.personnes.page.etAutreS", { value: data.relances.etudiantsARelancer - data.aRelancer.length })}
               </p>
             )}
           </CardContent>
@@ -452,7 +442,7 @@ export default function OwnerPersonnesPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              Enseignants sans affectation
+              {tx("screens.owner.personnes.page.enseignantsSansAffectation")}
               <span className="ml-2 text-sm font-normal text-muted-foreground">
                 {data.relances.enseignantsSansAffectation}
               </span>
@@ -464,24 +454,23 @@ export default function OwnerPersonnesPage() {
               décision.
             */}
             <p className="text-xs font-normal text-muted-foreground">
-              Dont <strong>{data.relances.permanentsSansAffectation} permanent(s)</strong> —
-              seuls ceux-là représentent un coût fixe qui ne produit rien.
+              {tx("screens.common.dont")} <strong>{txn("screens.owner.personnes.page.permanentS", { permanentsSansAffectation: data.relances.permanentsSansAffectation })}</strong> {tx("screens.owner.personnes.page.seulsCeuxLaRepresententUnCout")}
               {!data.relances.coutMesure &&
-                " Aucun tarif n'étant saisi, ce coût ne peut pas être chiffré ici."}
+                (" " + tx("screens.owner.personnes.page.aucunTarifNEtantSaisiCe"))}
             </p>
           </CardHeader>
           <CardContent>
             {data.enseignantsInactifs.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Tous les enseignants ont au moins une affectation.
+                {tx("screens.owner.personnes.page.tousLesEnseignantsOntAuMoins")}
               </p>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Enseignant</TableHead>
-                    <TableHead>Contrat</TableHead>
-                    <TableHead className="text-right">Coût mensuel</TableHead>
+                    <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                    <TableHead>{tx("screens.owner.personnes.page.contrat")}</TableHead>
+                    <TableHead className="text-right">{tx("screens.owner.personnes.page.coutMensuel")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -495,7 +484,7 @@ export default function OwnerPersonnesPage() {
                         {/* « non mesuré », jamais 0 : un zéro se lirait
                             « cet enseignant est gratuit ». */}
                         {t.coutMensuel === null ? (
-                          <span className="text-xs italic text-muted-foreground">non mesuré</span>
+                          <span className="text-xs italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                         ) : (
                           formatFcfa(t.coutMensuel)
                         )}
@@ -507,9 +496,8 @@ export default function OwnerPersonnesPage() {
             )}
             {data.relances.enseignantsSansAffectation > data.enseignantsInactifs.length && (
               <p className="mt-2 text-xs text-muted-foreground">
-                … et{" "}
-                {data.relances.enseignantsSansAffectation - data.enseignantsInactifs.length}{" "}
-                autre(s).
+                {tx("screens.owner.personnes.page.et")}{" "}
+                {data.relances.enseignantsSansAffectation - data.enseignantsInactifs.length}{" "}{tx("screens.owner.personnes.page.autreS")}
               </p>
             )}
           </CardContent>
@@ -518,24 +506,24 @@ export default function OwnerPersonnesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Couverture des données</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.personnes.page.couvertureDesDonnees")}</CardTitle>
           <p className="text-xs text-muted-foreground font-normal">
-            Rattachements manquants, à traiter avant toute campagne de communication.
+            {tx("screens.owner.personnes.page.rattachementsManquantsATraiterAvantToute")}
           </p>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 text-sm">
           {[
             {
-              label: "Étudiants sans parent rattaché",
+              label: tx("screens.owner.personnes.page.etudiantsSansParentRattache"),
               value: data.coverage.studentsWithoutParent,
             },
-            { label: "Parents sans enfant", value: data.coverage.parentsWithoutChild },
+            { label: tx("screens.owner.personnes.page.parentsSansEnfant"), value: data.coverage.parentsWithoutChild },
             {
-              label: "Enseignants sans compte",
+              label: tx("screens.owner.personnes.page.enseignantsSansCompte"),
               value: data.coverage.teachersWithoutAccount,
             },
             {
-              label: "Étudiants sans date de naissance",
+              label: tx("screens.owner.personnes.page.etudiantsSansDateDeNaissance"),
               value: data.coverage.studentsWithoutBirthDate,
             },
           ].map((item) => (
@@ -549,26 +537,26 @@ export default function OwnerPersonnesPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Enseignants</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.enseignants")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead>Contrat</TableHead>
-                <TableHead>Statut</TableHead>
-                <TableHead className="text-right">Ancienneté</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead>{tx("screens.owner.personnes.page.contrat")}</TableHead>
+                <TableHead>{tx("screens.common.statut")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.anciennete")}</TableHead>
                 <TableHead className="text-right">ECUE</TableHead>
-                <TableHead className="text-right">Filières</TableHead>
-                <TableHead className="text-right">Compte</TableHead>
+                <TableHead className="text-right">{tx("screens.common.filieres")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.compte")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.teachers.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-muted-foreground text-sm">
-                    Aucun enseignant.
+                    {tx("screens.owner.personnes.page.aucunEnseignant")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -580,7 +568,7 @@ export default function OwnerPersonnesPage() {
                     </TableCell>
                     <TableCell className="text-muted-foreground">{t.status}</TableCell>
                     <TableCell className="text-right tabular-nums">
-                      {t.seniorityYears === null ? "—" : `${t.seniorityYears} an${t.seniorityYears > 1 ? "s" : ""}`}
+                      {t.seniorityYears === null ? "—" : tx("screens.owner.personnes.page.an", { seniorityYears: t.seniorityYears, value: t.seniorityYears > 1 ? "s" : "" })}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{t.ecueCount}</TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -588,10 +576,10 @@ export default function OwnerPersonnesPage() {
                     </TableCell>
                     <TableCell className="text-right">
                       {t.hasUserAccount ? (
-                        <span className="text-muted-foreground">Oui</span>
+                        <span className="text-muted-foreground">{tx("screens.common.oui")}</span>
                       ) : (
                         <span className="text-amber-700 dark:text-amber-400 font-medium">
-                          Aucun
+                          {tx("screens.common.aucun")}
                         </span>
                       )}
                     </TableCell>

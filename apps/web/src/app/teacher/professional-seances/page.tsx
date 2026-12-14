@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -57,11 +58,11 @@ interface MyPayment {
 }
 
 const PAYMENT_STATUS_LABELS: Record<string, { label: string; className: string; provisoire: boolean }> = {
-  calculated: { label: "Provisoire (calculé)", className: "bg-blue-100 text-blue-800", provisoire: true },
-  approved: { label: "Approuvé", className: "bg-emerald-100 text-emerald-800", provisoire: false },
-  paid: { label: "Payé", className: "bg-gray-200 text-gray-800", provisoire: false },
-  disputed: { label: "Contesté", className: "bg-amber-100 text-amber-800", provisoire: true },
-  cancelled: { label: "Annulé", className: "bg-red-100 text-red-800", provisoire: false },
+  calculated: { get label() { return tx("screens.teacher.professionalSeances.page.provisoireCalcule"); }, className: "bg-blue-100 text-blue-800", provisoire: true },
+  approved: { get label() { return tx("screens.common.approuve"); }, className: "bg-emerald-100 text-emerald-800", provisoire: false },
+  paid: { get label() { return tx("screens.common.paye"); }, className: "bg-gray-200 text-gray-800", provisoire: false },
+  disputed: { get label() { return tx("screens.common.conteste"); }, className: "bg-amber-100 text-amber-800", provisoire: true },
+  cancelled: { get label() { return tx("screens.common.annule"); }, className: "bg-red-100 text-red-800", provisoire: false },
 };
 
 function fmtHeures(h: number | null | undefined): string {
@@ -100,7 +101,7 @@ export default function TeacherProfessionalSeancesPage() {
 
         if (!seancesRes.ok) {
           const j = await seancesRes.json().catch(() => ({}));
-          throw new Error(j?.message ?? `Erreur HTTP ${seancesRes.status}`);
+          throw new Error(j?.message ?? tx("screens.common.erreurHttp", { status: seancesRes.status }));
         }
         const seancesJson = await seancesRes.json();
         const paymentsJson = paymentsRes.ok ? await paymentsRes.json() : { data: [] };
@@ -141,10 +142,10 @@ export default function TeacherProfessionalSeancesPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <CalendarCheck className="h-7 w-7 text-purple-500" />
-          Mes séances professionnelles
+          {tx("screens.teacher.professionalSeances.page.mesSeancesProfessionnelles")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Vos séances d'ECUE et leur prise en compte dans votre rémunération.
+          {tx("screens.teacher.professionalSeances.page.vosSeancesDEcueEtLeur")}
         </p>
       </div>
 
@@ -158,9 +159,9 @@ export default function TeacherProfessionalSeancesPage() {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <StatCard label="Séances" value={String(stats.total)} icon={<CalendarCheck className="h-5 w-5" />} />
-        <StatCard label="Validées pour la paie" value={String(stats.validees)} icon={<CheckCircle2 className="h-5 w-5" />} />
-        <StatCard label="Heures validées" value={fmtHeures(stats.heuresValidees)} icon={<Clock className="h-5 w-5" />} />
+        <StatCard label={tx("screens.common.seances")} value={String(stats.total)} icon={<CalendarCheck className="h-5 w-5" />} />
+        <StatCard label={tx("screens.teacher.professionalSeances.page.valideesPourLaPaie")} value={String(stats.validees)} icon={<CheckCircle2 className="h-5 w-5" />} />
+        <StatCard label={tx("screens.common.heuresValidees")} value={fmtHeures(stats.heuresValidees)} icon={<Clock className="h-5 w-5" />} />
       </div>
 
       {/* Paiements */}
@@ -169,18 +170,18 @@ export default function TeacherProfessionalSeancesPage() {
           <CardContent className="p-0">
             <div className="px-4 py-3 border-b font-medium flex items-center gap-2">
               <Wallet className="h-4 w-4 text-purple-500" />
-              Mes paiements
+              {tx("screens.common.mesPaiements2")}
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-gray-50 text-gray-600">
                   <tr>
-                    <th className="px-3 py-2 text-left font-medium">Période</th>
-                    <th className="px-3 py-2 text-left font-medium">Type</th>
-                    <th className="px-3 py-2 text-right font-medium">Heures pro.</th>
-                    <th className="px-3 py-2 text-right font-medium">Heures acad.</th>
-                    <th className="px-3 py-2 text-right font-medium">Montant</th>
-                    <th className="px-3 py-2 text-left font-medium">État</th>
+                    <th className="px-3 py-2 text-left font-medium">{tx("screens.common.periode")}</th>
+                    <th className="px-3 py-2 text-left font-medium">{tx("screens.common.type2")}</th>
+                    <th className="px-3 py-2 text-right font-medium">{tx("screens.teacher.professionalSeances.page.heuresPro")}</th>
+                    <th className="px-3 py-2 text-right font-medium">{tx("screens.teacher.professionalSeances.page.heuresAcad")}</th>
+                    <th className="px-3 py-2 text-right font-medium">{tx("screens.common.montant")}</th>
+                    <th className="px-3 py-2 text-left font-medium">{tx("screens.common.etat")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y">
@@ -219,8 +220,7 @@ export default function TeacherProfessionalSeancesPage() {
               <div className="px-4 py-3 border-t bg-blue-50/60 text-sm text-blue-900 flex items-start gap-2">
                 <Info className="h-4 w-4 shrink-0 mt-0.5" />
                 <p>
-                  Un montant « provisoire » n'est pas encore approuvé : il peut évoluer si des
-                  séances sont validées ou retirées avant l'approbation.
+                  {tx("screens.teacher.professionalSeances.page.unMontantProvisoireNEstPas")}
                 </p>
               </div>
             )}
@@ -230,22 +230,22 @@ export default function TeacherProfessionalSeancesPage() {
 
       {/* Séances */}
       <Card className="overflow-hidden">
-        <div className="px-4 py-3 border-b font-medium">Mes séances</div>
+        <div className="px-4 py-3 border-b font-medium">{tx("screens.teacher.professionalSeances.page.mesSeances")}</div>
         {seances.length === 0 ? (
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucune séance enregistrée.
+            {tx("screens.teacher.professionalSeances.page.aucuneSeanceEnregistree")}
           </CardContent>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-gray-600">
                 <tr>
-                  <th className="px-3 py-2 text-left font-medium">Date</th>
-                  <th className="px-3 py-2 text-left font-medium">Horaires</th>
-                  <th className="px-3 py-2 text-left font-medium">Durée</th>
+                  <th className="px-3 py-2 text-left font-medium">{tx("screens.common.date")}</th>
+                  <th className="px-3 py-2 text-left font-medium">{tx("screens.common.horaires")}</th>
+                  <th className="px-3 py-2 text-left font-medium">{tx("screens.common.duree")}</th>
                   <th className="px-3 py-2 text-left font-medium">ECUE</th>
-                  <th className="px-3 py-2 text-left font-medium">Cohorte</th>
-                  <th className="px-3 py-2 text-left font-medium">Prise en compte</th>
+                  <th className="px-3 py-2 text-left font-medium">{tx("screens.common.cohorte")}</th>
+                  <th className="px-3 py-2 text-left font-medium">{tx("screens.teacher.professionalSeances.page.priseEnCompte")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -267,13 +267,12 @@ export default function TeacherProfessionalSeancesPage() {
                       {s.validated_at ? (
                         <span className="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          Validée
-                          {s.paiement_statut && ` · payée`}
+                          {txn("screens.teacher.professionalSeances.page.validee", { value: s.paiement_statut && (" " + tx("screens.teacher.professionalSeances.page.payee")) })}
                         </span>
                       ) : (
                         // Pas de motif détaillé ici : la validation relève de
                         // l'administration, l'enseignant n'a pas la main dessus.
-                        <span className="text-xs text-gray-500">En attente de validation</span>
+                        <span className="text-xs text-gray-500">{tx("screens.common.enAttenteDeValidation")}</span>
                       )}
                     </td>
                   </tr>

@@ -6,6 +6,7 @@ import "../styles/antd.css";
 import "../styles/print.css";
 import { Providers } from "./providers";
 import ChunkErrorBoundary from "../components/ChunkErrorBoundary";
+import { catalogScriptPath } from "../platform/i18n/catalogs.server";
 import { LOCALE_HTML_LANG, getDirection } from "../platform/i18n/config";
 import { getRequestLocale } from "../platform/i18n/server";
 
@@ -57,8 +58,16 @@ export default async function RootLayout({
 }) {
   // Langue : cookie de langue, sinon Accept-Language, sinon français. L'arabe s'écrit de droite à gauche.
   const locale = await getRequestLocale();
+  // Le français est embarqué dans l'application ; le catalogue d'une autre langue est chargé ici, par un script
+  // volontairement bloquant : il doit s'exécuter avant l'hydratation, qui lit les traductions de façon synchrone.
+  // S'il ne peut pas être chargé, la page s'affiche en français.
+  const catalog = catalogScriptPath(locale);
   return (
     <html lang={LOCALE_HTML_LANG[locale]} dir={getDirection(locale)} suppressHydrationWarning className="h-full overflow-hidden">
+      <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        {catalog ? <script src={catalog} /> : null}
+      </head>
       <body className={`${inter.className} bg-background text-foreground antialiased overflow-x-hidden h-full overflow-y-hidden`} suppressHydrationWarning>
         <ChunkErrorBoundary>
           <Providers locale={locale}>{children}</Providers>

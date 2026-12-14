@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -24,7 +25,7 @@ export function useOwnerRemplissage(anneeScolaire?: string | null, filiereIds?: 
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Chargement impossible");
+        throw new Error((err as { message?: string }).message || tx("screens.common.chargementImpossible2"));
       }
       return res.json();
     },

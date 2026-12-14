@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -74,7 +75,7 @@ export default function NewProfessionalEcuePage() {
     setError(null);
     const valid = rows.filter((r) => r.code.trim() && r.libelle.trim());
     if (valid.length === 0) {
-      setError("Ajoutez au moins une ECUE (code et libellé requis).");
+      setError(tx("screens.professionnel.admin.matieres.new.page.ajoutezAuMoinsUneEcueCode"));
       return;
     }
     const failed: string[] = [];
@@ -104,7 +105,7 @@ export default function NewProfessionalEcuePage() {
       }
     }
     if (failed.length > 0) {
-      setError(`${failed.length} opération(s) en échec : ${failed.join(" ; ")}`);
+      setError(tx("screens.professionnel.admin.matieres.new.page.operationSEnEchec", { failedLength: failed.length, failed: failed.join(" ; ") }));
     } else {
       router.push(LIST_URL);
     }
@@ -115,14 +116,14 @@ export default function NewProfessionalEcuePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelles ECUE
+            {tx("screens.professionnel.admin.matieres.new.page.nouvellesEcue")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une ou plusieurs ECUE et rattachez-les directement à une ou plusieurs UE.
+            {tx("screens.professionnel.admin.matieres.new.page.creezUneOuPlusieursEcueEt")}
           </p>
         </div>
       </div>
@@ -141,17 +142,16 @@ export default function NewProfessionalEcuePage() {
           <Card className="shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Layers className="h-5 w-5 text-indigo-600" /> UE de rattachement (optionnel)
+                <Layers className="h-5 w-5 text-indigo-600" /> {tx("screens.professionnel.admin.matieres.new.page.ueDeRattachementOptionnel")}
               </CardTitle>
               <CardDescription>
-                Choisissez d'abord une classe pour filtrer les UE, puis l'UE à laquelle rattacher
-                ces ECUE (UV 1, « obligatoire » par défaut — ajustables depuis le détail de l'UE).
+                {tx("screens.professionnel.admin.matieres.new.page.choisissezDAbordUneClassePour")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Classe</label>
+                  <label className="text-sm font-medium">{tx("screens.common.classe")}</label>
                   <SearchableSelect
                     value={filiereId}
                     onChange={(v) => {
@@ -159,10 +159,10 @@ export default function NewProfessionalEcuePage() {
                       setSelectedUeId("");
                     }}
                     icon={<Layers className="h-4 w-4 text-gray-400" />}
-                    placeholder={filieresQuery.isLoading ? "Chargement…" : "Toutes les classes"}
-                    searchPlaceholder="Rechercher une classe…"
+                    placeholder={filieresQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.toutesLesClasses")}
+                    searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
                     options={[
-                      { value: "", label: "Toutes les classes" },
+                      { value: "", label: tx("screens.common.toutesLesClasses") },
                       ...filieres.map((f) => ({
                         value: f.id,
                         label: `${f.name}${f.code ? ` (${f.code})` : ""}`,
@@ -174,7 +174,7 @@ export default function NewProfessionalEcuePage() {
                   <label className="text-sm font-medium">UE</label>
                   {ueListQuery.isLoading ? (
                     <div className="flex h-10 items-center gap-2 text-sm text-muted-foreground">
-                      <Loader2 className="h-4 w-4 animate-spin" /> Chargement des UE…
+                      <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargementDesUe")}
                     </div>
                   ) : (
                     <SearchableSelect
@@ -182,11 +182,11 @@ export default function NewProfessionalEcuePage() {
                       onChange={setSelectedUeId}
                       icon={<Layers className="h-4 w-4 text-gray-400" />}
                       placeholder={
-                        ues.length === 0 ? "Aucune UE pour cette classe" : "Choisir une UE"
+                        ues.length === 0 ? tx("screens.professionnel.admin.matieres.new.page.aucuneUePourCetteClasse") : tx("screens.professionnel.admin.matieres.new.page.choisirUneUe")
                       }
-                      searchPlaceholder="Rechercher une UE…"
+                      searchPlaceholder={tx("screens.common.rechercherUneUe")}
                       options={[
-                        { value: "", label: "— Aucune (rattacher plus tard) —" },
+                        { value: "", label: tx("screens.professionnel.admin.matieres.new.page.aucuneRattacherPlusTard") },
                         ...ues.map((u) => ({
                           value: u.id,
                           label: `${u.code} — ${u.libelle}`,
@@ -198,7 +198,7 @@ export default function NewProfessionalEcuePage() {
               </div>
               {!ueListQuery.isLoading && filiereId && ues.length === 0 && (
                 <p className="text-sm text-muted-foreground">
-                  Aucune UE pour cette classe. Vous pourrez rattacher ces ECUE plus tard.
+                  {tx("screens.professionnel.admin.matieres.new.page.aucuneUePourCetteClasseVous")}
                 </p>
               )}
             </CardContent>
@@ -207,9 +207,9 @@ export default function NewProfessionalEcuePage() {
           {/* ECUE */}
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Informations des ECUE</CardTitle>
+              <CardTitle>{tx("screens.professionnel.admin.matieres.new.page.informationsDesEcue")}</CardTitle>
               <CardDescription>
-                Le prix et les UV ne sont pas définis ici : ils sont portés par l'UE.
+                {tx("screens.professionnel.admin.matieres.new.page.lePrixEtLesUvNe")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -226,36 +226,36 @@ export default function NewProfessionalEcuePage() {
                         disabled={rows.length === 1 || saving}
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
-                        Retirer
+                        {tx("screens.common.retirer")}
                       </Button>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-sm font-medium">Code</label>
+                        <label className="text-sm font-medium">{tx("screens.common.code")}</label>
                         <Input
                           value={row.code}
                           onChange={(e) => updateRow(index, { code: e.target.value })}
-                          placeholder="Ex. : ECUE-COMPTA-1"
+                          placeholder={tx("screens.common.exEcueCompta1")}
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-sm font-medium">Libellé</label>
+                        <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                         <Input
                           value={row.libelle}
                           onChange={(e) => updateRow(index, { libelle: e.target.value })}
-                          placeholder="Ex. : Comptabilité générale"
+                          placeholder={tx("screens.common.exComptabiliteGenerale")}
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-sm font-medium">Crédits</label>
+                        <label className="text-sm font-medium">{tx("screens.common.credits2")}</label>
                         <Input
                           type="number"
                           min={0}
                           step={1}
                           value={row.credits}
                           onChange={(e) => updateRow(index, { credits: e.target.value })}
-                          placeholder="Ex. : 4"
+                          placeholder={tx("screens.common.ex4")}
                         />
                       </div>
                     </div>
@@ -264,7 +264,7 @@ export default function NewProfessionalEcuePage() {
                 <div className="flex justify-end">
                   <Button type="button" variant="outline" onClick={addRow} disabled={saving}>
                     <Plus className="h-4 w-4 mr-2" />
-                    Ajouter une ECUE
+                    {tx("screens.professionnel.admin.matieres.new.page.ajouterUneEcue")}
                   </Button>
                 </div>
               </div>
@@ -278,16 +278,16 @@ export default function NewProfessionalEcuePage() {
               onClick={() => router.push(LIST_URL)}
               disabled={saving}
             >
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="submit" disabled={saving}>
               {saving ? (
                 <span className="flex items-center">
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Enregistrement…
+                  {tx("screens.common.enregistrement2")}
                 </span>
               ) : (
-                `Créer ${rows.length > 1 ? `les ${rows.length} ECUE` : "l'ECUE"}`
+                tx("screens.professionnel.admin.matieres.new.page.creer", { value: rows.length > 1 ? tx("screens.professionnel.admin.matieres.new.page.lesEcue", { rowsLength: rows.length }) : "l'ECUE" })
               )}
             </Button>
           </div>

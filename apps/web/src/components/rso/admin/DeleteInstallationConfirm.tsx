@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,19 +27,18 @@ export function DeleteInstallationConfirm({ open, onClose, onConfirm, installati
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirmer la suppression</AlertDialogTitle>
+          <AlertDialogTitle>{tx("screens.common.confirmerLaSuppression")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Êtes-vous sûr de vouloir supprimer l'installation{" "}
+            {tx("screens.components.rso.admin.deleteInstallationConfirm.etesVousSurDeVouloirSupprimer")}{" "}
             <strong>
               {installation.nom} ({installation.code})
-            </strong>{" "}
-            ? Cette action est irréversible. Si cette installation est utilisée par des activités ou des utilisateurs, la suppression sera refusée.
+            </strong>{" "}{tx("screens.components.rso.admin.deleteInstallationConfirm.cetteActionEstIrreversibleSiCette")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Annuler</AlertDialogCancel>
+          <AlertDialogCancel>{tx("screens.common.annuler")}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} className="bg-red-600 hover:bg-red-700">
-            Supprimer
+            {tx("screens.common.supprimer")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -61,7 +62,7 @@ export default function ParentDetailPage() {
             <div className="bg-gradient-to-br from-rose-100 to-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-rose-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des informations du parent...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.academic.parents.pId.page.chargementDesInformationsDuParent")}</p>
           </div>
         </div>
       </div>
@@ -78,13 +79,13 @@ export default function ParentDetailPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Parent introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.parentIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Le parent demandé n'existe pas ou vous n'avez pas les permissions pour le consulter.
+                  {tx("screens.academic.parents.pId.page.leParentDemandeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/parents")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -105,14 +106,14 @@ export default function ParentDetailPage() {
             className="border-gray-300 hover:bg-gray-50 hover:text-gray-900 text-gray-700"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold text-white leading-tight text-2xl md:text-3xl">
               {parent.name}
             </h1>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Profil parent
+              {tx("screens.academic.parents.pId.page.profilParent")}
             </p>
           </div>
         </div>
@@ -121,14 +122,14 @@ export default function ParentDetailPage() {
           className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
       {/* Le mot de passe genere a la creation part par e-mail. Si l'envoi
           echoue, c'est le seul moyen de rendre le compte parent utilisable. */}
       <ResetPasswordAction
-        personLabel={`${(parent as any)?.firstName ?? ""} ${(parent as any)?.lastName ?? ""}`.trim() || (parent as any)?.name || "ce parent"}
+        personLabel={`${(parent as any)?.firstName ?? ""} ${(parent as any)?.lastName ?? ""}`.trim() || (parent as any)?.name || tx("screens.academic.parents.pId.page.ceParent")}
         onReset={async () => (await resetPassword.mutateAsync(parentId)).initialPassword}
       />
 
@@ -138,7 +139,7 @@ export default function ParentDetailPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-white/80 text-xs sm:text-sm font-medium">
-                Enfants
+                {tx("screens.common.enfants")}
               </p>
               <p className="text-2xl sm:text-3xl font-bold mt-1">{parent.childrenCount || 0}</p>
             </div>
@@ -152,9 +153,9 @@ export default function ParentDetailPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-white/80 text-xs sm:text-sm font-medium">
-                Statut
+                {tx("screens.common.statut")}
               </p>
-              <p className="text-2xl sm:text-3xl font-bold mt-1">Actif</p>
+              <p className="text-2xl sm:text-3xl font-bold mt-1">{tx("screens.common.actif")}</p>
             </div>
             <div className="bg-white/20 p-2 sm:p-3 rounded-lg">
               <User className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -166,7 +167,7 @@ export default function ParentDetailPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-white/80 text-xs sm:text-sm font-medium">
-                Membre depuis
+                {tx("screens.academic.parents.pId.page.membreDepuis")}
               </p>
               <p className="text-lg sm:text-xl font-bold mt-1">
                 {parent.createdAt ? new Date(parent.createdAt).getFullYear() : '—'}
@@ -182,9 +183,9 @@ export default function ParentDetailPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-white/80 text-xs sm:text-sm font-medium">
-                Contact
+                {tx("screens.common.contact")}
               </p>
-              <p className="text-lg sm:text-xl font-bold mt-1">Disponible</p>
+              <p className="text-lg sm:text-xl font-bold mt-1">{tx("screens.common.disponible")}</p>
             </div>
             <div className="bg-white/20 p-2 sm:p-3 rounded-lg">
               <Mail className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -201,13 +202,13 @@ export default function ParentDetailPage() {
             <CardHeader>
               <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
                 <User className="h-5 w-5 sm:h-6 sm:w-6 text-rose-600" />
-                Informations générales
+                {tx("screens.common.informationsGenerales")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm font-medium text-gray-400 mb-1">Nom complet</p>
+                  <p className="text-sm font-medium text-gray-400 mb-1">{tx("screens.common.nomComplet")}</p>
                   <p className="text-base sm:text-lg font-semibold text-white">
                     {parent.firstName} {parent.lastName}
                   </p>
@@ -221,7 +222,7 @@ export default function ParentDetailPage() {
                 </div>
                 {parent.createdAt && (
                   <div>
-                    <p className="text-sm font-medium text-gray-400 mb-1">Date de création</p>
+                    <p className="text-sm font-medium text-gray-400 mb-1">{tx("screens.common.dateDeCreation")}</p>
                     <p className="text-base sm:text-lg text-white flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-rose-400" />
                       {new Date(parent.createdAt).toLocaleDateString(formatLocale(), {
@@ -233,7 +234,7 @@ export default function ParentDetailPage() {
                   </div>
                 )}
                 <div>
-                  <p className="text-sm font-medium text-gray-400 mb-1">Nombre d'enfants</p>
+                  <p className="text-sm font-medium text-gray-400 mb-1">{tx("screens.academic.parents.pId.page.nombreDEnfants")}</p>
                   <p className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
                     <Users className="h-4 w-4 text-rose-400" />
                     {children.length}
@@ -248,10 +249,10 @@ export default function ParentDetailPage() {
             <CardHeader>
               <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
                 <Users className="h-5 w-5 sm:h-6 sm:w-6 text-rose-600" />
-                Enfants ({children.length})
+                {txn("screens.academic.parents.pId.page.enfants", { childrenLength: children.length })}
               </CardTitle>
               <CardDescription>
-                Liste des étudiants associés à ce parent
+                {tx("screens.academic.parents.pId.page.listeDesEtudiantsAssociesACe")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -262,14 +263,14 @@ export default function ParentDetailPage() {
               ) : children.length === 0 ? (
                 <div className="text-center py-8">
                   <Users className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-                  <p className="text-gray-500">Aucun enfant associé à ce parent</p>
+                  <p className="text-gray-500">{tx("screens.academic.parents.pId.page.aucunEnfantAssocieACeParent")}</p>
                   <Button
                     variant="outline"
                     onClick={() => router.push(`/academic/parents/assign?parentId=${parentId}`)}
                     className="mt-4 border-gray-300 bg-white hover:bg-gray-50 hover:text-gray-900 text-gray-900 font-medium"
                   >
                     <Users className="h-4 w-4 mr-2" />
-                    Assigner des étudiants
+                    {tx("screens.academic.parents.pId.page.assignerDesEtudiants")}
                   </Button>
                 </div>
               ) : (
@@ -298,7 +299,7 @@ export default function ParentDetailPage() {
                                 (10002…) qui est réécrit à chaque listing. */}
                             {child.sequenceNumber != null && (
                               <p className="text-sm text-gray-600">
-                                <span className="font-medium">Matricule IPAM:</span>{" "}
+                                <span className="font-medium">{tx("screens.common.matriculeIpam")}</span>{" "}
                                 {String(child.sequenceNumber).padStart(4, "0")}
                               </p>
                             )}
@@ -310,11 +311,11 @@ export default function ParentDetailPage() {
                               }
                               className="text-xs"
                             >
-                              {child.status === 'active' ? 'Actif' :
-                               child.status === 'graduated' ? 'Diplômé' :
-                               child.status === 'suspended' ? 'Suspendu' :
-                               child.status === 'dropped' ? 'Abandonné' :
-                               child.status === 'transfer' ? 'Transféré' : child.status}
+                              {child.status === 'active' ? tx("screens.common.actif") :
+                               child.status === 'graduated' ? tx("screens.common.diplome") :
+                               child.status === 'suspended' ? tx("screens.common.suspendu") :
+                               child.status === 'dropped' ? tx("screens.common.abandonne") :
+                               child.status === 'transfer' ? tx("screens.common.transfere") : child.status}
                             </Badge>
                           </div>
                         </div>

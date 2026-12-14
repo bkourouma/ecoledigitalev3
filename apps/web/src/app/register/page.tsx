@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -108,12 +109,12 @@ function RegisterForm() {
     for (let i = 0; i < children.length; i++) {
       const child = children[i];
       if (!child.firstName.trim() || !child.lastName.trim() || !child.email.trim()) {
-        setError(`Veuillez renseigner le prénom, le nom et l'email de l'enfant ${i + 1}.`);
+        setError(tx("screens.register.page.veuillezRenseignerLePrenomLeNom", { value: i + 1 }));
         return;
       }
     }
     if (!parent.firstName.trim() || !parent.lastName.trim() || !parent.email.trim()) {
-      setError("Veuillez renseigner le prénom, le nom et l'email du parent.");
+      setError(tx("screens.register.page.veuillezRenseignerLePrenomLeNom2"));
       return;
     }
 
@@ -151,18 +152,18 @@ function RegisterForm() {
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        setError(result.message || result.error || "Échec de l'enregistrement de la demande.");
+        setError(result.message || result.error || tx("screens.register.page.echecDeLEnregistrementDeLa"));
         return;
       }
 
       setSuccess(
         result.message ||
-          "Votre demande d'inscription a été enregistrée. Après validation, vous recevrez par email vos identifiants ainsi que ceux de vos enfants."
+          tx("screens.register.page.votreDemandeDInscriptionAEte")
       );
       setChildren([emptyChild()]);
       setParent(emptyParent());
     } catch {
-      setError("Erreur de connexion au serveur. Veuillez réessayer.");
+      setError(tx("screens.register.page.erreurDeConnexionAuServeurVeuillez"));
     } finally {
       setIsLoading(false);
     }
@@ -177,18 +178,17 @@ function RegisterForm() {
               <span className="text-white font-bold text-2xl">ED</span>
             </div>
           </div>
-          <h1 className="text-4xl font-bold gradient-text">Inscription en ligne</h1>
+          <h1 className="text-4xl font-bold gradient-text">{tx("screens.register.page.inscriptionEnLigne")}</h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Inscrivez votre/vos enfant(s) puis votre compte parent. Un administrateur
-            validera la demande et vous recevrez tous les identifiants par email.
+            {tx("screens.register.page.inscrivezVotreVosEnfantSPuis")}
           </p>
         </div>
 
         <Card variant="glass" className="hover-lift">
           <CardHeader>
-            <CardTitle gradient>Demande d&apos;inscription familiale</CardTitle>
+            <CardTitle gradient>{tx("screens.register.page.demandeDInscriptionFamiliale")}</CardTitle>
             <CardDescription>
-              Les champs marqués d&apos;un astérisque (*) sont obligatoires.
+              {tx("screens.register.page.lesChampsMarquesDUnAsterisque")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -198,7 +198,7 @@ function RegisterForm() {
                   {success}
                 </div>
                 <Link href="/login">
-                  <Button className="w-full">Retour à la connexion</Button>
+                  <Button className="w-full">{tx("screens.common.retourALaConnexion")}</Button>
                 </Link>
               </div>
             ) : (
@@ -207,10 +207,10 @@ function RegisterForm() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-semibold text-foreground">
-                      Enfant(s) à inscrire
+                      {tx("screens.register.page.enfantSAInscrire")}
                     </h3>
                     <span className="text-sm text-muted-foreground">
-                      {children.length} enfant{children.length > 1 ? "s" : ""}
+                      {txn("screens.register.page.enfant", { childrenLength: children.length, value: children.length > 1 ? "s" : "" })}
                     </span>
                   </div>
 
@@ -221,7 +221,7 @@ function RegisterForm() {
                     >
                       <div className="flex items-center justify-between">
                         <p className="text-sm font-semibold text-foreground">
-                          Enfant {index + 1}
+                          {txn("screens.register.page.enfant2", { value: index + 1 })}
                         </p>
                         {children.length > 1 && (
                           <button
@@ -229,14 +229,14 @@ function RegisterForm() {
                             onClick={() => removeChild(index)}
                             className="text-sm text-red-400 hover:text-red-300"
                           >
-                            Retirer
+                            {tx("screens.common.retirer")}
                           </button>
                         )}
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <Label>Prénom *</Label>
+                          <Label>{tx("screens.common.prenom")}</Label>
                           <Input
                             value={child.firstName}
                             onChange={(e) => updateChild(index, "firstName", e.target.value)}
@@ -244,7 +244,7 @@ function RegisterForm() {
                           />
                         </div>
                         <div>
-                          <Label>Nom *</Label>
+                          <Label>{tx("screens.common.nom")}</Label>
                           <Input
                             value={child.lastName}
                             onChange={(e) => updateChild(index, "lastName", e.target.value)}
@@ -254,7 +254,7 @@ function RegisterForm() {
                       </div>
 
                       <div>
-                        <Label>Email de l&apos;enfant *</Label>
+                        <Label>{tx("screens.register.page.emailDeLEnfant")}</Label>
                         <Input
                           type="email"
                           value={child.email}
@@ -265,7 +265,7 @@ function RegisterForm() {
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <Label>Date de naissance</Label>
+                          <Label>{tx("screens.common.dateDeNaissance")}</Label>
                           <Input
                             type="date"
                             value={child.dateOfBirth}
@@ -275,22 +275,22 @@ function RegisterForm() {
                           />
                         </div>
                         <div>
-                          <Label>Genre</Label>
+                          <Label>{tx("screens.common.genre")}</Label>
                           <AntSelect
                             value={child.gender}
                             onChange={(e) => updateChild(index, "gender", e.target.value)}
                             className={SELECT_CLASS}
                           >
-                            <option value="">— Sélectionner —</option>
-                            <option value="masculin">Masculin</option>
-                            <option value="feminin">Féminin</option>
+                            <option value="">{tx("screens.register.page.selectionner")}</option>
+                            <option value="masculin">{tx("screens.common.masculin")}</option>
+                            <option value="feminin">{tx("screens.common.feminin")}</option>
                           </AntSelect>
                         </div>
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
-                          <Label>Nationalité</Label>
+                          <Label>{tx("screens.common.nationalite")}</Label>
                           <Input
                             value={child.nationality}
                             onChange={(e) =>
@@ -299,7 +299,7 @@ function RegisterForm() {
                           />
                         </div>
                         <div>
-                          <Label>Lieu de naissance</Label>
+                          <Label>{tx("screens.common.lieuDeNaissance")}</Label>
                           <Input
                             value={child.placeOfBirth}
                             onChange={(e) =>
@@ -317,17 +317,17 @@ function RegisterForm() {
                     onClick={addChild}
                     className="w-full"
                   >
-                    + Ajouter un enfant
+                    {tx("screens.register.page.ajouterUnEnfant")}
                   </Button>
                 </div>
 
                 {/* ---- Parent ---- */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-foreground">Parent / Tuteur</h3>
+                  <h3 className="text-lg font-semibold text-foreground">{tx("screens.register.page.parentTuteur")}</h3>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <Label>Prénom *</Label>
+                      <Label>{tx("screens.common.prenom")}</Label>
                       <Input
                         value={parent.firstName}
                         onChange={(e) => updateParent("firstName", e.target.value)}
@@ -335,7 +335,7 @@ function RegisterForm() {
                       />
                     </div>
                     <div>
-                      <Label>Nom *</Label>
+                      <Label>{tx("screens.common.nom")}</Label>
                       <Input
                         value={parent.lastName}
                         onChange={(e) => updateParent("lastName", e.target.value)}
@@ -346,7 +346,7 @@ function RegisterForm() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <Label>Email *</Label>
+                      <Label>{tx("screens.common.email")}</Label>
                       <Input
                         type="email"
                         value={parent.email}
@@ -354,11 +354,11 @@ function RegisterForm() {
                         required
                       />
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Tous les identifiants (parent et enfants) seront envoyés à cette adresse.
+                        {tx("screens.register.page.tousLesIdentifiantsParentEtEnfants")}
                       </p>
                     </div>
                     <div>
-                      <Label>Téléphone</Label>
+                      <Label>{tx("screens.common.telephone")}</Label>
                       <Input
                         value={parent.phone}
                         onChange={(e) => updateParent("phone", e.target.value)}
@@ -368,15 +368,15 @@ function RegisterForm() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <Label>Lien de parenté</Label>
+                      <Label>{tx("screens.common.lienDeParente")}</Label>
                       <Input
-                        placeholder="Père, mère, tuteur..."
+                        placeholder={tx("screens.register.page.pereMereTuteur")}
                         value={parent.relationship}
                         onChange={(e) => updateParent("relationship", e.target.value)}
                       />
                     </div>
                     <div>
-                      <Label>Profession</Label>
+                      <Label>{tx("screens.common.profession")}</Label>
                       <Input
                         value={parent.profession}
                         onChange={(e) => updateParent("profession", e.target.value)}
@@ -385,7 +385,7 @@ function RegisterForm() {
                   </div>
 
                   <div>
-                    <Label>Adresse</Label>
+                    <Label>{tx("screens.common.adresse")}</Label>
                     <Input
                       value={parent.address}
                       onChange={(e) => updateParent("address", e.target.value)}
@@ -400,13 +400,13 @@ function RegisterForm() {
                 )}
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Envoi en cours..." : "Envoyer la demande d'inscription"}
+                  {isLoading ? tx("screens.common.envoiEnCours") : tx("screens.register.page.envoyerLaDemandeDInscription")}
                 </Button>
 
                 <p className="text-center text-sm text-muted-foreground">
-                  Vous avez déjà un compte ?{" "}
+                  {tx("screens.register.page.vousAvezDejaUnCompte")}{" "}
                   <Link href="/login" className="text-blue-400 hover:underline">
-                    Se connecter
+                    {tx("screens.common.seConnecter")}
                   </Link>
                 </p>
               </form>

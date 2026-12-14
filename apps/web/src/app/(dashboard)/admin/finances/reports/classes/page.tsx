@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -43,10 +44,10 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 // Helper to format fee type names in French
 const formatFeeType = (feeType: string): string => {
   const feeTypeNames: Record<string, string> = {
-    inscription: "Inscription",
-    scolarite: "Scolarité",
-    annexes: "Frais Annexes",
-    autres: "Autres",
+    inscription: tx("screens.common.inscription"),
+    scolarite: tx("screens.common.scolarite"),
+    annexes: tx("screens.common.fraisAnnexes2"),
+    autres: tx("screens.common.autres"),
   };
   return feeTypeNames[feeType] || feeType;
 };
@@ -128,7 +129,7 @@ export default function ClassesReportPage() {
 
   const handleExport = () => {
     // TODO: Implement export functionality
-    alert("Fonctionnalité d'export à venir");
+    alert(tx("screens.common.fonctionnaliteDExportAVenir"));
   };
 
   // Calculate summary statistics
@@ -163,7 +164,7 @@ export default function ClassesReportPage() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Erreur lors du chargement du rapport: {error instanceof Error ? error.message : "Erreur inconnue"}
+            {txn("screens.common.erreurLorsDuChargementDuRapport", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") })}
           </AlertDescription>
         </Alert>
       </div>
@@ -180,20 +181,20 @@ export default function ClassesReportPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Rapport par Classe</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.rapportParClasse")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Performance de paiement par classe
+            {tx("screens.common.performanceDePaiementParClasse")}
           </p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
-            Exporter
+            {tx("screens.common.exporter")}
           </Button>
           <Link href="/admin/finances/reports">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           </Link>
         </div>
@@ -209,26 +210,26 @@ export default function ClassesReportPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Filter className="h-5 w-5" />
-              Filtres
+              {tx("screens.common.filtres")}
             </CardTitle>
             <CardDescription>
-              Filtrez les données du rapport selon vos besoins
+              {tx("screens.common.filtrezLesDonneesDuRapportSelon")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Academic Year Filter */}
               <div>
-                <Label htmlFor="academicYear">Année Académique</Label>
+                <Label htmlFor="academicYear">{tx("screens.common.anneeAcademique")}</Label>
                 <Select
                   value={filters.academicYearId || "all"}
                   onValueChange={(value) => handleFilterChange("academicYearId", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="academicYear">
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -240,27 +241,27 @@ export default function ClassesReportPage() {
 
               {/* Fee Type Filter */}
               <div>
-                <Label htmlFor="feeType">Type de Frais</Label>
+                <Label htmlFor="feeType">{tx("screens.common.typeDeFrais")}</Label>
                 <Select
                   value={filters.feeType || "all"}
                   onValueChange={(value) => handleFilterChange("feeType", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="feeType">
-                    <SelectValue placeholder="Tous les types" />
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="inscription">Inscription</SelectItem>
-                    <SelectItem value="scolarite">Scolarité</SelectItem>
-                    <SelectItem value="annexes">Frais Annexes</SelectItem>
-                    <SelectItem value="autres">Autres</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="inscription">{tx("screens.common.inscription")}</SelectItem>
+                    <SelectItem value="scolarite">{tx("screens.common.scolarite")}</SelectItem>
+                    <SelectItem value="annexes">{tx("screens.common.fraisAnnexes2")}</SelectItem>
+                    <SelectItem value="autres">{tx("screens.common.autres")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {/* From Date Filter */}
               <div>
-                <Label htmlFor="fromDate">Date Début</Label>
+                <Label htmlFor="fromDate">{tx("screens.common.dateDebut")}</Label>
                 <Input
                   id="fromDate"
                   type="date"
@@ -271,7 +272,7 @@ export default function ClassesReportPage() {
 
               {/* To Date Filter */}
               <div>
-                <Label htmlFor="toDate">Date Fin</Label>
+                <Label htmlFor="toDate">{tx("screens.common.dateFin")}</Label>
                 <Input
                   id="toDate"
                   type="date"
@@ -282,7 +283,7 @@ export default function ClassesReportPage() {
             </div>
             <div className="mt-4">
               <Button variant="outline" size="sm" onClick={handleResetFilters}>
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           </CardContent>
@@ -292,7 +293,7 @@ export default function ClassesReportPage() {
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">Chargement du rapport...</span>
+          <span className="ml-2 text-gray-600">{tx("screens.common.chargementDuRapport")}</span>
         </div>
       ) : (
         <>
@@ -305,25 +306,25 @@ export default function ClassesReportPage() {
           >
             <Card>
               <CardContent className="p-4">
-                <p className="text-sm font-medium text-muted-foreground">Total Classes</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.reports.classes.page.totalClasses")}</p>
                 <p className="text-2xl font-bold">{summary.totalClasses}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-sm font-medium text-muted-foreground">Total Étudiants</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.totalEtudiants")}</p>
                 <p className="text-2xl font-bold text-blue-600">{summary.totalStudents}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-sm font-medium text-muted-foreground">Taux de Collecte Moyen</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.reports.classes.page.tauxDeCollecteMoyen")}</p>
                 <p className="text-2xl font-bold text-green-600">{avgCollectionRate.toFixed(1)}%</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-sm font-medium text-muted-foreground">Étudiants en Retard</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.admin.finances.reports.classes.page.etudiantsEnRetard")}</p>
                 <p className="text-2xl font-bold text-red-600">{summary.totalOverdue}</p>
               </CardContent>
             </Card>
@@ -337,30 +338,30 @@ export default function ClassesReportPage() {
           >
             <Card>
               <CardHeader>
-                <CardTitle>Détails par Classe</CardTitle>
+                <CardTitle>{tx("screens.gDashboard.admin.finances.reports.classes.page.detailsParClasse")}</CardTitle>
                 <CardDescription>
-                  Vue détaillée des performances de paiement par classe
+                  {tx("screens.gDashboard.admin.finances.reports.classes.page.vueDetailleeDesPerformancesDePaiement")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 {reports.length === 0 ? (
                   <div className="text-center py-12 text-gray-500">
-                    Aucune classe trouvée avec les filtres sélectionnés
+                    {tx("screens.gDashboard.admin.finances.reports.classes.page.aucuneClasseTrouveeAvecLesFiltres")}
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                       <thead>
                         <tr className="border-b">
-                          <th className="text-left p-3 font-semibold">Classe</th>
-                          <th className="text-right p-3 font-semibold">Étudiants</th>
-                          <th className="text-right p-3 font-semibold">Total Frais</th>
-                          <th className="text-right p-3 font-semibold">Collecté</th>
-                          <th className="text-right p-3 font-semibold">En Attente</th>
-                          <th className="text-right p-3 font-semibold">En Retard</th>
-                          <th className="text-right p-3 font-semibold">Taux</th>
-                          <th className="text-right p-3 font-semibold">Temps Moyen</th>
-                          <th className="text-center p-3 font-semibold">Statut</th>
+                          <th className="text-left p-3 font-semibold">{tx("screens.common.classe")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.etudiants")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.totalFrais")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.gDashboard.admin.finances.reports.classes.page.collecte")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.enAttente")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.enRetard")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.common.taux")}</th>
+                          <th className="text-right p-3 font-semibold">{tx("screens.gDashboard.admin.finances.reports.classes.page.tempsMoyen")}</th>
+                          <th className="text-center p-3 font-semibold">{tx("screens.common.statut")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -390,17 +391,17 @@ export default function ClassesReportPage() {
                                 {isExcellent ? (
                                   <Badge variant="default" className="bg-green-100 text-green-700">
                                     <CheckCircle2 className="h-3 w-3 mr-1" />
-                                    Excellent
+                                    {tx("screens.common.excellent")}
                                   </Badge>
                                 ) : isGood ? (
                                   <Badge variant="outline" className="border-orange-300 text-orange-700">
                                     <TrendingUp className="h-3 w-3 mr-1" />
-                                    Bon
+                                    {tx("screens.common.bon")}
                                   </Badge>
                                 ) : (
                                   <Badge variant="destructive">
                                     <AlertTriangle className="h-3 w-3 mr-1" />
-                                    À Améliorer
+                                    {tx("screens.gDashboard.admin.finances.reports.classes.page.aAmeliorer")}
                                   </Badge>
                                 )}
                               </td>

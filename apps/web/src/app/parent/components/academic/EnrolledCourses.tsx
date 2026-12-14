@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -60,10 +61,10 @@ export function EnrolledCourses({
   // Get delivery mode badge
   const getDeliveryModeBadge = (mode: string) => {
     const modes: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-      presential: { label: 'Présentiel', variant: 'default' },
-      remote: { label: 'Distanciel', variant: 'secondary' },
-      hybrid: { label: 'Hybride', variant: 'outline' },
-      elearning: { label: 'E-learning', variant: 'outline' },
+      presential: { label: tx("screens.common.presentiel"), variant: 'default' },
+      remote: { label: tx("screens.parent.components.academic.enrolledCourses.distanciel"), variant: 'secondary' },
+      hybrid: { label: tx("screens.common.hybride"), variant: 'outline' },
+      elearning: { label: tx("screens.common.eLearning"), variant: 'outline' },
     };
     return modes[mode] || { label: mode, variant: 'outline' };
   };
@@ -71,9 +72,9 @@ export function EnrolledCourses({
   // Get course status badge
   const getCourseStatusBadge = (status: string) => {
     const statuses: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-      active: { label: 'Actif', variant: 'default' },
-      inactive: { label: 'Inactif', variant: 'secondary' },
-      draft: { label: 'Brouillon', variant: 'outline' },
+      active: { label: tx("screens.common.actif"), variant: 'default' },
+      inactive: { label: tx("screens.common.inactif"), variant: 'secondary' },
+      draft: { label: tx("screens.common.brouillon"), variant: 'outline' },
     };
     return statuses[status] || { label: status, variant: 'outline' };
   };
@@ -81,7 +82,7 @@ export function EnrolledCourses({
   // Get day name
   const getDayName = (day: number | null) => {
     if (!day) return 'N/A';
-    const days = ['', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+    const days = ['', tx("screens.common.lundi"), tx("screens.common.mardi"), tx("screens.common.mercredi"), tx("screens.common.jeudi"), tx("screens.common.vendredi"), tx("screens.common.samedi"), tx("screens.common.dimanche")];
     return days[day] || 'N/A';
   };
 
@@ -92,10 +93,10 @@ export function EnrolledCourses({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-emerald-600" />
-            Cours Inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.coursInscrits")}
           </CardTitle>
           <CardDescription>
-            Liste des cours auxquels vos enfants sont inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.listeDesCoursAuxquelsVosEnfants")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -147,26 +148,26 @@ export function EnrolledCourses({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-emerald-600" />
-            Cours Inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.coursInscrits")}
           </CardTitle>
           <CardDescription>
-            Liste des cours auxquels vos enfants sont inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.listeDesCoursAuxquelsVosEnfants")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" aria-hidden="true" />
-              <p className="text-gray-700 font-medium mb-2">Erreur lors du chargement</p>
-              <p className="text-gray-500 text-sm mb-4">{error.message || 'Une erreur est survenue'}</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.common.erreurLorsDuChargement2")}</p>
+              <p className="text-gray-500 text-sm mb-4">{error.message || tx("screens.common.uneErreurEstSurvenue")}</p>
               <Button
                 variant="outline"
                 onClick={() => window.location.reload()}
                 className="flex items-center gap-2"
-                aria-label="Réessayer le chargement"
+                aria-label={tx("screens.parent.components.academic.enrolledCourses.reessayerLeChargement")}
               >
                 <RefreshCw className="h-4 w-4" />
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </div>
@@ -182,18 +183,18 @@ export function EnrolledCourses({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-emerald-600" />
-            Cours Inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.coursInscrits")}
           </CardTitle>
           <CardDescription>
-            Liste des cours auxquels vos enfants sont inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.listeDesCoursAuxquelsVosEnfants")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-700 font-medium mb-2">Aucun cours inscrit</p>
-              <p className="text-gray-500 text-sm">Vos enfants ne sont actuellement inscrits à aucun cours.</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.parent.components.academic.enrolledCourses.aucunCoursInscrit")}</p>
+              <p className="text-gray-500 text-sm">{tx("screens.parent.components.academic.enrolledCourses.vosEnfantsNeSontActuellementInscrits")}</p>
             </div>
           </div>
         </CardContent>
@@ -207,10 +208,10 @@ export function EnrolledCourses({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-emerald-600" />
-            Cours Inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.coursInscrits")}
           </CardTitle>
           <CardDescription>
-            Liste des cours auxquels vos enfants sont inscrits
+            {tx("screens.parent.components.academic.enrolledCourses.listeDesCoursAuxquelsVosEnfants")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -218,7 +219,7 @@ export function EnrolledCourses({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {children.length > 0 && (
@@ -227,10 +228,10 @@ export function EnrolledCourses({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`enrolled-courses-child-${index}`} value={child.id}>
                         {child.name}
@@ -246,10 +247,10 @@ export function EnrolledCourses({
                   onValueChange={(value) => handleFilterChange('courseId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les cours" />
+                    <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les cours</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                     {courses.map((course) => (
                       <SelectItem key={course.id} value={course.id}>
                         {course.name}
@@ -265,10 +266,10 @@ export function EnrolledCourses({
                   onValueChange={(value) => handleFilterChange('teacherId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enseignants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnseignants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enseignants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnseignants")}</SelectItem>
                     {teachers.map((teacher) => (
                       <SelectItem key={teacher.id} value={teacher.id}>
                         {teacher.name}
@@ -284,10 +285,10 @@ export function EnrolledCourses({
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -320,14 +321,14 @@ export function EnrolledCourses({
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="flex items-center gap-2 text-sm text-gray-600">
                             <User className="h-4 w-4 text-gray-400" />
-                            <span className="font-medium">Enfant:</span>
+                            <span className="font-medium">{tx("screens.common.enfant")}</span>
                             <span>{course.childName}</span>
                           </div>
 
                           {course.teacherName && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <GraduationCap className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Enseignant:</span>
+                              <span className="font-medium">{tx("screens.common.enseignant2")}</span>
                               <span>{course.teacherName}</span>
                             </div>
                           )}
@@ -335,7 +336,7 @@ export function EnrolledCourses({
                           {course.scheduleDay && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <Calendar className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Jour:</span>
+                              <span className="font-medium">{tx("screens.parent.components.academic.enrolledCourses.jour")}</span>
                               <span>{getDayName(course.scheduleDay)}</span>
                             </div>
                           )}
@@ -343,7 +344,7 @@ export function EnrolledCourses({
                           {course.scheduleTime && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <Clock className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Heure:</span>
+                              <span className="font-medium">{tx("screens.common.heure")}</span>
                               <span>{course.scheduleTime}</span>
                             </div>
                           )}
@@ -351,14 +352,14 @@ export function EnrolledCourses({
                           {course.classroom && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <MapPin className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Salle:</span>
+                              <span className="font-medium">{tx("screens.common.salle3")}</span>
                               <span>{course.classroom}</span>
                             </div>
                           )}
 
                           <div className="flex items-center gap-2 text-sm text-gray-600">
                             <GraduationCap className="h-4 w-4 text-gray-400" />
-                            <span className="font-medium">Année:</span>
+                            <span className="font-medium">{tx("screens.common.annee")}</span>
                             <span>{course.academicYearName}</span>
                           </div>
                         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -67,7 +68,7 @@ export default function ProfessionalUeDetailPage() {
       await setPrereqMut.mutateAsync({ id, prerequisite_ue_ids: selectedPrereqs });
       ueQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement des prérequis.");
+      setError(err?.message ?? tx("screens.professionnel.admin.ue.pId.page.erreurLorsDeLEnregistrementDes"));
     }
   }
 
@@ -88,8 +89,8 @@ export default function ProfessionalUeDetailPage() {
     label: string;
     icon: React.ElementType;
   }> = [
-    { id: "composition", label: "Composition (ECUE)", icon: Layers },
-    { id: "prerequis", label: "Prérequis", icon: GitBranch },
+    { id: "composition", label: tx("screens.professionnel.admin.ue.pId.page.compositionEcue"), icon: Layers },
+    { id: "prerequis", label: tx("screens.professionnel.admin.ue.pId.page.prerequis"), icon: GitBranch },
   ];
 
   return (
@@ -103,7 +104,7 @@ export default function ProfessionalUeDetailPage() {
             onClick={() => router.push("/professionnel/admin/ue")}
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
@@ -117,7 +118,7 @@ export default function ProfessionalUeDetailPage() {
         </div>
         <Button variant="outline" onClick={() => router.push(`/professionnel/admin/ue/${id}/edit`)}>
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
@@ -156,24 +157,23 @@ export default function ProfessionalUeDetailPage() {
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Layers className="h-5 w-5 text-indigo-600" /> Composition (ECUE)
+            <Layers className="h-5 w-5 text-indigo-600" /> {tx("screens.professionnel.admin.ue.pId.page.compositionEcue")}
           </CardTitle>
           <CardDescription>
-            ECUE rattachées à cette UE. Le rattachement se gère à la création de l'ECUE
-            (page Matières).
+            {tx("screens.professionnel.admin.ue.pId.page.ecueRattacheesACetteUeLe")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {composedEcue.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucune ECUE rattachée pour l'instant.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.professionnel.admin.ue.pId.page.aucuneEcueRattacheePourLInstant")}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b">
-                    <th className="py-2 pr-4">Code</th>
+                    <th className="py-2 pr-4">{tx("screens.common.code")}</th>
                     <th className="py-2 pr-4">ECUE</th>
-                    <th className="py-2 pr-4">Crédits</th>
+                    <th className="py-2 pr-4">{tx("screens.common.credits2")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -197,16 +197,16 @@ export default function ProfessionalUeDetailPage() {
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <GitBranch className="h-5 w-5 text-indigo-600" /> Prérequis (UE de la même classe)
+            <GitBranch className="h-5 w-5 text-indigo-600" /> {tx("screens.professionnel.admin.ue.pId.page.prerequisUeDeLaMemeClasse")}
           </CardTitle>
           <CardDescription>
-            L'étudiant devra avoir validé ces UE avant de s'inscrire. Graphe acyclique garanti.
+            {tx("screens.professionnel.admin.ue.pId.page.lEtudiantDevraAvoirValideCes")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {prereqOptions.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Aucune autre UE dans cette classe pour servir de prérequis.
+              {tx("screens.professionnel.admin.ue.pId.page.aucuneAutreUeDansCetteClasse")}
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -232,7 +232,7 @@ export default function ProfessionalUeDetailPage() {
                 {setPrereqMut.isPending ? (
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                 ) : null}
-                Enregistrer les prérequis
+                {tx("screens.professionnel.admin.ue.pId.page.enregistrerLesPrerequis")}
               </Button>
             </div>
           )}

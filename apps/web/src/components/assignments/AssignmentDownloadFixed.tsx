@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadFixed({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -82,11 +83,11 @@ export default function AssignmentDownloadFixed({
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
           
-          toast.success('Téléchargement réussi !');
+          toast.success(tx("screens.common.telechargementReussi"));
         } else {
           const errorData = await response.json().catch(() => ({}));
           console.error('Error response:', errorData);
-          throw new Error(`Erreur ${response.status}: ${errorData.error || response.statusText}`);
+          throw new Error(tx("screens.components.assignments.assignmentDownloadFixed.erreur", { status: response.status, value: errorData.error || response.statusText }));
         }
       } else {
         throw new Error('Format d\'URL invalide');
@@ -94,7 +95,7 @@ export default function AssignmentDownloadFixed({
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.common.erreur9", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
     }
@@ -114,12 +115,12 @@ export default function AssignmentDownloadFixed({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger (Corrigé)'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadFixed.telechargerCorrige")}
       </Button>
       
       {fileUrl && (
         <div className="text-xs text-gray-500 break-all bg-gray-50 p-2 rounded">
-          <strong>URL originale:</strong><br />
+          <strong>{tx("screens.common.urlOriginale")}</strong><br />
           {fileUrl}
         </div>
       )}

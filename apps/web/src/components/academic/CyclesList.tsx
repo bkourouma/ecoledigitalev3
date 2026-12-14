@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Cycle, CycleStatus, CycleType } from "@ecoledigitale/contracts";
 import { 
@@ -27,18 +28,18 @@ interface CyclesListProps {
 }
 
 const statusOptions = [
-  { value: "", label: "Tous les statuts" },
-  { value: "draft", label: "Brouillon" },
-  { value: "active", label: "Actif" },
-  { value: "archived", label: "Archivé" },
+  { value: "", get label() { return tx("screens.common.tousLesStatuts"); } },
+  { value: "draft", get label() { return tx("screens.common.brouillon"); } },
+  { value: "active", get label() { return tx("screens.common.actif"); } },
+  { value: "archived", get label() { return tx("screens.common.archive"); } },
 ];
 
 const typeOptions = [
-  { value: "", label: "Tous les types" },
-  { value: "academic", label: "Académique" },
-  { value: "professional", label: "Professionnel" },
-  { value: "short", label: "Formation courte" },
-  { value: "certification", label: "Certification" },
+  { value: "", get label() { return tx("screens.common.tousLesTypes"); } },
+  { value: "academic", get label() { return tx("screens.common.academique"); } },
+  { value: "professional", get label() { return tx("screens.common.professionnel"); } },
+  { value: "short", get label() { return tx("screens.common.formationCourte"); } },
+  { value: "certification", get label() { return tx("screens.common.certification"); } },
 ];
 
 export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: CyclesListProps) {
@@ -66,7 +67,7 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
     return (
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold">Cycles académiques</h2>
+          <h2 className="text-2xl font-bold">{tx("screens.common.cyclesAcademiques")}</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[...Array(6)].map((_, i) => (
@@ -93,14 +94,14 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
       {/* Header */}
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
-          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Cycles académiques</h2>
+          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.cyclesAcademiques")}</h2>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les cycles de formation de votre établissement
+            {tx("screens.components.academic.cyclesList.gerezLesCyclesDeFormationDe")}
           </p>
         </div>
         <Button onClick={onCreateNew}>
           <Plus className="h-4 w-4 mr-2" />
-          Nouveau cycle
+          {tx("screens.common.nouveauCycle")}
         </Button>
       </div>
 
@@ -109,18 +110,18 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
             <Filter className="h-5 w-5" />
-            Filtres
+            {tx("screens.common.filtres")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Recherche</label>
+              <label className="text-sm font-medium">{tx("screens.common.recherche")}</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Nom ou code..."
+                  placeholder={tx("screens.components.academic.cyclesList.nomOuCode")}
                   value={filters.search}
                   onChange={(e) => handleFilterChange("search", e.target.value)}
                   className="w-full pl-10 pr-3 py-2 border border-input rounded-md bg-background text-sm"
@@ -129,7 +130,7 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-medium">Statut</label>
+              <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
               <Select value={filters.status} onValueChange={(value) => handleFilterChange("status", value)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -145,7 +146,7 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-medium">Type</label>
+              <label className="text-sm font-medium">{tx("screens.common.type2")}</label>
               <Select value={filters.type} onValueChange={(value) => handleFilterChange("type", value)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -167,7 +168,7 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
       <div>
         <div className="flex justify-between items-center mb-4">
           <p className="text-sm text-muted-foreground">
-            {filteredCycles.length} cycle(s) trouvé(s)
+            {txn("screens.components.academic.cyclesList.cycleSTrouveS", { filteredCyclesLength: filteredCycles.length })}
           </p>
         </div>
         
@@ -175,17 +176,17 @@ export function CyclesList({ cycles, isLoading, onCreateNew, onEdit, onView }: C
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-12">
               <div className="text-center space-y-2">
-                <h3 className="text-lg font-medium">Aucun cycle trouvé</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.aucunCycleTrouve")}</h3>
                 <p className="text-muted-foreground">
                   {cycles.length === 0 
-                    ? "Commencez par créer votre premier cycle académique"
-                    : "Essayez de modifier vos critères de recherche"
+                    ? tx("screens.common.commencezParCreerVotrePremierCycle")
+                    : tx("screens.common.essayezDeModifierVosCriteresDe")
                   }
                 </p>
                 {cycles.length === 0 && (
                   <Button onClick={onCreateNew} className="mt-4">
                     <Plus className="h-4 w-4 mr-2" />
-                    Créer un cycle
+                    {tx("screens.common.creerUnCycle")}
                   </Button>
                 )}
               </div>

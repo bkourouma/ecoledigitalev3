@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -63,11 +64,11 @@ export function ActiveAssignments({
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case 'high':
-        return <Badge className="bg-red-100 text-red-800">Urgent</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.urgent")}</Badge>;
       case 'medium':
-        return <Badge className="bg-yellow-100 text-yellow-800">Moyen</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800">{tx("screens.common.moyen")}</Badge>;
       case 'low':
-        return <Badge className="bg-green-100 text-green-800">Faible</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.faible")}</Badge>;
       default:
         return <Badge variant="secondary">{priority}</Badge>;
     }
@@ -77,15 +78,15 @@ export function ActiveAssignments({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge className="bg-gray-100 text-gray-800">En attente</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800">{tx("screens.common.enAttente2")}</Badge>;
       case 'in_progress':
-        return <Badge className="bg-blue-100 text-blue-800">En cours</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.enCours")}</Badge>;
       case 'submitted':
-        return <Badge className="bg-green-100 text-green-800">Soumis</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.soumis")}</Badge>;
       case 'graded':
-        return <Badge className="bg-purple-100 text-purple-800">Noté</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800">{tx("screens.common.note2")}</Badge>;
       case 'expired':
-        return <Badge className="bg-red-100 text-red-800">Expiré</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.expire")}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -98,16 +99,16 @@ export function ActiveAssignments({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-600" />
-            Devoirs Actifs
+            {tx("screens.parent.components.homework.activeAssignments.devoirsActifs")}
           </CardTitle>
           <CardDescription>
-            Liste des devoirs actifs avec échéances à venir
+            {tx("screens.parent.components.homework.activeAssignments.listeDesDevoirsActifsAvecEcheances")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des devoirs actifs">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.homework.activeAssignments.chargementDesDevoirsActifs")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -121,16 +122,16 @@ export function ActiveAssignments({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-600" />
-            Devoirs Actifs
+            {tx("screens.parent.components.homework.activeAssignments.devoirsActifs")}
           </CardTitle>
           <CardDescription>
-            Liste des devoirs actifs avec échéances à venir
+            {tx("screens.parent.components.homework.activeAssignments.listeDesDevoirsActifsAvecEcheances")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -143,10 +144,10 @@ export function ActiveAssignments({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileText className="h-5 w-5 text-emerald-600" />
-          Devoirs Actifs
+          {tx("screens.parent.components.homework.activeAssignments.devoirsActifs")}
         </CardTitle>
         <CardDescription>
-          Liste des devoirs actifs avec échéances à venir
+          {tx("screens.parent.components.homework.activeAssignments.listeDesDevoirsActifsAvecEcheances")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -156,24 +157,24 @@ export function ActiveAssignments({
             <div className="border border-gray-300 rounded-lg p-4 bg-white">
               <div className="flex items-center gap-2 mb-4">
                 <Filter className="h-5 w-5 text-gray-600" />
-                <h3 className="text-lg font-semibold text-gray-900">Filtres</h3>
+                <h3 className="text-lg font-semibold text-gray-900">{tx("screens.common.filtres")}</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {/* Child Filter */}
                 {children && children.length > 0 && (
                   <div>
                     <label htmlFor="child-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                      Enfant
+                      {tx("screens.common.enfant2")}
                     </label>
                     <Select
                       value={filters.childId || 'all'}
                       onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                     >
-                      <SelectTrigger id="child-filter" className="w-full" aria-label="Filtrer par enfant">
-                        <SelectValue placeholder="Tous les enfants" />
+                      <SelectTrigger id="child-filter" className="w-full" aria-label={tx("screens.common.filtrerParEnfant")}>
+                        <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                       </SelectTrigger>
                       <SelectContent>
-                          <SelectItem value="all">Tous les enfants</SelectItem>
+                          <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                           {children.map((child, index) => (
                             <SelectItem key={`assignments-child-${index}`} value={child.id}>
                               {child.name}
@@ -188,17 +189,17 @@ export function ActiveAssignments({
                 {courses && courses.length > 0 && (
                   <div>
                     <label htmlFor="course-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                      Cours
+                      {tx("screens.common.cours")}
                     </label>
                     <Select
                       value={filters.courseId || 'all'}
                       onValueChange={(value) => handleFilterChange('courseId', value === 'all' ? undefined : value)}
                     >
-                      <SelectTrigger id="course-filter" className="w-full" aria-label="Filtrer par cours">
-                        <SelectValue placeholder="Tous les cours" />
+                      <SelectTrigger id="course-filter" className="w-full" aria-label={tx("screens.common.filtrerParCours")}>
+                        <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                       </SelectTrigger>
                       <SelectContent>
-                          <SelectItem value="all">Tous les cours</SelectItem>
+                          <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                           {courses.map((course, index) => (
                             <SelectItem key={`assignments-course-${index}`} value={course.id}>
                               {course.name}
@@ -216,9 +217,9 @@ export function ActiveAssignments({
                     size="sm"
                     onClick={handleResetFilters}
                     className="w-full"
-                    aria-label="Réinitialiser les filtres"
+                    aria-label={tx("screens.common.reinitialiserLesFiltres")}
                   >
-                    Réinitialiser
+                    {tx("screens.common.reinitialiser")}
                   </Button>
                 </div>
               </div>
@@ -229,9 +230,9 @@ export function ActiveAssignments({
           {!assignments || assignments.length === 0 ? (
             <div className="text-center py-12 border border-gray-300 rounded-lg bg-white" role="status" aria-live="polite">
               <FileText className="mx-auto h-16 w-16 text-gray-400 mb-4" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun devoir actif</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.homework.activeAssignments.aucunDevoirActif")}</h3>
               <p className="text-gray-600">
-                Aucun devoir actif n'est disponible pour le moment.
+                {tx("screens.parent.components.homework.activeAssignments.aucunDevoirActifNEstDisponible")}
               </p>
             </div>
           ) : (
@@ -262,7 +263,7 @@ export function ActiveAssignments({
                           )}
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="font-medium">Enfant:</span>
+                          <span className="font-medium">{tx("screens.common.enfant")}</span>
                           <span>{assignment.childName}</span>
                         </div>
                       </div>
@@ -278,14 +279,14 @@ export function ActiveAssignments({
                       <div className="flex items-center gap-4 text-sm">
                         <div className="flex items-center gap-1 text-gray-600">
                           <Calendar className="h-4 w-4" aria-hidden="true" />
-                          <span className="font-medium">Échéance:</span>
+                          <span className="font-medium">{tx("screens.common.echeance")}</span>
                           <span>{formatDate(assignment.dueDate)}</span>
                         </div>
                         <div className="flex items-center gap-1 text-gray-600">
                           <Clock className="h-4 w-4" aria-hidden="true" />
-                          <span className="font-medium">Jours restants:</span>
+                          <span className="font-medium">{tx("screens.parent.components.homework.activeAssignments.joursRestants")}</span>
                           <span className={assignment.daysRemaining <= 3 ? 'text-red-600 font-bold' : ''}>
-                            {assignment.daysRemaining} jour{assignment.daysRemaining > 1 ? 's' : ''}
+                            {txn("screens.parent.components.homework.activeAssignments.jour", { daysRemaining: assignment.daysRemaining, value: assignment.daysRemaining > 1 ? 's' : '' })}
                           </span>
                         </div>
                       </div>
@@ -294,7 +295,7 @@ export function ActiveAssignments({
                       {assignment.status === 'graded' && assignment.grade !== null && (
                         <div className="mt-3 p-2 bg-purple-50 rounded border border-purple-200">
                           <div className="flex items-center gap-2 text-sm">
-                            <span className="font-medium text-purple-900">Note:</span>
+                            <span className="font-medium text-purple-900">{tx("screens.parent.components.homework.activeAssignments.note")}</span>
                             <span className="text-purple-700 font-bold">
                               {assignment.grade}/{assignment.maxPoints}
                             </span>

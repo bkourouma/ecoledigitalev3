@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -146,7 +147,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
       <CardHeader className={isFullscreen ? "absolute top-4 left-4 z-10 bg-black bg-opacity-50 rounded-lg" : ""}>
         <div className="flex items-center justify-between">
           <CardTitle className={`truncate ${isFullscreen ? "text-white" : ""}`}>
-            {title || 'Image'}
+            {title || tx("screens.components.materials.viewers.imageViewer.image")}
           </CardTitle>
           <div className="flex items-center gap-2">
             {onDownload && (
@@ -156,7 +157,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
                 onClick={onDownload}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Download
+                {tx("screens.common.download")}
               </Button>
             )}
           </div>
@@ -203,7 +204,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
               variant={isFullscreen ? "secondary" : "outline"}
               size="sm"
               onClick={fitToScreen}
-              title="Fit to screen"
+              title={tx("screens.components.materials.viewers.imageViewer.fitToScreen")}
             >
               <Minimize2 className="h-4 w-4" />
             </Button>
@@ -215,7 +216,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
               variant={isFullscreen ? "secondary" : "outline"}
               size="sm"
               onClick={rotateCounterClockwise}
-              title="Rotate counter-clockwise"
+              title={tx("screens.components.materials.viewers.imageViewer.rotateCounterClockwise")}
             >
               <RotateCcw className="h-4 w-4" />
             </Button>
@@ -224,7 +225,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
               variant={isFullscreen ? "secondary" : "outline"}
               size="sm"
               onClick={rotateClockwise}
-              title="Rotate clockwise"
+              title={tx("screens.components.materials.viewers.imageViewer.rotateClockwise")}
             >
               <RotateCw className="h-4 w-4" />
             </Button>
@@ -234,7 +235,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
                 variant={isFullscreen ? "secondary" : "outline"}
                 size="sm"
                 onClick={resetRotation}
-                title="Reset rotation"
+                title={tx("screens.components.materials.viewers.imageViewer.resetRotation")}
               >
                 <RefreshCw className="h-4 w-4" />
               </Button>
@@ -246,7 +247,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
             variant={isFullscreen ? "secondary" : "outline"}
             size="sm"
             onClick={toggleFullscreen}
-            title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            title={isFullscreen ? tx("screens.common.exitFullscreen") : tx("screens.common.enterFullscreen")}
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </Button>
@@ -255,7 +256,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
           {scale > 1.0 && (
             <div className={`flex items-center gap-1 text-sm ${isFullscreen ? "text-white" : "text-gray-600"}`}>
               <Move className="h-4 w-4" />
-              <span>Drag to pan</span>
+              <span>{tx("screens.components.materials.viewers.imageViewer.dragToPan")}</span>
             </div>
           )}
         </div>
@@ -273,13 +274,13 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
           {imageError ? (
             <div className="text-center text-gray-500">
               <div className="text-4xl mb-2">🖼️</div>
-              <p>Failed to load image</p>
+              <p>{tx("screens.components.materials.viewers.imageViewer.failedToLoadImage")}</p>
             </div>
           ) : (
             <img
               ref={imageRef}
               src={url}
-              alt={alt || title || 'Image'}
+              alt={alt || title || tx("screens.components.materials.viewers.imageViewer.image")}
               style={imageStyle}
               onLoad={handleImageLoad}
               onError={handleImageError}
@@ -304,9 +305,7 @@ export function ImageViewer({ url, title, alt, onDownload }: ImageViewerProps) {
         {/* Image info */}
         {imageLoaded && !isFullscreen && (
           <div className="text-sm text-gray-500 text-center">
-            {naturalSize.width} × {naturalSize.height} pixels • 
-            Zoom: {Math.round(scale * 100)}%
-            {rotation > 0 && ` • Rotated: ${rotation}°`}
+            {txn("screens.components.materials.viewers.imageViewer.pixelsZoom", { width: naturalSize.width, height: naturalSize.height, round: Math.round(scale * 100), value: rotation > 0 && (" " + tx("screens.common.rotated", { rotation })) })}
           </div>
         )}
       </CardContent>

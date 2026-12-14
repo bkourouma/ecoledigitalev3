@@ -4,6 +4,7 @@
  * document à la demande et va parfois chercher un détail que la liste affichée
  * ne porte pas (les ECUE d'une UE, les inscrits d'une session…).
  */
+import { tx } from "@/platform/i18n/tx";
 import { createApiHeaders } from "@/lib/api-utils";
 
 /** GET qui déballe l'enveloppe `{ success, data }` de l'API. */
@@ -17,7 +18,7 @@ export async function apiGet<T = any>(url: string): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }

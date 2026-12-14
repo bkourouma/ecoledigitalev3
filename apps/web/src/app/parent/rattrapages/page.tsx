@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Card,
@@ -43,10 +44,10 @@ export default function ParentRattrapagesPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-amber-500 to-orange-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <RotateCcw className="h-7 w-7 text-amber-500" />
-          Rattrapages de mon enfant
+          {tx("screens.common.rattrapagesDeMonEnfant")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Les ECUE que votre enfant doit repasser en Session 2.
+          {tx("screens.parent.rattrapages.page.lesEcueQueVotreEnfantDoit")}
         </p>
       </div>
 
@@ -54,12 +55,12 @@ export default function ParentRattrapagesPage() {
       <Card className="shadow-lg">
         <CardContent className="p-6">
           <div className="w-full lg:w-[32rem]">
-            <label className="text-sm font-medium text-foreground mb-1.5 block">Enfant</label>
+            <label className="text-sm font-medium text-foreground mb-1.5 block">{tx("screens.common.enfant2")}</label>
             <Select value={childId || undefined} onValueChange={setChildId}>
               <SelectTrigger className="h-11">
                 <Users className="h-4 w-4 mr-2 text-muted-foreground" />
                 <SelectValue
-                  placeholder={childrenQuery.isLoading ? "Chargement…" : "Choisir un enfant"}
+                  placeholder={childrenQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.choisirUnEnfant")}
                 />
               </SelectTrigger>
               <SelectContent>
@@ -80,9 +81,9 @@ export default function ParentRattrapagesPage() {
             <div className="rounded-full bg-amber-500/15 p-4">
               <RotateCcw className="h-8 w-8 text-amber-500" />
             </div>
-            <h3 className="text-lg font-semibold">Choisissez un enfant</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.common.choisissezUnEnfant")}</h3>
             <p className="text-muted-foreground max-w-md">
-              Sélectionnez un enfant ci-dessus pour savoir s&apos;il est concerné par la Session 2.
+              {tx("screens.parent.rattrapages.page.selectionnezUnEnfantCiDessusPour")}
             </p>
           </CardContent>
         </Card>
@@ -91,7 +92,7 @@ export default function ParentRattrapagesPage() {
           {enfant && (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <GraduationCap className="h-4 w-4 text-amber-500" />
-              Rattrapages de{" "}
+              {tx("screens.common.rattrapagesDe")}{" "}
               <span className="font-semibold text-foreground">
                 {`${enfant.first_name ?? ""} ${enfant.last_name ?? ""}`.trim()}
               </span>

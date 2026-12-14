@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,13 +19,13 @@ import { Parent, CreateParentData, UpdateParentData } from "@/lib/hooks/use-pare
 import { Loader2 } from "lucide-react";
 
 const parentFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom est trop long"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom est trop long"),
-  email: z.string().email("Email invalide").min(1, "L'email est requis"),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.components.academic.parentForm.lePrenomEstTropLong")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomEstTropLong")),
+  email: z.string().email("Email invalide").min(1, tx("screens.common.lEmailEstRequis")),
   phone: z.string().optional(),
   password: z.string().optional().refine(
     (val) => !val || val.length >= 6,
-    "Le mot de passe doit contenir au moins 6 caractères"
+    tx("screens.components.academic.parentForm.leMotDePasseDoitContenir")
   ),
 });
 
@@ -78,7 +79,7 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
       } else {
         // Create: password is required
         if (!data.password) {
-          form.setError("password", { message: "Le mot de passe est requis" });
+          form.setError("password", { message: tx("screens.components.academic.parentForm.leMotDePasseEstRequis") });
           return;
         }
         const createData: CreateParentData = {
@@ -107,9 +108,9 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Prénom</FormLabel>
+                <FormLabel>{tx("screens.common.prenom2")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: Jean" {...field} />
+                  <Input placeholder={tx("screens.components.academic.parentForm.exJean")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -121,9 +122,9 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nom</FormLabel>
+                <FormLabel>{tx("screens.common.nom2")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: Dupont" {...field} />
+                  <Input placeholder={tx("screens.components.academic.parentForm.exDupont")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -138,7 +139,7 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="Ex: jean.dupont@example.com" {...field} />
+                <Input type="email" placeholder={tx("screens.components.academic.parentForm.exJeanDupontExampleCom")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -150,9 +151,9 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Téléphone (optionnel)</FormLabel>
+              <FormLabel>{tx("screens.components.academic.parentForm.telephoneOptionnel")}</FormLabel>
               <FormControl>
-                  <Input type="tel" placeholder="Ex: +225 07 07 12 34 56" {...field} />
+                  <Input type="tel" placeholder={tx("screens.components.academic.parentForm.ex22507071234")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -165,9 +166,9 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Mot de passe</FormLabel>
+                <FormLabel>{tx("screens.common.motDePasse")}</FormLabel>
                 <FormControl>
-                  <Input type="password" placeholder="Minimum 6 caractères" {...field} />
+                  <Input type="password" placeholder={tx("screens.components.academic.parentForm.minimum6Caracteres")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -183,7 +184,7 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
               onClick={onCancel}
               disabled={isLoading}
             >
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
           )}
           <Button
@@ -194,10 +195,10 @@ export function ParentForm({ parent, onSubmit, onCancel, isLoading = false }: Pa
             {isLoading ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                {parent ? "Modification..." : "Création..."}
+                {parent ? tx("screens.common.modification") : tx("screens.common.creation")}
               </>
             ) : (
-              parent ? "Modifier" : "Créer"
+              parent ? tx("screens.common.modifier") : tx("screens.common.creer")
             )}
           </Button>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useParams, useRouter } from "next/navigation";
 import { Button, Card, CardContent } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2 } from "lucide-react";
@@ -42,14 +43,13 @@ export default function EditClassePage() {
   if (error || !classe) {
     return (
       <div className="max-w-2xl mx-auto p-6 space-y-4">
-        <h3 className="text-lg font-medium">Classe introuvable</h3>
+        <h3 className="text-lg font-medium">{tx("screens.common.classeIntrouvable")}</h3>
         <p className="text-muted-foreground">
-          La classe demandée n&apos;existe pas ou vous n&apos;avez pas les
-          permissions pour la modifier.
+          {tx("screens.common.laClasseDemandeeNExistePas")}
         </p>
         <Button onClick={() => router.push("/academic/classes")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux classes
+          {tx("screens.common.retourAuxClasses")}
         </Button>
       </div>
     );
@@ -60,11 +60,11 @@ export default function EditClassePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" onClick={() => router.push("/academic/classes")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier la classe
+            {tx("screens.common.modifierLaClasse")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{classe.name}</p>
         </div>

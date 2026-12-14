@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
 import { Megaphone } from "lucide-react";
 import {
@@ -89,10 +90,9 @@ export function ProvenanceEnLot({
       <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <CardTitle className="text-base flex items-center gap-2">
           <Megaphone className="h-4 w-4" />
-          Provenance{" "}
+          {tx("screens.common.provenance")}{" "}
           <span className="font-normal text-muted-foreground">
-            — facultatif ({renseignes}/{selection.length} renseignée
-            {renseignes > 1 ? "s" : ""})
+            {txn("screens.components.prospection.provenanceEnLot.facultatifRenseignee", { renseignes, selectionLength: selection.length, value: renseignes > 1 ? "s" : "" })}
           </span>
         </CardTitle>
         <div className="flex rounded-md border p-0.5 text-sm">
@@ -103,7 +103,7 @@ export function ProvenanceEnLot({
             }`}
             onClick={() => onChange({ ...value, mode: "commune" })}
           >
-            La même pour tous
+            {tx("screens.components.prospection.provenanceEnLot.laMemePourTous")}
           </button>
           <button
             type="button"
@@ -112,14 +112,14 @@ export function ProvenanceEnLot({
             }`}
             onClick={() => onChange({ ...value, mode: "individuelle" })}
           >
-            Une par étudiant
+            {tx("screens.components.prospection.provenanceEnLot.uneParEtudiant")}
           </button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {selection.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Sélectionnez des étudiants pour renseigner leur provenance.
+            {tx("screens.components.prospection.provenanceEnLot.selectionnezDesEtudiantsPourRenseignerLeur")}
           </p>
         ) : value.mode === "commune" ? (
           <ProvenanceFields

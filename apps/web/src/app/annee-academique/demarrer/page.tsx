@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -45,19 +46,19 @@ import {
 import DatePickerFr from "@/components/DatePickerFr";
 
 const academicYearFormSchema = z.object({
-  name: z.string().min(1, "Le nom est requis").max(255, "Le nom est trop long"),
+  name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(255, tx("screens.common.leNomEstTropLong")),
 });
 
 type AcademicYearFormData = z.infer<typeof academicYearFormSchema>;
 
 const periodFormSchema = z
   .object({
-    name: z.string().min(1, "Le nom est requis").max(255, "Le nom est trop long"),
-    startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-    endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
+    name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(255, tx("screens.common.leNomEstTropLong")),
+    startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+    endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
   })
   .refine((data) => new Date(data.endDate) > new Date(data.startDate), {
-    message: "La date de fin doit être postérieure à la date de début",
+    message: tx("screens.common.laDateDeFinDoitEtre"),
     path: ["endDate"],
   });
 
@@ -123,7 +124,7 @@ export default function DemarrerAnneeAcademiquePage() {
 
   const handleDelete = async (year: any) => {
     if (year.isActive) return;
-    if (!confirm("Êtes-vous sûr de vouloir supprimer cette année académique ?")) return;
+    if (!confirm(tx("screens.anneeAcademique.demarrer.page.etesVousSurDeVouloirSupprimer"))) return;
     try {
       await deleteAcademicYear.mutateAsync(year.id);
     } catch (error) {
@@ -195,7 +196,7 @@ export default function DemarrerAnneeAcademiquePage() {
     setPeriodFormError(null);
     const parsed = periodFormSchema.safeParse(periodForm);
     if (!parsed.success) {
-      setPeriodFormError(parsed.error.errors[0]?.message ?? "Données invalides");
+      setPeriodFormError(parsed.error.errors[0]?.message ?? tx("screens.anneeAcademique.demarrer.page.donneesInvalides"));
       return;
     }
     if (!selectedYearIdForPeriods) return;
@@ -214,13 +215,13 @@ export default function DemarrerAnneeAcademiquePage() {
       }
       setPeriodDialogOpen(false);
     } catch (e: unknown) {
-      setPeriodFormError(e instanceof Error ? e.message : "Une erreur est survenue");
+      setPeriodFormError(e instanceof Error ? e.message : tx("screens.common.uneErreurEstSurvenue"));
     }
   };
 
   const handleDeletePeriod = async (p: AcademicYearPeriod) => {
     if (!selectedYearIdForPeriods) return;
-    if (!confirm(`Supprimer la période « ${p.name} » ?`)) return;
+    if (!confirm(tx("screens.anneeAcademique.demarrer.page.supprimerLaPeriode", { pName: p.name }))) return;
     try {
       await deletePeriod.mutateAsync({ academicYearId: selectedYearIdForPeriods, periodId: p.id });
     } catch (e) {
@@ -234,10 +235,10 @@ export default function DemarrerAnneeAcademiquePage() {
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="font-bold text-foreground mb-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Démarrer Année Académique
+          {tx("screens.anneeAcademique.demarrer.page.demarrerAnneeAcademique")}
         </h1>
         <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-          Gérez les années académiques et définissez l'année active pour votre institution.
+          {tx("screens.anneeAcademique.demarrer.page.gerezLesAnneesAcademiquesEtDefinissez")}
         </p>
       </div>
 
@@ -248,17 +249,17 @@ export default function DemarrerAnneeAcademiquePage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <CheckCircle className="h-5 w-5 text-green-600" />
-                <CardTitle className="text-green-800">Année Académique Active</CardTitle>
+                <CardTitle className="text-green-800">{tx("screens.anneeAcademique.demarrer.page.anneeAcademiqueActive")}</CardTitle>
               </div>
               <Badge variant="default" className="bg-green-600">
-                Active
+                {tx("screens.common.active")}
               </Badge>
             </div>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
               <div>
-                <p className="text-sm font-medium text-green-700">Nom</p>
+                <p className="text-sm font-medium text-green-700">{tx("screens.common.nom2")}</p>
                 <p className="text-lg font-semibold text-green-900">{activeYear.name}</p>
               </div>
             </div>
@@ -269,12 +270,12 @@ export default function DemarrerAnneeAcademiquePage() {
           <CardHeader>
             <div className="flex items-center space-x-2">
               <AlertCircle className="h-5 w-5 text-orange-600" />
-              <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+              <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700">
-              Aucune année académique n'est actuellement active. Veuillez créer une nouvelle année académique ou activer une année existante.
+              {tx("screens.anneeAcademique.demarrer.page.aucuneAnneeAcademiqueNEstActuellement")}
             </p>
           </CardContent>
         </Card>
@@ -285,9 +286,9 @@ export default function DemarrerAnneeAcademiquePage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Nouvelle Année Académique</CardTitle>
+              <CardTitle>{tx("screens.anneeAcademique.demarrer.page.nouvelleAnneeAcademique")}</CardTitle>
               <CardDescription>
-                Créez une nouvelle année académique (les dates se définissent dans les semestres/trimestres)
+                {tx("screens.anneeAcademique.demarrer.page.creezUneNouvelleAnneeAcademiqueLes")}
               </CardDescription>
             </div>
             <Button
@@ -295,7 +296,7 @@ export default function DemarrerAnneeAcademiquePage() {
               className="flex items-center space-x-2"
             >
               <Plus className="h-4 w-4" />
-              <span>Nouvelle Année</span>
+              <span>{tx("screens.anneeAcademique.demarrer.page.nouvelleAnnee")}</span>
             </Button>
           </div>
         </CardHeader>
@@ -305,7 +306,7 @@ export default function DemarrerAnneeAcademiquePage() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="grid grid-cols-1 gap-4">
                 <div>
-                  <Label htmlFor="name">Nom de l'année académique</Label>
+                  <Label htmlFor="name">{tx("screens.anneeAcademique.demarrer.page.nomDeLAnneeAcademique")}</Label>
                   <Input
                     id="name"
                     placeholder="ex: 2024-2025"
@@ -327,10 +328,10 @@ export default function DemarrerAnneeAcademiquePage() {
                     reset();
                   }}
                 >
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? "Création..." : "Créer"}
+                  {isSubmitting ? tx("screens.common.creation") : tx("screens.common.creer")}
                 </Button>
               </div>
             </form>
@@ -345,10 +346,9 @@ export default function DemarrerAnneeAcademiquePage() {
             <div className="flex items-start gap-3">
               <Layers className="h-6 w-6 text-muted-foreground shrink-0 mt-0.5" />
               <div>
-                <CardTitle>Semestre / Trimestre</CardTitle>
+                <CardTitle>{tx("screens.anneeAcademique.demarrer.page.semestreTrimestre")}</CardTitle>
                 <CardDescription>
-                  Définissez les périodes (semestres ou trimestres) pour chaque année académique. Les dates doivent rester
-                  dans l&apos;intervalle de l&apos;année sélectionnée.
+                  {tx("screens.anneeAcademique.demarrer.page.definissezLesPeriodesSemestresOuTrimestres")}
                 </CardDescription>
               </div>
             </div>
@@ -359,26 +359,26 @@ export default function DemarrerAnneeAcademiquePage() {
               disabled={!selectedYearIdForPeriods}
             >
               <Plus className="h-4 w-4 mr-2" />
-              Ajouter
+              {tx("screens.common.ajouter")}
             </Button>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           {academicYears.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Créez d&apos;abord une année académique pour ajouter des périodes.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.anneeAcademique.demarrer.page.creezDAbordUneAnneeAcademique")}</p>
           ) : (
             <>
               <div className="max-w-md">
-                <Label htmlFor="period-year">Année académique</Label>
+                <Label htmlFor="period-year">{tx("screens.common.anneeAcademique2")}</Label>
                 <Select value={selectedYearIdForPeriods} onValueChange={setSelectedYearIdForPeriods}>
                   <SelectTrigger id="period-year" className="mt-1.5">
-                    <SelectValue placeholder="Choisir une année" />
+                    <SelectValue placeholder={tx("screens.common.choisirUneAnnee")} />
                   </SelectTrigger>
                   <SelectContent>
                     {academicYears.map((y) => (
                       <SelectItem key={y.id} value={y.id}>
                         {y.name}
-                        {y.isActive ? " (active)" : ""}
+                        {y.isActive ? (" " + tx("screens.anneeAcademique.demarrer.page.active")) : ""}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -386,10 +386,10 @@ export default function DemarrerAnneeAcademiquePage() {
               </div>
 
               {periodsLoading ? (
-                <p className="text-sm text-muted-foreground py-4">Chargement des périodes…</p>
+                <p className="text-sm text-muted-foreground py-4">{tx("screens.anneeAcademique.demarrer.page.chargementDesPeriodes")}</p>
               ) : periods.length === 0 ? (
                 <p className="text-sm text-muted-foreground py-2">
-                  Aucune période pour cette année. Utilisez le bouton « Ajouter » pour en créer.
+                  {tx("screens.anneeAcademique.demarrer.page.aucunePeriodePourCetteAnneeUtilisez")}
                 </p>
               ) : (
                 <ul className="divide-y rounded-lg border">
@@ -398,14 +398,13 @@ export default function DemarrerAnneeAcademiquePage() {
                       <div>
                         <p className="font-medium text-foreground">{p.name}</p>
                         <p className="text-sm text-muted-foreground">
-                          Du {new Date(p.startDate).toLocaleDateString(formatLocale())} au{" "}
-                          {new Date(p.endDate).toLocaleDateString(formatLocale())}
+                          {txn("screens.anneeAcademique.demarrer.page.duAu", { value: new Date(p.startDate).toLocaleDateString(formatLocale()), value2: new Date(p.endDate).toLocaleDateString(formatLocale()) })}
                         </p>
                       </div>
                       <div className="flex gap-2 shrink-0">
                         <Button type="button" variant="outline" size="sm" onClick={() => openPeriodDialogEdit(p)}>
                           <Pencil className="h-4 w-4 mr-1" />
-                          Modifier
+                          {tx("screens.common.modifier")}
                         </Button>
                         <Button
                           type="button"
@@ -416,7 +415,7 @@ export default function DemarrerAnneeAcademiquePage() {
                           disabled={deletePeriod.isPending}
                         >
                           <Trash2 className="h-4 w-4 mr-1" />
-                          Supprimer
+                          {tx("screens.common.supprimer")}
                         </Button>
                       </div>
                     </li>
@@ -439,17 +438,17 @@ export default function DemarrerAnneeAcademiquePage() {
           }}
         >
           <DialogHeader>
-            <DialogTitle>{editingPeriod ? "Modifier la période" : "Nouvelle période"}</DialogTitle>
+            <DialogTitle>{editingPeriod ? tx("screens.common.modifierLaPeriode") : tx("screens.common.nouvellePeriode")}</DialogTitle>
             <DialogDescription>
-              Exemple : 1er Semestre, Trimestre 1… Indiquez les dates de début et de fin.
+              {tx("screens.anneeAcademique.demarrer.page.exemple1erSemestreTrimestre1Indiquez")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label htmlFor="period-name">Nom</Label>
+              <Label htmlFor="period-name">{tx("screens.common.nom2")}</Label>
               <Input
                 id="period-name"
-                placeholder="ex : 1er Semestre"
+                placeholder={tx("screens.anneeAcademique.demarrer.page.ex1erSemestre")}
                 value={periodForm.name}
                 onChange={(e) => setPeriodForm({ ...periodForm, name: e.target.value })}
                 className="mt-1.5"
@@ -457,7 +456,7 @@ export default function DemarrerAnneeAcademiquePage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="period-start">Date de début</Label>
+                <Label htmlFor="period-start">{tx("screens.common.dateDeDebut2")}</Label>
                 <DatePickerFr
                   id="period-start"
                   value={periodForm.startDate}
@@ -467,7 +466,7 @@ export default function DemarrerAnneeAcademiquePage() {
                 />
               </div>
               <div>
-                <Label htmlFor="period-end">Date de fin</Label>
+                <Label htmlFor="period-end">{tx("screens.common.dateDeFin")}</Label>
                 <DatePickerFr
                   id="period-end"
                   value={periodForm.endDate}
@@ -480,14 +479,14 @@ export default function DemarrerAnneeAcademiquePage() {
             {periodFormError && <p className="text-sm text-destructive">{periodFormError}</p>}
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setPeriodDialogOpen(false)}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button
                 type="button"
                 onClick={submitPeriod}
                 disabled={createPeriod.isPending || updatePeriod.isPending}
               >
-                {editingPeriod ? "Enregistrer" : "Créer"}
+                {editingPeriod ? tx("screens.common.enregistrer") : tx("screens.common.creer")}
               </Button>
             </div>
           </div>
@@ -497,21 +496,21 @@ export default function DemarrerAnneeAcademiquePage() {
       {/* Existing Academic Years */}
       <Card>
         <CardHeader>
-          <CardTitle>Années Académiques Existantes</CardTitle>
+          <CardTitle>{tx("screens.anneeAcademique.demarrer.page.anneesAcademiquesExistantes")}</CardTitle>
           <CardDescription>
-            Liste de toutes les années académiques créées
+            {tx("screens.anneeAcademique.demarrer.page.listeDeToutesLesAnneesAcademiques")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {isLoadingYears ? (
             <div className="text-center py-8">
-              <p className="text-gray-500">Chargement...</p>
+              <p className="text-gray-500">{tx("screens.common.chargement2")}</p>
             </div>
           ) : academicYears.length === 0 ? (
             <div className="text-center py-8">
               <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">Aucune année académique trouvée</p>
-              <p className="text-sm text-gray-400">Créez votre première année académique pour commencer</p>
+              <p className="text-gray-500">{tx("screens.anneeAcademique.demarrer.page.aucuneAnneeAcademiqueTrouvee")}</p>
+              <p className="text-sm text-gray-400">{tx("screens.anneeAcademique.demarrer.page.creezVotrePremiereAnneeAcademiquePour")}</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -532,18 +531,18 @@ export default function DemarrerAnneeAcademiquePage() {
                         </h3>
                         {year.isActive && (
                           <Badge variant="default" className="bg-green-600">
-                            Active
+                            {tx("screens.common.active")}
                           </Badge>
                         )}
                       </div>
                       <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center space-x-1">
                           <BookOpen className="h-4 w-4" />
-                          <span>{year.classCount || 0} classes</span>
+                          <span>{txn("screens.anneeAcademique.demarrer.page.classes", { value: year.classCount || 0 })}</span>
                         </div>
                         <div className="flex items-center space-x-1">
                           <Users className="h-4 w-4" />
-                          <span>{year.studentCount || 0} étudiants</span>
+                          <span>{txn("screens.common.etudiants2", { value: year.studentCount || 0 })}</span>
                         </div>
                       </div>
                     </div>
@@ -555,18 +554,18 @@ export default function DemarrerAnneeAcademiquePage() {
                           onClick={() => handleSetActive(year.id)}
                           disabled={setActiveAcademicYear.isPending}
                         >
-                          Activer
+                          {tx("screens.common.activer")}
                         </Button>
                       )}
-                      <Button variant="outline" size="sm" onClick={() => openEdit(year)}>Modifier</Button>
+                      <Button variant="outline" size="sm" onClick={() => openEdit(year)}>{tx("screens.common.modifier")}</Button>
                       <Button
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(year)}
                         disabled={year.isActive || deleteAcademicYear.isPending}
-                        title={year.isActive ? "Impossible de supprimer l'année active" : undefined}
+                        title={year.isActive ? tx("screens.anneeAcademique.demarrer.page.impossibleDeSupprimerLAnneeActive") : undefined}
                       >
-                        Supprimer
+                        {tx("screens.common.supprimer")}
                       </Button>
                     </div>
                   </div>
@@ -596,17 +595,17 @@ export default function DemarrerAnneeAcademiquePage() {
 	      >
 	        <DialogContent>
 	          <DialogHeader>
-	            <DialogTitle>Modifier l'année académique</DialogTitle>
-	            <DialogDescription>Mettre à jour le nom.</DialogDescription>
+	            <DialogTitle>{tx("screens.anneeAcademique.demarrer.page.modifierLAnneeAcademique")}</DialogTitle>
+	            <DialogDescription>{tx("screens.anneeAcademique.demarrer.page.mettreAJourLeNom")}</DialogDescription>
 	          </DialogHeader>
 	          <div className="space-y-4">
 	            <div>
-	              <Label htmlFor="edit-name">Nom</Label>
+	              <Label htmlFor="edit-name">{tx("screens.common.nom2")}</Label>
 	              <Input id="edit-name" value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} />
 	            </div>
 	            <div className="flex justify-end gap-2">
-	              <Button variant="outline" onClick={() => setEditOpen(false)}>Annuler</Button>
-	              <Button onClick={handleUpdate} disabled={updateAcademicYear.isPending}>Mettre à jour</Button>
+	              <Button variant="outline" onClick={() => setEditOpen(false)}>{tx("screens.common.annuler")}</Button>
+	              <Button onClick={handleUpdate} disabled={updateAcademicYear.isPending}>{tx("screens.common.mettreAJour")}</Button>
 	            </div>
 	          </div>
 	        </DialogContent>

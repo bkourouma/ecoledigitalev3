@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -59,16 +60,16 @@ export default function StudentsPage() {
     const u: any = (student as any).user ?? {};
     const first = (student as any).firstName ?? u.firstName ?? u.first_name ?? "";
     const last = (student as any).lastName ?? u.lastName ?? u.last_name ?? "";
-    const displayName = [first, last].filter(Boolean).join(" ").trim() || u.name || (student as any).email || u.email || "cet étudiant";
+    const displayName = [first, last].filter(Boolean).join(" ").trim() || u.name || (student as any).email || u.email || tx("screens.common.cetEtudiant");
     
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer l'étudiant "${displayName}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.students.page.etesVousSurDeVouloirSupprimer", { displayName });
 
     if (window.confirm(confirmMessage)) {
       try {
         await deleteStudentMutation.mutateAsync(student.id);
       } catch (error: any) {
         console.error("Error deleting student:", error);
-        alert(error?.message || "Erreur lors de la suppression de l'étudiant");
+        alert(error?.message || tx("screens.academic.students.page.erreurLorsDeLaSuppressionDe"));
       }
     }
   };
@@ -83,7 +84,7 @@ export default function StudentsPage() {
     if (full) return full;
     if (nameFromUser) return nameFromUser;
     if (email) return String(email).split("@")[0];
-    return 'Étudiant inconnu';
+    return tx("screens.common.etudiantInconnu");
   };
 
   if (error) {
@@ -91,9 +92,9 @@ export default function StudentsPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Gestion des étudiants</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.students.page.gestionDesEtudiants")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les profils et informations de vos étudiants
+              {tx("screens.academic.students.page.gerezLesProfilsEtInformationsDe")}
             </p>
           </div>
         </div>
@@ -105,13 +106,13 @@ export default function StudentsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les étudiants. Vérifiez votre connexion.
+                  {tx("screens.academic.students.page.impossibleDeChargerLesEtudiantsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -126,10 +127,10 @@ export default function StudentsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Gestion des étudiants
+            {tx("screens.academic.students.page.gestionDesEtudiants")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les profils et informations de vos étudiants
+            {tx("screens.academic.students.page.gerezLesProfilsEtInformationsDe")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -138,7 +139,7 @@ export default function StudentsPage() {
             className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvel étudiant
+            {tx("screens.common.nouvelEtudiant")}
           </Button>
         </div>
       </div>
@@ -150,7 +151,7 @@ export default function StudentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total étudiants
+                  {tx("screens.common.totalEtudiants2")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{studentTotalCount}</p>
               </div>
@@ -170,7 +171,7 @@ export default function StudentsPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, email ou matricule..."
+                placeholder={tx("screens.academic.students.page.rechercherParNomEmailOuMatricule")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-teal-500 focus:ring-teal-500"
@@ -189,7 +190,7 @@ export default function StudentsPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{studentTotalCount}</span>
               <span className="ml-1">
-                {studentTotalCount === 1 ? 'étudiant trouvé' : 'étudiants trouvés'}
+                {studentTotalCount === 1 ? tx("screens.academic.students.page.etudiantTrouve") : tx("screens.academic.students.page.etudiantsTrouves")}
               </span>
             </div>
           </div>
@@ -204,7 +205,7 @@ export default function StudentsPage() {
               <div className="bg-gradient-to-br from-teal-100 to-cyan-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des étudiants...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.common.chargementDesEtudiants")}</p>
             </div>
           </CardContent>
         </Card>
@@ -227,27 +228,27 @@ export default function StudentsPage() {
                 <div className="space-y-2 mb-4">
                   {getStudentMatricule(student) && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Matricule DESPS:</span> {getStudentMatricule(student)}
+                      <span className="font-medium">{tx("screens.academic.students.page.matriculeDesps")}</span> {getStudentMatricule(student)}
                     </p>
                   )}
                   {getSequenceNumber(student) && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Matricule IPAM:</span> {getSequenceNumber(student)}
+                      <span className="font-medium">{tx("screens.common.matriculeIpam")}</span> {getSequenceNumber(student)}
                     </p>
                   )}
                   {(student as any).className && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Classe:</span> {(student as any).className}
+                      <span className="font-medium">{tx("screens.common.classe3")}</span> {(student as any).className}
                     </p>
                   )}
                   {(student as any).programmeName && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Filière:</span> {(student as any).programmeName}
+                      <span className="font-medium">{tx("screens.common.filiere2")}</span> {(student as any).programmeName}
                     </p>
                   )}
                   {student.gender && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Sexe:</span> {student.gender === 'masculin' ? 'Masculin' : 'Féminin'}
+                      <span className="font-medium">{tx("screens.academic.students.page.sexe")}</span> {student.gender === 'masculin' ? tx("screens.common.masculin") : tx("screens.common.feminin")}
                     </p>
                   )}
                   {student.user?.email && (
@@ -265,7 +266,7 @@ export default function StudentsPage() {
                   {student.dateOfBirth && (
                     <p className="text-white/90 text-sm flex items-center">
                       <Calendar className="w-4 h-4 mr-1" />
-                      Né(e) le {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}
+                      {txn("screens.common.neELe", { value: new Date(student.dateOfBirth).toLocaleDateString(formatLocale()) })}
                     </p>
                   )}
                   {student.placeOfBirth && (
@@ -291,7 +292,7 @@ export default function StudentsPage() {
                       e.stopPropagation();
                       handleView(student);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -303,7 +304,7 @@ export default function StudentsPage() {
                       e.stopPropagation();
                       handleEdit(student);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -316,7 +317,7 @@ export default function StudentsPage() {
                       handleDelete(student);
                     }}
                     disabled={deleteStudentMutation.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteStudentMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -342,7 +343,7 @@ export default function StudentsPage() {
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-sm text-gray-600">
-                <span className="whitespace-nowrap">Étudiants par page</span>
+                <span className="whitespace-nowrap">{tx("screens.academic.students.page.etudiantsParPage")}</span>
                 <Select
                   value={String(pageSize)}
                   onValueChange={(value) => setPageSize(Number(value))}
@@ -361,7 +362,7 @@ export default function StudentsPage() {
               </div>
 
               <div className="text-sm text-gray-600 whitespace-nowrap">
-                {firstShown}–{lastShown} sur {studentTotalCount}
+                {txn("screens.academic.students.page.sur", { firstShown, lastShown, studentTotalCount })}
               </div>
 
               <div className="flex items-center gap-2">
@@ -373,10 +374,10 @@ export default function StudentsPage() {
                   className="border-gray-300"
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-gray-600 whitespace-nowrap px-1">
-                  Page {page} / {totalPages}
+                  {txn("screens.common.page", { page, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -385,7 +386,7 @@ export default function StudentsPage() {
                   disabled={page >= totalPages}
                   className="border-gray-300"
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
@@ -403,9 +404,9 @@ export default function StudentsPage() {
                 <Users className="h-10 w-10 text-teal-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun étudiant trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunEtudiantTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre premier étudiant
+                  {tx("screens.academic.students.page.commencezParCreerVotrePremierEtudiant")}
                 </p>
               </div>
               <Button
@@ -413,7 +414,7 @@ export default function StudentsPage() {
                 className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer un étudiant
+                {tx("screens.academic.students.page.creerUnEtudiant")}
               </Button>
             </div>
           </CardContent>
@@ -429,9 +430,9 @@ export default function StudentsPage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucun étudiant ne correspond à vos critères de recherche
+                  {tx("screens.academic.students.page.aucunEtudiantNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -441,14 +442,14 @@ export default function StudentsPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer la recherche
+                  {tx("screens.common.effacerLaRecherche")}
                 </Button>
                 <Button
                   onClick={() => router.push("/academic/students/new")}
                   className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvel étudiant
+                  {tx("screens.common.nouvelEtudiant")}
                 </Button>
               </div>
             </div>

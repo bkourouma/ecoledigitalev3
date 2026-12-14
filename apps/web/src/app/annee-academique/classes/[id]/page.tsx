@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -81,14 +82,14 @@ export default function ClassDetailsPage() {
       <div className="container mx-auto px-4 py-8">
         <Card className="border-red-200 bg-red-50">
           <CardHeader>
-            <CardTitle className="text-red-800">Erreur</CardTitle>
+            <CardTitle className="text-red-800">{tx("screens.common.erreur")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-red-700 mb-4">
-              Impossible de charger les détails de la classe.
+              {tx("screens.anneeAcademique.classes.pId.page.impossibleDeChargerLesDetailsDe")}
             </p>
             <Button onClick={() => router.back()}>
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           </CardContent>
         </Card>
@@ -124,7 +125,7 @@ export default function ClassDetailsPage() {
           onClick={() => router.back()}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex-1">
           <h1 className="whitespace-nowrap font-bold text-white text-2xl leading-tight md:text-3xl">{classDetails.name}</h1>
@@ -135,7 +136,7 @@ export default function ClassDetailsPage() {
           className="bg-blue-600 hover:bg-blue-700"
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
@@ -144,27 +145,27 @@ export default function ClassDetailsPage() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-gray-300">Capacité</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">{tx("screens.common.capacite")}</CardTitle>
               <Users className="h-4 w-4 text-blue-400" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-white">{classDetails.maxStudents}</div>
-            <p className="text-xs text-gray-400">étudiants maximum</p>
+            <p className="text-xs text-gray-400">{tx("screens.anneeAcademique.classes.pId.page.etudiantsMaximum")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-gray-300">Inscrits</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">{tx("screens.common.inscrits")}</CardTitle>
               <GraduationCap className="h-4 w-4 text-green-400" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-white">{enrollments.length}</div>
             <p className="text-xs text-gray-400">
-              {classDetails.maxStudents - enrollments.length} places restantes
+              {txn("screens.anneeAcademique.classes.pId.page.placesRestantes", { value: classDetails.maxStudents - enrollments.length })}
             </p>
           </CardContent>
         </Card>
@@ -172,29 +173,29 @@ export default function ClassDetailsPage() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-gray-300">Cours</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">{tx("screens.common.cours")}</CardTitle>
               <BookOpen className="h-4 w-4 text-purple-400" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-white">{courses.length}</div>
-            <p className="text-xs text-gray-400">cours assignés</p>
+            <p className="text-xs text-gray-400">{tx("screens.anneeAcademique.classes.pId.page.coursAssignes")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-gray-300">Salle</CardTitle>
+              <CardTitle className="text-sm font-medium text-gray-300">{tx("screens.common.salle")}</CardTitle>
               <MapPin className="h-4 w-4 text-orange-400" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-lg font-bold text-white">
-              {classDetails.classroom?.name || "Non assignée"}
+              {classDetails.classroom?.name || tx("screens.anneeAcademique.classes.pId.page.nonAssignee")}
             </div>
             <p className="text-xs text-gray-400">
-              {classDetails.classroom?.code || "Aucune salle"}
+              {classDetails.classroom?.code || tx("screens.anneeAcademique.classes.pId.page.aucuneSalle")}
             </p>
           </CardContent>
         </Card>
@@ -203,9 +204,9 @@ export default function ClassDetailsPage() {
       {/* Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="overview">Aperçu</TabsTrigger>
-          <TabsTrigger value="courses">Cours ({courses.length})</TabsTrigger>
-          <TabsTrigger value="students">Étudiants ({enrollments.length})</TabsTrigger>
+          <TabsTrigger value="overview">{tx("screens.common.apercu")}</TabsTrigger>
+          <TabsTrigger value="courses">{txn("screens.anneeAcademique.classes.pId.page.cours", { coursesLength: courses.length })}</TabsTrigger>
+          <TabsTrigger value="students">{txn("screens.anneeAcademique.classes.pId.page.etudiants", { enrollmentsLength: enrollments.length })}</TabsTrigger>
         </TabsList>
 
         {/* Overview Tab */}
@@ -214,24 +215,24 @@ export default function ClassDetailsPage() {
             {/* Class Information */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-white">Informations de la classe</CardTitle>
+                <CardTitle className="text-white">{tx("screens.common.informationsDeLaClasse")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-300">Programme</label>
+                  <label className="text-sm font-medium text-gray-300">{tx("screens.common.programme3")}</label>
                   <p className="text-white">{classDetails.programme?.name}</p>
                   <p className="text-sm text-gray-400">{classDetails.programme?.code}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-300">Année académique</label>
+                  <label className="text-sm font-medium text-gray-300">{tx("screens.common.anneeAcademique2")}</label>
                   <p className="text-white">{classDetails.academicYear?.name}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-300">Niveau</label>
-                  <p className="text-white">Niveau {classDetails.level || 1}</p>
+                  <label className="text-sm font-medium text-gray-300">{tx("screens.common.niveau")}</label>
+                  <p className="text-white">{txn("screens.anneeAcademique.classes.pId.page.niveau", { value: classDetails.level || 1 })}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-300">Date de création</label>
+                  <label className="text-sm font-medium text-gray-300">{tx("screens.common.dateDeCreation")}</label>
                   <p className="text-white">
                     {new Date(classDetails.createdAt).toLocaleDateString(formatLocale())}
                   </p>
@@ -242,11 +243,11 @@ export default function ClassDetailsPage() {
             {/* Quick Stats */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-white">Statistiques rapides</CardTitle>
+                <CardTitle className="text-white">{tx("screens.anneeAcademique.classes.pId.page.statistiquesRapides")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Taux d'occupation</span>
+                  <span className="text-gray-300">{tx("screens.anneeAcademique.classes.pId.page.tauxDOccupation")}</span>
                   <div className="flex items-center gap-2">
                     <div className="w-24 bg-gray-700 rounded-full h-2">
                       <div 
@@ -260,13 +261,13 @@ export default function ClassDetailsPage() {
                   </div>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Cours actifs</span>
+                  <span className="text-gray-300">{tx("screens.common.coursActifs")}</span>
                   <Badge variant="outline" className="text-white">
                     {courses.filter(c => c.status === 'active').length}
                   </Badge>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-300">Total heures de cours</span>
+                  <span className="text-gray-300">{tx("screens.anneeAcademique.classes.pId.page.totalHeuresDeCours")}</span>
                   <span className="text-white">
                     {courses.reduce((sum, course) => sum + (course.hoursTotal || 0), 0)}h
                   </span>
@@ -282,16 +283,16 @@ export default function ClassDetailsPage() {
             <CardHeader>
               <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
                 <div>
-                  <CardTitle className="text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">Cours de la classe</CardTitle>
+                  <CardTitle className="text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.anneeAcademique.classes.pId.page.coursDeLaClasse")}</CardTitle>
                   <CardDescription className="text-gray-300">
-                    {filteredCourses.length} cours assigné{filteredCourses.length > 1 ? 's' : ''}
+                    {txn("screens.anneeAcademique.classes.pId.page.coursAssigne", { filteredCoursesLength: filteredCourses.length, value: filteredCourses.length > 1 ? 's' : '' })}
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
-                      placeholder="Rechercher un cours..."
+                      placeholder={tx("screens.common.rechercherUnCours")}
                       value={courseFilter}
                       onChange={(e) => setCourseFilter(e.target.value)}
                       className="pl-10 w-64"
@@ -299,7 +300,7 @@ export default function ClassDetailsPage() {
                   </div>
                   <Button size="sm" className="bg-green-600 hover:bg-green-700">
                     <Plus className="h-4 w-4 mr-2" />
-                    Ajouter cours
+                    {tx("screens.anneeAcademique.classes.pId.page.ajouterCours")}
                   </Button>
                 </div>
               </div>
@@ -317,10 +318,10 @@ export default function ClassDetailsPage() {
                 <div className="text-center py-8">
                   <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-300 text-lg mb-2">
-                    {courseFilter ? 'Aucun cours trouvé' : 'Aucun cours assigné'}
+                    {courseFilter ? tx("screens.common.aucunCoursTrouve") : tx("screens.anneeAcademique.classes.pId.page.aucunCoursAssigne")}
                   </p>
                   <p className="text-gray-400 text-sm">
-                    {courseFilter ? 'Essayez de modifier votre recherche' : 'Commencez par ajouter des cours à cette classe'}
+                    {courseFilter ? tx("screens.anneeAcademique.classes.pId.page.essayezDeModifierVotreRecherche") : tx("screens.anneeAcademique.classes.pId.page.commencezParAjouterDesCoursA")}
                   </p>
                 </div>
               ) : (
@@ -336,20 +337,20 @@ export default function ClassDetailsPage() {
                                 {course.code}
                               </Badge>
                               {course.isRequired && (
-                                <Badge className="text-xs bg-red-600">Obligatoire</Badge>
+                                <Badge className="text-xs bg-red-600">{tx("screens.common.obligatoire")}</Badge>
                               )}
                             </div>
                             <p className="text-sm text-gray-300 mb-2">{course.description}</p>
                             <div className="flex items-center gap-4 text-sm text-gray-400">
                               <div className="flex items-center gap-1">
                                 <Clock className="h-4 w-4" />
-                                <span>{course.hoursTotal}h total</span>
+                                <span>{txn("screens.anneeAcademique.classes.pId.page.hTotal", { hoursTotal: course.hoursTotal })}</span>
                               </div>
                               {course.hoursTheory > 0 && (
-                                <span>{course.hoursTheory}h théorie</span>
+                                <span>{txn("screens.anneeAcademique.classes.pId.page.hTheorie", { hoursTheory: course.hoursTheory })}</span>
                               )}
                               {course.hoursPractical > 0 && (
-                                <span>{course.hoursPractical}h pratique</span>
+                                <span>{txn("screens.anneeAcademique.classes.pId.page.hPratique", { hoursPractical: course.hoursPractical })}</span>
                               )}
                             </div>
                           </div>
@@ -377,16 +378,16 @@ export default function ClassDetailsPage() {
             <CardHeader>
               <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
                 <div>
-                  <CardTitle className="text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">Étudiants inscrits</CardTitle>
+                  <CardTitle className="text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.etudiantsInscrits")}</CardTitle>
                   <CardDescription className="text-gray-300">
-                    {filteredStudents.length} étudiant{filteredStudents.length > 1 ? 's' : ''} inscrit{filteredStudents.length > 1 ? 's' : ''}
+                    {txn("screens.anneeAcademique.classes.pId.page.etudiantInscrit", { filteredStudentsLength: filteredStudents.length, value: filteredStudents.length > 1 ? 's' : '' })}
                   </CardDescription>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
-                      placeholder="Rechercher un étudiant..."
+                      placeholder={tx("screens.common.rechercherUnEtudiant")}
                       value={studentFilter}
                       onChange={(e) => setStudentFilter(e.target.value)}
                       className="pl-10 w-64"
@@ -394,7 +395,7 @@ export default function ClassDetailsPage() {
                   </div>
                   <Button size="sm" className="bg-green-600 hover:bg-green-700">
                     <Plus className="h-4 w-4 mr-2" />
-                    Inscrire étudiant
+                    {tx("screens.anneeAcademique.classes.pId.page.inscrireEtudiant")}
                   </Button>
                 </div>
               </div>
@@ -412,10 +413,10 @@ export default function ClassDetailsPage() {
                 <div className="text-center py-8">
                   <GraduationCap className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-300 text-lg mb-2">
-                    {studentFilter ? 'Aucun étudiant trouvé' : 'Aucun étudiant inscrit'}
+                    {studentFilter ? tx("screens.common.aucunEtudiantTrouve") : tx("screens.common.aucunEtudiantInscrit")}
                   </p>
                   <p className="text-gray-400 text-sm">
-                    {studentFilter ? 'Essayez de modifier votre recherche' : 'Commencez par inscrire des étudiants à cette classe'}
+                    {studentFilter ? tx("screens.anneeAcademique.classes.pId.page.essayezDeModifierVotreRecherche") : tx("screens.anneeAcademique.classes.pId.page.commencezParInscrireDesEtudiantsA")}
                   </p>
                 </div>
               ) : (
@@ -444,10 +445,10 @@ export default function ClassDetailsPage() {
                                   variant={enrollment.status === 'active' ? 'default' : 'secondary'}
                                   className="text-xs"
                                 >
-                                  {enrollment.status === 'active' ? 'Actif' : enrollment.status}
+                                  {enrollment.status === 'active' ? tx("screens.common.actif") : enrollment.status}
                                 </Badge>
                                 <span className="text-xs text-gray-400">
-                                  Inscrit le {new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale())}
+                                  {txn("screens.common.inscritLe", { value: new Date(enrollment.enrollmentDate).toLocaleDateString(formatLocale()) })}
                                 </span>
                               </div>
                             </div>

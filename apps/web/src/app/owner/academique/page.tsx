@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -18,5 +19,5 @@ export default function OwnerAcademiqueRedirect() {
     router.replace(`/owner/pedagogie?${next.toString()}`);
   }, [router, searchParams]);
 
-  return <div className="text-muted-foreground">Redirection vers « Résultats »…</div>;
+  return <div className="text-muted-foreground">{tx("screens.owner.academique.page.redirectionVersResultats")}</div>;
 }

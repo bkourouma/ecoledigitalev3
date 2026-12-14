@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -100,44 +101,44 @@ const formatPhoneNumber = (value: string): string => {
 const PHONE_MAX_LENGTH = 19;
 
 const studentFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom ne peut pas dépasser 100 caractères"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom ne peut pas dépasser 100 caractères"),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.common.lePrenomNePeutPasDepasser")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomNePeutPasDepasser")),
   // Matricule saisi par la scolarité — distinct du matricule numérique
   // (10001, 10002, …) que l'API génère automatiquement à la création.
   studentMatricule: z
     .string()
-    .min(1, "Le matricule est requis")
-    .max(50, "Le matricule ne peut pas dépasser 50 caractères")
+    .min(1, tx("screens.common.leMatriculeEstRequis"))
+    .max(50, tx("screens.common.leMatriculeNePeutPasDepasser"))
     .transform((val) => val.trim()),
-  email: z.string().min(1, "L'email est requis").email("Email invalide"),
+  email: z.string().min(1, tx("screens.common.lEmailEstRequis")).email("Email invalide"),
   phone: z.string()
-    .min(1, "Le téléphone est requis")
+    .min(1, tx("screens.academic.students.new.page.leTelephoneEstRequis"))
     .refine(
       (val) => /^\d{10}$/.test(toNationalDigits(val)),
-      "Le numéro doit contenir 10 chiffres (indicatif +225 facultatif)"
+      tx("screens.academic.students.new.page.leNumeroDoitContenir10Chiffres")
     )
     // L'indicatif éventuellement saisi est retiré avant l'envoi : la base ne
     // stocke que les 10 chiffres du numéro national, comme les fiches
     // existantes.
     .transform((val) => toNationalDigits(val)),
-  dateOfBirth: z.string().min(1, "La date de naissance est requise"),
-  placeOfBirth: z.string().min(1, "Le lieu de naissance est requis").max(255, "Le lieu de naissance ne peut pas dépasser 255 caractères"),
-  nationality: z.string().min(1, "La nationalité est requise").max(100, "La nationalité ne peut pas dépasser 100 caractères"),
+  dateOfBirth: z.string().min(1, tx("screens.academic.students.new.page.laDateDeNaissanceEstRequise")),
+  placeOfBirth: z.string().min(1, tx("screens.academic.students.new.page.leLieuDeNaissanceEstRequis")).max(255, tx("screens.academic.students.new.page.leLieuDeNaissanceNePeut")),
+  nationality: z.string().min(1, tx("screens.academic.students.new.page.laNationaliteEstRequise")).max(100, tx("screens.academic.students.new.page.laNationaliteNePeutPasDepasser")),
   address: z.string().optional().or(z.literal("")),
   // errorMap : couvre aussi la chaîne vide, que `required_error` laissait
   // remonter sous la forme du message brut de Zod.
   gender: z.enum(["masculin", "feminin"], {
-    errorMap: () => ({ message: "Le sexe est requis" }),
+    errorMap: () => ({ message: tx("screens.common.leSexeEstRequis") }),
   }),
-  birthCertificateNumber: z.string().max(100, "Le numéro d'extrait est trop long").optional().or(z.literal("")),
+  birthCertificateNumber: z.string().max(100, tx("screens.academic.students.new.page.leNumeroDExtraitEstTrop")).optional().or(z.literal("")),
   birthCertificateDate: z.string().optional().or(z.literal("")),
-  civilRegistryOffice: z.string().max(255, "Le bureau d'état civil est trop long").optional().or(z.literal("")),
-  subPrefecture: z.string().max(255, "La sous-préfecture est trop longue").optional().or(z.literal("")),
-  residence: z.string().min(1, "La résidence est requise").max(255, "La résidence est trop longue"),
-  dspsMatricule: z.string().max(100, "Le matricule DSPS est trop long").optional().or(z.literal("")),
-  dspsPreviousMatricule: z.string().max(100, "Le matricule précédent DSPS est trop long").optional().or(z.literal("")),
-  bacObtentionDate: z.string().min(1, "La date d'obtention du BAC est requise"),
-  bacSeries: z.string().min(1, "La série du BAC est requise").max(100, "La série du BAC est trop longue"),
+  civilRegistryOffice: z.string().max(255, tx("screens.academic.students.new.page.leBureauDEtatCivilEst")).optional().or(z.literal("")),
+  subPrefecture: z.string().max(255, tx("screens.academic.students.new.page.laSousPrefectureEstTropLongue")).optional().or(z.literal("")),
+  residence: z.string().min(1, tx("screens.academic.students.new.page.laResidenceEstRequise")).max(255, tx("screens.academic.students.new.page.laResidenceEstTropLongue")),
+  dspsMatricule: z.string().max(100, tx("screens.academic.students.new.page.leMatriculeDspsEstTropLong")).optional().or(z.literal("")),
+  dspsPreviousMatricule: z.string().max(100, tx("screens.academic.students.new.page.leMatriculePrecedentDspsEstTrop")).optional().or(z.literal("")),
+  bacObtentionDate: z.string().min(1, tx("screens.academic.students.new.page.laDateDObtentionDuBac")),
+  bacSeries: z.string().min(1, tx("screens.academic.students.new.page.laSerieDuBacEstRequise")).max(100, tx("screens.academic.students.new.page.laSerieDuBacEstTrop")),
 });
 
 type StudentFormData = z.infer<typeof studentFormSchema>;
@@ -184,12 +185,12 @@ export default function NewStudentPage() {
     }
     const allowed = DIPLOMA_ACCEPT.split(",");
     if (!allowed.includes(file.type)) {
-      setDiplomaError("Format non autorisé (PDF, PNG, JPG ou WEBP).");
+      setDiplomaError(tx("screens.academic.students.new.page.formatNonAutorisePdfPngJpg"));
       setDiplomaFile(null);
       return;
     }
     if (file.size > DIPLOMA_MAX_MB * 1024 * 1024) {
-      setDiplomaError(`Le fichier ne doit pas dépasser ${DIPLOMA_MAX_MB} Mo.`);
+      setDiplomaError(tx("screens.academic.students.new.page.leFichierNeDoitPasDepasser", { diplomaMaxMb: DIPLOMA_MAX_MB }));
       setDiplomaFile(null);
       return;
     }
@@ -200,7 +201,7 @@ export default function NewStudentPage() {
   const onSubmit = async (data: StudentFormData) => {
     setFormError(null);
     if (!diplomaFile) {
-      setDiplomaError("Le dernier diplôme (fichier) est requis.");
+      setDiplomaError(tx("screens.academic.students.new.page.leDernierDiplomeFichierEstRequis"));
       return;
     }
     try {
@@ -231,7 +232,7 @@ export default function NewStudentPage() {
 
       const createdStudent = await createStudent.mutateAsync(studentData);
       if (!createdStudent) {
-        throw new Error("Création de l'étudiant échouée");
+        throw new Error(tx("screens.academic.students.new.page.creationDeLEtudiantEchouee"));
       }
 
       // Upload du fichier du dernier diplôme (obligatoire).
@@ -242,8 +243,7 @@ export default function NewStudentPage() {
         setUploadFailure({
           studentId: String((createdStudent as any).id),
           message:
-            "L'étudiant a été créé, mais l'envoi du diplôme a échoué. Vous pourrez le réessayer depuis sa fiche." +
-            (uploadError instanceof Error && uploadError.message ? `\n\n${uploadError.message}` : ""),
+            tx("screens.academic.students.new.page.lEtudiantAEteCreeMais", { value: (uploadError instanceof Error && uploadError.message ? `\n\n${uploadError.message}` : "") }),
         });
         return;
       }
@@ -251,12 +251,12 @@ export default function NewStudentPage() {
       router.push("/academic/students");
     } catch (error) {
       console.error("Error creating student:", error);
-      const message = error instanceof Error ? error.message : "Erreur lors de la création de l'étudiant.";
+      const message = error instanceof Error ? error.message : tx("screens.academic.students.new.page.erreurLorsDeLaCreationDe");
       if (message.includes("email already exists")) {
         const suggestedEmail = data.email.includes("@")
           ? data.email.replace("@", `+${Date.now().toString().slice(-4)}@`)
           : `${data.email}.${Date.now().toString().slice(-4)}@ecoledigitale.ci`;
-        setFormError(`Cet email existe déjà.\n\nUtilisez un autre email, par exemple : ${suggestedEmail}`);
+        setFormError(tx("screens.academic.students.new.page.cetEmailExisteDejaUtilisezUn", { suggestedEmail }));
         return;
       }
       setFormError(message);
@@ -268,11 +268,11 @@ export default function NewStudentPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.back()}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvel étudiant
+            {tx("screens.common.nouvelEtudiant")}
           </h1>
         </div>
       </div>
@@ -280,31 +280,31 @@ export default function NewStudentPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Informations personnelles</CardTitle>
-            <CardDescription>Informations de base sur l'étudiant</CardDescription>
+            <CardTitle>{tx("screens.common.informationsPersonnelles")}</CardTitle>
+            <CardDescription>{tx("screens.common.informationsDeBaseSurLEtudiant")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName">Prénom *</Label>
-                <Input id="firstName" {...register("firstName")} placeholder="Prénom de l'étudiant" />
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
+                <Input id="firstName" {...register("firstName")} placeholder={tx("screens.common.prenomDeLEtudiant")} />
                 {errors.firstName && <p className="text-sm text-red-600">{errors.firstName.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Nom *</Label>
-                <Input id="lastName" {...register("lastName")} placeholder="Nom de famille" />
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
+                <Input id="lastName" {...register("lastName")} placeholder={tx("screens.common.nomDeFamille")} />
                 {errors.lastName && <p className="text-sm text-red-600">{errors.lastName.message}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email *</Label>
+                <Label htmlFor="email">{tx("screens.common.email")}</Label>
                 <Input id="email" type="email" {...register("email")} placeholder="email@exemple.com" />
                 {errors.email && <p className="text-sm text-red-600">{errors.email.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="studentMatricule">Matricule DESPS *</Label>
+                <Label htmlFor="studentMatricule">{tx("screens.academic.students.new.page.matriculeDesps")}</Label>
                 <Input
                   id="studentMatricule"
                   {...register("studentMatricule")}
@@ -318,20 +318,20 @@ export default function NewStudentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="gender">Sexe *</Label>
+                <Label htmlFor="gender">{tx("screens.common.sexe")}</Label>
                 <Select onValueChange={(value) => setValue("gender", value as "masculin" | "feminin", { shouldValidate: true })} value={genderValue}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner le sexe" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerLeSexe")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="masculin">Masculin</SelectItem>
-                    <SelectItem value="feminin">Féminin</SelectItem>
+                    <SelectItem value="masculin">{tx("screens.common.masculin")}</SelectItem>
+                    <SelectItem value="feminin">{tx("screens.common.feminin")}</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.gender && <p className="text-sm text-red-600">{errors.gender.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="dateOfBirth">Date de naissance *</Label>
+                <Label htmlFor="dateOfBirth">{tx("screens.academic.students.new.page.dateDeNaissance")}</Label>
                 <Input id="dateOfBirth" type="date" {...register("dateOfBirth")} />
                 {errors.dateOfBirth && <p className="text-sm text-red-600">{errors.dateOfBirth.message}</p>}
               </div>
@@ -339,12 +339,12 @@ export default function NewStudentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="nationality">Nationalité *</Label>
-                <Input id="nationality" {...register("nationality")} placeholder="Ivoirienne" />
+                <Label htmlFor="nationality">{tx("screens.academic.students.new.page.nationalite")}</Label>
+                <Input id="nationality" {...register("nationality")} placeholder={tx("screens.academic.students.new.page.ivoirienne")} />
                 {errors.nationality && <p className="text-sm text-red-600">{errors.nationality.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Téléphone *</Label>
+                <Label htmlFor="phone">{tx("screens.common.telephone2")}</Label>
                 <Input
                   id="phone"
                   value={phoneValue}
@@ -361,45 +361,45 @@ export default function NewStudentPage() {
         {/* Informations complémentaires (origine, scolarité, diplômes) */}
         <Card>
           <CardHeader>
-            <CardTitle>Informations complémentaires</CardTitle>
-            <CardDescription>Origine, scolarité et diplômes de l'étudiant</CardDescription>
+            <CardTitle>{tx("screens.common.informationsComplementaires")}</CardTitle>
+            <CardDescription>{tx("screens.academic.students.new.page.origineScolariteEtDiplomesDeL")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="placeOfBirth">Lieu de naissance *</Label>
-                <Input id="placeOfBirth" {...register("placeOfBirth")} placeholder="Ville, Pays" />
+                <Label htmlFor="placeOfBirth">{tx("screens.academic.students.new.page.lieuDeNaissance")}</Label>
+                <Input id="placeOfBirth" {...register("placeOfBirth")} placeholder={tx("screens.academic.students.new.page.villePays")} />
                 {errors.placeOfBirth && <p className="text-sm text-red-600">{errors.placeOfBirth.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="residence">Résidence *</Label>
-                <Input id="residence" {...register("residence")} placeholder="Résidence actuelle" />
+                <Label htmlFor="residence">{tx("screens.academic.students.new.page.residence")}</Label>
+                <Input id="residence" {...register("residence")} placeholder={tx("screens.academic.students.new.page.residenceActuelle")} />
                 {errors.residence && <p className="text-sm text-red-600">{errors.residence.message}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="bacObtentionDate">Date d'obtention du BAC *</Label>
+                <Label htmlFor="bacObtentionDate">{tx("screens.academic.students.new.page.dateDObtentionDuBac")}</Label>
                 <Input id="bacObtentionDate" type="date" {...register("bacObtentionDate")} />
                 {errors.bacObtentionDate && <p className="text-sm text-red-600">{errors.bacObtentionDate.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="bacSeries">Série du BAC *</Label>
-                <Input id="bacSeries" {...register("bacSeries")} placeholder="Ex. A, C, D, G2…" />
+                <Label htmlFor="bacSeries">{tx("screens.academic.students.new.page.serieDuBac")}</Label>
+                <Input id="bacSeries" {...register("bacSeries")} placeholder={tx("screens.academic.students.new.page.exACDG2")} />
                 {errors.bacSeries && <p className="text-sm text-red-600">{errors.bacSeries.message}</p>}
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="lastDiploma">Dernier diplôme obtenu (fichier) *</Label>
+              <Label htmlFor="lastDiploma">{tx("screens.academic.students.new.page.dernierDiplomeObtenuFichier")}</Label>
               {diplomaFile ? (
                 <div className="flex items-center justify-between gap-3 rounded-md border border-input bg-muted/40 px-3 py-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <FileText className="h-4 w-4 shrink-0 text-purple-600" />
                     <span className="truncate text-sm">{diplomaFile.name}</span>
                     <span className="text-xs text-muted-foreground shrink-0">
-                      ({(diplomaFile.size / (1024 * 1024)).toFixed(2)} Mo)
+                      {txn("screens.common.mo", { value: (diplomaFile.size / (1024 * 1024)).toFixed(2) })}
                     </span>
                   </div>
                   <Button
@@ -418,7 +418,7 @@ export default function NewStudentPage() {
                   className="flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-input px-3 py-2 text-sm text-muted-foreground hover:bg-muted/40"
                 >
                   <Upload className="h-4 w-4" />
-                  Choisir un fichier (PDF, PNG, JPG ou WEBP, max {DIPLOMA_MAX_MB} Mo)
+                  {txn("screens.academic.students.new.page.choisirUnFichierPdfPngJpg", { diplomaMaxMb: DIPLOMA_MAX_MB })}
                 </label>
               )}
               <input
@@ -436,18 +436,18 @@ export default function NewStudentPage() {
         {/* Section masquée : conservée pour la structure du formulaire. */}
         <Card className="hidden">
           <CardHeader>
-            <CardTitle>Informations administratives</CardTitle>
-            <CardDescription>Informations permanentes conservées sur la fiche étudiant</CardDescription>
+            <CardTitle>{tx("screens.academic.students.new.page.informationsAdministratives")}</CardTitle>
+            <CardDescription>{tx("screens.academic.students.new.page.informationsPermanentesConserveesSurLaFiche")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="birthCertificateNumber">N° Extrait Naissance</Label>
-                <Input id="birthCertificateNumber" {...register("birthCertificateNumber")} placeholder="Numéro d'extrait" />
+                <Label htmlFor="birthCertificateNumber">{tx("screens.academic.students.new.page.nExtraitNaissance")}</Label>
+                <Input id="birthCertificateNumber" {...register("birthCertificateNumber")} placeholder={tx("screens.academic.students.new.page.numeroDExtrait")} />
                 {errors.birthCertificateNumber && <p className="text-sm text-red-600">{errors.birthCertificateNumber.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="birthCertificateDate">Date Extrait Naissance</Label>
+                <Label htmlFor="birthCertificateDate">{tx("screens.academic.students.new.page.dateExtraitNaissance")}</Label>
                 <DatePickerFr id="birthCertificateDate" value={undefined} onChange={(iso) => setValue("birthCertificateDate", iso)} />
                 {errors.birthCertificateDate && <p className="text-sm text-red-600">{errors.birthCertificateDate.message}</p>}
               </div>
@@ -455,15 +455,15 @@ export default function NewStudentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="civilRegistryOffice">Bureau État Civil</Label>
-                <Input id="civilRegistryOffice" {...register("civilRegistryOffice")} placeholder="Bureau d'état civil" />
+                <Label htmlFor="civilRegistryOffice">{tx("screens.academic.students.new.page.bureauEtatCivil")}</Label>
+                <Input id="civilRegistryOffice" {...register("civilRegistryOffice")} placeholder={tx("screens.academic.students.new.page.bureauDEtatCivil")} />
                 {errors.civilRegistryOffice && <p className="text-sm text-red-600">{errors.civilRegistryOffice.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="subPrefecture">Sous-préfecture *</Label>
+                <Label htmlFor="subPrefecture">{tx("screens.academic.students.new.page.sousPrefecture")}</Label>
                 <Select value={subPrefectureValue || ""} onValueChange={(value) => setValue("subPrefecture", value, { shouldValidate: true })}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner une sous-préfecture" />
+                    <SelectValue placeholder={tx("screens.academic.students.new.page.selectionnerUneSousPrefecture")} />
                   </SelectTrigger>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
                     {CI_SUBPREFECTURES.map((sp) => (
@@ -479,20 +479,20 @@ export default function NewStudentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="dspsMatricule">Matricule DSPS</Label>
-                <Input id="dspsMatricule" {...register("dspsMatricule")} placeholder="Matricule DSPS" />
+                <Label htmlFor="dspsMatricule">{tx("screens.academic.students.new.page.matriculeDsps")}</Label>
+                <Input id="dspsMatricule" {...register("dspsMatricule")} placeholder={tx("screens.academic.students.new.page.matriculeDsps")} />
                 {errors.dspsMatricule && <p className="text-sm text-red-600">{errors.dspsMatricule.message}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="dspsPreviousMatricule">Matr. prov. DSPS</Label>
-                <Input id="dspsPreviousMatricule" {...register("dspsPreviousMatricule")} placeholder="Matricule précédent DSPS" />
+                <Label htmlFor="dspsPreviousMatricule">{tx("screens.academic.students.new.page.matrProvDsps")}</Label>
+                <Input id="dspsPreviousMatricule" {...register("dspsPreviousMatricule")} placeholder={tx("screens.academic.students.new.page.matriculePrecedentDsps")} />
                 {errors.dspsPreviousMatricule && <p className="text-sm text-red-600">{errors.dspsPreviousMatricule.message}</p>}
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address">Adresse</Label>
-              <Textarea id="address" {...register("address")} placeholder="Adresse complète de l'étudiant" rows={3} />
+              <Label htmlFor="address">{tx("screens.common.adresse")}</Label>
+              <Textarea id="address" {...register("address")} placeholder={tx("screens.academic.students.new.page.adresseCompleteDeLEtudiant")} rows={3} />
               {errors.address && <p className="text-sm text-red-600">{errors.address.message}</p>}
             </div>
           </CardContent>
@@ -509,10 +509,10 @@ export default function NewStudentPage() {
                 variant="outline"
                 onClick={() => router.push(`/academic/students/${uploadFailure.studentId}`)}
               >
-                Ouvrir la fiche de l'étudiant
+                {tx("screens.academic.students.new.page.ouvrirLaFicheDeLEtudiant")}
               </Button>
               <Button type="button" variant="ghost" onClick={() => router.push("/academic/students")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </div>
@@ -520,7 +520,7 @@ export default function NewStudentPage() {
 
         <div className="flex justify-end gap-4">
           <Button type="button" variant="outline" onClick={() => router.back()} disabled={isSubmitting}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             type="submit"
@@ -530,12 +530,12 @@ export default function NewStudentPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Création...
+                {tx("screens.common.creation")}
               </>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Créer l'étudiant
+                {tx("screens.academic.students.new.page.creerLEtudiant")}
               </>
             )}
           </Button>

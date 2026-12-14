@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import {
   BarChart3,
@@ -27,7 +28,7 @@ interface RSOSidebarProps {
 const rsoMenuItems = [
   {
     icon: BarChart3,
-    label: 'Tableau de Bord',
+    get label() { return tx("screens.common.tableauDeBord"); },
     href: '/rso/admin/dashboard',
   },
 ];
@@ -35,37 +36,37 @@ const rsoMenuItems = [
 const rsoAdminMenuItems = [
   {
     icon: Users,
-    label: 'Gestion Utilisateurs',
+    get label() { return tx("screens.common.gestionUtilisateurs"); },
     href: '/rso/admin/users',
   },
   {
     icon: Activity,
-    label: 'Gestion Activités',
+    get label() { return tx("screens.common.gestionActivites"); },
     href: '/rso/admin/activities',
   },
   {
     icon: Building,
-    label: 'Gestion Installations',
+    get label() { return tx("screens.common.gestionInstallations"); },
     href: '/rso/admin/installations',
   },
   {
     icon: BarChart3,
-    label: 'Statistiques Installations',
+    get label() { return tx("screens.components.rso.admin.rSOSidebar.statistiquesInstallations"); },
     href: '/rso/admin/installations/dashboard',
   },
   {
     icon: Calendar,
-    label: 'Gestion des Années',
+    get label() { return tx("screens.components.rso.admin.rSOSidebar.gestionDesAnnees"); },
     href: '/rso/admin/annees',
   },
   {
     icon: FileText,
-    label: 'Journaux d\'Activité',
+    get label() { return tx("screens.components.rso.admin.rSOSidebar.journauxDActivite"); },
     href: '/rso/admin/activity-logs',
   },
   {
     icon: Key,
-    label: 'Permissions',
+    get label() { return tx("screens.components.rso.admin.rSOSidebar.permissions"); },
     href: '/rso/admin/permissions',
   },
 ];
@@ -124,14 +125,14 @@ export function RSOSidebar({ onCloseMobileMenu }: RSOSidebarProps) {
           <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
             <Shield className="w-5 h-5 text-white" />
           </div>
-          <span className="text-white font-normal text-xs tracking-wide">RSO-PFSO</span>
+          <span className="text-white font-normal text-xs tracking-wide">{tx("screens.common.rsoPfso")}</span>
         </div>
         {/* Mobile close button */}
         {onCloseMobileMenu && (
           <button
             onClick={onCloseMobileMenu}
             className="md:hidden p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-md transition-colors"
-            aria-label="Close menu"
+            aria-label={tx("screens.common.closeMenu")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -174,7 +175,7 @@ export function RSOSidebar({ onCloseMobileMenu }: RSOSidebarProps) {
             >
               <div className="flex items-center space-x-3">
                 <Shield className="w-5 h-5" />
-                <span>Administration</span>
+                <span>{tx("screens.common.administration")}</span>
               </div>
               {isAdminExpanded ? (
                 <ChevronDown className="w-5 h-5" />
@@ -218,7 +219,7 @@ export function RSOSidebar({ onCloseMobileMenu }: RSOSidebarProps) {
           className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-[16px] font-normal text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
         >
           <LogOut className="w-5 h-5" />
-          <span>Déconnexion</span>
+          <span>{tx("screens.common.deconnexion")}</span>
         </button>
       </div>
     </div>

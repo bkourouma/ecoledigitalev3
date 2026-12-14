@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -25,12 +26,12 @@ import { useProfessionalUeSessionsList } from "@/lib/hooks/use-professional-cata
 const LIST_URL = "/professionnel/admin/sessions";
 
 const STATUT_LABEL: Record<string, string> = {
-  brouillon: "Brouillon",
-  ouvert: "Ouvert",
-  complet: "Complet",
-  en_cours: "En cours",
-  termine: "Terminé",
-  annule: "Annulé",
+  get brouillon() { return tx("screens.common.brouillon"); },
+  get ouvert() { return tx("screens.common.ouvert"); },
+  get complet() { return tx("screens.common.complet"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.termine"); },
+  get annule() { return tx("screens.common.annule"); },
 };
 
 const STATUT_CHIP: Record<string, string> = {
@@ -123,7 +124,7 @@ export default function SemestreSessionsDetailPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-3">Chargement…</p>
+            <p className="text-gray-600 mt-3">{tx("screens.common.chargement")}</p>
           </CardContent>
         </Card>
       </div>
@@ -137,11 +138,11 @@ export default function SemestreSessionsDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
-              Classes — {semestre?.libelle ?? "Semestre"}
+              {txn("screens.professionnel.admin.sessions.semestre.pId.page.classes", { value: semestre?.libelle ?? tx("screens.common.semestre") })}
             </h1>
             <p className="whitespace-nowrap text-muted-foreground flex items-center gap-1.5 text-sm md:text-base">
               <Layers className="h-4 w-4" />
@@ -156,15 +157,15 @@ export default function SemestreSessionsDetailPage() {
           onClick={() => router.push(`${LIST_URL}/new`)}
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
         >
-          Ouvrir une classe
+          {tx("screens.common.ouvrirUneClasse")}
         </Button>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatCard label="Classes (UE)" value={sessions.length} icon={CalendarRange} gradient="from-green-500 to-emerald-600" />
-        <StatCard label="Lots" value={batches.length} icon={Layers} gradient="from-indigo-500 to-purple-600" />
-        <StatCard label="Crédits" value={totalUv} icon={GraduationCap} gradient="from-purple-500 to-pink-600" />
+        <StatCard label={tx("screens.professionnel.admin.sessions.semestre.pId.page.classesUe")} value={sessions.length} icon={CalendarRange} gradient="from-green-500 to-emerald-600" />
+        <StatCard label={tx("screens.professionnel.admin.sessions.semestre.pId.page.lots")} value={batches.length} icon={Layers} gradient="from-indigo-500 to-purple-600" />
+        <StatCard label={tx("screens.common.credits2")} value={totalUv} icon={GraduationCap} gradient="from-purple-500 to-pink-600" />
       </div>
 
       {/* Lots de classes */}
@@ -174,12 +175,12 @@ export default function SemestreSessionsDetailPage() {
             <div className="bg-gradient-to-br from-green-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center">
               <CalendarRange className="h-8 w-8 text-green-600" />
             </div>
-            <p className="text-gray-600">Aucune classe ouverte pour ce semestre.</p>
+            <p className="text-gray-600">{tx("screens.professionnel.admin.sessions.semestre.pId.page.aucuneClasseOuvertePourCeSemestre")}</p>
             <Button
               onClick={() => router.push(`${LIST_URL}/new`)}
               className="bg-gradient-to-r from-green-500 to-blue-600 text-white"
             >
-              Créer des classes
+              {tx("screens.professionnel.admin.sessions.semestre.pId.page.creerDesClasses")}
             </Button>
           </CardContent>
         </Card>
@@ -208,11 +209,11 @@ export default function SemestreSessionsDetailPage() {
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                     <tr>
-                      <th className="py-2 pr-3">Code</th>
+                      <th className="py-2 pr-3">{tx("screens.common.code")}</th>
                       <th className="py-2 pr-3">UE</th>
-                      <th className="py-2 pr-3">Crédits</th>
-                      <th className="py-2 pr-3">Inscrits</th>
-                      <th className="py-2 pr-3 text-right">Actions</th>
+                      <th className="py-2 pr-3">{tx("screens.common.credits2")}</th>
+                      <th className="py-2 pr-3">{tx("screens.common.inscrits")}</th>
+                      <th className="py-2 pr-3 text-right">{tx("screens.common.actions")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -234,7 +235,7 @@ export default function SemestreSessionsDetailPage() {
                                   size="sm"
                                   className="p-2"
                                   onClick={() => router.push(`${LIST_URL}/${s.id}`)}
-                                  title="Voir / affecter les enseignants"
+                                  title={tx("screens.professionnel.admin.sessions.semestre.pId.page.voirAffecterLesEnseignants")}
                                 >
                                   <Eye className="w-4 h-4" />
                                 </Button>
@@ -243,7 +244,7 @@ export default function SemestreSessionsDetailPage() {
                                   size="sm"
                                   className="p-2"
                                   onClick={() => router.push(`${LIST_URL}/${s.id}/edit`)}
-                                  title="Modifier"
+                                  title={tx("screens.common.modifier")}
                                 >
                                   <Edit className="w-4 h-4" />
                                 </Button>

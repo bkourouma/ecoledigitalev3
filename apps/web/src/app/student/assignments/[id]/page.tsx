@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -84,7 +85,7 @@ function StudentAssignmentDetailPageContent() {
             <Link href="/student/assignments">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Retour
+                {tx("screens.common.retour")}
               </Button>
             </Link>
             <div>
@@ -110,7 +111,7 @@ function StudentAssignmentDetailPageContent() {
 
   if (error) {
     // Parse error to determine type
-    const errorMessage = error?.message || 'Erreur inconnue';
+    const errorMessage = error?.message || tx("screens.common.erreurInconnue");
     const is404 = errorMessage.includes('404');
     const is500 = errorMessage.includes('500');
     const is403 = errorMessage.includes('403');
@@ -122,19 +123,19 @@ function StudentAssignmentDetailPageContent() {
             <Link href="/student/assignments">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
             </Link>
             <div>
               <h2 className="whitespace-nowrap font-bold text-red-400 text-2xl leading-tight md:text-3xl">
-                {is404 ? 'Devoir introuvable' : is403 ? 'Accès refusé' : 'Erreur de chargement'}
+                {is404 ? tx("screens.student.assignments.pId.page.devoirIntrouvable") : is403 ? tx("screens.common.accesRefuse") : tx("screens.common.erreurDeChargement")}
               </h2>
               <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
                 {is404 
-                  ? 'Ce devoir n\'existe pas ou n\'est pas assigné à vos cours' 
+                  ? tx("screens.student.assignments.pId.page.ceDevoirNExistePasOu") 
                   : is403
-                  ? 'Vous n\'avez pas accès à ce devoir'
-                  : 'Une erreur s\'est produite lors du chargement'}
+                  ? tx("screens.student.assignments.pId.page.vousNAvezPasAccesA")
+                  : tx("screens.student.assignments.pId.page.uneErreurSEstProduiteLors")}
               </p>
             </div>
           </div>
@@ -143,26 +144,26 @@ function StudentAssignmentDetailPageContent() {
               <div className="text-center">
                 <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {is404 ? 'Devoir non accessible' : is500 ? 'Erreur serveur' : 'Erreur de chargement'}
+                  {is404 ? tx("screens.student.assignments.pId.page.devoirNonAccessible") : is500 ? tx("screens.student.assignments.pId.page.erreurServeur") : tx("screens.common.erreurDeChargement")}
                 </h3>
                 <p className="text-muted-foreground mb-4">
                   {is404 
-                    ? 'Ce devoir n\'existe pas ou n\'est pas assigné à vos cours. Veuillez vérifier que vous êtes inscrit dans le cours concerné.' 
+                    ? tx("screens.student.assignments.pId.page.ceDevoirNExistePasOu2") 
                     : is500
-                    ? 'Une erreur s\'est produite sur le serveur. Veuillez réessayer dans quelques instants.'
-                    : error?.message || 'Une erreur s\'est produite lors du chargement du devoir.'}
+                    ? tx("screens.student.assignments.pId.page.uneErreurSEstProduiteSur")
+                    : error?.message || tx("screens.student.assignments.pId.page.uneErreurSEstProduiteLors2")}
                 </p>
                 <div className="flex gap-3 justify-center">
                   <Link href="/student/assignments">
                     <Button variant="outline">
                       <ArrowLeft className="h-4 w-4 mr-2" />
-                      Retour aux devoirs
+                      {tx("screens.student.assignments.pId.page.retourAuxDevoirs")}
                     </Button>
                   </Link>
                   {!is404 && (
                     <Button onClick={() => window.location.reload()}>
                       <Loader2 className="h-4 w-4 mr-2" />
-                      Réessayer
+                      {tx("screens.common.reessayer")}
                     </Button>
                   )}
                 </div>
@@ -182,12 +183,12 @@ function StudentAssignmentDetailPageContent() {
             <Link href="/student/assignments">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
             </Link>
             <div>
-              <h2 className="whitespace-nowrap font-bold text-foreground text-2xl leading-tight md:text-3xl">Devoir introuvable</h2>
-              <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">Ce devoir n'existe pas ou vous n'y avez pas accès</p>
+              <h2 className="whitespace-nowrap font-bold text-foreground text-2xl leading-tight md:text-3xl">{tx("screens.student.assignments.pId.page.devoirIntrouvable")}</h2>
+              <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{tx("screens.student.assignments.pId.page.ceDevoirNExistePasOu3")}</p>
             </div>
           </div>
         </div>
@@ -210,25 +211,25 @@ function StudentAssignmentDetailPageContent() {
       case 'pending':
         return (
           <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">
-            En attente
+            {tx("screens.common.enAttente2")}
           </Badge>
         );
       case 'in_progress':
         return (
           <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">
-            En cours
+            {tx("screens.common.enCours")}
           </Badge>
         );
       case 'submitted':
         return (
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">
-            Soumis
+            {tx("screens.common.soumis")}
           </Badge>
         );
       case 'graded':
         return (
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
-            Noté
+            {tx("screens.common.note2")}
           </Badge>
         );
       default:
@@ -243,17 +244,17 @@ function StudentAssignmentDetailPageContent() {
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case 'high':
-        return <Badge variant="destructive">Priorité élevée</Badge>;
+        return <Badge variant="destructive">{tx("screens.student.assignments.pId.page.prioriteElevee")}</Badge>;
       case 'medium':
         return (
           <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">
-            Priorité moyenne
+            {tx("screens.student.assignments.pId.page.prioriteMoyenne")}
           </Badge>
         );
       case 'low':
         return (
           <Badge variant="outline" className="border-border bg-muted/50 text-muted-foreground">
-            Priorité faible
+            {tx("screens.student.assignments.pId.page.prioriteFaible")}
           </Badge>
         );
       default:
@@ -271,21 +272,21 @@ function StudentAssignmentDetailPageContent() {
         return (
           <Badge variant="outline" className="border-violet-500/40 bg-violet-500/15 text-violet-200">
             <Upload className="h-3 w-3 mr-1 shrink-0" />
-            Fichier
+            {tx("screens.common.fichier")}
           </Badge>
         );
       case 'text':
         return (
           <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">
             <Edit className="h-3 w-3 mr-1 shrink-0" />
-            Texte
+            {tx("screens.student.assignments.pId.page.texte")}
           </Badge>
         );
       case 'online':
         return (
           <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">
             <Eye className="h-3 w-3 mr-1 shrink-0" />
-            En ligne
+            {tx("screens.common.enLigne")}
           </Badge>
         );
       default:
@@ -319,7 +320,7 @@ function StudentAssignmentDetailPageContent() {
             <Link href="/student/assignments" className="shrink-0">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Retour
+                {tx("screens.common.retour")}
               </Button>
             </Link>
             <div className="min-w-0">
@@ -343,12 +344,12 @@ function StudentAssignmentDetailPageContent() {
           <div className="text-left sm:text-right shrink-0">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-1">
               <Calendar className="h-4 w-4 shrink-0" />
-              <span>Échéance : {formatDate(assignment.due_date)}</span>
-              {isOverdue() && <AlertCircle className="h-4 w-4 text-red-400 shrink-0" aria-label="En retard" />}
+              <span>{txn("screens.student.assignments.pId.page.echeance", { due_date: formatDate(assignment.due_date) })}</span>
+              {isOverdue() && <AlertCircle className="h-4 w-4 text-red-400 shrink-0" aria-label={tx("screens.common.enRetard2")} />}
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Target className="h-4 w-4 shrink-0" />
-              <span>{assignment.max_points} points</span>
+              <span>{txn("screens.student.assignments.pId.page.points", { max_points: assignment.max_points })}</span>
             </div>
           </div>
         </div>
@@ -356,9 +357,9 @@ function StudentAssignmentDetailPageContent() {
         {/* Main Content */}
         <Tabs defaultValue="details" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3 bg-muted/50">
-            <TabsTrigger value="details" className="data-[state=active]:text-foreground">Détails</TabsTrigger>
-            <TabsTrigger value="submission" className="data-[state=active]:text-foreground">Ma soumission</TabsTrigger>
-            <TabsTrigger value="feedback" className="data-[state=active]:text-foreground">Feedback</TabsTrigger>
+            <TabsTrigger value="details" className="data-[state=active]:text-foreground">{tx("screens.common.details")}</TabsTrigger>
+            <TabsTrigger value="submission" className="data-[state=active]:text-foreground">{tx("screens.student.assignments.pId.page.maSoumission")}</TabsTrigger>
+            <TabsTrigger value="feedback" className="data-[state=active]:text-foreground">{tx("screens.student.assignments.pId.page.feedback")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="space-y-6">
@@ -367,18 +368,18 @@ function StudentAssignmentDetailPageContent() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <FileText className="h-5 w-5 text-emerald-400 shrink-0" />
-                  Description du devoir
+                  {tx("screens.student.assignments.pId.page.descriptionDuDevoir")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-foreground/90 whitespace-pre-wrap">
-                  {assignment.description || 'Aucune description fournie.'}
+                  {assignment.description || tx("screens.common.aucuneDescriptionFournie")}
                 </p>
                 
                 {/* Subject Content for PDF assignments */}
                 {assignment.submission_type === 'homework' && assignment.subject_content && (
                   <div className="mt-4 p-4 rounded-lg border border-sky-500/30 bg-sky-500/10">
-                    <h4 className="font-medium text-sky-200 mb-2">Sujet du devoir</h4>
+                    <h4 className="font-medium text-sky-200 mb-2">{tx("screens.common.sujetDuDevoir")}</h4>
                     <p className="text-foreground/90 whitespace-pre-wrap">{assignment.subject_content}</p>
                   </div>
                 )}
@@ -392,8 +393,8 @@ function StudentAssignmentDetailPageContent() {
                           <FileText className="h-5 w-5 text-red-400" />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="font-medium text-foreground">Document PDF du devoir</h4>
-                          <p className="text-sm text-muted-foreground">Télécharger le document joint</p>
+                          <h4 className="font-medium text-foreground">{tx("screens.common.documentPdfDuDevoir")}</h4>
+                          <p className="text-sm text-muted-foreground">{tx("screens.student.assignments.pId.page.telechargerLeDocumentJoint")}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
@@ -413,7 +414,7 @@ function StudentAssignmentDetailPageContent() {
             {/* Assignment Info */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-foreground">Informations</CardTitle>
+                <CardTitle className="text-foreground">{tx("screens.common.informations")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -422,7 +423,7 @@ function StudentAssignmentDetailPageContent() {
                       <FileText className="h-4 w-4 text-emerald-400" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">Type de soumission</p>
+                      <p className="text-sm font-medium text-foreground">{tx("screens.student.assignments.pId.page.typeDeSoumission")}</p>
                       <div className="mt-1">
                         {getSubmissionTypeBadge(assignment.submission_type)}
                       </div>
@@ -433,8 +434,8 @@ function StudentAssignmentDetailPageContent() {
                       <Target className="h-4 w-4 text-sky-400" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-foreground">Points maximum</p>
-                      <p className="text-sm text-muted-foreground">{assignment.max_points} points</p>
+                      <p className="text-sm font-medium text-foreground">{tx("screens.student.assignments.pId.page.pointsMaximum")}</p>
+                      <p className="text-sm text-muted-foreground">{txn("screens.student.assignments.pId.page.points", { max_points: assignment.max_points })}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -442,7 +443,7 @@ function StudentAssignmentDetailPageContent() {
                       <Calendar className="h-4 w-4 text-amber-400" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-foreground">Date d'échéance</p>
+                      <p className="text-sm font-medium text-foreground">{tx("screens.common.dateDEcheance2")}</p>
                       <p className="text-sm text-muted-foreground">{formatDate(assignment.due_date)}</p>
                     </div>
                   </div>
@@ -452,7 +453,7 @@ function StudentAssignmentDetailPageContent() {
                         <CheckCircle className="h-4 w-4 text-emerald-400" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-foreground">Soumis le</p>
+                        <p className="text-sm font-medium text-foreground">{tx("screens.common.soumisLe")}</p>
                         <p className="text-sm text-muted-foreground">{formatDate(assignment.submitted_at)}</p>
                       </div>
                     </div>
@@ -472,25 +473,25 @@ function StudentAssignmentDetailPageContent() {
                       <FileText className="h-4 w-4 text-emerald-400" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-medium text-foreground">Statut de la soumission</p>
+                      <p className="font-medium text-foreground">{tx("screens.student.assignments.pId.page.statutDeLaSoumission")}</p>
                       <p className="text-sm text-muted-foreground">
-                        {submissionStatus === 'pending' && 'Aucune soumission commencée'}
-                        {submissionStatus === 'in_progress' && 'Travail en cours de rédaction'}
-                        {submissionStatus === 'submitted' && 'Travail soumis, en attente de correction'}
-                        {submissionStatus === 'graded' && 'Travail corrigé et noté'}
+                        {submissionStatus === 'pending' && tx("screens.student.assignments.pId.page.aucuneSoumissionCommencee")}
+                        {submissionStatus === 'in_progress' && tx("screens.student.assignments.pId.page.travailEnCoursDeRedaction")}
+                        {submissionStatus === 'submitted' && tx("screens.student.assignments.pId.page.travailSoumisEnAttenteDeCorrection")}
+                        {submissionStatus === 'graded' && tx("screens.student.assignments.pId.page.travailCorrigeEtNote")}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Soumissions : {assignment.submission_count || 0}/{assignment.max_attempts || 2}
+                        {txn("screens.student.assignments.pId.page.soumissions", { value: assignment.submission_count || 0, value2: assignment.max_attempts || 2 })}
                       </p>
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {getStatusBadge(submissionStatus)}
                     {isOverdue() && submissionStatus !== 'submitted' && submissionStatus !== 'graded' && (
-                      <Badge variant="destructive">En retard</Badge>
+                      <Badge variant="destructive">{tx("screens.common.enRetard2")}</Badge>
                     )}
                     {!assignment.can_submit && (
-                      <Badge variant="destructive">Limite atteinte</Badge>
+                      <Badge variant="destructive">{tx("screens.student.assignments.pId.page.limiteAtteinte")}</Badge>
                     )}
                   </div>
                 </div>
@@ -529,7 +530,7 @@ function StudentAssignmentDetailPageContent() {
           <TabsContent value="feedback" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="text-foreground">Feedback et note</CardTitle>
+                <CardTitle className="text-foreground">{tx("screens.student.assignments.pId.page.feedbackEtNote")}</CardTitle>
               </CardHeader>
               <CardContent>
                 {assignment.status === 'graded' ? (
@@ -540,7 +541,7 @@ function StudentAssignmentDetailPageContent() {
                           <Target className="h-6 w-6 text-emerald-400" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">Note obtenue</p>
+                          <p className="text-sm font-medium text-foreground">{tx("screens.student.assignments.pId.page.noteObtenue")}</p>
                           <p className="text-2xl font-bold text-emerald-400">
                             {assignment.grade}/{assignment.max_points}
                           </p>
@@ -549,7 +550,7 @@ function StudentAssignmentDetailPageContent() {
                     )}
                     {assignment.feedback && (
                       <div className="p-4 rounded-lg border border-border bg-muted/40">
-                        <p className="text-sm font-medium text-foreground mb-2">Commentaires de l'enseignant</p>
+                        <p className="text-sm font-medium text-foreground mb-2">{tx("screens.common.commentairesDeLEnseignant")}</p>
                         <p className="text-foreground/90 whitespace-pre-wrap">{assignment.feedback}</p>
                       </div>
                     )}
@@ -558,12 +559,12 @@ function StudentAssignmentDetailPageContent() {
                   <div className="text-center py-8">
                     <Clock className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                     <h3 className="text-lg font-semibold text-foreground mb-2">
-                      En attente de correction
+                      {tx("screens.student.assignments.pId.page.enAttenteDeCorrection")}
                     </h3>
                     <p className="text-muted-foreground">
                       {assignment.status === 'submitted' 
-                        ? 'Votre travail a été soumis et est en cours de correction.'
-                        : 'Soumettez votre travail pour recevoir une note et des commentaires.'
+                        ? tx("screens.student.assignments.pId.page.votreTravailAEteSoumisEt")
+                        : tx("screens.student.assignments.pId.page.soumettezVotreTravailPourRecevoirUne")
                       }
                     </p>
                   </div>
@@ -585,10 +586,10 @@ export default function StudentAssignmentDetailPage() {
           <div className="text-center max-w-md">
             <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-foreground mb-2">
-              Erreur de chargement du devoir
+              {tx("screens.student.assignments.pId.page.erreurDeChargementDuDevoir")}
             </h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Une erreur s'est produite lors du chargement des détails du devoir. Veuillez recharger la page.
+              {tx("screens.student.assignments.pId.page.uneErreurSEstProduiteLors3")}
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,17 +13,17 @@ import { NotificationPreference, NotificationPreferencesUpdate } from '@ecoledig
 import { useNotificationPreferences, useUpdateNotificationPreferences } from '@/lib/hooks/use-parent-settings';
 
 const NOTIFICATION_TYPES = [
-  { value: 'message', label: 'Messages', icon: MessageSquare },
-  { value: 'announcement', label: 'Annonces', icon: Bell },
-  { value: 'event', label: 'Événements', icon: Bell },
-  { value: 'grade', label: 'Notes', icon: Bell },
-  { value: 'payment', label: 'Paiements', icon: Bell },
-  { value: 'other', label: 'Autres', icon: Bell },
+  { value: 'message', get label() { return tx("screens.common.messages"); }, icon: MessageSquare },
+  { value: 'announcement', get label() { return tx("screens.common.annonces"); }, icon: Bell },
+  { value: 'event', get label() { return tx("screens.parent.components.settings.notificationPreferences.evenements"); }, icon: Bell },
+  { value: 'grade', get label() { return tx("screens.common.notes"); }, icon: Bell },
+  { value: 'payment', get label() { return tx("screens.common.paiements"); }, icon: Bell },
+  { value: 'other', get label() { return tx("screens.common.autres"); }, icon: Bell },
 ] as const;
 
 const DELIVERY_METHODS = [
   { value: 'email', label: 'Email', icon: Mail },
-  { value: 'in-app', label: 'Dans l\'application', icon: MessageSquare },
+  { value: 'in-app', get label() { return tx("screens.parent.components.settings.notificationPreferences.dansLApplication"); }, icon: MessageSquare },
   { value: 'sms', label: 'SMS', icon: Smartphone },
 ] as const;
 
@@ -76,7 +77,7 @@ export function NotificationPreferencesComponent() {
 
     for (const pref of preferences) {
       if (pref.enabled && (!pref.deliveryMethods || pref.deliveryMethods.length === 0)) {
-        errors[pref.notificationType] = 'Au moins une méthode de livraison doit être sélectionnée si les notifications sont activées';
+        errors[pref.notificationType] = tx("screens.parent.components.settings.notificationPreferences.auMoinsUneMethodeDeLivraison");
       }
     }
 
@@ -105,17 +106,17 @@ export function NotificationPreferencesComponent() {
       setFormErrors({});
     } catch (error: any) {
       console.error('Error updating notification preferences:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors de l\'enregistrement des préférences' });
+      setFormErrors({ submit: error.message || tx("screens.parent.components.settings.notificationPreferences.uneErreurEstSurvenueLorsDe") });
     }
   };
 
   // Loading state
   if (isLoading) {
     return (
-      <Card role="region" aria-label="Chargement des préférences de notification">
+      <Card role="region" aria-label={tx("screens.parent.components.settings.notificationPreferences.chargementDesPreferencesDeNotification")}>
         <CardHeader>
-          <CardTitle>Préférences de notification</CardTitle>
-          <CardDescription>Configurez vos préférences de notification</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.notificationPreferences.preferencesDeNotification")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.notificationPreferences.configurezVosPreferencesDeNotification")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -131,24 +132,24 @@ export function NotificationPreferencesComponent() {
   // Error state
   if (error) {
     return (
-      <Card role="alert" aria-live="polite" aria-label="Erreur de chargement des préférences de notification">
+      <Card role="alert" aria-live="polite" aria-label={tx("screens.parent.components.settings.notificationPreferences.erreurDeChargementDesPreferencesDe")}>
         <CardHeader>
-          <CardTitle>Préférences de notification</CardTitle>
-          <CardDescription>Configurez vos préférences de notification</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.notificationPreferences.preferencesDeNotification")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.notificationPreferences.configurezVosPreferencesDeNotification")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => window.location.reload()}
               className="mt-4"
-              aria-label="Réessayer de charger les préférences de notification"
+              aria-label={tx("screens.parent.components.settings.notificationPreferences.reessayerDeChargerLesPreferencesDe")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -161,8 +162,8 @@ export function NotificationPreferencesComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Préférences de notification</CardTitle>
-            <CardDescription>Configurez vos préférences de notification</CardDescription>
+            <CardTitle>{tx("screens.parent.components.settings.notificationPreferences.preferencesDeNotification")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.settings.notificationPreferences.configurezVosPreferencesDeNotification")}</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -189,7 +190,7 @@ export function NotificationPreferencesComponent() {
                         {typeConfig?.label || pref.notificationType}
                       </Label>
                       <p className="text-sm text-gray-500">
-                        Recevoir des notifications pour {typeConfig?.label.toLowerCase() || pref.notificationType}
+                        {txn("screens.parent.components.settings.notificationPreferences.recevoirDesNotificationsPour", { value: typeConfig?.label.toLowerCase() || pref.notificationType })}
                       </p>
                     </div>
                   </div>
@@ -202,7 +203,7 @@ export function NotificationPreferencesComponent() {
 
                 {pref.enabled && (
                   <div className="ml-8 space-y-3 pt-2 border-t">
-                    <Label className="text-sm font-medium">Méthodes de livraison</Label>
+                    <Label className="text-sm font-medium">{tx("screens.parent.components.settings.notificationPreferences.methodesDeLivraison")}</Label>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {DELIVERY_METHODS.map((method) => {
                         const MethodIcon = method.icon;
@@ -244,12 +245,12 @@ export function NotificationPreferencesComponent() {
               {(updatePreferences.isPending) ? (
                 <>
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                  Enregistrement...
+                  {tx("screens.common.enregistrement")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4" />
-                  Enregistrer les préférences
+                  {tx("screens.parent.components.settings.notificationPreferences.enregistrerLesPreferences")}
                 </>
               )}
             </Button>

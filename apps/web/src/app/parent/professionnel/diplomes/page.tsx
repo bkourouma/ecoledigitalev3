@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Card,
@@ -34,10 +35,10 @@ export default function ParentDiplomasPage() {
     <div className="space-y-8 max-w-5xl mx-auto p-6">
       <div>
         <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Diplômes de mon enfant
+          {tx("screens.common.diplomesDeMonEnfant")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Consultation en lecture seule des diplômes professionnels et de leur progression.
+          {tx("screens.parent.professionnel.diplomes.page.consultationEnLectureSeuleDesDiplomes")}
         </p>
       </div>
 
@@ -45,11 +46,11 @@ export default function ParentDiplomasPage() {
       <Card className="shadow-lg">
         <CardContent className="p-6">
           <div className="w-full lg:w-[32rem]">
-            <label className="text-sm font-medium mb-1.5 block">Enfant</label>
+            <label className="text-sm font-medium mb-1.5 block">{tx("screens.common.enfant2")}</label>
             <Select value={childId || undefined} onValueChange={setChildId}>
               <SelectTrigger className="h-11">
                 <Users className="h-4 w-4 mr-2 text-muted-foreground" />
-                <SelectValue placeholder="Choisir un enfant" />
+                <SelectValue placeholder={tx("screens.common.choisirUnEnfant")} />
               </SelectTrigger>
               <SelectContent>
                 {children.map((c) => (
@@ -70,7 +71,7 @@ export default function ParentDiplomasPage() {
               <Users className="h-10 w-10 text-green-600" />
             </div>
             <p className="text-muted-foreground">
-              Sélectionnez un enfant pour consulter ses diplômes.
+              {tx("screens.parent.professionnel.diplomes.page.selectionnezUnEnfantPourConsulterSes")}
             </p>
           </CardContent>
         </Card>
@@ -80,7 +81,7 @@ export default function ParentDiplomasPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-4">Chargement des diplômes…</p>
+            <p className="text-gray-600 mt-4">{tx("screens.common.chargementDesDiplomes")}</p>
           </CardContent>
         </Card>
       )}
@@ -90,7 +91,7 @@ export default function ParentDiplomasPage() {
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-4">
-              {(diplomasQuery.error as Error)?.message ?? "Impossible de charger les diplômes."}
+              {(diplomasQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesDiplomes")}
             </p>
           </CardContent>
         </Card>
@@ -101,7 +102,7 @@ export default function ParentDiplomasPage() {
           <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
             <Award className="h-10 w-10 text-green-600" />
             <p className="text-muted-foreground">
-              Aucun diplôme disponible dans les programmes de cet enfant.
+              {tx("screens.parent.professionnel.diplomes.page.aucunDiplomeDisponibleDansLesProgrammes")}
             </p>
           </CardContent>
         </Card>
@@ -109,7 +110,7 @@ export default function ParentDiplomasPage() {
 
       {childId && obtenus.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">Diplômes obtenus</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{tx("screens.common.diplomesObtenus")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {obtenus.map((d) => (
               <ParentDiplomaCard key={d.diploma.id} summary={d} obtained />
@@ -120,7 +121,7 @@ export default function ParentDiplomasPage() {
 
       {childId && enCours.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">En cours</h2>
+          <h2 className="text-xl font-semibold text-gray-900">{tx("screens.common.enCours")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {enCours.map((d) => (
               <ParentDiplomaCard key={d.diploma.id} summary={d} />
@@ -152,7 +153,7 @@ function ParentDiplomaCard({
           {obtained ? (
             <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded bg-green-100 text-green-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Obtenu
+              {tx("screens.common.obtenu")}
             </span>
           ) : (
             <span className="text-xs font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-600">
@@ -169,11 +170,11 @@ function ParentDiplomaCard({
             />
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            {pct}% — cible {d.uv_required} UV
+            {txn("screens.common.cibleUv", { pct, uv_required: d.uv_required })}
           </p>
         </div>
         {obtained && summary.reference && (
-          <p className="text-xs text-gray-500">Référence : {summary.reference}</p>
+          <p className="text-xs text-gray-500">{txn("screens.common.reference2", { reference: summary.reference })}</p>
         )}
       </CardContent>
     </Card>

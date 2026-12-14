@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import {
   Loader2,
@@ -36,9 +37,9 @@ import type { OwnerUeCategorie } from "@ecoledigitale/contracts";
 
 
 const CATEGORIE_LABELS: Record<OwnerUeCategorie, string> = {
-  fondamentale: "Fondamentale",
-  specialite: "Spécialité",
-  culture_generale: "Culture générale",
+  get fondamentale() { return tx("screens.common.fondamentale"); },
+  get specialite() { return tx("screens.common.specialite"); },
+  get culture_generale() { return tx("screens.common.cultureGenerale"); },
 };
 
 /*
@@ -192,7 +193,7 @@ export function SanteReferentiel() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Analyse du référentiel…
+        {tx("screens.owner.structure.santeReferentiel.analyseDuReferentiel")}
       </div>
     );
   }
@@ -201,10 +202,10 @@ export function SanteReferentiel() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -213,7 +214,7 @@ export function SanteReferentiel() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Cycles, filières & classes"
+        title={tx("screens.common.cyclesFilieresClasses")}
         pdf={construireRapport}
       />
 
@@ -224,20 +225,20 @@ export function SanteReferentiel() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Filières actives"
+          label={tx("screens.owner.structure.santeReferentiel.filieresActives")}
           value={String(data.kpis.activeFilieres)}
           icon={BookOpen}
         />
-        <StatCard label="UE actives" value={String(data.kpis.activeUe)} icon={Library} />
-        <StatCard label="ECUE actives" value={String(data.kpis.activeEcue)} icon={Library} />
+        <StatCard label={tx("screens.common.ueActives")} value={String(data.kpis.activeUe)} icon={Library} />
+        <StatCard label={tx("screens.common.ecueActives")} value={String(data.kpis.activeEcue)} icon={Library} />
         <StatCard
-          label="Crédits par semestre"
+          label={tx("screens.owner.structure.santeReferentiel.creditsParSemestre")}
           value={
             data.kpis.avgCreditsPerSemestre === null
               ? "—"
               : data.kpis.avgCreditsPerSemestre.toFixed(1)
           }
-          hint="Moyenne des Σ crédits ECUE"
+          hint={tx("screens.owner.structure.santeReferentiel.moyenneDesCreditsEcue")}
           icon={GitMerge}
         />
       </div>
@@ -254,28 +255,28 @@ export function SanteReferentiel() {
       */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Classes</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.classes")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Classe</TableHead>
-                <TableHead>Cycle</TableHead>
-                <TableHead className="text-right">Semestres</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead>{tx("screens.common.cycle")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.semestres")}</TableHead>
                 <TableHead className="text-right">UE</TableHead>
-                <TableHead className="text-right">Crédits</TableHead>
-                <TableHead className="text-right">Ouvertures</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">CA théorique</TableHead>
-                <TableHead className="text-right">Encaissé</TableHead>
+                <TableHead className="text-right">{tx("screens.common.credits2")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.ouvertures")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.structure.santeReferentiel.caTheorique")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.filieres.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={9} className="text-sm text-muted-foreground">
-                    Aucune classe sur ce périmètre.
+                    {tx("screens.common.aucuneClasseSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -301,7 +302,7 @@ export function SanteReferentiel() {
                         )}
                         title={
                           mismatch
-                            ? `UV déclarés : ${f.sumNbUv} — la pondération utilise les crédits`
+                            ? tx("screens.owner.structure.santeReferentiel.uvDeclaresLaPonderationUtiliseLes", { sumNbUv: f.sumNbUv })
                             : undefined
                         }
                       >
@@ -321,14 +322,14 @@ export function SanteReferentiel() {
                       <TableCell className="text-right tabular-nums">
                         {f.caTheorique === null ? (
                           <span className="text-xs italic text-muted-foreground">
-                            non tarifée
+                            {tx("screens.common.nonTarifee")}
                           </span>
                         ) : (
                           <>
                             {formatFcfa(f.caTheorique)}
                             {f.lotsFacturables !== f.studentCount && (
                               <div className="text-xs text-muted-foreground">
-                                sur {f.lotsFacturables} lot(s) facturable(s)
+                                {txn("screens.owner.structure.santeReferentiel.surLotSFacturableS", { lotsFacturables: f.lotsFacturables })}
                               </div>
                             )}
                           </>
@@ -353,26 +354,26 @@ export function SanteReferentiel() {
       */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Barème de scolarité par classe</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.structure.santeReferentiel.baremeDeScolariteParClasse")}</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Classe</TableHead>
-                <TableHead>Cycle</TableHead>
-                <TableHead className="text-right">Inscription</TableHead>
-                <TableHead className="text-right">Scolarité</TableHead>
-                <TableHead className="text-right">Frais annexes</TableHead>
-                <TableHead className="text-right">Autres frais</TableHead>
-                <TableHead className="text-right">Total à payer</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead>{tx("screens.common.cycle")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.inscription")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.scolarite")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.fraisAnnexes")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.autresFrais")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.totalAPayer")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.filieres.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    Aucune classe sur ce périmètre.
+                    {tx("screens.common.aucuneClasseSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -385,7 +386,7 @@ export function SanteReferentiel() {
                         colSpan={5}
                         className="text-right text-xs italic text-muted-foreground"
                       >
-                        non tarifée
+                        {tx("screens.common.nonTarifee")}
                       </TableCell>
                     ) : (
                       <>

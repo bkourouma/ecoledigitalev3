@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -61,13 +62,13 @@ export function Receipts({
   const getFeeTypeLabel = (feeType: string) => {
     switch (feeType) {
       case 'tuition':
-        return 'Scolarité';
+        return tx("screens.common.scolarite");
       case 'inscription':
-        return 'Inscription';
+        return tx("screens.common.inscription");
       case 'annexes':
-        return 'Annexes';
+        return tx("screens.common.annexes");
       case 'autres':
-        return 'Autres';
+        return tx("screens.common.autres");
       default:
         return feeType;
     }
@@ -75,21 +76,21 @@ export function Receipts({
 
   // Get payment method label
   const getPaymentMethodLabel = (paymentMethod: string | null) => {
-    if (!paymentMethod) return 'Non spécifié';
+    if (!paymentMethod) return tx("screens.common.nonSpecifie");
 
     switch (paymentMethod) {
       case 'orange_money':
-        return 'Orange Money';
+        return tx("screens.common.orangeMoney");
       case 'mtn_money':
-        return 'MTN Mobile Money';
+        return tx("screens.common.mtnMobileMoney");
       case 'moov_money':
-        return 'Moov Money';
+        return tx("screens.common.moovMoney");
       case 'card':
-        return 'Carte Bancaire';
+        return tx("screens.common.carteBancaire");
       case 'bank_transfer':
-        return 'Virement Bancaire';
+        return tx("screens.common.virementBancaire2");
       case 'especes':
-        return 'Espèces';
+        return tx("screens.common.especes");
       default:
         return paymentMethod;
     }
@@ -124,16 +125,16 @@ export function Receipts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-emerald-600" />
-            Reçus de Paiement
+            {tx("screens.common.recusDePaiement")}
           </CardTitle>
           <CardDescription>
-            Consultez et téléchargez les reçus de paiement pour vos enfants
+            {tx("screens.parent.components.payments.receipts.consultezEtTelechargezLesRecusDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des reçus">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.payments.receipts.chargementDesRecus")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -147,16 +148,16 @@ export function Receipts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-emerald-600" />
-            Reçus de Paiement
+            {tx("screens.common.recusDePaiement")}
           </CardTitle>
           <CardDescription>
-            Consultez et téléchargez les reçus de paiement pour vos enfants
+            {tx("screens.parent.components.payments.receipts.consultezEtTelechargezLesRecusDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -169,10 +170,10 @@ export function Receipts({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Receipt className="h-5 w-5 text-emerald-600" />
-          Reçus de Paiement
+          {tx("screens.common.recusDePaiement")}
         </CardTitle>
         <CardDescription>
-          Consultez et téléchargez les reçus de paiement pour vos enfants
+          {tx("screens.parent.components.payments.receipts.consultezEtTelechargezLesRecusDe")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -181,32 +182,32 @@ export function Receipts({
           <div className="border border-gray-300 rounded-lg p-4 bg-white">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-5 w-5 text-gray-600" />
-              <h3 className="text-lg font-semibold text-gray-900">Filtres</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <div>
                 <label htmlFor="fee-type-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                  Type de frais
+                  {tx("screens.common.typeDeFrais2")}
                 </label>
                 <Select
                   value={filters.feeType || 'all'}
                   onValueChange={(value) => handleFilterChange('feeType', value === 'all' ? undefined : value as any)}
                 >
-                  <SelectTrigger id="fee-type-filter" className="w-full" aria-label="Filtrer par type de frais">
-                    <SelectValue placeholder="Tous les types" />
+                  <SelectTrigger id="fee-type-filter" className="w-full" aria-label={tx("screens.common.filtrerParTypeDeFrais")}>
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="tuition">Scolarité</SelectItem>
-                    <SelectItem value="inscription">Inscription</SelectItem>
-                    <SelectItem value="annexes">Annexes</SelectItem>
-                    <SelectItem value="autres">Autres</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="tuition">{tx("screens.common.scolarite")}</SelectItem>
+                    <SelectItem value="inscription">{tx("screens.common.inscription")}</SelectItem>
+                    <SelectItem value="annexes">{tx("screens.common.annexes")}</SelectItem>
+                    <SelectItem value="autres">{tx("screens.common.autres")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div>
                 <label htmlFor="start-date-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date de début
+                  {tx("screens.common.dateDeDebut2")}
                 </label>
                 <Input
                   id="start-date-filter"
@@ -214,12 +215,12 @@ export function Receipts({
                   value={filters.startDate || ''}
                   onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
                   className="w-full"
-                  aria-label="Filtrer par date de début"
+                  aria-label={tx("screens.parent.components.payments.receipts.filtrerParDateDeDebut")}
                 />
               </div>
               <div>
                 <label htmlFor="end-date-filter" className="block text-sm font-medium text-gray-700 mb-1">
-                  Date de fin
+                  {tx("screens.common.dateDeFin")}
                 </label>
                 <Input
                   id="end-date-filter"
@@ -227,7 +228,7 @@ export function Receipts({
                   value={filters.endDate || ''}
                   onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
                   className="w-full"
-                  aria-label="Filtrer par date de fin"
+                  aria-label={tx("screens.parent.components.payments.receipts.filtrerParDateDeFin")}
                 />
               </div>
             </div>
@@ -237,9 +238,9 @@ export function Receipts({
           {!receipts || receipts.length === 0 ? (
             <div className="text-center py-12 border border-gray-300 rounded-lg bg-white" role="status" aria-live="polite">
               <Receipt className="mx-auto h-16 w-16 text-gray-400 mb-4" aria-hidden="true" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun reçu</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.payments.receipts.aucunRecu")}</h3>
               <p className="text-gray-600">
-                Aucun reçu de paiement n'est disponible pour le moment.
+                {tx("screens.parent.components.payments.receipts.aucunRecuDePaiementNEst")}
               </p>
             </div>
           ) : (
@@ -254,7 +255,7 @@ export function Receipts({
                       {/* Receipt Info */}
                       <div className="flex items-center gap-3 mb-2">
                         <h4 className="text-lg font-semibold text-gray-900">
-                          Reçu #{receipt.receiptNumber}
+                          {txn("screens.parent.components.payments.receipts.recu", { receiptNumber: receipt.receiptNumber })}
                         </h4>
                         <Badge variant="outline" className="text-xs">
                           {getFeeTypeLabel(receipt.feeType)}
@@ -264,7 +265,7 @@ export function Receipts({
                       {/* Child Info */}
                       <div className="flex items-center gap-4 mb-2 text-sm text-gray-600">
                         <div className="flex items-center gap-1">
-                          <span className="font-medium">Enfant:</span>
+                          <span className="font-medium">{tx("screens.common.enfant")}</span>
                           <span>{receipt.childName}</span>
                         </div>
                       </div>
@@ -273,19 +274,19 @@ export function Receipts({
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-gray-600">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" aria-hidden="true" />
-                          <span className="font-medium">Date de paiement:</span>
+                          <span className="font-medium">{tx("screens.parent.components.payments.receipts.dateDePaiement")}</span>
                           <span>{formatDate(receipt.processedAt || receipt.generatedAt)}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="font-medium">Montant:</span>
+                          <span className="font-medium">{tx("screens.common.montant2")}</span>
                           <span className="font-bold text-gray-900">{formatCurrency(receipt.amount, receipt.currency || 'XOF')}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="font-medium">Méthode de paiement:</span>
+                          <span className="font-medium">{tx("screens.common.methodeDePaiement")}</span>
                           <span>{getPaymentMethodLabel(receipt.paymentMethod)}</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="font-medium">Date de génération:</span>
+                          <span className="font-medium">{tx("screens.parent.components.payments.receipts.dateDeGeneration")}</span>
                           <span>{formatDate(receipt.generatedAt)}</span>
                         </div>
                       </div>
@@ -298,20 +299,20 @@ export function Receipts({
                         size="sm"
                         onClick={() => handleView(receipt)}
                         className="flex items-center gap-1"
-                        aria-label={`Voir le reçu ${receipt.receiptNumber}`}
+                        aria-label={tx("screens.parent.components.payments.receipts.voirLeRecu", { receiptNumber: receipt.receiptNumber })}
                       >
                         <Eye className="h-4 w-4" />
-                        Voir
+                        {tx("screens.common.voir")}
                       </Button>
                       <Button
                         variant="default"
                         size="sm"
                         onClick={() => handleDownload(receipt)}
                         className="flex items-center gap-1"
-                        aria-label={`Télécharger le reçu ${receipt.receiptNumber}`}
+                        aria-label={tx("screens.parent.components.payments.receipts.telechargerLeRecu", { receiptNumber: receipt.receiptNumber })}
                       >
                         <Download className="h-4 w-4" />
-                        Télécharger
+                        {tx("screens.common.telecharger")}
                       </Button>
                     </div>
                   </div>
@@ -324,7 +325,7 @@ export function Receipts({
           {pagination && pagination.totalPages > 1 && (
             <div className="flex items-center justify-between border-t border-gray-200 pt-4">
               <div className="text-sm text-gray-600">
-                Affichage de {((pagination.page - 1) * pagination.limit) + 1} à {Math.min(pagination.page * pagination.limit, pagination.total)} sur {pagination.total} reçus
+                {txn("screens.parent.components.payments.receipts.affichageDeASurRecus", { value: ((pagination.page - 1) * pagination.limit) + 1, min: Math.min(pagination.page * pagination.limit, pagination.total), pagination: pagination.total })}
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -332,22 +333,22 @@ export function Receipts({
                   size="sm"
                   onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                   disabled={pagination.page === 1}
-                  aria-label="Page précédente"
+                  aria-label={tx("screens.common.pagePrecedente")}
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <div className="text-sm text-gray-600">
-                  Page {pagination.page} sur {pagination.totalPages}
+                  {txn("screens.common.pageSur", { page: pagination.page, totalPages: pagination.totalPages })}
                 </div>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                   disabled={pagination.page >= pagination.totalPages}
-                  aria-label="Page suivante"
+                  aria-label={tx("screens.common.pageSuivante")}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>

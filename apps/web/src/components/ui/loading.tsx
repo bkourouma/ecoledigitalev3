@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -32,7 +33,7 @@ interface LoadingStateProps {
 }
 
 export function LoadingState({ 
-  message = 'Chargement...', 
+  message = tx("screens.common.chargement2"), 
   size = 'md',
   className 
 }: LoadingStateProps) {
@@ -50,7 +51,7 @@ interface PageLoadingProps {
   message?: string;
 }
 
-export function PageLoading({ message = 'Chargement de la page...' }: PageLoadingProps) {
+export function PageLoading({ message = tx("screens.components.ui.loading.chargementDeLaPage") }: PageLoadingProps) {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">

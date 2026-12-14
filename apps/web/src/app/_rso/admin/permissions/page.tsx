@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -26,16 +27,16 @@ const API_BASE = "/api/v1/rso";
 
 
 const roleLabels: Record<string, string> = {
-  administrateur: "Administrateur",
-  rso_formateur: "RSO Formateur",
-  agent_pfso: "Agent PFSO",
-  agent_surete: "Agent Sûreté",
+  get administrateur() { return tx("screens.common.administrateur"); },
+  get rso_formateur() { return tx("screens.rso.admin.permissions.page.rsoFormateur"); },
+  get agent_pfso() { return tx("screens.rso.admin.permissions.page.agentPfso"); },
+  get agent_surete() { return tx("screens.rso.admin.permissions.page.agentSurete"); },
 };
 
 const moduleLabels: Record<string, string> = {
-  gestion_utilisateurs: "Gestion Utilisateurs",
-  gestion_activites: "Gestion Activités",
-  gestion_installations: "Gestion Installations",
+  get gestion_utilisateurs() { return tx("screens.common.gestionUtilisateurs"); },
+  get gestion_activites() { return tx("screens.common.gestionActivites"); },
+  get gestion_installations() { return tx("screens.common.gestionInstallations"); },
 };
 
 export default function RSOAdminPermissionsPage() {
@@ -70,7 +71,7 @@ export default function RSOAdminPermissionsPage() {
       setPermissions(result.permissions);
     } catch (err: any) {
       console.error("Error loading permissions:", err);
-      setError(err.message || "Erreur lors du chargement des permissions");
+      setError(err.message || tx("screens.rso.admin.permissions.page.erreurLorsDuChargementDesPermissions"));
     } finally {
       setLoading(false);
     }
@@ -92,15 +93,15 @@ export default function RSOAdminPermissionsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push("/rso/admin/dashboard")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex-1">
           <h1 className="whitespace-nowrap font-bold flex items-center gap-3 text-2xl leading-tight md:text-3xl">
             <Shield className="h-8 w-8" />
-            Gestion des Permissions
+            {tx("screens.rso.admin.permissions.page.gestionDesPermissions")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Visualisez et gérez les permissions par rôle et module
+            {tx("screens.rso.admin.permissions.page.visualisezEtGerezLesPermissionsPar")}
           </p>
         </div>
       </div>
@@ -115,9 +116,9 @@ export default function RSOAdminPermissionsPage() {
       {/* Permissions Matrix */}
       <Card>
         <CardHeader>
-          <CardTitle>Matrice des Permissions</CardTitle>
+          <CardTitle>{tx("screens.rso.admin.permissions.page.matriceDesPermissions")}</CardTitle>
           <CardDescription>
-            Les permissions sont configurées dans la base de données. Cette page affiche la configuration actuelle.
+            {tx("screens.rso.admin.permissions.page.lesPermissionsSontConfigureesDansLa")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -125,19 +126,19 @@ export default function RSOAdminPermissionsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Rôle</TableHead>
-                  <TableHead>Module</TableHead>
-                  <TableHead className="text-center">Créer</TableHead>
-                  <TableHead className="text-center">Lire</TableHead>
-                  <TableHead className="text-center">Modifier</TableHead>
-                  <TableHead className="text-center">Supprimer</TableHead>
+                  <TableHead>{tx("screens.common.role")}</TableHead>
+                  <TableHead>{tx("screens.rso.admin.permissions.page.module")}</TableHead>
+                  <TableHead className="text-center">{tx("screens.common.creer")}</TableHead>
+                  <TableHead className="text-center">{tx("screens.common.lire")}</TableHead>
+                  <TableHead className="text-center">{tx("screens.common.modifier")}</TableHead>
+                  <TableHead className="text-center">{tx("screens.common.supprimer")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {permissions.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                      Aucune permission trouvée
+                      {tx("screens.rso.admin.permissions.page.aucunePermissionTrouvee")}
                     </TableCell>
                   </TableRow>
                 ) : (

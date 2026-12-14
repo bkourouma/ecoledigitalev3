@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -52,15 +53,15 @@ export function AttendanceRecords({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'present':
-        return <Badge className="bg-green-100 text-green-800">Présent</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{tx("screens.common.present")}</Badge>;
       case 'absent':
-        return <Badge className="bg-red-100 text-red-800">Absent</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{tx("screens.common.absent")}</Badge>;
       case 'late':
-        return <Badge className="bg-yellow-100 text-yellow-800">En retard</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800">{tx("screens.common.enRetard2")}</Badge>;
       case 'excused':
-        return <Badge className="bg-blue-100 text-blue-800">Excusé</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{tx("screens.common.excuse")}</Badge>;
       case 'medical_leave':
-        return <Badge className="bg-purple-100 text-purple-800">Congé médical</Badge>;
+        return <Badge className="bg-purple-100 text-purple-800">{tx("screens.common.congeMedical")}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -98,16 +99,16 @@ export function AttendanceRecords({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Historique de Présence
+            {tx("screens.parent.components.attendanceRecords.historiqueDePresence")}
           </CardTitle>
           <CardDescription>
-            Enregistrements de présence avec pagination (20 par page)
+            {tx("screens.parent.components.attendanceRecords.enregistrementsDePresenceAvecPagination20")}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement de l'historique de présence">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.attendanceRecords.chargementDeLHistoriqueDePresence")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         </CardContent>
       </Card>
@@ -121,16 +122,16 @@ export function AttendanceRecords({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Historique de Présence
+            {tx("screens.parent.components.attendanceRecords.historiqueDePresence")}
           </CardTitle>
           <CardDescription>
-            Enregistrements de présence avec pagination (20 par page)
+            {tx("screens.parent.components.attendanceRecords.enregistrementsDePresenceAvecPagination20")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -145,18 +146,18 @@ export function AttendanceRecords({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Historique de Présence
+            {tx("screens.parent.components.attendanceRecords.historiqueDePresence")}
           </CardTitle>
           <CardDescription>
-            Enregistrements de présence avec pagination (20 par page)
+            {tx("screens.parent.components.attendanceRecords.enregistrementsDePresenceAvecPagination20")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
             <Calendar className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun enregistrement</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.attendanceRecords.aucunEnregistrement")}</h3>
             <p className="text-gray-600">
-              Aucun enregistrement de présence n'est disponible pour le moment.
+              {tx("screens.parent.components.attendanceRecords.aucunEnregistrementDePresenceNEst")}
             </p>
           </div>
         </CardContent>
@@ -169,13 +170,13 @@ export function AttendanceRecords({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-emerald-600" />
-          Historique de Présence
+          {tx("screens.parent.components.attendanceRecords.historiqueDePresence")}
         </CardTitle>
         <CardDescription>
           {pagination && (
             <span>
-              {pagination.total} enregistrement{pagination.total !== 1 ? 's' : ''} au total
-              {pagination.pages > 1 && ` - Page ${pagination.page} sur ${pagination.pages}`}
+              {txn("screens.parent.components.attendanceRecords.enregistrementAuTotal", { pagination: pagination.total, value: pagination.total !== 1 ? 's' : '' })}
+              {pagination.pages > 1 && (" " + tx("screens.parent.components.attendanceRecords.pageSur", { page: pagination.page, pages: pagination.pages }))}
             </span>
           )}
         </CardDescription>
@@ -219,7 +220,7 @@ export function AttendanceRecords({
                       {record.status === 'late' && record.arrivalTime && (
                         <div className="flex items-center gap-2 text-sm text-gray-700">
                           <Clock className="h-4 w-4 text-yellow-600" />
-                          <span>Heure d'arrivée : {formatTime(record.arrivalTime)}</span>
+                          <span>{txn("screens.parent.components.attendanceRecords.heureDArrivee", { arrivalTime: formatTime(record.arrivalTime) })}</span>
                         </div>
                       )}
 
@@ -228,7 +229,7 @@ export function AttendanceRecords({
                         <div className="flex items-start gap-2 text-sm text-gray-700">
                           <FileText className="h-4 w-4 text-blue-600 mt-0.5" />
                           <span>
-                            <span className="font-medium">Raison :</span> {record.excuseReason}
+                            <span className="font-medium">{tx("screens.common.raison")}</span> {record.excuseReason}
                           </span>
                         </div>
                       )}
@@ -251,7 +252,7 @@ export function AttendanceRecords({
           {pagination && pagination.pages > 1 && (
             <div className="flex items-center justify-between pt-4 border-t border-gray-200">
               <div className="text-sm text-gray-600">
-                Page {pagination.page} sur {pagination.pages}
+                {txn("screens.parent.components.attendanceRecords.pageSur2", { page: pagination.page, pages: pagination.pages })}
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -262,7 +263,7 @@ export function AttendanceRecords({
                   className="flex items-center gap-2"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <Button
                   variant="outline"
@@ -271,7 +272,7 @@ export function AttendanceRecords({
                   disabled={!pagination.hasMore}
                   className="flex items-center gap-2"
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>

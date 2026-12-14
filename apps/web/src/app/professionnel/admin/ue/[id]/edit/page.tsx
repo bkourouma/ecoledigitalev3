@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -65,7 +66,7 @@ export default function EditProfessionalUePage() {
     e.preventDefault();
     setError(null);
     if (!code.trim() || !libelle.trim()) {
-      setError("Le code et le libellé sont requis.");
+      setError(tx("screens.common.leCodeEtLeLibelleSont"));
       return;
     }
     try {
@@ -84,7 +85,7 @@ export default function EditProfessionalUePage() {
       });
       router.push(detailUrl);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLEnregistrement2"));
     }
   }
 
@@ -93,11 +94,11 @@ export default function EditProfessionalUePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(detailUrl)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'UE
+            {tx("screens.professionnel.admin.ue.pId.edit.page.modifierLUe")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{ue?.libelle}</p>
         </div>
@@ -119,24 +120,24 @@ export default function EditProfessionalUePage() {
         <div className="max-w-3xl mx-auto w-full">
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Informations de l'UE</CardTitle>
-              <CardDescription>La classe n'est pas modifiable après création.</CardDescription>
+              <CardTitle>{tx("screens.common.informationsDeLUe")}</CardTitle>
+              <CardDescription>{tx("screens.professionnel.admin.ue.pId.edit.page.laClasseNEstPasModifiable")}</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Code</label>
+                    <label className="text-sm font-medium">{tx("screens.common.code")}</label>
                     <Input value={code} onChange={(e) => setCode(e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Libellé</label>
+                    <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                     <Input value={libelle} onChange={(e) => setLibelle(e.target.value)} />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Description</label>
+                  <label className="text-sm font-medium">{tx("screens.common.description")}</label>
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
@@ -147,7 +148,7 @@ export default function EditProfessionalUePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Prix</label>
+                    <label className="text-sm font-medium">{tx("screens.common.prix")}</label>
                     <Input
                       type="number"
                       min={0}
@@ -157,11 +158,11 @@ export default function EditProfessionalUePage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Devise</label>
+                    <label className="text-sm font-medium">{tx("screens.professionnel.admin.ue.pId.edit.page.devise")}</label>
                     <Input value={devise} onChange={(e) => setDevise(e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Nombre d'UV</label>
+                    <label className="text-sm font-medium">{tx("screens.professionnel.admin.ue.pId.edit.page.nombreDUv")}</label>
                     <Input
                       type="number"
                       min={0}
@@ -170,19 +171,19 @@ export default function EditProfessionalUePage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Statut</label>
+                    <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
                     <Select value={statut} onValueChange={(v) => setStatut(v as "actif" | "inactif")}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Statut" />
+                        <SelectValue placeholder={tx("screens.common.statut")} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="actif">Actif</SelectItem>
-                        <SelectItem value="inactif">Inactif</SelectItem>
+                        <SelectItem value="actif">{tx("screens.common.actif")}</SelectItem>
+                        <SelectItem value="inactif">{tx("screens.common.inactif")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium">Catégorie (bulletin)</label>
+                    <label className="text-sm font-medium">{tx("screens.professionnel.admin.ue.pId.edit.page.categorieBulletin")}</label>
                     <Select
                       value={categorie || "none"}
                       onValueChange={(v) => setCategorie(v === "none" ? "" : v)}
@@ -191,10 +192,10 @@ export default function EditProfessionalUePage() {
                         <SelectValue placeholder="—" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="none">— Aucune —</SelectItem>
-                        <SelectItem value="fondamentale">Unité Fondamentale</SelectItem>
-                        <SelectItem value="specialite">Unité de Spécialité</SelectItem>
-                        <SelectItem value="culture_generale">Unité de Culture Générale</SelectItem>
+                        <SelectItem value="none">{tx("screens.common.aucune")}</SelectItem>
+                        <SelectItem value="fondamentale">{tx("screens.professionnel.admin.ue.pId.edit.page.uniteFondamentale")}</SelectItem>
+                        <SelectItem value="specialite">{tx("screens.professionnel.admin.ue.pId.edit.page.uniteDeSpecialite")}</SelectItem>
+                        <SelectItem value="culture_generale">{tx("screens.professionnel.admin.ue.pId.edit.page.uniteDeCultureGenerale")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -207,16 +208,16 @@ export default function EditProfessionalUePage() {
                     onClick={() => router.push(detailUrl)}
                     disabled={saving}
                   >
-                    Annuler
+                    {tx("screens.common.annuler")}
                   </Button>
                   <Button type="submit" disabled={saving}>
                     {saving ? (
                       <span className="flex items-center">
                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Enregistrement…
+                        {tx("screens.common.enregistrement2")}
                       </span>
                     ) : (
-                      "Enregistrer"
+                      tx("screens.common.enregistrer")
                     )}
                   </Button>
                 </div>

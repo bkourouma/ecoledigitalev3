@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useState } from 'react';
 import { Button } from '@ecoledigitale/ui';
 import { RefreshCw, AlertTriangle, Wifi, WifiOff } from 'lucide-react';
@@ -96,19 +97,19 @@ export function ChunkErrorRecovery({ onRetry, onReload }: ChunkErrorRecoveryProp
           </div>
           
           <h2 className="text-xl font-semibold text-gray-900 mb-2">
-            Erreur de Chargement
+            {tx("screens.common.erreurDeChargement2")}
           </h2>
           
           <p className="text-gray-600 mb-4 whitespace-nowrap text-sm md:text-base">
             {!isOnline 
-              ? 'Connexion internet perdue. Vérifiez votre connexion.'
-              : 'Une erreur de chargement s\'est produite. Cela peut être dû à une mise à jour de l\'application.'
+              ? tx("screens.components.chunkErrorRecovery.connexionInternetPerdueVerifiezVotreConnexio")
+              : tx("screens.components.chunkErrorRecovery.uneErreurDeChargementSEst")
             }
           </p>
           
           {retryCount > 0 && (
             <p className="text-xs text-gray-500 mb-2">
-              Tentative {retryCount}/3
+              {txn("screens.components.chunkErrorRecovery.tentative3", { retryCount })}
             </p>
           )}
         </div>
@@ -120,7 +121,7 @@ export function ChunkErrorRecovery({ onRetry, onReload }: ChunkErrorRecoveryProp
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 mr-2 ${isRetrying ? 'animate-spin' : ''}`} />
-            {isRetrying ? 'Récupération...' : 'Réessayer'}
+            {isRetrying ? tx("screens.components.chunkErrorRecovery.recuperation") : tx("screens.common.reessayer")}
           </Button>
           
           <Button 
@@ -128,17 +129,17 @@ export function ChunkErrorRecovery({ onRetry, onReload }: ChunkErrorRecoveryProp
             variant="outline"
             className="w-full"
           >
-            Recharger la page
+            {tx("screens.common.rechargerLaPage")}
           </Button>
         </div>
 
         <div className="mt-4 text-xs text-gray-500">
-          <p>Si le problème persiste :</p>
+          <p>{tx("screens.components.chunkErrorRecovery.siLeProblemePersiste")}</p>
           <ul className="mt-1 text-left list-disc list-inside space-y-1">
-            <li>Videz le cache de votre navigateur (Ctrl+Shift+R)</li>
-            <li>Utilisez un onglet de navigation privée</li>
-            <li>Vérifiez votre connexion internet</li>
-            <li>Contactez le support technique</li>
+            <li>{tx("screens.components.chunkErrorRecovery.videzLeCacheDeVotreNavigateur")}</li>
+            <li>{tx("screens.components.chunkErrorRecovery.utilisezUnOngletDeNavigationPrivee")}</li>
+            <li>{tx("screens.components.chunkErrorRecovery.verifiezVotreConnexionInternet")}</li>
+            <li>{tx("screens.components.chunkErrorRecovery.contactezLeSupportTechnique")}</li>
           </ul>
         </div>
       </div>

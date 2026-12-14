@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Button } from "@ecoledigitale/ui";
 import { Download, FileSpreadsheet, FileText } from "lucide-react";
 
@@ -15,7 +16,7 @@ export function ExportButtons({ onExport, className }: ExportButtonsProps) {
         variant="outline"
         size="sm"
         onClick={() => onExport('excel')}
-        title="Exporter en Excel"
+        title={tx("screens.common.exporterEnExcel")}
       >
         <FileSpreadsheet className="mr-2 h-4 w-4" />
         Excel
@@ -24,7 +25,7 @@ export function ExportButtons({ onExport, className }: ExportButtonsProps) {
         variant="outline"
         size="sm"
         onClick={() => onExport('pdf')}
-        title="Exporter en PDF"
+        title={tx("screens.common.exporterEnPdf")}
       >
         <FileText className="mr-2 h-4 w-4" />
         PDF

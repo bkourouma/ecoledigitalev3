@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useMemo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -52,13 +53,13 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !content.trim()) {
-      toast.error('Sujet et message requis');
+      toast.error(tx("screens.common.sujetEtMessageRequis"));
       return;
     }
     try {
       if (mode === 'single') {
         if (!selectedStudentId) {
-          toast.error('Sélectionnez un élève');
+          toast.error(tx("screens.teacher.components.communications.createMessageForm.selectionnezUnEleve"));
           return;
         }
         await createMessage.mutateAsync({
@@ -71,7 +72,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
         });
       } else if (mode === 'class') {
         if (selectedClass === 'all') {
-          toast.error('Choisissez une classe précise pour « toute la classe »');
+          toast.error(tx("screens.teacher.components.communications.createMessageForm.choisissezUneClassePrecisePourToute"));
           return;
         }
         await bulkParents.mutateAsync({
@@ -84,7 +85,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
         });
       } else {
         if (selectedStudentIds.length === 0) {
-          toast.error('Sélectionnez au moins un élève');
+          toast.error(tx("screens.common.selectionnezAuMoinsUnEleve"));
           return;
         }
         await bulkParents.mutateAsync({
@@ -96,7 +97,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
           sendEmail: channels.email,
         });
       }
-      toast.success('Message(s) envoyé(s)');
+      toast.success(tx("screens.teacher.components.communications.createMessageForm.messageSEnvoyeS"));
       setSelectedStudentId('');
       setSelectedStudentIds([]);
       setSubject('');
@@ -105,7 +106,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
       setChannels({ whatsapp: false, email: false });
       onSuccess?.();
     } catch (err: any) {
-      toast.error(err?.message || 'Erreur');
+      toast.error(err?.message || tx("screens.common.erreur"));
     }
   };
 
@@ -116,8 +117,8 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Messages aux parents</CardTitle>
-            <CardDescription>Un élève, plusieurs élèves, ou toute une classe (vos classes uniquement)</CardDescription>
+            <CardTitle>{tx("screens.teacher.components.communications.createMessageForm.messagesAuxParents")}</CardTitle>
+            <CardDescription>{tx("screens.teacher.components.communications.createMessageForm.unElevePlusieursElevesOuToute")}</CardDescription>
           </div>
           {onCancel && (
             <Button variant="ghost" size="icon" onClick={onCancel}>
@@ -132,31 +133,31 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="single" id="m1" />
               <Label htmlFor="m1" className="font-normal cursor-pointer text-sm">
-                Un élève
+                {tx("screens.teacher.components.communications.createMessageForm.unEleve")}
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="multi" id="m2" />
               <Label htmlFor="m2" className="font-normal cursor-pointer text-sm">
-                Plusieurs élèves
+                {tx("screens.common.plusieursEleves")}
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="class" id="m3" />
               <Label htmlFor="m3" className="font-normal cursor-pointer text-sm">
-                Toute une classe
+                {tx("screens.common.touteUneClasse")}
               </Label>
             </div>
           </RadioGroup>
 
           <div className="space-y-2">
-            <Label>Classe (filtre)</Label>
+            <Label>{tx("screens.teacher.components.communications.createMessageForm.classeFiltre")}</Label>
             <Select value={selectedClass} onValueChange={setSelectedClass}>
               <SelectTrigger>
-                <SelectValue placeholder="Classe" />
+                <SelectValue placeholder={tx("screens.common.classe")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Toutes mes classes</SelectItem>
+                <SelectItem value="all">{tx("screens.teacher.components.communications.createMessageForm.toutesMesClasses")}</SelectItem>
                 {classes.map((cls: { id: string; name: string }) => (
                   <SelectItem key={cls.id} value={cls.id}>
                     {cls.name}
@@ -168,10 +169,10 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
 
           {mode === 'single' && (
             <div className="space-y-2">
-              <Label>Étudiant *</Label>
+              <Label>{tx("screens.common.etudiant2")}</Label>
               <Select value={selectedStudentId} onValueChange={setSelectedStudentId} disabled={isLoadingStudents}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Sélectionner un étudiant" />
+                  <SelectValue placeholder={tx("screens.common.selectionnerUnEtudiant")} />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
                   {filteredStudents.map((student: { id: string; firstName: string; lastName: string; matricule?: string }) => (
@@ -187,7 +188,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
           {mode === 'multi' && (
             <div className="space-y-2">
               <div className="flex justify-between items-center">
-                <Label>Élèves *</Label>
+                <Label>{tx("screens.teacher.components.communications.createMessageForm.eleves")}</Label>
                 {filteredStudents.length > 0 && (
                   <Button
                     type="button"
@@ -195,7 +196,7 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
                     size="sm"
                     onClick={() => setSelectedStudentIds(filteredStudents.map((s: { id: string }) => s.id))}
                   >
-                    Tous (filtre)
+                    {tx("screens.teacher.components.communications.createMessageForm.tousFiltre")}
                   </Button>
                 )}
               </div>
@@ -214,33 +215,32 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
 
           {mode === 'class' && (
             <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-2">
-              Choisissez une classe précise dans le filtre ci-dessus (pas « Toutes mes classes »), puis validez pour
-              envoyer à tous les parents des élèves de cette classe.
+              {tx("screens.teacher.components.communications.createMessageForm.choisissezUneClassePreciseDansLe")}
             </p>
           )}
 
           <div className="space-y-2">
-            <Label>Sujet *</Label>
+            <Label>{tx("screens.common.sujet")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={pending} required />
           </div>
 
           <div className="space-y-2">
-            <Label>Priorité</Label>
+            <Label>{tx("screens.common.priorite")}</Label>
             <Select value={priorityLevel} onValueChange={(v) => setPriorityLevel(v as typeof priorityLevel)}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="low">Basse</SelectItem>
-                <SelectItem value="normal">Normale</SelectItem>
-                <SelectItem value="high">Haute</SelectItem>
-                <SelectItem value="urgent">Urgente</SelectItem>
+                <SelectItem value="low">{tx("screens.common.basse")}</SelectItem>
+                <SelectItem value="normal">{tx("screens.common.normale")}</SelectItem>
+                <SelectItem value="high">{tx("screens.common.haute")}</SelectItem>
+                <SelectItem value="urgent">{tx("screens.common.urgente")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label>Message *</Label>
+            <Label>{tx("screens.common.message2")}</Label>
             <Textarea rows={6} value={content} onChange={(e) => setContent(e.target.value)} disabled={pending} required />
           </div>
 
@@ -255,12 +255,12 @@ export function CreateMessageForm({ onSuccess, onCancel }: CreateMessageFormProp
           <div className="flex justify-end gap-2">
             {onCancel && (
               <Button type="button" variant="outline" onClick={onCancel}>
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
             )}
             <Button type="submit" disabled={pending}>
               {pending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Send className="h-4 w-4 mr-2" />}
-              Envoyer
+              {tx("screens.common.envoyer")}
             </Button>
           </div>
         </form>

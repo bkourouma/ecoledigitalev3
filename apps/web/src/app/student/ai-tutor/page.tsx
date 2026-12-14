@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
@@ -53,26 +54,26 @@ export default function AITutorPage() {
     {
       id: '1',
       type: 'study_tip',
-      title: 'Conseil d\'étude',
-      description: 'Réviser les formules de trigonométrie avant le prochain cours de mathématiques.',
+      title: tx("screens.student.aiTutor.page.conseilDEtude"),
+      description: tx("screens.student.aiTutor.page.reviserLesFormulesDeTrigonometrieAvant"),
       actionable: true,
-      actionLabel: 'Voir les formules'
+      actionLabel: tx("screens.student.aiTutor.page.voirLesFormules")
     },
     {
       id: '2',
       type: 'resource',
-      title: 'Ressource recommandée',
-      description: 'Vidéo explicative sur la mécanique quantique disponible.',
+      title: tx("screens.student.aiTutor.page.ressourceRecommandee"),
+      description: tx("screens.student.aiTutor.page.videoExplicativeSurLaMecaniqueQuantique"),
       actionable: true,
-      actionLabel: 'Regarder la vidéo'
+      actionLabel: tx("screens.student.aiTutor.page.regarderLaVideo")
     },
     {
       id: '3',
       type: 'reminder',
-      title: 'Rappel important',
-      description: 'Devoir de physique à rendre dans 3 jours.',
+      title: tx("screens.student.aiTutor.page.rappelImportant"),
+      description: tx("screens.student.aiTutor.page.devoirDePhysiqueARendreDans"),
       actionable: true,
-      actionLabel: 'Voir le devoir'
+      actionLabel: tx("screens.student.aiTutor.page.voirLeDevoir")
     }
   ]);
 
@@ -119,7 +120,7 @@ export default function AITutorPage() {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: `Je comprends votre question sur "${userMessage.content}". Voici une réponse détaillée qui devrait vous aider dans votre apprentissage. N'hésitez pas à me poser d'autres questions si vous avez besoin de clarifications supplémentaires.`,
+        content: tx("screens.student.aiTutor.page.jeComprendsVotreQuestionSurVoici", { content: userMessage.content }),
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, assistantMessage]);
@@ -182,16 +183,16 @@ export default function AITutorPage() {
               </div>
               <div>
                 <h1 className="font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                  Tuteur IA
+                  {tx("screens.common.tuteurIa")}
                 </h1>
                 <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                  Assistant intelligent pour votre apprentissage
+                  {tx("screens.student.aiTutor.page.assistantIntelligentPourVotreApprentissage")}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Sparkles className="w-4 h-4" />
-              <span>Contexte: Basé sur vos cours actuels</span>
+              <span>{tx("screens.student.aiTutor.page.contexteBaseSurVosCoursActuels")}</span>
             </div>
           </div>
         </div>
@@ -206,10 +207,10 @@ export default function AITutorPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MessageCircle className="w-5 h-5" />
-                  Conversation
+                  {tx("screens.common.conversation")}
                 </CardTitle>
                 <CardDescription>
-                  Posez vos questions et obtenez des réponses personnalisées
+                  {tx("screens.student.aiTutor.page.posezVosQuestionsEtObtenezDes")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col overflow-hidden">
@@ -219,11 +220,10 @@ export default function AITutorPage() {
                     <div className="flex flex-col items-center justify-center h-full text-center">
                       <Bot className="w-16 h-16 text-gray-300 mb-4" />
                       <h3 className="text-lg font-medium text-gray-900 mb-2">
-                        Commencez une conversation
+                        {tx("screens.student.aiTutor.page.commencezUneConversation")}
                       </h3>
                       <p className="text-gray-600 max-w-md">
-                        Posez une question sur vos cours, devoirs ou tout autre sujet académique.
-                        Je suis là pour vous aider !
+                        {tx("screens.student.aiTutor.page.posezUneQuestionSurVosCours")}
                       </p>
                     </div>
                   ) : (
@@ -265,7 +265,7 @@ export default function AITutorPage() {
                         <div className="flex items-center gap-2">
                           <Bot className="w-5 h-5" />
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span className="text-sm text-gray-600">Réflexion en cours...</span>
+                          <span className="text-sm text-gray-600">{tx("screens.student.aiTutor.page.reflexionEnCours")}</span>
                         </div>
                       </div>
                     </div>
@@ -279,7 +279,7 @@ export default function AITutorPage() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={handleKeyPress}
-                    placeholder="Posez une question..."
+                    placeholder={tx("screens.student.aiTutor.page.posezUneQuestion")}
                     disabled={isLoading}
                     className="flex-1"
                   />
@@ -303,9 +303,9 @@ export default function AITutorPage() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Recommandations</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.student.aiTutor.page.recommandations")}</CardTitle>
                 <CardDescription>
-                  Suggestions personnalisées pour votre apprentissage
+                  {tx("screens.student.aiTutor.page.suggestionsPersonnaliseesPourVotreApprentiss")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -343,17 +343,17 @@ export default function AITutorPage() {
             {/* Quick Questions */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Questions Rapides</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.student.aiTutor.page.questionsRapides")}</CardTitle>
                 <CardDescription>
-                  Cliquez pour poser une question courante
+                  {tx("screens.student.aiTutor.page.cliquezPourPoserUneQuestionCourante")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
                   {[
-                    'Comment résoudre une équation du second degré ?',
-                    'Quelle est la différence entre vitesse et accélération ?',
-                    'Expliquez-moi le théorème de Pythagore',
+                    tx("screens.student.aiTutor.page.commentResoudreUneEquationDuSecond"),
+                    tx("screens.student.aiTutor.page.quelleEstLaDifferenceEntreVitesse"),
+                    tx("screens.student.aiTutor.page.expliquezMoiLeTheoremeDePythagore"),
                   ].map((question, index) => (
                     <button
                       key={index}

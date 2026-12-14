@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -56,7 +57,7 @@ const downloadMaterial = async (materialId: string): Promise<void> => {
     // Use the download route that serves the file directly with authentication
   const response = await fetch(`/api/materials/${materialId}/download`);
   if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ error: 'Failed to download material' }));
+      const errorData = await response.json().catch(() => ({ error: tx("screens.academic.courses.pId.page.failedToDownloadMaterial") }));
       throw new Error(errorData.error || 'Failed to download material');
     }
     
@@ -145,14 +146,14 @@ export default function CourseDetailPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['materials', courseId] });
       toast({
-        title: "Success",
-        description: "Material deleted successfully",
+        title: tx("screens.academic.courses.pId.page.success"),
+        description: tx("screens.academic.courses.pId.page.materialDeletedSuccessfully"),
       });
     },
     onError: (error) => {
       toast({
-        title: "Error",
-        description: "Failed to delete material",
+        title: tx("screens.academic.courses.pId.page.error"),
+        description: tx("screens.academic.courses.pId.page.failedToDeleteMaterial"),
         variant: "destructive",
       });
     },
@@ -164,15 +165,15 @@ export default function CourseDetailPage() {
       await downloadMaterial(material.id);
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to download material",
+        title: tx("screens.academic.courses.pId.page.error"),
+        description: tx("screens.academic.courses.pId.page.failedToDownloadMaterial"),
         variant: "destructive",
       });
     }
   };
 
   const handleDelete = async (material: MaterialWithMetadata) => {
-    if (confirm(`Are you sure you want to delete "${material.title}"?`)) {
+    if (confirm(tx("screens.academic.courses.pId.page.areYouSureYouWantTo", { materialTitle: material.title }))) {
       deleteMutation.mutate(material.id);
     }
   };
@@ -181,8 +182,8 @@ export default function CourseDetailPage() {
     queryClient.invalidateQueries({ queryKey: ['materials', courseId] });
     setShowUpload(false);
     toast({
-      title: "Success",
-      description: `${uploadedMaterials.length} material(s) uploaded successfully`,
+      title: tx("screens.academic.courses.pId.page.success"),
+      description: tx("screens.academic.courses.pId.page.materialSUploadedSuccessfully", { uploadedMaterialsLength: uploadedMaterials.length }),
     });
   };
 
@@ -191,12 +192,12 @@ export default function CourseDetailPage() {
       await updateCourseMutation.mutateAsync({ id: courseId, data });
       setShowEditModal(false);
     } catch (e) {
-      toast({ title: "Erreur", description: "Échec de la mise à jour du cours", variant: "destructive" });
+      toast({ title: tx("screens.common.erreur"), description: tx("screens.academic.courses.pId.page.echecDeLaMiseAJour"), variant: "destructive" });
     }
   };
   const handleUploadError = (error: string) => {
     toast({
-      title: "Upload Error",
+      title: tx("screens.academic.courses.pId.page.uploadError"),
       description: error,
       variant: "destructive",
     });
@@ -225,7 +226,7 @@ export default function CourseDetailPage() {
   };
 
   const getDayName = (day?: number) => {
-    const days = ["", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+    const days = ["", tx("screens.common.lundi"), tx("screens.common.mardi"), tx("screens.common.mercredi"), tx("screens.common.jeudi"), tx("screens.common.vendredi"), tx("screens.common.samedi"), tx("screens.common.dimanche")];
     return day ? days[day] : "";
   };
 
@@ -240,19 +241,19 @@ export default function CourseDetailPage() {
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'active': return 'Actif';
-      case 'draft': return 'Brouillon';
-      case 'completed': return 'Terminé';
+      case 'active': return tx("screens.common.actif");
+      case 'draft': return tx("screens.common.brouillon");
+      case 'completed': return tx("screens.common.termine");
       default: return status;
     }
   };
 
   const getDeliveryModeLabel = (mode?: string) => {
     switch (mode) {
-      case 'presential': return 'Présentiel';
-      case 'remote': return 'À distance';
-      case 'hybrid': return 'Hybride';
-      case 'elearning': return 'E-learning';
+      case 'presential': return tx("screens.common.presentiel");
+      case 'remote': return tx("screens.academic.courses.pId.page.aDistance");
+      case 'hybrid': return tx("screens.common.hybride");
+      case 'elearning': return tx("screens.common.eLearning");
       default: return mode || '-';
     }
   };
@@ -272,11 +273,11 @@ export default function CourseDetailPage() {
     return (
       <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8 max-w-7xl">
         <div className="text-center space-y-4">
-          <h1 className="text-xl sm:text-2xl font-bold text-red-600">Cours non trouvé</h1>
-          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Le cours demandé n'existe pas ou a été supprimé.</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-red-600">{tx("screens.academic.courses.pId.page.coursNonTrouve")}</h1>
+          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.academic.courses.pId.page.leCoursDemandeNExistePas")}</p>
           <Button onClick={() => router.push('/academic/courses')} className="w-full sm:w-auto">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour aux cours
+            {tx("screens.academic.courses.pId.page.retourAuxCours")}
           </Button>
         </div>
       </div>
@@ -293,7 +294,7 @@ export default function CourseDetailPage() {
           className="flex items-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex-1 w-full min-w-0">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
@@ -308,10 +309,10 @@ export default function CourseDetailPage() {
             </div>
           </div>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Code: {course.code}
+            {txn("screens.common.code3", { code: course.code })}
             {course.programme?.name && (
               <>
-                {' '}• Programme: <span className="font-medium">{course.programme.code} - {course.programme.name}</span>
+                {" "}{tx("screens.academic.courses.pId.page.programme")} <span className="font-medium">{course.programme.code} - {course.programme.name}</span>
               </>
             )}
           </p>
@@ -321,7 +322,7 @@ export default function CourseDetailPage() {
           onClick={() => setShowEditModal(true)}
         >
           <Edit className="w-4 h-4 sm:mr-2" />
-          <span className="hidden sm:inline">Modifier</span>
+          <span className="hidden sm:inline">{tx("screens.common.modifier")}</span>
         </Button>
       </div>
 
@@ -330,7 +331,7 @@ export default function CourseDetailPage() {
         <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-3 sm:p-4 rounded-xl text-white shadow">
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
-              <p className="text-white/80 text-xs">Volume total</p>
+              <p className="text-white/80 text-xs">{tx("screens.academic.courses.pId.page.volumeTotal")}</p>
               <p className="text-xl sm:text-2xl font-bold mt-1">{course.hoursTotal}h</p>
             </div>
             <Clock className="h-5 w-5 sm:h-6 sm:w-6 opacity-90 flex-shrink-0 ml-2" />
@@ -339,7 +340,7 @@ export default function CourseDetailPage() {
         <div className="bg-gradient-to-br from-blue-500 to-cyan-600 p-3 sm:p-4 rounded-xl text-white shadow">
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
-              <p className="text-white/80 text-xs">Théorie</p>
+              <p className="text-white/80 text-xs">{tx("screens.academic.courses.pId.page.theorie")}</p>
               <p className="text-xl sm:text-2xl font-bold mt-1">{course.hoursTheory}h</p>
             </div>
             <Clock className="h-5 w-5 sm:h-6 sm:w-6 opacity-90 flex-shrink-0 ml-2" />
@@ -348,7 +349,7 @@ export default function CourseDetailPage() {
         <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-3 sm:p-4 rounded-xl text-white shadow">
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
-              <p className="text-white/80 text-xs">Pratique</p>
+              <p className="text-white/80 text-xs">{tx("screens.academic.courses.pId.page.pratique")}</p>
               <p className="text-xl sm:text-2xl font-bold mt-1">{course.hoursPractical}h</p>
             </div>
             <Clock className="h-5 w-5 sm:h-6 sm:w-6 opacity-90 flex-shrink-0 ml-2" />
@@ -357,7 +358,7 @@ export default function CourseDetailPage() {
         <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-3 sm:p-4 rounded-xl text-white shadow">
           <div className="flex items-center justify-between">
             <div className="min-w-0 flex-1">
-              <p className="text-white/80 text-xs">Mode</p>
+              <p className="text-white/80 text-xs">{tx("screens.common.mode")}</p>
               <p className="text-base sm:text-lg font-semibold mt-1 truncate">{getDeliveryModeLabel(course.deliveryMode)}</p>
             </div>
             <BookOpen className="h-5 w-5 sm:h-6 sm:w-6 opacity-90 flex-shrink-0 ml-2" />
@@ -373,13 +374,13 @@ export default function CourseDetailPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
                 <BookOpen className="w-5 h-5" />
-                Informations du cours
+                {tx("screens.common.informationsDuCours")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {course.description && (
                 <div>
-                  <h3 className="font-medium mb-2 text-sm sm:text-base">Description</h3>
+                  <h3 className="font-medium mb-2 text-sm sm:text-base">{tx("screens.common.description")}</h3>
                   <p className="text-sm sm:text-base text-muted-foreground whitespace-pre-wrap break-words">{course.description}</p>
                 </div>
               )}
@@ -388,7 +389,7 @@ export default function CourseDetailPage() {
                 {course.bilanType?.name && (
                   <div className="flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                    <span className="text-sm sm:text-base">Type de bilan: {course.bilanType.name}</span>
+                    <span className="text-sm sm:text-base">{txn("screens.academic.courses.pId.page.typeDeBilan", { bilanTypeName: course.bilanType.name })}</span>
                   </div>
                 )}
 
@@ -404,7 +405,7 @@ export default function CourseDetailPage() {
                 {course.classroom && (
                   <div className="flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-                    <span className="text-sm sm:text-base">Salle {course.classroom}</span>
+                    <span className="text-sm sm:text-base">{txn("screens.common.salle2", { classroom: course.classroom })}</span>
                   </div>
                 )}
               </div>
@@ -417,7 +418,7 @@ export default function CourseDetailPage() {
               <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
                 <CardTitle className="flex items-center gap-2 text-lg sm:text-xl whitespace-nowrap text-2xl leading-tight md:text-3xl">
                   <FileText className="w-5 h-5" />
-                  Supports de cours ({materials.length})
+                  {txn("screens.academic.courses.pId.page.supportsDeCours", { materialsLength: materials.length })}
                 </CardTitle>
                 <Button
                   size="sm"
@@ -426,7 +427,7 @@ export default function CourseDetailPage() {
                   className="w-full sm:w-auto"
                 >
                   <Upload className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">{showUpload ? "Annuler" : "Ajouter"}</span>
+                  <span className="hidden sm:inline">{showUpload ? tx("screens.common.annuler") : tx("screens.common.ajouter")}</span>
                 </Button>
               </div>
             </CardHeader>
@@ -446,13 +447,13 @@ export default function CourseDetailPage() {
               {/* Materials List */}
               {materialsLoading ? (
                 <div className="text-center py-12 text-muted-foreground">
-                  <p>Chargement des supports...</p>
+                  <p>{tx("screens.academic.courses.pId.page.chargementDesSupports")}</p>
                 </div>
               ) : materials.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                  <p className="text-lg">Aucun support de cours</p>
-                  <p className="text-sm">Commencez par ajouter des documents, vidéos ou liens</p>
+                  <p className="text-lg">{tx("screens.academic.courses.pId.page.aucunSupportDeCours")}</p>
+                  <p className="text-sm">{tx("screens.academic.courses.pId.page.commencezParAjouterDesDocumentsVideos")}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -477,17 +478,17 @@ export default function CourseDetailPage() {
                                 variant="outline"
                                 onClick={() => handleDownload(material)}
                                 className="flex-1 sm:flex-none text-xs sm:text-sm p-2 sm:p-2"
-                                title="Télécharger"
+                                title={tx("screens.common.telecharger")}
                               >
                                 <Download className="w-3 h-3 sm:mr-0" />
-                                <span className="sm:hidden">Télécharger</span>
+                                <span className="sm:hidden">{tx("screens.common.telecharger")}</span>
                               </Button>
                               <Button
                                 size="sm"
                                 variant="outline"
                                 onClick={() => handleDelete(material)}
                                 className="text-red-600 hover:text-red-700 hover:bg-red-50 p-2 flex-shrink-0"
-                                title="Supprimer"
+                                title={tx("screens.common.supprimer")}
                               >
                                 <Trash2 className="w-3 h-3" />
                               </Button>
@@ -508,7 +509,7 @@ export default function CourseDetailPage() {
               <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
                 <CardTitle className="flex items-center gap-2 text-lg sm:text-xl whitespace-nowrap text-2xl leading-tight md:text-3xl">
                   <BookOpen className="w-5 h-5" />
-                  Devoirs et évaluations
+                  {tx("screens.academic.courses.pId.page.devoirsEtEvaluations")}
                 </CardTitle>
                 <Button
                   size="sm"
@@ -518,20 +519,20 @@ export default function CourseDetailPage() {
                   className="w-full sm:w-auto"
                 >
                   <Plus className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Nouveau devoir</span>
+                  <span className="hidden sm:inline">{tx("screens.academic.courses.pId.page.nouveauDevoir")}</span>
                 </Button>
               </div>
             </CardHeader>
             <CardContent>
               {assignmentsLoading ? (
                 <div className="text-center py-8 text-muted-foreground">
-                  <p>Chargement des devoirs...</p>
+                  <p>{tx("screens.academic.courses.pId.page.chargementDesDevoirs")}</p>
                 </div>
               ) : assignmentsData?.assignments?.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <BookOpen className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                  <p>Aucun devoir créé</p>
-                  <p className="text-sm">Créez des devoirs et évaluations pour vos étudiants</p>
+                  <p>{tx("screens.academic.courses.pId.page.aucunDevoirCree")}</p>
+                  <p className="text-sm">{tx("screens.academic.courses.pId.page.creezDesDevoirsEtEvaluationsPour")}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -545,7 +546,7 @@ export default function CourseDetailPage() {
                               ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
                               : 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                           }`}>
-                            {assignment.type === 'evaluation' ? 'Évaluation' : 'Devoir'}
+                            {assignment.type === 'evaluation' ? tx("screens.common.evaluation") : tx("screens.common.devoir")}
                           </span>
                           <span className={`px-2 py-1 text-xs rounded-full whitespace-nowrap ${
                             assignment.status === 'published'
@@ -554,8 +555,8 @@ export default function CourseDetailPage() {
                               ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
                               : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
                           }`}>
-                            {assignment.status === 'published' ? 'Publié' :
-                             assignment.status === 'draft' ? 'Brouillon' : 'Archivé'}
+                            {assignment.status === 'published' ? tx("screens.common.publie") :
+                             assignment.status === 'draft' ? tx("screens.common.brouillon") : tx("screens.common.archive")}
                           </span>
                         </div>
                         {assignment.description && (
@@ -565,12 +566,12 @@ export default function CourseDetailPage() {
                           {assignment.duration_minutes && (
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3" />
-                              {assignment.duration_minutes} min
+                              {txn("screens.academic.courses.pId.page.min", { duration_minutes: assignment.duration_minutes })}
                             </span>
                           )}
                           {assignment.ends_at && (
                             <span className="break-words">
-                              Échéance: {formatDistanceToNow(new Date(assignment.ends_at), { addSuffix: true, locale: fr })}
+                              {tx("screens.common.echeance")} {formatDistanceToNow(new Date(assignment.ends_at), { addSuffix: true, locale: fr })}
                             </span>
                           )}
                         </div>
@@ -579,7 +580,7 @@ export default function CourseDetailPage() {
                         <Link href={`/academic/evaluations/${assignment.id}`} className="w-full sm:w-auto">
                           <Button size="sm" variant="outline" className="w-full sm:w-auto">
                             <Eye className="w-4 h-4 sm:mr-2" />
-                            <span className="hidden sm:inline">Voir</span>
+                            <span className="hidden sm:inline">{tx("screens.common.voir")}</span>
                           </Button>
                         </Link>
                       </div>
@@ -596,15 +597,15 @@ export default function CourseDetailPage() {
           {/* Quick Actions */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base sm:text-lg">Actions rapides</CardTitle>
+              <CardTitle className="text-base sm:text-lg">{tx("screens.common.actionsRapides2")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
       {/* Edit Modal */}
       <AcademicModal
         isOpen={showEditModal}
         onClose={() => setShowEditModal(false)}
-        title="Modifier le cours"
-        description="Modifiez les informations du cours"
+        title={tx("screens.common.modifierLeCours")}
+        description={tx("screens.common.modifiezLesInformationsDuCours")}
         onSubmit={() => {}}
         isSubmitting={updateCourseMutation.isPending}
         showFooter={false}
@@ -619,15 +620,15 @@ export default function CourseDetailPage() {
       </AcademicModal>
               <Button className="w-full justify-start text-sm sm:text-base" variant="outline">
                 <Users className="w-4 h-4 mr-2" />
-                Gérer les étudiants
+                {tx("screens.academic.courses.pId.page.gererLesEtudiants")}
               </Button>
               <Button className="w-full justify-start text-sm sm:text-base" variant="outline">
                 <Calendar className="w-4 h-4 mr-2" />
-                Voir le planning
+                {tx("screens.academic.courses.pId.page.voirLePlanning")}
               </Button>
               <Button className="w-full justify-start text-sm sm:text-base" variant="outline">
                 <FileText className="w-4 h-4 mr-2" />
-                Exporter les données
+                {tx("screens.academic.courses.pId.page.exporterLesDonnees")}
               </Button>
             </CardContent>
           </Card>
@@ -638,18 +639,18 @@ export default function CourseDetailPage() {
               <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
                 <CardTitle className="flex items-center gap-2 text-base sm:text-lg whitespace-nowrap text-2xl leading-tight md:text-3xl">
                   <Users className="w-5 h-5" />
-                  Étudiants inscrits
+                  {tx("screens.common.etudiantsInscrits")}
                 </CardTitle>
                 <Button size="sm" variant="outline" className="w-full sm:w-auto">
                   <Plus className="w-4 h-4 sm:mr-2" />
-                  <span className="hidden sm:inline">Inscrire</span>
+                  <span className="hidden sm:inline">{tx("screens.academic.courses.pId.page.inscrire")}</span>
                 </Button>
               </div>
             </CardHeader>
             <CardContent>
               <div className="text-center py-6 text-muted-foreground">
                 <Users className="w-10 h-10 mx-auto mb-3 opacity-50" />
-                <p className="text-sm">Aucun étudiant inscrit</p>
+                <p className="text-sm">{tx("screens.common.aucunEtudiantInscrit")}</p>
               </div>
             </CardContent>
           </Card>
@@ -657,23 +658,23 @@ export default function CourseDetailPage() {
           {/* Stats */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base sm:text-lg">Statistiques</CardTitle>
+              <CardTitle className="text-base sm:text-lg">{tx("screens.common.statistiques")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 sm:space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-xs sm:text-sm text-muted-foreground">Étudiants inscrits</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{tx("screens.common.etudiantsInscrits")}</span>
                 <span className="text-sm sm:text-base font-medium">0</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-xs sm:text-sm text-muted-foreground">Supports de cours</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{tx("screens.common.supportsDeCours")}</span>
                 <span className="text-sm sm:text-base font-medium">{materials.length}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-xs sm:text-sm text-muted-foreground">Devoirs</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{tx("screens.common.devoirs")}</span>
                 <span className="text-sm sm:text-base font-medium">{assignmentsData?.assignments?.length || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-xs sm:text-sm text-muted-foreground">Taux de présence</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{tx("screens.common.tauxDePresence")}</span>
                 <span className="text-sm sm:text-base font-medium">-</span>
               </div>
             </CardContent>

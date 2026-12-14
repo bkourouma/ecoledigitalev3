@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Video, Loader2 } from "lucide-react";
@@ -27,7 +28,7 @@ export function AddLiveSessionButton({
   parentId,
   recordingEnabled = true,
   className,
-  label = "Démarrer la séance en direct",
+  label = tx("screens.components.liveSessions.addLiveSessionButton.demarrerLaSeanceEnDirect"),
 }: AddLiveSessionButtonProps) {
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
@@ -48,10 +49,10 @@ export function AddLiveSessionButton({
       }
       const json = await res.json();
       const id = json?.data?.id;
-      if (!id) throw new Error("Réponse invalide");
+      if (!id) throw new Error(tx("screens.components.liveSessions.addLiveSessionButton.reponseInvalide"));
       router.push(`/live/${id}`);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur inconnue");
+      setError(err?.message ?? tx("screens.common.erreurInconnue"));
       setLoading(false);
     }
   };

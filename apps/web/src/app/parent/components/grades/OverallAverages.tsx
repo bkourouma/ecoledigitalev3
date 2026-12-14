@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -54,25 +55,25 @@ export function OverallAverages({
   const getGradeBadge = (average: number) => {
     const percentage = (average / 20) * 100;
     if (percentage >= 90) {
-      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">Excellent</Badge>;
+      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">{tx("screens.common.excellent")}</Badge>;
     } else if (percentage >= 80) {
-      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">Très bien</Badge>;
+      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">{tx("screens.common.tresBien")}</Badge>;
     } else if (percentage >= 70) {
-      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">Bien</Badge>;
+      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">{tx("screens.common.bien")}</Badge>;
     } else if (percentage >= 60) {
-      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">Assez bien</Badge>;
+      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">{tx("screens.common.assezBien")}</Badge>;
     } else {
-      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">Insuffisant</Badge>;
+      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">{tx("screens.common.insuffisant")}</Badge>;
     }
   };
 
   // Loading state with skeleton
   if (isLoading) {
     return (
-      <Card aria-label="Chargement des moyennes générales">
+      <Card aria-label={tx("screens.parent.components.grades.overallAverages.chargementDesMoyennesGenerales")}>
         <CardHeader>
-          <CardTitle>Moyennes générales</CardTitle>
-          <CardDescription>Chargement des statistiques...</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.overallAverages.moyennesGenerales")}</CardTitle>
+          <CardDescription>{tx("screens.common.chargementDesStatistiques")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
@@ -141,20 +142,20 @@ export function OverallAverages({
     return (
       <Card role="alert" aria-live="polite">
         <CardHeader>
-          <CardTitle>Moyennes générales</CardTitle>
-          <CardDescription>Erreur lors du chargement des statistiques</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.overallAverages.moyennesGenerales")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.grades.overallAverages.erreurLorsDuChargementDesStatistiques")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto mb-4 h-12 w-12 text-destructive" aria-hidden="true" />
-            <p className="mb-2 text-lg font-semibold text-destructive">Erreur lors du chargement des statistiques</p>
-            <p className="mb-4 text-sm text-muted-foreground">{error.message || 'Une erreur est survenue lors du chargement des statistiques.'}</p>
+            <p className="mb-2 text-lg font-semibold text-destructive">{tx("screens.parent.components.grades.overallAverages.erreurLorsDuChargementDesStatistiques")}</p>
+            <p className="mb-4 text-sm text-muted-foreground">{error.message || tx("screens.parent.components.grades.overallAverages.uneErreurEstSurvenueLorsDu")}</p>
             <Button
               onClick={() => window.location.reload()}
               variant="outline"
-              aria-label="Réessayer de charger les statistiques"
+              aria-label={tx("screens.parent.components.grades.overallAverages.reessayerDeChargerLesStatistiques")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -167,13 +168,13 @@ export function OverallAverages({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Moyennes générales</CardTitle>
-          <CardDescription>Aucune statistique disponible</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.overallAverages.moyennesGenerales")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.grades.overallAverages.aucuneStatistiqueDisponible")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
             <Award className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-            <p>Aucune note n'est disponible pour calculer les statistiques.</p>
+            <p>{tx("screens.parent.components.grades.overallAverages.aucuneNoteNEstDisponiblePour")}</p>
           </div>
         </CardContent>
       </Card>
@@ -183,31 +184,31 @@ export function OverallAverages({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Moyennes générales</CardTitle>
-        <CardDescription>Statistiques globales des notes</CardDescription>
+        <CardTitle>{tx("screens.parent.components.grades.overallAverages.moyennesGenerales")}</CardTitle>
+        <CardDescription>{tx("screens.parent.components.grades.overallAverages.statistiquesGlobalesDesNotes")}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* Filters */}
         <div className="mb-6 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+            <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Child Filter */}
             {children && children.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="child-filter">Enfant</Label>
+                <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
                 <Select
                   value={selectedChildId || 'all'}
                   onValueChange={handleChildChange}
                 >
                   <SelectTrigger id="child-filter">
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`overall-averages-child-${index}`} value={child.id}>
                         {child.name}
@@ -220,7 +221,7 @@ export function OverallAverages({
 
             {/* Start Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="start-date">Date de début</Label>
+              <Label htmlFor="start-date">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="start-date"
                 type="date"
@@ -239,7 +240,7 @@ export function OverallAverages({
 
             {/* End Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="end-date">Date de fin</Label>
+              <Label htmlFor="end-date">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="end-date"
                 type="date"
@@ -266,7 +267,7 @@ export function OverallAverages({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-sky-400" />
-                  <CardTitle className="text-xl">Moyenne générale</CardTitle>
+                  <CardTitle className="text-xl">{tx("screens.common.moyenneGenerale")}</CardTitle>
                 </div>
                 {getGradeBadge(statistics.overallAverage)}
               </div>
@@ -277,7 +278,7 @@ export function OverallAverages({
                 <span className="text-2xl text-muted-foreground">/ 20</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                Basé sur {statistics.totalGraded} {statistics.totalGraded === 1 ? 'note' : 'notes'}
+                {txn("screens.parent.components.grades.overallAverages.baseSur", { totalGraded: statistics.totalGraded, value: statistics.totalGraded === 1 ? tx("screens.common.note") : tx("screens.common.notes2") })}
               </p>
             </CardContent>
           </Card>
@@ -288,7 +289,7 @@ export function OverallAverages({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-emerald-400" />
-                  <CardTitle className="text-lg">Meilleure note</CardTitle>
+                  <CardTitle className="text-lg">{tx("screens.parent.components.grades.overallAverages.meilleureNote")}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -303,7 +304,7 @@ export function OverallAverages({
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <TrendingDown className="h-5 w-5 text-red-400" />
-                  <CardTitle className="text-lg">Note la plus basse</CardTitle>
+                  <CardTitle className="text-lg">{tx("screens.parent.components.grades.overallAverages.noteLaPlusBasse")}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
@@ -320,7 +321,7 @@ export function OverallAverages({
             <CardHeader>
               <div className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5 text-muted-foreground" />
-                <CardTitle className="text-lg">Répartition des notes</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.parent.components.grades.overallAverages.repartitionDesNotes")}</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
@@ -328,7 +329,7 @@ export function OverallAverages({
                 {/* Excellent (>= 16) */}
                 <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">Excellent</Badge>
+                    <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">{tx("screens.common.excellent")}</Badge>
                     <span className="text-sm text-muted-foreground">≥ 16</span>
                   </div>
                   <div className="text-right">
@@ -342,7 +343,7 @@ export function OverallAverages({
                 {/* Good (14-15) */}
                 <div className="flex items-center justify-between rounded-lg border border-sky-500/30 bg-sky-500/10 p-3">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">Très bien</Badge>
+                    <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">{tx("screens.common.tresBien")}</Badge>
                     <span className="text-sm text-muted-foreground">14-15</span>
                   </div>
                   <div className="text-right">
@@ -356,7 +357,7 @@ export function OverallAverages({
                 {/* Average (12-13) */}
                 <div className="flex items-center justify-between rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">Bien</Badge>
+                    <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">{tx("screens.common.bien")}</Badge>
                     <span className="text-sm text-muted-foreground">12-13</span>
                   </div>
                   <div className="text-right">
@@ -370,7 +371,7 @@ export function OverallAverages({
                 {/* Below Average (< 12) */}
                 <div className="flex items-center justify-between rounded-lg border border-red-500/30 bg-red-500/10 p-3">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">Insuffisant</Badge>
+                    <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">{tx("screens.common.insuffisant")}</Badge>
                     <span className="text-sm text-muted-foreground">&lt; 12</span>
                   </div>
                   <div className="text-right">

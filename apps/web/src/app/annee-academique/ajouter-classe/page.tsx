@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Users, CheckCircle2, AlertCircle, Edit, X, Trash2, Search, Filter, BarChart3, GraduationCap, BookOpenCheck, Eye, Plus, Loader2 } from "lucide-react";
@@ -79,18 +80,18 @@ export default function AjouterClassePage() {
           <CardHeader>
             <div className="flex items-center space-x-2">
               <AlertCircle className="h-5 w-5 text-orange-600" />
-              <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+              <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
             </div>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700 mb-4">
-              Vous devez d'abord créer et activer une année académique avant de pouvoir ajouter des classes.
+              {tx("screens.common.vousDevezDAbordCreerEt")}
             </p>
             <Button
               onClick={() => window.location.href = '/annee-academique/demarrer'}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Démarrer une Année Académique
+              {tx("screens.common.demarrerUneAnneeAcademique")}
             </Button>
           </CardContent>
         </Card>
@@ -104,10 +105,10 @@ export default function AjouterClassePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Gestion des classes
+            {tx("screens.anneeAcademique.ajouterClasse.page.gestionDesClasses")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les classes pour l'année académique {activeYear.name}
+            {txn("screens.anneeAcademique.ajouterClasse.page.gerezLesClassesPourLAnnee", { activeYearName: activeYear.name })}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -120,7 +121,7 @@ export default function AjouterClassePage() {
             className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle classe
+            {tx("screens.common.nouvelleClasse")}
           </Button>
         </div>
       </div>
@@ -132,7 +133,7 @@ export default function AjouterClassePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total classes
+                  {tx("screens.common.totalClasses")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.totalClasses}</p>
               </div>
@@ -146,7 +147,7 @@ export default function AjouterClassePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total étudiants
+                  {tx("screens.common.totalEtudiants2")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.totalStudents}</p>
               </div>
@@ -160,7 +161,7 @@ export default function AjouterClassePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total cours
+                  {tx("screens.common.totalCours")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.totalCourses}</p>
               </div>
@@ -174,7 +175,7 @@ export default function AjouterClassePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Moyenne/Classe
+                  {tx("screens.anneeAcademique.ajouterClasse.page.moyenneClasse")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{stats.averageStudentsPerClass}</p>
               </div>
@@ -194,7 +195,7 @@ export default function AjouterClassePage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, code ou programme..."
+                placeholder={tx("screens.anneeAcademique.ajouterClasse.page.rechercherParNomCodeOuProgramme")}
                 value={classFilter.search}
                 onChange={(e) => setClassFilter(prev => ({ ...prev, search: e.target.value }))}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
@@ -217,10 +218,10 @@ export default function AjouterClassePage() {
               >
                 <SelectTrigger className="h-11 border-gray-200 focus:border-violet-500 focus:ring-violet-500">
                   <Filter className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par programme" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParProgramme")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                  <SelectItem value="all">Tous les programmes</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesProgrammes")}</SelectItem>
                   {programmes.map((programme) => (
                     <SelectItem key={programme.id} value={programme.id}>
                       {programme.name}
@@ -234,7 +235,7 @@ export default function AjouterClassePage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredClasses.length}</span>
               <span className="ml-1">
-                {filteredClasses.length === 1 ? 'classe trouvée' : 'classes trouvées'}
+                {filteredClasses.length === 1 ? tx("screens.common.classeTrouvee") : tx("screens.common.classesTrouvees")}
               </span>
             </div>
           </div>
@@ -251,9 +252,9 @@ export default function AjouterClassePage() {
                 <BookOpen className="h-10 w-10 text-violet-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucune classe trouvée</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.anneeAcademique.ajouterClasse.page.aucuneClasseTrouvee")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre première classe
+                  {tx("screens.anneeAcademique.ajouterClasse.page.commencezParCreerVotrePremiereClasse")}
                 </p>
               </div>
             </div>
@@ -270,9 +271,9 @@ export default function AjouterClassePage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucune classe ne correspond à vos critères de recherche
+                  {tx("screens.anneeAcademique.ajouterClasse.page.aucuneClasseNeCorrespondAVos")}
                 </p>
               </div>
               <Button
@@ -283,7 +284,7 @@ export default function AjouterClassePage() {
                 className="border-gray-300 hover:bg-gray-50"
               >
                 <X className="h-4 w-4 mr-2" />
-                Effacer les filtres
+                {tx("screens.common.effacerLesFiltres")}
               </Button>
             </div>
           </CardContent>
@@ -305,22 +306,22 @@ export default function AjouterClassePage() {
 
                 <div className="space-y-2 mb-4">
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Code:</span> {classItem.code}
+                    <span className="font-medium">{tx("screens.common.code2")}</span> {classItem.code}
                   </p>
                   {classItem.programme && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Programme:</span> {classItem.programme.name} ({classItem.programme.code})
+                      <span className="font-medium">{tx("screens.common.programme2")}</span> {classItem.programme.name} ({classItem.programme.code})
                     </p>
                   )}
                   {classItem.classroom && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Salle:</span> {classItem.classroom.name} ({classItem.classroom.code})
+                      <span className="font-medium">{tx("screens.common.salle3")}</span> {classItem.classroom.name} ({classItem.classroom.code})
                     </p>
                   )}
                   {classItem.studentCount !== undefined && (
                     <p className="text-white/90 text-sm flex items-center">
                       <GraduationCap className="w-4 h-4 mr-1" />
-                      {classItem.studentCount} étudiant{Number(classItem.studentCount) > 1 ? 's' : ''} inscrit{Number(classItem.studentCount) > 1 ? 's' : ''}
+                      {txn("screens.anneeAcademique.ajouterClasse.page.etudiantInscrit", { studentCount: classItem.studentCount, value: Number(classItem.studentCount) > 1 ? 's' : '' })}
                     </p>
                   )}
                 </div>
@@ -334,7 +335,7 @@ export default function AjouterClassePage() {
                       e.stopPropagation();
                       window.location.href = `/annee-academique/classes/${classItem.id}`;
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -346,7 +347,7 @@ export default function AjouterClassePage() {
                       e.stopPropagation();
                       handleEditClass(classItem);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -358,16 +359,16 @@ export default function AjouterClassePage() {
                       e.stopPropagation();
                       const hasRelations = Number(classItem.courseCount || 0) > 0 || Number(classItem.studentCount || 0) > 0;
                       if (hasRelations) return;
-                      if (!confirm(`Supprimer la classe ${classItem.name} ?`)) return;
+                      if (!confirm(tx("screens.anneeAcademique.ajouterClasse.page.supprimerLaClasse", { classItemName: classItem.name }))) return;
                       try {
                         await deleteClass.mutateAsync(classItem.id);
                       } catch (error) {
                         console.error(error);
-                        alert("Suppression impossible. Assurez-vous qu'il n'y a aucun cours ni étudiant.");
+                        alert(tx("screens.anneeAcademique.ajouterClasse.page.suppressionImpossibleAssurezVousQuIl"));
                       }
                     }}
                     disabled={Number(classItem.courseCount || 0) > 0 || Number(classItem.studentCount || 0) > 0 || deleteClass.isPending}
-                    title={Number(classItem.courseCount || 0) > 0 || Number(classItem.studentCount || 0) > 0 ? "Impossible: cours ou étudiants présents" : "Supprimer"}
+                    title={Number(classItem.courseCount || 0) > 0 || Number(classItem.studentCount || 0) > 0 ? tx("screens.anneeAcademique.ajouterClasse.page.impossibleCoursOuEtudiantsPresents") : tx("screens.common.supprimer")}
                   >
                     {deleteClass.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

@@ -1,3 +1,4 @@
+import { tx as i18nTx } from "@/platform/i18n/tx";
 /**
  * Stockage local hors-ligne : une couche MINCE au-dessus d'IndexedDB (aucune dépendance), avec repli en mémoire quand
  * IndexedDB est indisponible (navigation privée de certains navigateurs, politique d'entreprise, SSR).
@@ -35,15 +36,15 @@ export const OFFLINE_STORES = ["attendance_calls", "meta", "schedule_cache", "gr
 function request<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error ?? new Error("IndexedDB : requête échouée."));
+    r.onerror = () => reject(r.error ?? new Error(i18nTx("screens.platform.offline.idb.indexeddbRequeteEchouee")));
   });
 }
 
 function done(tx: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error ?? new Error("IndexedDB : transaction échouée."));
-    tx.onabort = () => reject(tx.error ?? new Error("IndexedDB : transaction annulée."));
+    tx.onerror = () => reject(tx.error ?? new Error(i18nTx("screens.platform.offline.idb.indexeddbTransactionEchouee")));
+    tx.onabort = () => reject(tx.error ?? new Error(i18nTx("screens.platform.offline.idb.indexeddbTransactionAnnulee")));
   });
 }
 
@@ -135,8 +136,8 @@ function openIdb(factory: IDBFactory, name: string): Promise<IDBDatabase> {
       }
     };
     opening.onsuccess = () => resolve(opening.result);
-    opening.onerror = () => reject(opening.error ?? new Error("IndexedDB : ouverture impossible."));
-    opening.onblocked = () => reject(new Error("IndexedDB : ouverture bloquée."));
+    opening.onerror = () => reject(opening.error ?? new Error(i18nTx("screens.platform.offline.idb.indexeddbOuvertureImpossible")));
+    opening.onblocked = () => reject(new Error(i18nTx("screens.platform.offline.idb.indexeddbOuvertureBloquee")));
   });
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -99,7 +100,7 @@ export default function ScheduleStatsPage() {
           "X-Academic-Year-Id": activeAcademicYearId ?? "",
         }),
       });
-      if (!response.ok) throw new Error("Failed to fetch classes");
+      if (!response.ok) throw new Error(tx("screens.common.failedToFetchClasses"));
       const result = await response.json();
       // Ensure we return an array
       const classesData = result.data || result || [];
@@ -238,7 +239,7 @@ export default function ScheduleStatsPage() {
   };
 
   const formatDate = (dateString: string): string => {
-    if (!dateString) return "Non défini";
+    if (!dateString) return tx("screens.common.nonDefini");
     return new Date(dateString).toLocaleDateString(formatLocale(), {
       year: 'numeric',
       month: 'long',
@@ -258,8 +259,8 @@ export default function ScheduleStatsPage() {
       >
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Statistiques des Emplois du Temps</h1>
-            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Analysez les performances et métriques de vos plannings</p>
+            <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.scheduleGeneration.stats.page.statistiquesDesEmploisDuTemps")}</h1>
+            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.gDashboard.scheduleGeneration.stats.page.analysezLesPerformancesEtMetriquesDe")}</p>
           </div>
           <div className="flex items-center space-x-2">
             <Button
@@ -268,7 +269,7 @@ export default function ScheduleStatsPage() {
               className="bg-background hover:bg-accent border-border text-foreground"
             >
               <CalendarIcon className="h-4 w-4 mr-2" />
-              Calendrier
+              {tx("screens.common.calendrier")}
             </Button>
             <Button
               variant="outline"
@@ -276,7 +277,7 @@ export default function ScheduleStatsPage() {
               className="bg-background hover:bg-accent border-border text-foreground"
             >
               <Eye className="h-4 w-4 mr-2" />
-              Génération
+              {tx("screens.common.generation2")}
             </Button>
           </div>
         </div>
@@ -301,7 +302,7 @@ export default function ScheduleStatsPage() {
             <Card className="bg-card border-border">
               <CardContent className="p-8 text-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-                <p className="mt-2 text-muted-foreground">Chargement des statistiques...</p>
+                <p className="mt-2 text-muted-foreground">{tx("screens.common.chargementDesStatistiques")}</p>
               </CardContent>
             </Card>
           ) : stats ? (
@@ -315,10 +316,10 @@ export default function ScheduleStatsPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center text-foreground">
                       <BookOpen className="h-5 w-5 mr-2 text-foreground" />
-                      Répartition par Cours
+                      {tx("screens.gDashboard.scheduleGeneration.stats.page.repartitionParCours")}
                     </CardTitle>
                     <CardDescription className="text-muted-foreground">
-                      Détail des heures et sessions par matière
+                      {tx("screens.gDashboard.scheduleGeneration.stats.page.detailDesHeuresEtSessionsPar")}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -330,27 +331,27 @@ export default function ScheduleStatsPage() {
                               <h4 className="font-medium text-foreground">{course.name}</h4>
                               <p className="text-sm text-muted-foreground">{course.code}</p>
                               {course.teacher && (
-                                <p className="text-xs text-muted-foreground">Enseignant: {course.teacher}</p>
+                                <p className="text-xs text-muted-foreground">{txn("screens.gDashboard.scheduleGeneration.stats.page.enseignant", { teacher: course.teacher })}</p>
                               )}
                             </div>
                           </div>
                           <div className="flex items-center space-x-6 text-sm">
                             <div className="text-center">
                               <div className="font-medium text-foreground">{course.totalSessions}</div>
-                              <div className="text-muted-foreground">Sessions</div>
+                              <div className="text-muted-foreground">{tx("screens.common.sessions")}</div>
                             </div>
                             <div className="text-center">
                               <div className="font-medium text-foreground">{Math.round(course.totalHours)}</div>
-                              <div className="text-muted-foreground">Heures</div>
+                              <div className="text-muted-foreground">{tx("screens.common.heures")}</div>
                             </div>
                             <div className="text-center">
                               <div className="font-medium text-primary">{course.completedSessions}</div>
-                              <div className="text-muted-foreground">Terminées</div>
+                              <div className="text-muted-foreground">{tx("screens.common.terminees")}</div>
                             </div>
                             {course.cancelledSessions > 0 && (
                               <div className="text-center">
                                 <div className="font-medium text-destructive">{course.cancelledSessions}</div>
-                                <div className="text-muted-foreground">Annulées</div>
+                                <div className="text-muted-foreground">{tx("screens.common.annulees")}</div>
                               </div>
                             )}
                           </div>
@@ -365,12 +366,12 @@ export default function ScheduleStatsPage() {
             <Card className="bg-card border-border">
               <CardContent className="p-8 text-center">
                 <BarChart3 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-foreground mb-2">Aucune donnée disponible</h3>
+                <h3 className="text-lg font-medium text-foreground mb-2">{tx("screens.common.aucuneDonneeDisponible")}</h3>
                 <p className="text-muted-foreground mb-4">
-                  Il n'y a pas encore d'emploi du temps approuvé pour cette classe.
+                  {tx("screens.gDashboard.scheduleGeneration.stats.page.ilNYAPasEncore")}
                 </p>
                 <Button onClick={() => router.push("/schedule-generation")}>
-                  Générer un emploi du temps
+                  {tx("screens.common.genererUnEmploiDuTemps")}
                 </Button>
               </CardContent>
             </Card>
@@ -382,9 +383,9 @@ export default function ScheduleStatsPage() {
         <Card className="bg-card border-border">
           <CardContent className="p-8 text-center">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-foreground mb-2">Sélectionnez une classe</h3>
+            <h3 className="text-lg font-medium text-foreground mb-2">{tx("screens.common.selectionnezUneClasse")}</h3>
             <p className="text-muted-foreground">
-              Choisissez une classe pour voir ses statistiques d'emploi du temps.
+              {tx("screens.gDashboard.scheduleGeneration.stats.page.choisissezUneClassePourVoirSes")}
             </p>
           </CardContent>
         </Card>

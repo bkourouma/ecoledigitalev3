@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -63,7 +64,7 @@ export function useMessagingEmailConfig() {
       });
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
-        throw new Error(payload.message || "Impossible de lire la configuration email");
+        throw new Error(payload.message || tx("screens.lib.hooks.useMessagingEmailConfig.impossibleDeLireLaConfigurationEmail"));
       }
       const payload = await response.json();
       return payload.data as MessagingEmailConfig;

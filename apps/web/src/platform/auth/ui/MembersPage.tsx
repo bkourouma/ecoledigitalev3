@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useCallback, useEffect, useState } from "react";
 import { LEGACY_ROLE_COMPOSITION } from "@ecoledigitale/contracts/v2/iam-legacy-roles";
 import { Button } from "@/components/ui/button";
@@ -13,13 +14,13 @@ type Member = Awaited<ReturnType<typeof iamApi.listMembers>>["members"][number];
 
 /** Rôles proposables à l'invitation (clés d'accès IAM = vocabulaire des comptes importés ; l'API les valide). */
 const INVITABLE_ROLES: ReadonlyArray<{ key: string; label: string }> = [
-  { key: "teacher", label: "Enseignant" },
-  { key: "student", label: "Élève / étudiant" },
-  { key: "parent", label: "Parent" },
-  { key: "admin", label: "Administrateur" },
+  { key: "teacher", get label() { return tx("screens.common.enseignant"); } },
+  { key: "student", get label() { return tx("screens.platform.auth.ui.membersPage.eleveEtudiant"); } },
+  { key: "parent", get label() { return tx("screens.common.parent"); } },
+  { key: "admin", get label() { return tx("screens.common.administrateur"); } },
 ];
 
-const STATUS_LABEL: Record<Member["status"], string> = { invited: "Invité", active: "Actif", suspended: "Suspendu", revoked: "Révoqué" };
+const STATUS_LABEL: Record<Member["status"], string> = { get invited() { return tx("screens.platform.auth.ui.membersPage.invite"); }, get active() { return tx("screens.common.actif"); }, get suspended() { return tx("screens.common.suspendu"); }, get revoked() { return tx("screens.common.revoque"); } };
 
 /**
  * Administration des membres de l'établissement (permissions `iam.user.read|invite|manage`, `iam.session.revoke`,
@@ -79,22 +80,22 @@ export function MembersPage() {
           if (target) await iamApi.assignRbacRole(identityId, target.id);
         }
       } catch {
-        return "Invitation envoyée, mais les droits n'ont pas pu être attribués automatiquement : attribuez le rôle depuis la gestion des rôles.";
+        return tx("screens.platform.auth.ui.membersPage.invitationEnvoyeeMaisLesDroitsN");
       }
-      return "Invitation envoyée. La personne définit son mot de passe depuis le lien reçu par e-mail.";
+      return tx("screens.platform.auth.ui.membersPage.invitationEnvoyeeLaPersonneDefinitSon");
     });
   };
 
   return (
-    <AuthShell title="Membres de l'établissement" description="Invitez des personnes, suspendez un accès, révoquez des sessions." wide>
+    <AuthShell title={tx("screens.platform.auth.ui.membersPage.membresDeLEtablissement")} description={tx("screens.platform.auth.ui.membersPage.invitezDesPersonnesSuspendezUnAcces")} wide>
       {error ? <FormAlert>{error}</FormAlert> : null}
       {notice ? <FormAlert kind="success">{notice}</FormAlert> : null}
 
       <form onSubmit={invite} className="grid gap-3 rounded-lg border p-4 sm:grid-cols-[1fr_auto_auto] sm:items-end" noValidate>
-        <TextField label="Adresse e-mail à inviter" type="email" autoComplete="off" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <TextField label={tx("screens.platform.auth.ui.membersPage.adresseEMailAInviter")} type="email" autoComplete="off" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
         <div className="space-y-1.5">
           <label htmlFor="invite-role" className="text-sm font-medium">
-            Rôle
+            {tx("screens.common.role")}
           </label>
           <AntSelect id="invite-role" className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm" value={role} onChange={(e) => setRole(e.target.value)}>
             {INVITABLE_ROLES.map((r) => (
@@ -105,12 +106,12 @@ export function MembersPage() {
           </AntSelect>
         </div>
         <Button type="submit" className="h-11" disabled={busy !== null || !email}>
-          {busy === "invite" ? "Envoi…" : "Inviter"}
+          {busy === "invite" ? tx("screens.common.envoi") : tx("screens.platform.auth.ui.membersPage.inviter")}
         </Button>
       </form>
 
-      {members === null && !error ? <p className="text-sm text-muted-foreground">Chargement…</p> : null}
-      <ul className="space-y-3" aria-label="Membres">
+      {members === null && !error ? <p className="text-sm text-muted-foreground">{tx("screens.common.chargement")}</p> : null}
+      <ul className="space-y-3" aria-label={tx("screens.platform.auth.ui.membersPage.membres")}>
         {(members ?? []).map((m) => (
           <li key={m.membershipId} className="space-y-2 rounded-lg border p-3 text-sm" data-testid="member-row">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -119,25 +120,25 @@ export function MembersPage() {
             </div>
             <p className="text-muted-foreground">
               {m.roles.join(", ")}
-              {m.mfaEnabled ? " · 2 étapes" : ""}
+              {m.mfaEnabled ? (" " + tx("screens.common.n2Etapes")) : ""}
             </p>
             <div className="flex flex-wrap gap-2">
               {m.status === "active" ? (
-                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`s-${m.membershipId}`, async () => { await iamApi.updateMember(m.membershipId, { status: "suspended" }); return `Accès de ${m.email} suspendu.`; })}>
-                  Suspendre
+                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`s-${m.membershipId}`, async () => { await iamApi.updateMember(m.membershipId, { status: "suspended" }); return tx("screens.platform.auth.ui.membersPage.accesDeSuspendu", { email: m.email }); })}>
+                  {tx("screens.platform.auth.ui.membersPage.suspendre")}
                 </Button>
               ) : null}
               {m.status === "suspended" ? (
-                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`r-${m.membershipId}`, async () => { await iamApi.updateMember(m.membershipId, { status: "active" }); return `Accès de ${m.email} rétabli.`; })}>
-                  Rétablir
+                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`r-${m.membershipId}`, async () => { await iamApi.updateMember(m.membershipId, { status: "active" }); return tx("screens.platform.auth.ui.membersPage.accesDeRetabli", { email: m.email }); })}>
+                  {tx("screens.platform.auth.ui.membersPage.retablir")}
                 </Button>
               ) : null}
-              <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`x-${m.membershipId}`, async () => { const r = await iamApi.revokeMemberSessions(m.membershipId); return `${r.revoked} session(s) révoquée(s).`; })}>
-                Révoquer les sessions
+              <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`x-${m.membershipId}`, async () => { const r = await iamApi.revokeMemberSessions(m.membershipId); return tx("screens.platform.auth.ui.membersPage.sessionSRevoqueeS", { revoked: r.revoked }); })}>
+                {tx("screens.platform.auth.ui.membersPage.revoquerLesSessions")}
               </Button>
               {m.mfaEnabled ? (
-                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`m-${m.membershipId}`, async () => { await iamApi.resetMemberMfa(m.membershipId); return `Vérification en deux étapes de ${m.email} réinitialisée.`; })}>
-                  Réinitialiser la MFA
+                <Button type="button" variant="outline" className="h-11" disabled={busy !== null} onClick={() => void act(`m-${m.membershipId}`, async () => { await iamApi.resetMemberMfa(m.membershipId); return tx("screens.platform.auth.ui.membersPage.verificationEnDeuxEtapesDeReinitialisee", { email: m.email }); })}>
+                  {tx("screens.platform.auth.ui.membersPage.reinitialiserLaMfa")}
                 </Button>
               ) : null}
             </div>

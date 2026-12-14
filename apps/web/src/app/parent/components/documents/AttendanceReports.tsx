@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -109,13 +110,13 @@ export function AttendanceReports({
   // Get attendance rate badge color
   const getAttendanceRateBadge = (rate: number) => {
     if (rate >= 95) {
-      return <Badge className="bg-green-100 text-green-800 border-green-300">Excellent</Badge>;
+      return <Badge className="bg-green-100 text-green-800 border-green-300">{tx("screens.common.excellent")}</Badge>;
     } else if (rate >= 85) {
-      return <Badge className="bg-blue-100 text-blue-800 border-blue-300">Très bon</Badge>;
+      return <Badge className="bg-blue-100 text-blue-800 border-blue-300">{tx("screens.common.tresBon")}</Badge>;
     } else if (rate >= 75) {
-      return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">Bon</Badge>;
+      return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">{tx("screens.common.bon")}</Badge>;
     } else {
-      return <Badge className="bg-red-100 text-red-800 border-red-300">À améliorer</Badge>;
+      return <Badge className="bg-red-100 text-red-800 border-red-300">{tx("screens.common.aAmeliorer")}</Badge>;
     }
   };
 
@@ -168,10 +169,10 @@ export function AttendanceReports({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-600" />
-            Rapports de Présence
+            {tx("screens.common.rapportsDePresence")}
           </CardTitle>
           <CardDescription>
-            Liste des rapports de présence de vos enfants
+            {tx("screens.parent.components.documents.attendanceReports.listeDesRapportsDePresenceDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -192,24 +193,24 @@ export function AttendanceReports({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-600" />
-            Rapports de Présence
+            {tx("screens.common.rapportsDePresence")}
           </CardTitle>
           <CardDescription>
-            Liste des rapports de présence de vos enfants
+            {tx("screens.parent.components.documents.attendanceReports.listeDesRapportsDePresenceDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Erreur lors du chargement
+              {tx("screens.common.erreurLorsDuChargement2")}
             </h3>
             <p className="text-sm text-gray-500 mb-4">
-              {error instanceof Error ? error.message : 'Une erreur est survenue lors du chargement des rapports de présence.'}
+              {error instanceof Error ? error.message : tx("screens.parent.components.documents.attendanceReports.uneErreurEstSurvenueLorsDu")}
             </p>
             <Button onClick={() => refetch()} variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -224,10 +225,10 @@ export function AttendanceReports({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-emerald-600" />
-            Rapports de Présence
+            {tx("screens.common.rapportsDePresence")}
           </CardTitle>
           <CardDescription>
-            Liste des rapports de présence de vos enfants
+            {tx("screens.parent.components.documents.attendanceReports.listeDesRapportsDePresenceDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -235,23 +236,23 @@ export function AttendanceReports({
           <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <h3 className="text-sm font-semibold text-gray-700">Filtres</h3>
+              <h3 className="text-sm font-semibold text-gray-700">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               {/* Child filter */}
               <div>
                 <label className="text-sm font-medium text-gray-700 mb-2 block">
-                  Enfant
+                  {tx("screens.common.enfant2")}
                 </label>
                 <Select
                   value={localFilters.childId || 'all'}
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.filter(child => child.id).map((child, index) => (
                       <SelectItem key={`attendance-reports-child-${index}`} value={child.id}>
                         {child.name}
@@ -264,17 +265,17 @@ export function AttendanceReports({
               {/* Academic year filter */}
               <div>
                 <label className="text-sm font-medium text-gray-700 mb-2 block">
-                  Année Académique
+                  {tx("screens.common.anneeAcademique")}
                 </label>
                 <Select
                   value={localFilters.academicYearId || 'all'}
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.filter(year => year.id).map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -288,7 +289,7 @@ export function AttendanceReports({
             {/* Date range filters */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <Label htmlFor="startDate">Date de début</Label>
+                <Label htmlFor="startDate">{tx("screens.common.dateDeDebut2")}</Label>
                 <Input
                   id="startDate"
                   type="date"
@@ -298,7 +299,7 @@ export function AttendanceReports({
                 />
               </div>
               <div>
-                <Label htmlFor="endDate">Date de fin</Label>
+                <Label htmlFor="endDate">{tx("screens.common.dateDeFin")}</Label>
                 <Input
                   id="endDate"
                   type="date"
@@ -312,7 +313,7 @@ export function AttendanceReports({
             {(localFilters.childId || localFilters.academicYearId || localFilters.startDate || localFilters.endDate) && (
               <div className="mt-4">
                 <Button onClick={handleResetFilters} variant="outline" size="sm">
-                  Réinitialiser les filtres
+                  {tx("screens.common.reinitialiserLesFiltres")}
                 </Button>
               </div>
             )}
@@ -322,10 +323,10 @@ export function AttendanceReports({
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <FileText className="h-12 w-12 text-gray-400 mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Aucun rapport de présence disponible
+              {tx("screens.parent.components.documents.attendanceReports.aucunRapportDePresenceDisponible")}
             </h3>
             <p className="text-sm text-gray-500">
-              Aucun rapport de présence n'a été trouvé pour les critères sélectionnés.
+              {tx("screens.parent.components.documents.attendanceReports.aucunRapportDePresenceNA")}
             </p>
           </div>
         </CardContent>
@@ -338,10 +339,10 @@ export function AttendanceReports({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileText className="h-5 w-5 text-emerald-600" />
-          Rapports de Présence
+          {tx("screens.common.rapportsDePresence")}
         </CardTitle>
         <CardDescription>
-          Liste des rapports de présence de vos enfants
+          {tx("screens.parent.components.documents.attendanceReports.listeDesRapportsDePresenceDe")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -349,23 +350,23 @@ export function AttendanceReports({
         <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-gray-500" />
-            <h3 className="text-sm font-semibold text-gray-700">Filtres</h3>
+            <h3 className="text-sm font-semibold text-gray-700">{tx("screens.common.filtres")}</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             {/* Child filter */}
             <div>
               <label className="text-sm font-medium text-gray-700 mb-2 block">
-                Enfant
+                {tx("screens.common.enfant2")}
               </label>
               <Select
                 value={localFilters.childId || 'all'}
                 onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les enfants" />
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={`attendance-reports-child-${index}`} value={child.id}>
                       {child.name}
@@ -378,17 +379,17 @@ export function AttendanceReports({
             {/* Academic year filter */}
             <div>
               <label className="text-sm font-medium text-gray-700 mb-2 block">
-                Année Académique
+                {tx("screens.common.anneeAcademique")}
               </label>
               <Select
                 value={localFilters.academicYearId || 'all'}
                 onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Toutes les années" />
+                  <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Toutes les années</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                   {academicYears.map((year) => (
                     <SelectItem key={year.id} value={year.id}>
                       {year.name}
@@ -402,7 +403,7 @@ export function AttendanceReports({
           {/* Date range filters */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div>
-              <Label htmlFor="startDate">Date de début</Label>
+              <Label htmlFor="startDate">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="startDate"
                 type="date"
@@ -412,7 +413,7 @@ export function AttendanceReports({
               />
             </div>
             <div>
-              <Label htmlFor="endDate">Date de fin</Label>
+              <Label htmlFor="endDate">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="endDate"
                 type="date"
@@ -426,7 +427,7 @@ export function AttendanceReports({
           {(localFilters.childId || localFilters.academicYearId || localFilters.startDate || localFilters.endDate) && (
             <div className="mt-4">
               <Button onClick={handleResetFilters} variant="outline" size="sm">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           )}
@@ -462,21 +463,21 @@ export function AttendanceReports({
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-sm">
                       <div className="flex items-center gap-2">
                         <CheckCircle className="h-4 w-4 text-green-500" />
-                        <span className="text-gray-700">Présents: <strong>{report.presentDays}</strong></span>
+                        <span className="text-gray-700">{tx("screens.common.presents")} <strong>{report.presentDays}</strong></span>
                       </div>
                       <div className="flex items-center gap-2">
                         <XCircle className="h-4 w-4 text-red-500" />
-                        <span className="text-gray-700">Absents: <strong>{report.absentDays}</strong></span>
+                        <span className="text-gray-700">{tx("screens.common.absents")} <strong>{report.absentDays}</strong></span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 text-gray-400" />
-                        <span className="text-gray-700">Total: <strong>{report.totalDays}</strong> jours</span>
+                        <span className="text-gray-700">{tx("screens.common.total2")} <strong>{report.totalDays}</strong> {tx("screens.parent.components.documents.attendanceReports.jours")}</span>
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-col md:flex-row items-start md:items-center gap-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-gray-700">Taux:</span>
+                      <span className="text-sm font-medium text-gray-700">{tx("screens.parent.components.documents.attendanceReports.taux")}</span>
                       {getAttendanceRateBadge(report.attendanceRate)}
                       <span className="text-lg font-semibold text-gray-900">
                         {report.attendanceRate.toFixed(1)}%
@@ -490,7 +491,7 @@ export function AttendanceReports({
                           size="sm"
                         >
                           <Download className="h-4 w-4 mr-2" />
-                          Télécharger
+                          {tx("screens.common.telecharger")}
                         </Button>
                       )}
                       {report.viewable && (
@@ -500,7 +501,7 @@ export function AttendanceReports({
                           size="sm"
                         >
                           <Eye className="h-4 w-4 mr-2" />
-                          Voir
+                          {tx("screens.common.voir")}
                         </Button>
                       )}
                     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { BookOpen, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -123,7 +124,7 @@ export default function OwnerProgrammePage() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement du programme…
+        {tx("screens.owner.programme.page.chargementDuProgramme")}
       </div>
     );
   }
@@ -132,7 +133,7 @@ export default function OwnerProgrammePage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -144,9 +145,9 @@ export default function OwnerProgrammePage() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Programme (UE · ECUE · Semestres)"
-        question="Que pèse chaque unité d'enseignement, et que rapporte-t-elle ?"
-        precision="Les UE déjà ouvertes viennent en tête : une UE qui tourne se corrige avant les bulletins, une UE jamais ouverte se corrige quand on veut."
+        title={tx("screens.common.programmeUeEcueSemestres")}
+        question={tx("screens.owner.programme.page.quePeseChaqueUniteDEnseignement")}
+        precision={tx("screens.owner.programme.page.lesUeDejaOuvertesViennentEn")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/programme",
@@ -159,38 +160,38 @@ export default function OwnerProgrammePage() {
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              UE actives
+              {tx("screens.common.ueActives")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">{k.ueActives}</div>
             {/* Les UE de conduite sont exclues de ce compte : le tableau en
                 dessous les liste pourtant, et sans cette phrase le lecteur
                 compte deux lignes de plus qu'annoncé. */}
             <div className="mt-0.5 text-xs text-muted-foreground">
-              dont {k.ueOuvertes} déjà ouverte(s) · conduite exclue
+              {txn("screens.owner.programme.page.dontDejaOuverteSConduiteExclue", { ueOuvertes: k.ueOuvertes })}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Prix moyen d&apos;une UE
+              {tx("screens.owner.programme.page.prixMoyenDUneUe")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">
               {k.prixMoyen === null ? (
-                <span className="text-sm italic text-muted-foreground">non mesuré</span>
+                <span className="text-sm italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
               ) : (
                 formatFcfa(k.prixMoyen)
               )}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              UE vendables uniquement
+              {tx("screens.owner.programme.page.ueVendablesUniquement")}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Écarts de maquette
+              {tx("screens.owner.programme.page.ecartsDeMaquette")}
             </div>
             <div
               className="mt-1 text-2xl font-semibold tabular-nums"
@@ -199,18 +200,18 @@ export default function OwnerProgrammePage() {
               {k.ecartsMaquette}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              crédits affichés ≠ crédits imprimés
+              {tx("screens.owner.programme.page.creditsAffichesCreditsImprimes")}
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              ECUE actives
+              {tx("screens.common.ecueActives")}
             </div>
             <div className="mt-1 text-2xl font-semibold tabular-nums">{k.ecueActives}</div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              {k.ecueSansCredit} sans crédit · {k.ecueOrphelines} orpheline(s)
+              {txn("screens.owner.programme.page.sansCreditOrphelineS", { ecueSansCredit: k.ecueSansCredit, ecueOrphelines: k.ecueOrphelines })}
             </div>
           </CardContent>
         </Card>
@@ -218,11 +219,7 @@ export default function OwnerProgrammePage() {
 
       {k.ecartsMaquette > 0 && (
         <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-          <strong>Ce que signifie un écart de maquette.</strong> Les crédits affichés sur
-          l&apos;UE et ceux qui s&apos;impriment sur les relevés diffèrent — c&apos;est la
-          somme des crédits des ECUE qui sert de pondération et qui figure sur les documents.
-          À corriger <em>avant</em> de générer les bulletins d&apos;une promotion, sinon il
-          faut réimprimer.
+          <strong>{tx("screens.owner.programme.page.ceQueSignifieUnEcartDe")}</strong> {tx("screens.owner.programme.page.lesCreditsAffichesSurLUe")} <em>{tx("screens.owner.programme.page.avant")}</em> {tx("screens.owner.programme.page.deGenererLesBulletinsDUne")}
         </div>
       )}
 
@@ -230,12 +227,10 @@ export default function OwnerProgrammePage() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <BookOpen className="h-4 w-4" />
-            Unités d&apos;enseignement
+            {tx("screens.common.unitesDEnseignement")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            « Aff. » = crédits saisis sur l&apos;UE · « Calc. » = somme des crédits de ses
-            ECUE, la valeur qui s&apos;imprime.
-            {!data.volumeHoraire.mesurable && ` ${data.volumeHoraire.raison}`}
+            {txn("screens.owner.programme.page.affCreditsSaisisSurLUe", { value: !data.volumeHoraire.mesurable && ` ${data.volumeHoraire.raison}` })}
           </p>
         </CardHeader>
         <CardContent className="space-y-3 overflow-x-auto">
@@ -243,21 +238,21 @@ export default function OwnerProgrammePage() {
             <TableHeader>
               <TableRow>
                 <TableHead>UE</TableHead>
-                <TableHead>Classe</TableHead>
-                <TableHead className="text-right">Aff.</TableHead>
-                <TableHead className="text-right">Calc.</TableHead>
-                <TableHead className="text-right">Prix</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.programme.page.aff")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.programme.page.calc")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.prix")}</TableHead>
                 <TableHead className="text-right">ECUE</TableHead>
-                <TableHead className="text-right">Ouvertures</TableHead>
-                <TableHead className="text-right">Inscrits</TableHead>
-                <TableHead className="text-right">Heures</TableHead>
+                <TableHead className="text-right">{tx("screens.common.ouvertures")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.inscrits")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.heures")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {lignes.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={9} className="text-sm text-muted-foreground">
-                    Aucune UE sur ce périmètre.
+                    {tx("screens.owner.programme.page.aucuneUeSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -275,7 +270,7 @@ export default function OwnerProgrammePage() {
                       style={u.ecartMaquette ? { color: VIZ_STATUS.warning } : undefined}
                       title={
                         u.ecartMaquette
-                          ? "Les crédits affichés diffèrent de ceux qui s'impriment sur les relevés"
+                          ? tx("screens.owner.programme.page.lesCreditsAffichesDifferentDeCeux")
                           : undefined
                       }
                     >
@@ -311,13 +306,12 @@ export default function OwnerProgrammePage() {
           {/* Aucune troncature silencieuse : on dit ce qui n'est pas montré. */}
           {data.ue.length > lignes.length && (
             <Button variant="outline" size="sm" onClick={() => setToutAfficher(true)}>
-              Afficher les {data.ue.length - lignes.length} autres UE
+              {txn("screens.owner.programme.page.afficherLesAutresUe", { value: data.ue.length - lignes.length })}
             </Button>
           )}
           {data.ueTotal > data.ue.length && (
             <p className="text-xs text-muted-foreground">
-              {data.ueTotal} UE au total sur ce périmètre ; l&apos;écran en charge{" "}
-              {data.ue.length}. Utilisez l&apos;export pour la liste complète.
+              {txn("screens.owner.programme.page.ueAuTotalSurCePerimetre", { ueTotal: data.ueTotal, ueLength: data.ue.length })}
             </p>
           )}
         </CardContent>

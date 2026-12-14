@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -117,7 +118,7 @@ export default function ConsultationEmploiTempsPage() {
     try {
       await openEmploiTempsPdf(et, win);
     } catch (err: any) {
-      alert(err?.message ?? "Erreur lors de l'export PDF.");
+      alert(err?.message ?? tx("screens.common.erreurLorsDeLExportPdf"));
     }
   }
 
@@ -127,11 +128,10 @@ export default function ConsultationEmploiTempsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Consultation des emplois du temps
+            {tx("screens.professionnel.admin.planning.consultation.page.consultationDesEmploisDuTemps")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Sélectionnez la classe, l'année scolaire puis le semestre : la grille s'affiche
-            directement.
+            {tx("screens.professionnel.admin.planning.consultation.page.selectionnezLaClasseLAnneeScolaire")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -140,7 +140,7 @@ export default function ConsultationEmploiTempsPage() {
             onClick={() => router.push("/professionnel/admin/planning")}
           >
             <Pencil className="h-4 w-4 mr-2" />
-            Créer / modifier
+            {tx("screens.professionnel.admin.planning.consultation.page.creerModifier")}
           </Button>
           <Button
             onClick={exporterPdf}
@@ -148,7 +148,7 @@ export default function ConsultationEmploiTempsPage() {
             className="bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700 text-white"
           >
             <FileDown className="h-4 w-4 mr-2" />
-            Exporter en PDF
+            {tx("screens.common.exporterEnPdf")}
           </Button>
           <Button
             onClick={() => et && downloadEmploiTempsDocx(et)}
@@ -156,7 +156,7 @@ export default function ConsultationEmploiTempsPage() {
             className="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white"
           >
             <FileDown className="h-4 w-4 mr-2" />
-            Exporter en Word
+            {tx("screens.common.exporterEnWord")}
           </Button>
         </div>
       </div>
@@ -164,12 +164,12 @@ export default function ConsultationEmploiTempsPage() {
       {/* Sélecteurs */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Sélection</CardTitle>
+          <CardTitle>{tx("screens.professionnel.admin.planning.consultation.page.selection")}</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* L'année commande le reste : seule sur sa ligne, en premier. */}
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-sm font-medium">Année scolaire</label>
+            <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
             <SearchableSelect
               value={annee}
               onChange={(v) => {
@@ -180,18 +180,18 @@ export default function ConsultationEmploiTempsPage() {
               icon={<Calendar className="h-4 w-4 text-gray-400" />}
               placeholder={
                 optionsQuery.isLoading
-                  ? "Chargement…"
+                  ? tx("screens.common.chargement")
                   : anneeOptions.length === 0
-                    ? "Aucun emploi du temps"
-                    : "Sélectionner une année"
+                    ? tx("screens.professionnel.admin.planning.consultation.page.aucunEmploiDuTemps")
+                    : tx("screens.common.selectionnerUneAnnee")
               }
-              searchPlaceholder="Rechercher une année…"
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
               options={anneeOptions}
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Nom de la classe</label>
+            <label className="text-sm font-medium">{tx("screens.common.nomDeLaClasse")}</label>
             <SearchableSelect
               value={nomKey}
               onChange={(v) => {
@@ -201,30 +201,30 @@ export default function ConsultationEmploiTempsPage() {
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !annee
-                  ? "Choisir d'abord une année"
+                  ? tx("screens.common.choisirDAbordUneAnnee")
                   : nomOptions.length === 0
-                    ? "Aucune classe cette année"
-                    : "Sélectionner un nom de classe"
+                    ? tx("screens.common.aucuneClasseCetteAnnee")
+                    : tx("screens.common.selectionnerUnNomDeClasse")
               }
-              searchPlaceholder="Rechercher un nom de classe…"
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Semestre</label>
+            <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
             <SearchableSelect
               value={semestreId}
               onChange={(v) => setSemestreId(v)}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !nomKey
-                  ? "Choisir d'abord un nom de classe"
+                  ? tx("screens.common.choisirDAbordUnNomDe")
                   : visibleSemestres.length === 0
-                    ? "Aucun semestre"
-                    : "Sélectionner un semestre"
+                    ? tx("screens.common.aucunSemestre")
+                    : tx("screens.common.selectionnerUnSemestre")
               }
-              searchPlaceholder="Rechercher un semestre…"
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={visibleSemestres.map((sm) => ({ value: sm.id, label: sm.libelle }))}
             />
           </div>
@@ -233,7 +233,7 @@ export default function ConsultationEmploiTempsPage() {
 
       {/* Détail — affiché dès qu'un semestre est sélectionné */}
       {semestreId && etQuery.isLoading && (
-        <p className="text-center text-muted-foreground py-10">Chargement de l'emploi du temps…</p>
+        <p className="text-center text-muted-foreground py-10">{tx("screens.professionnel.admin.planning.consultation.page.chargementDeLEmploiDuTemps")}</p>
       )}
 
       {semestreId && !etQuery.isLoading && et && (
@@ -244,7 +244,7 @@ export default function ConsultationEmploiTempsPage() {
             <span>· {et.libelle}</span>
             {et.date_debut && et.date_fin && (
               <span>
-                · Du {fmtDate(et.date_debut)} au {fmtDate(et.date_fin)}
+                {txn("screens.common.duAu2", { date_debut: fmtDate(et.date_debut), date_fin: fmtDate(et.date_fin) })}
               </span>
             )}
           </div>
@@ -253,7 +253,7 @@ export default function ConsultationEmploiTempsPage() {
             <CardContent className="p-0">
               {slots.length === 0 ? (
                 <p className="p-6 text-center text-muted-foreground">
-                  Aucun créneau pour cet emploi du temps.
+                  {tx("screens.professionnel.admin.planning.consultation.page.aucunCreneauPourCetEmploiDu")}
                 </p>
               ) : (
                 <EmploiTempsGrid slots={slots} />
@@ -265,7 +265,7 @@ export default function ConsultationEmploiTempsPage() {
 
       {!semestreId && (
         <p className="text-center text-muted-foreground py-10">
-          Sélectionnez un semestre pour afficher son emploi du temps.
+          {tx("screens.professionnel.admin.planning.consultation.page.selectionnezUnSemestrePourAfficherSon")}
         </p>
       )}
     </div>

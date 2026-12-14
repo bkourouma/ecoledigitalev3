@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -61,7 +62,7 @@ export function useAdminConversations(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversations' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversations") }));
         throw new Error(error.message || 'Failed to fetch conversations');
       }
       
@@ -111,7 +112,7 @@ export function useAdminConversationThread(conversationId: string | null) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversation thread' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversationThread") }));
         throw new Error(error.message || 'Failed to fetch conversation thread');
       }
       
@@ -154,7 +155,7 @@ export function useAdminReplyToConversation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send reply' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToSendReply") }));
         throw new Error(error.message || 'Failed to send reply');
       }
       
@@ -231,7 +232,7 @@ export function useAdminTeacherMessages(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch teacher messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchTeacherMessages") }));
         throw new Error(error.message || 'Failed to fetch teacher messages');
       }
       
@@ -285,7 +286,7 @@ export function useAdminSendToTeachers() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminMessages.failedToSendMessages") }));
         throw new Error(error.message || 'Failed to send messages');
       }
       
@@ -333,7 +334,7 @@ export function useAdminSendToStudents() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send announcement' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useAdminMessages.failedToSendAnnouncement") }));
         throw new Error(error.message || 'Failed to send announcement');
       }
       
@@ -380,7 +381,7 @@ export function useAdminParents(search?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch parents' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchParents") }));
         throw new Error(error.message || 'Failed to fetch parents');
       }
       
@@ -432,7 +433,7 @@ export function useAdminStartConversation() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to start conversation' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToStartConversation") }));
         throw new Error(error.message || 'Failed to start conversation');
       }
       
@@ -458,7 +459,7 @@ export function useAdminStudentsWithParents(classId: string | undefined) {
       );
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Échec chargement élèves/parents');
+        throw new Error(err.message || tx("screens.lib.hooks.useAdminMessages.echecChargementElevesParents"));
       }
       return res.json();
     },
@@ -487,7 +488,7 @@ export function useAdminBulkParentConversations() {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || 'Échec envoi groupé');
+        throw new Error(err.message || tx("screens.common.echecEnvoiGroupe"));
       }
       return res.json();
     },

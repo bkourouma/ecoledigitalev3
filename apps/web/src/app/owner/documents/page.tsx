@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { Award, FileSignature, Loader2, UserCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -133,7 +134,7 @@ export default function OwnerDocumentsPage() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement des documents officiels…
+        {tx("screens.owner.documents.page.chargementDesDocumentsOfficiels")}
       </div>
     );
   }
@@ -142,7 +143,7 @@ export default function OwnerDocumentsPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -153,9 +154,9 @@ export default function OwnerDocumentsPage() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Attestations, diplômes & signataires"
-        question="Qui mérite son diplôme et ne l'a pas — et qui signe nos documents ?"
-        precision="Un étudiant éligible jamais diplômé est un dossier fini. Un diplôme octroyé sans les UV requises est un titre attaquable."
+        title={tx("screens.common.attestationsDiplomesSignataires")}
+        question={tx("screens.owner.documents.page.quiMeriteSonDiplomeEtNe")}
+        precision={tx("screens.owner.documents.page.unEtudiantEligibleJamaisDiplomeEst")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/documents",
@@ -174,13 +175,10 @@ export default function OwnerDocumentsPage() {
           <CardContent className="space-y-2 p-4 text-sm">
             <div className="flex items-center gap-2 font-medium">
               <FileSignature className="h-4 w-4" style={{ color: VIZ_STATUS.critical }} />
-              {data.signatairesParDefaut} signataire(s) portent encore le nom livré par défaut
+              {txn("screens.owner.documents.page.signataireSPortentEncoreLeNom", { signatairesParDefaut: data.signatairesParDefaut })}
             </div>
             <p>
-              Ce sont des <strong>noms de personnes réelles</strong>, livrés avec
-              l&apos;application et étrangers à cet établissement. Tant qu&apos;ils ne sont pas
-              remplacés, leur signature s&apos;imprime sur vos diplômes et vos attestations —
-              et rien ne le signale, puisque le document sort correctement formé.
+              {tx("screens.owner.documents.page.ceSontDes")} <strong>{tx("screens.owner.documents.page.nomsDePersonnesReelles")}</strong>{tx("screens.owner.documents.page.livresAvecLApplicationEtEtrangers")}
             </p>
           </CardContent>
         </Card>
@@ -190,10 +188,8 @@ export default function OwnerDocumentsPage() {
         <Card style={{ borderColor: VIZ_STATUS.critical }}>
           <CardContent className="p-4 text-sm">
             <strong>
-              {k.octroyesSansUv} diplôme(s) octroyé(s) sans les UV requises.
-            </strong>{" "}
-            Le titulaire n&apos;atteint pas le nombre de crédits que le diplôme exige. Ce
-            n&apos;est pas une erreur de saisie : c&apos;est un titre délivré à tort.
+              {txn("screens.owner.documents.page.diplomeSOctroyeSSansLes", { octroyesSansUv: k.octroyesSansUv })}
+            </strong>{" "}{tx("screens.owner.documents.page.leTitulaireNAtteintPasLe")}
           </CardContent>
         </Card>
       )}
@@ -201,13 +197,13 @@ export default function OwnerDocumentsPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {(
           [
-            ["Candidats", k.candidats, "inscrits d'une filière diplômante"],
-            ["Éligibles", k.eligibles, "UV requises acquises"],
-            ["Octroyés", k.octroyes, "révocations exclues"],
+            [tx("screens.common.candidats"), k.candidats, tx("screens.owner.documents.page.inscritsDUneFiliereDiplomante")],
+            [tx("screens.common.eligibles"), k.eligibles, tx("screens.owner.documents.page.uvRequisesAcquises")],
+            [tx("screens.owner.documents.page.octroyes"), k.octroyes, tx("screens.owner.documents.page.revocationsExclues")],
             [
-              "Éligibles non diplômés",
+              tx("screens.owner.documents.page.eligiblesNonDiplomes"),
               k.eligiblesNonDiplomes,
-              "dossiers finis qui attendent",
+              tx("screens.owner.documents.page.dossiersFinisQuiAttendent"),
             ],
           ] as Array<[string, number, string]>
         ).map(([label, valeur, hint], i) => (
@@ -232,32 +228,31 @@ export default function OwnerDocumentsPage() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Award className="h-4 w-4" />
-            Pipeline de diplomation
+            {tx("screens.owner.documents.page.pipelineDeDiplomation")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            Du candidat à l&apos;octroi, par diplôme. Les deux dernières colonnes sont les
-            seules qui appellent une décision.
+            {tx("screens.owner.documents.page.duCandidatALOctroiPar")}
           </p>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Diplôme</TableHead>
-                <TableHead className="text-right">UV requises</TableHead>
-                <TableHead className="text-right">Candidats</TableHead>
-                <TableHead className="text-right">Éligibles</TableHead>
-                <TableHead className="text-right">Octroyés</TableHead>
-                <TableHead className="text-right">Révoqués</TableHead>
-                <TableHead className="text-right">Élig. non diplômés</TableHead>
-                <TableHead className="text-right">Octrois sans UV</TableHead>
+                <TableHead>{tx("screens.common.diplome2")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.uvRequises")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.candidats")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.eligibles")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.documents.page.octroyes")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.documents.page.revoques")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.documents.page.eligNonDiplomes")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.documents.page.octroisSansUv")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.pipeline.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={8} className="text-sm text-muted-foreground">
-                    Aucun diplôme défini sur ce périmètre.
+                    {tx("screens.owner.documents.page.aucunDiplomeDefiniSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -303,16 +298,16 @@ export default function OwnerDocumentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">
               <FileSignature className="h-4 w-4" />
-              Signataires des documents
+              {tx("screens.common.signatairesDesDocuments")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Titre</TableHead>
-                  <TableHead>Nom imprimé</TableHead>
-                  <TableHead className="text-right">État</TableHead>
+                  <TableHead>{tx("screens.common.titre2")}</TableHead>
+                  <TableHead>{tx("screens.owner.documents.page.nomImprime")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.etat")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -333,7 +328,7 @@ export default function OwnerDocumentsPage() {
                         s.estValeurParDefaut ? { color: VIZ_STATUS.critical } : undefined
                       }
                     >
-                      {s.estValeurParDefaut ? "valeur par défaut" : "configuré"}
+                      {s.estValeurParDefaut ? tx("screens.owner.documents.page.valeurParDefaut") : tx("screens.owner.documents.page.configure")}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -346,19 +341,18 @@ export default function OwnerDocumentsPage() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">
               <UserCheck className="h-4 w-4" />
-              Complétude des dossiers
+              {tx("screens.owner.documents.page.completudeDesDossiers")}
             </CardTitle>
             <p className="text-xs font-normal text-muted-foreground">
-              Un champ manquant, c&apos;est un diplôme non imprimable le jour de la
-              cérémonie.
+              {tx("screens.owner.documents.page.unChampManquantCEstUn")}
             </p>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             {(
               [
-                ["Étudiants actifs", data.dossiers.etudiants, false],
-                ["Sans date de naissance", data.dossiers.sansDateNaissance, true],
-                ["Sans lieu de naissance", data.dossiers.sansLieuNaissance, true],
+                [tx("screens.common.etudiantsActifs2"), data.dossiers.etudiants, false],
+                [tx("screens.owner.documents.page.sansDateDeNaissance"), data.dossiers.sansDateNaissance, true],
+                [tx("screens.owner.documents.page.sansLieuDeNaissance"), data.dossiers.sansLieuNaissance, true],
                 ["Sans matricule", data.dossiers.sansMatricule, true],
               ] as Array<[string, number, boolean]>
             ).map(([label, valeur, alerte]) => (
@@ -376,7 +370,7 @@ export default function OwnerDocumentsPage() {
             {/* Le volume d'attestations n'a aucune source : on le DIT, plutôt
                 que d'afficher un zéro qui se lirait « aucune n'a été émise ». */}
             <div className="rounded-md border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
-              <strong>Attestations : volume non mesurable.</strong>{" "}
+              <strong>{tx("screens.owner.documents.page.attestationsVolumeNonMesurable")}</strong>{" "}
               {data.attestations.raison}
             </div>
           </CardContent>

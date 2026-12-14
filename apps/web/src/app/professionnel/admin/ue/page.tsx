@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -121,7 +122,7 @@ export default function ProfessionalUeListPage() {
     if (
       typeof window !== "undefined" &&
       !window.confirm(
-        "Supprimer définitivement cette UE ?\n\nRefusé si des inscriptions existent. Cette action est irréversible."
+        tx("screens.professionnel.admin.ue.page.supprimerDefinitivementCetteUeRefuseSi")
       )
     ) {
       return;
@@ -129,7 +130,7 @@ export default function ProfessionalUeListPage() {
     try {
       await deleteMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -139,10 +140,10 @@ export default function ProfessionalUeListPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Unités d'Enseignement (UE)
+            {tx("screens.professionnel.admin.ue.page.unitesDEnseignementUe")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Pôle administratif — prix, UV, sessions et composition en ECUE, par classe.
+            {tx("screens.professionnel.admin.ue.page.poleAdministratifPrixUvSessionsEt")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -157,7 +158,7 @@ export default function ProfessionalUeListPage() {
             className="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle UE
+            {tx("screens.common.nouvelleUe")}
           </Button>
         </div>
       </div>
@@ -174,7 +175,7 @@ export default function ProfessionalUeListPage() {
           <div className="bg-gradient-to-br from-indigo-500 to-blue-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total UE</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.professionnel.admin.ue.page.totalUe")}</p>
                 <p className="text-3xl font-bold mt-1">{items.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -185,7 +186,7 @@ export default function ProfessionalUeListPage() {
           <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Classes couvertes</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.common.classesCouvertes")}</p>
                 <p className="text-3xl font-bold mt-1">{distinctFilieres}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -205,16 +206,16 @@ export default function ProfessionalUeListPage() {
                 value={filiereFilter}
                 onChange={setFiliereFilter}
                 icon={<GraduationCap className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par classe"
+                placeholder={tx("screens.common.filtrerParClasse")}
                 options={[
-                  { value: "all", label: "Toutes les classes" },
+                  { value: "all", label: tx("screens.common.toutesLesClasses") },
                   ...filieres.map((p) => ({ value: p.id, label: p.name })),
                 ]}
               />
             </div>
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredItems.length}</span>
-              <span className="ml-1">{filteredItems.length === 1 ? "UE affichée" : "UE affichées"}</span>
+              <span className="ml-1">{filteredItems.length === 1 ? tx("screens.professionnel.admin.ue.page.ueAffichee") : tx("screens.professionnel.admin.ue.page.ueAffichees")}</span>
             </div>
           </div>
         </CardContent>
@@ -224,7 +225,7 @@ export default function ProfessionalUeListPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-            <p className="text-gray-600 text-lg mt-4">Chargement des UE…</p>
+            <p className="text-gray-600 text-lg mt-4">{tx("screens.common.chargementDesUe")}</p>
           </CardContent>
         </Card>
       )}
@@ -234,7 +235,7 @@ export default function ProfessionalUeListPage() {
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-4">
-              {(ueQuery.error as Error)?.message ?? "Impossible de charger les UE."}
+              {(ueQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesUe")}
             </p>
           </CardContent>
         </Card>
@@ -260,13 +261,13 @@ export default function ProfessionalUeListPage() {
                   <div className="grid grid-cols-2 gap-2 mb-4 text-sm">
                     <p className="text-white/90 col-span-2 font-mono text-xs">{u.code}</p>
                     <p className="text-white/90 col-span-2">
-                      <span className="font-medium">Classe :</span> {filiereNameOf(u.filiere_id)}
+                      <span className="font-medium">{tx("screens.common.classe4")}</span> {filiereNameOf(u.filiere_id)}
                     </p>
                     <p className="text-white/90">
-                      <span className="font-medium">Crédit(s) :</span> {u.nb_uv}
+                      <span className="font-medium">{tx("screens.professionnel.admin.ue.page.creditS")}</span> {u.nb_uv}
                     </p>
                     <p className="text-white/90">
-                      <span className="font-medium">Prix :</span> {fmtPrice(u.prix, u.devise)}
+                      <span className="font-medium">{tx("screens.professionnel.admin.ue.page.prix")}</span> {fmtPrice(u.prix, u.devise)}
                     </p>
                   </div>
 
@@ -280,7 +281,7 @@ export default function ProfessionalUeListPage() {
                       size="sm"
                       className="bg-white/20 hover:bg-white/30 text-white border-white/20 p-2"
                       onClick={() => router.push(`/professionnel/admin/ue/${u.id}`)}
-                      title="Composition, prérequis & sessions"
+                      title={tx("screens.professionnel.admin.ue.page.compositionPrerequisSessions")}
                     >
                       <Eye className="w-4 h-4" />
                     </Button>
@@ -289,7 +290,7 @@ export default function ProfessionalUeListPage() {
                       size="sm"
                       className="bg-white/20 hover:bg-white/30 text-white border-white/20 p-2"
                       onClick={() => router.push(`/professionnel/admin/ue/${u.id}/edit`)}
-                      title="Modifier"
+                      title={tx("screens.common.modifier")}
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
@@ -299,7 +300,7 @@ export default function ProfessionalUeListPage() {
                       className="bg-red-50 hover:bg-red-100 text-red-600 border-red-100 p-2"
                       onClick={() => handleDelete(u.id)}
                       disabled={deleteMut.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteMut.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -326,10 +327,10 @@ export default function ProfessionalUeListPage() {
             disabled={currentPage <= 1}
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
-            Précédent
+            {tx("screens.common.precedent")}
           </Button>
           <span className="text-sm text-gray-600">
-            Page <span className="font-medium">{currentPage}</span> / {pageCount}
+            {tx("screens.common.page3")} <span className="font-medium">{currentPage}</span> / {pageCount}
             <span className="ml-2 text-gray-400">({filteredItems.length} UE)</span>
           </span>
           <Button
@@ -338,7 +339,7 @@ export default function ProfessionalUeListPage() {
             onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
             disabled={currentPage >= pageCount}
           >
-            Suivant
+            {tx("screens.common.suivant")}
             <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
@@ -351,9 +352,9 @@ export default function ProfessionalUeListPage() {
               <Layers className="h-10 w-10 text-indigo-600" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucune UE</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.professionnel.admin.ue.page.aucuneUe")}</h3>
               <p className="text-gray-600 text-lg">
-                Créez une UE, puis composez-la avec des ECUE et ouvrez des sessions.
+                {tx("screens.professionnel.admin.ue.page.creezUneUePuisComposezLa")}
               </p>
             </div>
             <Button
@@ -361,7 +362,7 @@ export default function ProfessionalUeListPage() {
               className="bg-gradient-to-r from-indigo-500 to-blue-600 text-white"
             >
               <Plus className="h-4 w-4 mr-2" />
-              Créer une UE
+              {tx("screens.professionnel.admin.ue.page.creerUneUe")}
             </Button>
           </CardContent>
         </Card>
@@ -371,10 +372,10 @@ export default function ProfessionalUeListPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-6">
             <Layers className="h-10 w-10 text-gray-500" />
-            <p className="text-gray-600 text-lg">Aucune UE pour cette classe.</p>
+            <p className="text-gray-600 text-lg">{tx("screens.professionnel.admin.ue.page.aucuneUePourCetteClasse")}</p>
             <Button variant="outline" onClick={() => setFiliereFilter("all")}>
               <X className="h-4 w-4 mr-2" />
-              Effacer le filtre
+              {tx("screens.common.effacerLeFiltre")}
             </Button>
           </CardContent>
         </Card>

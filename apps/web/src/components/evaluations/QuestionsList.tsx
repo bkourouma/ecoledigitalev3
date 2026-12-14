@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Badge, Input, Textarea, Label } from "@ecoledigitale/ui";
 import { Edit, Trash2, GripVertical, CheckCircle, XCircle, Brain, Save, X } from "lucide-react";
 import { useDeleteQuestion, useUpdateQuestion, type EvaluationQuestion } from "@/lib/hooks/use-evaluations";
@@ -80,12 +81,12 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
       await updateQuestionMutation.mutateAsync({ assignmentId, questionId: q.id, data: payload as any });
       cancelEdit(q.id);
     } catch (e) {
-      alert('Erreur lors de la sauvegarde: ' + String(e));
+      alert(tx("screens.components.evaluations.questionsList.erreurLorsDeLaSauvegarde", { e: String(e) }));
     }
   };
 
   const handleDelete = async (question: EvaluationQuestion) => {
-    if (!confirm(`Êtes-vous sûr de vouloir supprimer cette question ?`)) {
+    if (!confirm(tx("screens.components.evaluations.questionsList.etesVousSurDeVouloirSupprimer"))) {
       return;
     }
 
@@ -95,17 +96,17 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
         questionId: question.id,
       });
     } catch (error) {
-      alert('Erreur lors de la suppression: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaSuppression", { error: String(error) }));
     }
   };
 
   const getQuestionTypeLabel = (type: string) => {
     const labels = {
-      single_choice: "Choix unique",
-      multiple_choice: "Choix multiples",
-      true_false: "Vrai/Faux",
-      short_text: "Texte court",
-      fill_blank: "Texte à trous"
+      single_choice: tx("screens.common.choixUnique"),
+      multiple_choice: tx("screens.common.choixMultiples"),
+      true_false: tx("screens.common.vraiFaux"),
+      short_text: tx("screens.components.evaluations.questionsList.texteCourt"),
+      fill_blank: tx("screens.common.texteATrous")
     };
     return labels[type as keyof typeof labels] || type;
   };
@@ -170,7 +171,7 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                   <XCircle className="h-4 w-4 text-muted-foreground" />
                 )}
                 <span className={question.correct_answer === true ? "text-green-600 font-medium" : "text-muted-foreground"}>
-                  Vrai
+                  {tx("screens.common.vrai")}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -180,7 +181,7 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                   <XCircle className="h-4 w-4 text-muted-foreground" />
                 )}
                 <span className={question.correct_answer === false ? "text-green-600 font-medium" : "text-muted-foreground"}>
-                  Faux
+                  {tx("screens.common.faux")}
                 </span>
               </div>
             </div>
@@ -193,7 +194,7 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
           <div className="space-y-2">
             <p className="font-medium">{question.question_text}</p>
             <div className="bg-muted p-2 rounded text-sm">
-              <span className="text-muted-foreground">Réponse attendue: </span>
+              <span className="text-muted-foreground">{tx("screens.common.reponseAttendue")} </span>
               <span className="font-medium">{String(question.correct_answer)}</span>
             </div>
           </div>
@@ -215,13 +216,13 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
               <CheckCircle className="h-6 w-6 text-muted-foreground" />
             </div>
             <div>
-              <h3 className="text-lg font-medium">Aucune question</h3>
+              <h3 className="text-lg font-medium">{tx("screens.common.aucuneQuestion")}</h3>
               <p className="text-muted-foreground">
-                Commencez par ajouter des questions à votre évaluation.
+                {tx("screens.common.commencezParAjouterDesQuestionsA")}
               </p>
             </div>
             <Link href={`/academic/evaluations/${assignmentId}/questions/create`}>
-              <Button>Ajouter la première question</Button>
+              <Button>{tx("screens.components.evaluations.questionsList.ajouterLaPremiereQuestion")}</Button>
             </Link>
           </div>
         </CardContent>
@@ -245,7 +246,7 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                   <div className="flex items-center gap-2">
                     <GripVertical className="h-4 w-4 text-muted-foreground cursor-move" />
                     <span className="text-sm font-medium text-muted-foreground">
-                      Question {index + 1}
+                      {txn("screens.common.question", { value: index + 1 })}
                     </span>
                   </div>
                   {getQuestionTypeBadge(question.type)}
@@ -260,13 +261,13 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                 {index === 0 && (
                   <div className="mr-auto pl-3">
                     <Button variant="outline" size="sm" onClick={toggleAllEditing}>
-                      {allEditing ? 'Fermer édition en masse' : 'Modifier tout en ligne'}
+                      {allEditing ? tx("screens.components.evaluations.questionsList.fermerEditionEnMasse") : tx("screens.components.evaluations.questionsList.modifierToutEnLigne")}
                     </Button>
                   </div>
                 )}
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-muted-foreground">
-                    {(isEditing ? draft.points ?? question.points : question.points)} point{(isEditing ? (draft.points ?? question.points) : question.points) > 1 ? 's' : ''}
+                    {txn("screens.components.evaluations.questionsList.point", { value: (isEditing ? draft.points ?? question.points : question.points) })}{(isEditing ? (draft.points ?? question.points) : question.points) > 1 ? 's' : ''}
                   </span>
                   {isEditing ? (
                     <>
@@ -300,7 +301,7 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                   <Textarea
                     value={draft.question_text ?? question.question_text}
                     onChange={(e) => setDrafts((d) => ({ ...d, [question.id]: { ...(d[question.id] || {}), question_text: e.target.value } }))}
-                    placeholder="Saisissez votre question..."
+                    placeholder={tx("screens.common.saisissezVotreQuestion")}
                     rows={3}
                   />
 
@@ -345,8 +346,8 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                       value={String(draft.correct_answer ?? question.correct_answer)}
                       onValueChange={(v) => setDrafts((d) => ({ ...d, [question.id]: { ...(d[question.id] || {}), correct_answer: v === 'true' } }))}
                     >
-                      <div className="flex items-center gap-2"><RadioGroupItem value="true" id={`true-${question.id}`} /><Label htmlFor={`true-${question.id}`}>Vrai</Label></div>
-                      <div className="flex items-center gap-2"><RadioGroupItem value="false" id={`false-${question.id}`} /><Label htmlFor={`false-${question.id}`}>Faux</Label></div>
+                      <div className="flex items-center gap-2"><RadioGroupItem value="true" id={`true-${question.id}`} /><Label htmlFor={`true-${question.id}`}>{tx("screens.common.vrai")}</Label></div>
+                      <div className="flex items-center gap-2"><RadioGroupItem value="false" id={`false-${question.id}`} /><Label htmlFor={`false-${question.id}`}>{tx("screens.common.faux")}</Label></div>
                     </RadioGroup>
                   )}
 
@@ -354,13 +355,13 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
                     <Input
                       value={String(draft.correct_answer ?? question.correct_answer ?? '')}
                       onChange={(e) => setDrafts((d) => ({ ...d, [question.id]: { ...(d[question.id] || {}), correct_answer: e.target.value } }))}
-                      placeholder="Réponse attendue"
+                      placeholder={tx("screens.common.reponseAttendue2")}
                     />
                   )}
 
                   {/* Points */}
                   <div className="flex items-center gap-2">
-                    <Label htmlFor={`points-${question.id}`}>Points</Label>
+                    <Label htmlFor={`points-${question.id}`}>{tx("screens.common.points")}</Label>
                     <Input
                       id={`points-${question.id}`}
                       type="number"
@@ -384,10 +385,10 @@ export default function QuestionsList({ assignmentId, questions, inlineEditIds =
         <CardContent className="p-4">
           <div className="flex justify-between items-center text-sm">
             <span>
-              <strong>{questions.length}</strong> question{questions.length > 1 ? 's' : ''} au total
+              <strong>{questions.length}</strong> {txn("screens.components.evaluations.questionsList.questionAuTotal", { value: questions.length > 1 ? 's' : '' })}
             </span>
             <span>
-              <strong>{questions.reduce((sum, q) => sum + q.points, 0)}</strong> points au total
+              <strong>{questions.reduce((sum, q) => sum + q.points, 0)}</strong> {tx("screens.components.evaluations.questionsList.pointsAuTotal")}
             </span>
           </div>
         </CardContent>

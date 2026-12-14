@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, AlertCircle } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadButton({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -48,14 +49,14 @@ export default function AssignmentDownloadButton({
       });
 
       if (!response.ok) {
-        const errorText = await response.text().catch(() => 'Erreur inconnue');
+        const errorText = await response.text().catch(() => tx("screens.common.erreurInconnue"));
         console.error('Download failed:', {
           status: response.status,
           statusText: response.statusText,
           errorText,
           url: fullUrl
         });
-        throw new Error(`Erreur ${response.status}: ${response.statusText} - ${errorText}`);
+        throw new Error(tx("screens.common.erreur8", { status: response.status, statusText: response.statusText, errorText }));
       }
 
       // Get the file content
@@ -73,10 +74,10 @@ export default function AssignmentDownloadButton({
       // Clean up
       window.URL.revokeObjectURL(url);
       
-      toast.success('Téléchargement réussi !');
+      toast.success(tx("screens.common.telechargementReussi"));
     } catch (error) {
       console.error('Download error:', error);
-      toast.error('Erreur lors du téléchargement du fichier');
+      toast.error(tx("screens.common.erreurLorsDuTelechargementDuFichier"));
     } finally {
       setIsDownloading(false);
     }
@@ -95,7 +96,7 @@ export default function AssignmentDownloadButton({
       ) : (
         <Download className="w-4 h-4 mr-2" />
       )}
-      {isDownloading ? 'Téléchargement...' : 'Télécharger'}
+      {isDownloading ? tx("screens.common.telechargement") : tx("screens.common.telecharger")}
     </Button>
   );
 }

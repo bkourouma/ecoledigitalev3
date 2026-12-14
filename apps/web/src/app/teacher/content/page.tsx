@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -106,7 +107,7 @@ export default function TeacherContentPage() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Chargement...</p>
+          <p className="mt-4 text-gray-600">{tx("screens.common.chargement2")}</p>
         </div>
       </div>
     );
@@ -205,7 +206,7 @@ export default function TeacherContentPage() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="animate-spin h-12 w-12 text-purple-600 mx-auto" />
-          <p className="mt-4 text-gray-600">Chargement des contenus...</p>
+          <p className="mt-4 text-gray-600">{tx("screens.teacher.content.page.chargementDesContenus")}</p>
         </div>
       </div>
     );
@@ -218,13 +219,13 @@ export default function TeacherContentPage() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="h-12 w-12 text-red-600 mx-auto" />
-          <p className="mt-4 text-gray-600">Erreur lors du chargement des contenus</p>
+          <p className="mt-4 text-gray-600">{tx("screens.teacher.content.page.erreurLorsDuChargementDesContenus")}</p>
           <p className="mt-2 text-sm text-red-600">{error.message}</p>
           <button
             onClick={() => refetch()}
             className="mt-4 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
           >
-            Réessayer
+            {tx("screens.common.reessayer")}
           </button>
         </div>
       </div>
@@ -242,10 +243,10 @@ export default function TeacherContentPage() {
             <div>
               <h1 className="font-bold text-gray-900 flex items-center whitespace-nowrap text-2xl leading-tight md:text-3xl">
                 <BookOpen className="w-8 h-8 text-purple-600 mr-3" />
-                Gestion des Contenus
+                {tx("screens.teacher.content.page.gestionDesContenus")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Gérez vos ressources pédagogiques et partagez-les avec vos étudiants
+                {tx("screens.teacher.content.page.gerezVosRessourcesPedagogiquesEtPartagez")}
               </p>
             </div>
             <button
@@ -253,7 +254,7 @@ export default function TeacherContentPage() {
               className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
             >
               <Plus className="w-4 h-4" />
-              <span>Ajouter du contenu</span>
+              <span>{tx("screens.teacher.content.page.ajouterDuContenu")}</span>
             </button>
           </div>
         </div>
@@ -267,7 +268,7 @@ export default function TeacherContentPage() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                 <input
                   type="text"
-                  placeholder="Rechercher du contenu..."
+                  placeholder={tx("screens.teacher.content.page.rechercherDuContenu")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent w-full sm:w-64"
@@ -283,12 +284,12 @@ export default function TeacherContentPage() {
                 }}
                 className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               >
-                <option value="all">Tous les types</option>
+                <option value="all">{tx("screens.common.tousLesTypes")}</option>
                 <option value="pdf">PDF</option>
-                <option value="doc">Documents Word</option>
-                <option value="video">Vidéos</option>
-                <option value="image">Images</option>
-                <option value="ppt">Présentations</option>
+                <option value="doc">{tx("screens.teacher.content.page.documentsWord")}</option>
+                <option value="video">{tx("screens.teacher.content.page.videos")}</option>
+                <option value="image">{tx("screens.teacher.content.page.images")}</option>
+                <option value="ppt">{tx("screens.teacher.content.page.presentations")}</option>
               </AntSelect>
 
               {/* Course Filter */}
@@ -300,7 +301,7 @@ export default function TeacherContentPage() {
                 }}
                 className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               >
-                <option value="all">Tous les cours</option>
+                <option value="all">{tx("screens.common.tousLesCours")}</option>
                 {uniqueCourses.map((course) => (
                   <option key={course} value={course}>{course}</option>
                 ))}
@@ -342,7 +343,7 @@ export default function TeacherContentPage() {
                       <button
                         onClick={() => window.location.href = `/teacher/courses/${material.courseId}`}
                         className="text-gray-400 hover:text-purple-600 transition-colors"
-                        title="Voir les détails du cours"
+                        title={tx("screens.teacher.content.page.voirLesDetailsDuCours")}
                       >
                         <Eye className="w-4 h-4" />
                       </button>
@@ -356,13 +357,13 @@ export default function TeacherContentPage() {
                     {material.title}
                     {material.fileType === 'assignment' && material.fileSize === 0 && (
                       <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">
-                        Placeholder
+                        {tx("screens.teacher.content.page.placeholder")}
                       </span>
                     )}
                   </h3>
                   <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                     {material.fileType === 'assignment' && material.fileSize === 0
-                      ? 'Affectation d\'enseignement - Aucun material uploadé pour ce cours'
+                      ? tx("screens.teacher.content.page.affectationDEnseignementAucunMaterialUploade")
                       : material.fileName
                     }
                   </p>
@@ -426,22 +427,22 @@ export default function TeacherContentPage() {
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Contenu
+                      {tx("screens.common.contenu")}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Type
+                      {tx("screens.common.type2")}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Cours
+                      {tx("screens.common.cours")}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Date
+                      {tx("screens.common.date")}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Taille
+                      {tx("screens.teacher.content.page.taille")}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      Actions
+                      {tx("screens.common.actions")}
                     </th>
                   </tr>
                 </thead>
@@ -515,18 +516,18 @@ export default function TeacherContentPage() {
         {filteredMaterials.length === 0 && (
           <div className="text-center py-12">
             <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Aucun contenu trouvé</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">{tx("screens.teacher.content.page.aucunContenuTrouve")}</h3>
             <p className="text-gray-500 mb-4">
               {searchQuery || selectedType !== 'all' || selectedCourse !== 'all'
-                ? 'Aucun contenu ne correspond à vos critères de recherche.'
-                : 'Commencez par ajouter du contenu pédagogique.'}
+                ? tx("screens.teacher.content.page.aucunContenuNeCorrespondAVos")
+                : tx("screens.teacher.content.page.commencezParAjouterDuContenuPedagogique")}
             </p>
             <button
               onClick={() => setIsUploadModalOpen(true)}
               className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 mx-auto"
             >
               <Plus className="w-4 h-4" />
-              <span>Ajouter du contenu</span>
+              <span>{tx("screens.teacher.content.page.ajouterDuContenu")}</span>
             </button>
           </div>
         )}
@@ -535,9 +536,7 @@ export default function TeacherContentPage() {
         {pagination && pagination.totalPages > 1 && (
           <div className="flex items-center justify-between mt-8">
             <div className="text-sm text-gray-700">
-              Affichage de {((pagination.page - 1) * pagination.limit) + 1} à{' '}
-              {Math.min(pagination.page * pagination.limit, pagination.total)} sur{' '}
-              {pagination.total} résultats
+              {txn("screens.teacher.content.page.affichageDeASurResultats", { value: ((pagination.page - 1) * pagination.limit) + 1, min: Math.min(pagination.page * pagination.limit, pagination.total), pagination: pagination.total })}
             </div>
             <div className="flex items-center space-x-2">
               <button
@@ -545,7 +544,7 @@ export default function TeacherContentPage() {
                 disabled={currentPage === 1}
                 className="px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Précédent
+                {tx("screens.common.precedent")}
               </button>
 
               {/* Page numbers */}
@@ -571,7 +570,7 @@ export default function TeacherContentPage() {
                 disabled={currentPage === pagination.totalPages}
                 className="px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Suivant
+                {tx("screens.common.suivant")}
               </button>
             </div>
           </div>

@@ -1,9 +1,11 @@
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 
-const STUDENT_PROFILE_MISSING_MESSAGE =
-  "Ce compte n'est pas encore rattache a une fiche etudiant. Veuillez contacter l'administrateur.";
+/** Évalué à l'appel : le message suit la langue active, et les comparaisons restent cohérentes. */
+const studentProfileMissingMessage = (): string =>
+  tx("screens.common.ceCompteNEstPasEncore");
 
 type StudentApiErrorPayload = {
   error?: string;
@@ -46,14 +48,14 @@ async function getStudentApiErrorMessage(
     (normalizedError.includes('student not found') ||
       normalizedError.includes('no student profile found'))
   ) {
-    return STUDENT_PROFILE_MISSING_MESSAGE;
+    return studentProfileMissingMessage();
   }
 
   return detailMessage || errorData.message || detailError || errorData.error || fallbackMessage;
 }
 
 export function isStudentProfileMissingError(error: unknown): boolean {
-  return error instanceof Error && error.message === STUDENT_PROFILE_MISSING_MESSAGE;
+  return error instanceof Error && error.message === studentProfileMissingMessage();
 }
 
 // Hook pour récupérer les cours de l'étudiant
@@ -79,7 +81,7 @@ export function useStudentCourses(params?: {
       if (!response.ok) {
         const errorText = await response.text();
         console.error('❌ API Error:', errorText);
-        throw new Error('Erreur lors de la récupération des cours');
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();
@@ -103,7 +105,7 @@ export function useStudentCourse(courseId: string) {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération du cours');
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDu"));
       }
 
       return response.json();
@@ -127,7 +129,7 @@ export function useCourseMaterials(courseId: string) {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération des supports');
+        throw new Error(tx("screens.common.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();
@@ -214,7 +216,7 @@ export function useStudentAssignments(params?: {
       if (!response.ok) {
         const errorText = await response.text();
         console.error('API Error:', response.status, errorText);
-        throw new Error(`Erreur lors de la récupération des devoirs: ${response.status}`);
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDes2", { status: response.status }));
       }
 
       const data = await response.json();
@@ -255,7 +257,7 @@ export function useStudentAssignment(assignmentId: string) {
       if (!response.ok) {
         const errorText = await response.text();
         console.error('API Error:', response.status, errorText);
-        throw new Error(`Erreur lors de la récupération du devoir: ${response.status}`);
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDu2", { status: response.status }));
       }
 
       const responseData = await response.json();
@@ -348,7 +350,7 @@ export function useStudentGrades(params?: {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération des notes');
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDes3"));
       }
 
       return response.json();
@@ -371,7 +373,7 @@ export function useStudentGradesSummary() {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération du résumé des notes');
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDu3"));
       }
 
       return response.json();
@@ -519,7 +521,7 @@ async function createSubmission(data: CreateSubmissionData): Promise<AssignmentS
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Erreur lors de la création de la soumission');
+    throw new Error(error.error || tx("screens.lib.hooks.useStudentData.erreurLorsDeLaCreationDe"));
   }
 
   return response.json();
@@ -537,7 +539,7 @@ async function updateSubmission(assignmentId: string, submissionId: string, data
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Erreur lors de la mise à jour de la soumission');
+    throw new Error(error.error || tx("screens.lib.hooks.useStudentData.erreurLorsDeLaMiseA"));
   }
 
   return response.json();
@@ -554,7 +556,7 @@ async function submitAssignment(assignmentId: string, submissionId: string): Pro
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Erreur lors de la soumission');
+    throw new Error(error.error || tx("screens.common.erreurLorsDeLaSoumission2"));
   }
 
   return response.json();
@@ -569,7 +571,7 @@ async function fetchMySubmission(assignmentId: string): Promise<AssignmentSubmis
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || 'Erreur lors de la récupération de la soumission');
+    throw new Error(error.error || tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDe"));
   }
 
   return response.json();
@@ -631,7 +633,7 @@ export function useReviewSubmission() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Erreur lors de la révision');
+        throw new Error(errorData.error || tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRevision"));
       }
 
       return response.json();
@@ -658,7 +660,7 @@ export function useFinalizeSubmission() {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Erreur lors de la finalisation');
+        throw new Error(errorData.error || tx("screens.lib.hooks.useStudentData.erreurLorsDeLaFinalisation"));
       }
 
       return response.json();
@@ -706,7 +708,7 @@ export function useStudentSchedule(startDate?: string, endDate?: string) {
       if (!response.ok) {
         const errorText = await response.text();
         console.error('❌ API Error:', errorText);
-        throw new Error('Erreur lors de la récupération du planning');
+        throw new Error(tx("screens.lib.hooks.useStudentData.erreurLorsDeLaRecuperationDu4"));
       }
 
       const data = await response.json();

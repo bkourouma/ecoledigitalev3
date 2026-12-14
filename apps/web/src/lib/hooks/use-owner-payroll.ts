@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -48,7 +49,7 @@ export function useOwnerPayroll(filters: OwnerPayrollFilters) {
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "Impossible de charger la masse salariale"
+          (err as { message?: string }).message || tx("screens.lib.hooks.useOwnerPayroll.impossibleDeChargerLaMasseSalariale")
         );
       }
       return res.json();

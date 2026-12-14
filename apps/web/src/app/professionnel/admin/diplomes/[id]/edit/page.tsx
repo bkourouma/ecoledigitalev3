@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, Button, Input, Label, Textarea } from "@ecoledigitale/ui";
@@ -42,7 +43,7 @@ export default function EditDiplomaPage() {
       });
       router.push(`/professionnel/admin/diplomes/${id}`);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la mise à jour du diplôme.");
+      setError(err?.message ?? tx("screens.professionnel.admin.diplomes.pId.edit.page.erreurLorsDeLaMiseA"));
     }
   }
 
@@ -63,11 +64,11 @@ export default function EditDiplomaPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(`/professionnel/admin/diplomes/${id}`)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <h1 className="whitespace-nowrap font-bold flex items-center gap-2 text-2xl leading-tight md:text-3xl">
           <GraduationCap className="h-6 w-6 text-emerald-600" />
-          Modifier le diplôme
+          {tx("screens.professionnel.admin.diplomes.pId.edit.page.modifierLeDiplome")}
         </h1>
       </div>
 
@@ -84,7 +85,7 @@ export default function EditDiplomaPage() {
             )}
 
             <div className="space-y-1.5">
-              <Label>Libellé</Label>
+              <Label>{tx("screens.common.libelle2")}</Label>
               <Input
                 value={form.libelle}
                 onChange={(e) => setForm({ ...form, libelle: e.target.value })}
@@ -94,27 +95,27 @@ export default function EditDiplomaPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label>UV requises</Label>
-                <Input value={`${diploma?.uv_required ?? "—"} (calculées automatiquement)`} disabled />
+                <Label>{tx("screens.common.uvRequises")}</Label>
+                <Input value={tx("screens.professionnel.admin.diplomes.pId.edit.page.calculeesAutomatiquement", { uvRequired: diploma?.uv_required ?? "—" })} disabled />
                 <p className="text-xs text-muted-foreground">
-                  Recalculées à chaque ouverture du diplôme, à partir des UE des semestres du cycle.
+                  {tx("screens.professionnel.admin.diplomes.pId.edit.page.recalculeesAChaqueOuvertureDuDiplome")}
                 </p>
               </div>
               <div className="space-y-1.5">
-                <Label>Statut</Label>
+                <Label>{tx("screens.common.statut")}</Label>
                 <AntSelect
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                   value={form.statut}
                   onChange={(e) => setForm({ ...form, statut: e.target.value })}
                 >
-                  <option value="actif">Actif</option>
-                  <option value="inactif">Inactif</option>
+                  <option value="actif">{tx("screens.common.actif")}</option>
+                  <option value="inactif">{tx("screens.common.inactif")}</option>
                 </AntSelect>
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <Label>Description</Label>
+              <Label>{tx("screens.common.description")}</Label>
               <Textarea
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -129,7 +130,7 @@ export default function EditDiplomaPage() {
                 ) : (
                   <Save className="h-4 w-4 mr-2" />
                 )}
-                Enregistrer
+                {tx("screens.common.enregistrer")}
               </Button>
             </div>
           </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { 
@@ -63,7 +64,7 @@ export default function AssignStudentsToParentPage() {
   const handleAssign = async () => {
     setFeedback(null);
     if (!selectedStudentId || !selectedParentId) {
-      setFeedback({ text: "Veuillez sélectionner un étudiant et un parent", variant: "error" });
+      setFeedback({ text: tx("screens.academic.parents.assign.page.veuillezSelectionnerUnEtudiantEtUn"), variant: "error" });
       return;
     }
 
@@ -78,14 +79,14 @@ export default function AssignStudentsToParentPage() {
           canPickup,
         },
       });
-      setFeedback({ text: "Étudiant assigné au parent avec succès", variant: "success" });
+      setFeedback({ text: tx("screens.academic.parents.assign.page.etudiantAssigneAuParentAvecSucces"), variant: "success" });
       setSelectedParentId("");
       setRelationshipType('parent');
       setIsPrimaryContact(false);
       setEmergencyContact(false);
       setCanPickup(true);
     } catch (error: any) {
-      setFeedback({ text: error.message || "Erreur lors de l'assignation", variant: "error" });
+      setFeedback({ text: error.message || tx("screens.academic.parents.assign.page.erreurLorsDeLAssignation"), variant: "error" });
     }
   };
 
@@ -98,9 +99,9 @@ export default function AssignStudentsToParentPage() {
         studentId: selectedStudentId,
         parentId,
       });
-      setFeedback({ text: "Parent retiré avec succès", variant: "success" });
+      setFeedback({ text: tx("screens.academic.parents.assign.page.parentRetireAvecSucces"), variant: "success" });
     } catch (error: any) {
-      setFeedback({ text: error.message || "Erreur lors du retrait", variant: "error" });
+      setFeedback({ text: error.message || tx("screens.academic.parents.assign.page.erreurLorsDuRetrait"), variant: "error" });
     }
   };
 
@@ -116,14 +117,14 @@ export default function AssignStudentsToParentPage() {
           onClick={() => router.back()}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Assigner des étudiants aux parents
+            {tx("screens.academic.parents.assign.page.assignerDesEtudiantsAuxParents")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez des relations entre les étudiants et leurs parents
+            {tx("screens.academic.parents.assign.page.creezDesRelationsEntreLesEtudiants")}
           </p>
         </div>
       </div>
@@ -134,26 +135,26 @@ export default function AssignStudentsToParentPage() {
         {/* Student Selection */}
         <Card>
           <CardHeader>
-            <CardTitle>1. Sélectionner un étudiant</CardTitle>
+            <CardTitle>{tx("screens.academic.parents.assign.page.n1SelectionnerUnEtudiant")}</CardTitle>
             <CardDescription>
-              Choisissez l'étudiant pour lequel vous souhaitez gérer les parents
+              {tx("screens.academic.parents.assign.page.choisissezLEtudiantPourLequelVous")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="student">Étudiant *</Label>
+              <Label htmlFor="student">{tx("screens.common.etudiant2")}</Label>
               <Select value={selectedStudentId} onValueChange={setSelectedStudentId}>
                 <SelectTrigger id="student">
-                  <SelectValue placeholder="Sélectionner un étudiant" />
+                  <SelectValue placeholder={tx("screens.common.selectionnerUnEtudiant")} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
                   {isLoadingStudents ? (
-                    <SelectItem value="loading" disabled>Chargement...</SelectItem>
+                    <SelectItem value="loading" disabled>{tx("screens.common.chargement2")}</SelectItem>
                   ) : (
                     students.map((student: StudentWithUser) => {
                       const name = student.user?.firstName && student.user?.lastName
                         ? `${student.user.firstName} ${student.user.lastName}`
-                        : student.user?.name || student.user?.email || "Étudiant inconnu";
+                        : student.user?.name || student.user?.email || tx("screens.common.etudiantInconnu");
                       return (
                         <SelectItem key={student.id} value={student.id}>
                           {name} {student.studentNumber ? `(${student.studentNumber})` : ''}
@@ -168,7 +169,7 @@ export default function AssignStudentsToParentPage() {
             {selectedStudent && (
               <div className="p-4 bg-blue-50 rounded-lg">
                 <p className="font-medium text-blue-900">
-                  Étudiant sélectionné: {selectedStudent.user?.firstName} {selectedStudent.user?.lastName}
+                  {txn("screens.academic.parents.assign.page.etudiantSelectionne", { firstName: selectedStudent.user?.firstName, lastName: selectedStudent.user?.lastName })}
                 </p>
                 <p className="text-sm text-blue-700">
                   {selectedStudent.user?.email}
@@ -182,9 +183,9 @@ export default function AssignStudentsToParentPage() {
         {selectedStudentId && (
           <Card>
             <CardHeader>
-              <CardTitle>Parents actuels</CardTitle>
+              <CardTitle>{tx("screens.academic.parents.assign.page.parentsActuels")}</CardTitle>
               <CardDescription>
-                Liste des parents déjà assignés à cet étudiant
+                {tx("screens.academic.parents.assign.page.listeDesParentsDejaAssignesA")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -193,7 +194,7 @@ export default function AssignStudentsToParentPage() {
                   <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
                 </div>
               ) : studentParents.length === 0 ? (
-                <p className="text-gray-600 text-center py-4">Aucun parent assigné</p>
+                <p className="text-gray-600 text-center py-4">{tx("screens.academic.parents.assign.page.aucunParentAssigne")}</p>
               ) : (
                 <div className="space-y-2">
                   {studentParents.map((parent: any) => (
@@ -203,8 +204,8 @@ export default function AssignStudentsToParentPage() {
                         <p className="text-sm text-gray-600">{parent.email}</p>
                         <div className="flex gap-2 mt-2">
                           <Badge variant="secondary">{parent.relationshipType}</Badge>
-                          {parent.isPrimaryContact && <Badge variant="default">Contact principal</Badge>}
-                          {parent.emergencyContact && <Badge variant="default">Contact d'urgence</Badge>}
+                          {parent.isPrimaryContact && <Badge variant="default">{tx("screens.common.contactPrincipal")}</Badge>}
+                          {parent.emergencyContact && <Badge variant="default">{tx("screens.common.contactDUrgence")}</Badge>}
                         </div>
                       </div>
                       <Button
@@ -214,7 +215,7 @@ export default function AssignStudentsToParentPage() {
                         disabled={unassignMutation.isPending}
                       >
                         <X className="h-4 w-4 mr-2" />
-                        Retirer
+                        {tx("screens.common.retirer")}
                       </Button>
                     </div>
                   ))}
@@ -228,21 +229,21 @@ export default function AssignStudentsToParentPage() {
         {selectedStudentId && (
           <Card>
             <CardHeader>
-              <CardTitle>2. Assigner un nouveau parent</CardTitle>
+              <CardTitle>{tx("screens.academic.parents.assign.page.n2AssignerUnNouveauParent")}</CardTitle>
               <CardDescription>
-                Sélectionnez un parent et configurez la relation
+                {tx("screens.academic.parents.assign.page.selectionnezUnParentEtConfigurezLa")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="parent">Parent *</Label>
+                <Label htmlFor="parent">{tx("screens.academic.parents.assign.page.parent")}</Label>
                 <Select value={selectedParentId} onValueChange={setSelectedParentId}>
                   <SelectTrigger id="parent">
-                    <SelectValue placeholder="Sélectionner un parent" />
+                    <SelectValue placeholder={tx("screens.academic.parents.assign.page.selectionnerUnParent")} />
                   </SelectTrigger>
                   <SelectContent>
                     {isLoadingParents ? (
-                      <SelectItem value="loading" disabled>Chargement...</SelectItem>
+                      <SelectItem value="loading" disabled>{tx("screens.common.chargement2")}</SelectItem>
                     ) : (
                       parents
                         .filter((parent: any) => !studentParents.some((sp: any) => sp.id === parent.id))
@@ -257,15 +258,15 @@ export default function AssignStudentsToParentPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="relationshipType">Type de relation *</Label>
+                <Label htmlFor="relationshipType">{tx("screens.common.typeDeRelation")}</Label>
                 <Select value={relationshipType} onValueChange={(value: any) => setRelationshipType(value)}>
                   <SelectTrigger id="relationshipType">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="parent">Parent</SelectItem>
-                    <SelectItem value="guardian">Tuteur</SelectItem>
-                    <SelectItem value="emergency_contact">Contact d'urgence</SelectItem>
+                    <SelectItem value="parent">{tx("screens.common.parent")}</SelectItem>
+                    <SelectItem value="guardian">{tx("screens.common.tuteur")}</SelectItem>
+                    <SelectItem value="emergency_contact">{tx("screens.common.contactDUrgence")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -280,7 +281,7 @@ export default function AssignStudentsToParentPage() {
                     className="rounded"
                   />
                   <Label htmlFor="isPrimaryContact" className="cursor-pointer">
-                    Contact principal
+                    {tx("screens.common.contactPrincipal")}
                   </Label>
                 </div>
 
@@ -293,7 +294,7 @@ export default function AssignStudentsToParentPage() {
                     className="rounded"
                   />
                   <Label htmlFor="emergencyContact" className="cursor-pointer">
-                    Contact d'urgence
+                    {tx("screens.common.contactDUrgence")}
                   </Label>
                 </div>
 
@@ -306,7 +307,7 @@ export default function AssignStudentsToParentPage() {
                     className="rounded"
                   />
                   <Label htmlFor="canPickup" className="cursor-pointer">
-                    Autorisé à récupérer l'étudiant
+                    {tx("screens.common.autoriseARecupererLEtudiant")}
                   </Label>
                 </div>
               </div>
@@ -316,7 +317,7 @@ export default function AssignStudentsToParentPage() {
                   variant="outline"
                   onClick={() => router.back()}
                 >
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
                 <Button
                   onClick={handleAssign}
@@ -326,12 +327,12 @@ export default function AssignStudentsToParentPage() {
                   {assignMutation.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Assignation...
+                      {tx("screens.common.assignation")}
                     </>
                   ) : (
                     <>
                       <Users className="h-4 w-4 mr-2" />
-                      Assigner
+                      {tx("screens.academic.parents.assign.page.assigner")}
                     </>
                   )}
                 </Button>
@@ -346,7 +347,7 @@ export default function AssignStudentsToParentPage() {
               <div className="text-center py-8">
                 <Users className="mx-auto h-12 w-12 text-gray-400 mb-4" />
                 <p className="text-gray-600">
-                  Veuillez sélectionner un étudiant pour commencer
+                  {tx("screens.academic.parents.assign.page.veuillezSelectionnerUnEtudiantPourCommencer")}
                 </p>
               </div>
             </CardContent>
@@ -359,9 +360,9 @@ export default function AssignStudentsToParentPage() {
         onOpenChange={(open) => {
           if (!open) setParentToUnassign(null);
         }}
-        title="Retirer ce parent ?"
-        description="Êtes-vous sûr de vouloir retirer ce parent de l'étudiant ?"
-        confirmText="Retirer"
+        title={tx("screens.academic.parents.assign.page.retirerCeParent")}
+        description={tx("screens.academic.parents.assign.page.etesVousSurDeVouloirRetirer")}
+        confirmText={tx("screens.common.retirer")}
         variant="destructive"
         onConfirm={() => {
           const id = parentToUnassign;

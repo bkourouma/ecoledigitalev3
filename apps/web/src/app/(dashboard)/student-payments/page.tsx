@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -40,7 +41,7 @@ export default function StudentPaymentsPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
-          <p className="text-muted-foreground">Chargement de vos paiements...</p>
+          <p className="text-muted-foreground">{tx("screens.gDashboard.studentPayments.page.chargementDeVosPaiements")}</p>
         </div>
       </div>
     );
@@ -58,10 +59,10 @@ export default function StudentPaymentsPage() {
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
             {isStudentProfileMissingError(currentStudentError)
-              ? "Ce compte n'est pas encore rattache a une fiche etudiant. Veuillez contacter l'administrateur."
+              ? tx("screens.common.ceCompteNEstPasEncore")
               : currentStudentError instanceof Error
                 ? currentStudentError.message
-                : "Impossible de charger le profil etudiant."}
+                : tx("screens.gDashboard.studentPayments.page.impossibleDeChargerLeProfilEtudiant")}
           </AlertDescription>
         </Alert>
       </div>
@@ -75,10 +76,9 @@ export default function StudentPaymentsPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Mes Paiements</h1>
+        <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.mesPaiements")}</h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Suivi de vos règlements du Module Professionnel : ce que vous devez, ce qui a été
-          encaissé et le détail de vos versements.
+          {tx("screens.gDashboard.studentPayments.page.suiviDeVosReglementsDuModule")}
         </p>
       </MotionDiv>
 

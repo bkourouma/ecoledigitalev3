@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, Button, Input } from "@ecoledigitale/ui";
@@ -203,12 +204,10 @@ export default function RattrapagesPage() {
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent flex items-center gap-2 text-2xl leading-tight md:text-3xl">
             <RotateCcw className="h-7 w-7 text-amber-500" />
-            Rattrapages — Session 2
+            {tx("screens.professionnel.admin.notes.rattrapages.page.rattrapagesSession2")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Tous les étudiants ayant au moins une ECUE non validée en Session 1. La note d&apos;examen
-            saisie ici remplace celle de Session 1 : dès que l&apos;ECUE repasse à 10/20, elle
-            disparaît de cette liste.
+            {tx("screens.professionnel.admin.notes.rattrapages.page.tousLesEtudiantsAyantAuMoins")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -221,7 +220,7 @@ export default function RattrapagesPage() {
           <Link href="/professionnel/admin/notes">
             <Button variant="outline">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Saisie des notes
+              {tx("screens.common.saisieDesNotes")}
             </Button>
           </Link>
         </div>
@@ -249,8 +248,8 @@ export default function RattrapagesPage() {
                 setSemestreLabel("");
               }}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-              placeholder={nomsQuery.isLoading ? "Chargement…" : "Année scolaire"}
-              searchPlaceholder="Rechercher une année…"
+              placeholder={nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
               options={anneeOptions}
             />
             <SearchableSelect
@@ -263,8 +262,8 @@ export default function RattrapagesPage() {
               }}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               disabled={!annee}
-              placeholder="Nom de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.nomDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={filiereOptions}
             />
             <SearchableSelect
@@ -276,16 +275,16 @@ export default function RattrapagesPage() {
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !nomKey
-                  ? "Choisir un nom de classe"
+                  ? tx("screens.common.choisirUnNomDeClasse")
                   : semestresQuery.isError
-                  ? "Erreur de chargement"
+                  ? tx("screens.common.erreurDeChargement")
                   : semestresQuery.isSuccess && semestreOptions.length === 0
-                  ? "Aucun semestre concerné"
+                  ? tx("screens.professionnel.admin.notes.rattrapages.page.aucunSemestreConcerne")
                   : semestresQuery.isSuccess
-                  ? "Semestre"
-                  : "Chargement…"
+                  ? tx("screens.common.semestre")
+                  : tx("screens.common.chargement")
               }
-              searchPlaceholder="Rechercher un semestre…"
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={semestreOptions}
             />
           </div>
@@ -293,17 +292,17 @@ export default function RattrapagesPage() {
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
                 <Users className="h-4 w-4" />
-                {groupes.length} étudiant{groupes.length > 1 ? "s" : ""} en rattrapage
+                {txn("screens.professionnel.admin.notes.rattrapages.page.etudiantEnRattrapage", { groupesLength: groupes.length, value: groupes.length > 1 ? "s" : "" })}
               </span>
               <span className="text-sm text-muted-foreground">
-                · {nbEcues} ECUE à repasser
+                {txn("screens.professionnel.admin.notes.rattrapages.page.ecueARepasser", { nbEcues })}
               </span>
               <div className="relative ml-auto w-full sm:w-72">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Rechercher un étudiant…"
+                  placeholder={tx("screens.common.rechercherUnEtudiant3")}
                   className="pl-9"
                 />
               </div>
@@ -321,11 +320,10 @@ export default function RattrapagesPage() {
               <AlertTriangle className="h-8 w-8 text-red-500" />
             </div>
             <p className="text-red-700 max-w-md">
-              Impossible de charger les classes concernées :{" "}
-              {(nomsQuery.error as any)?.message ?? "erreur inconnue"}
+              {txn("screens.professionnel.admin.notes.rattrapages.page.impossibleDeChargerLesClassesConcernees", { value: (nomsQuery.error as any)?.message ?? tx("screens.common.erreurInconnue2") })}
             </p>
             <Button variant="outline" onClick={() => nomsQuery.refetch()}>
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </CardContent>
         </Card>
@@ -337,7 +335,7 @@ export default function RattrapagesPage() {
               <CheckCircle2 className="h-8 w-8 text-green-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Aucun rattrapage en attente : toutes les ECUE notées sont validées.
+              {tx("screens.professionnel.admin.notes.rattrapages.page.aucunRattrapageEnAttenteToutesLes")}
             </p>
           </CardContent>
         </Card>
@@ -348,8 +346,7 @@ export default function RattrapagesPage() {
               <RotateCcw className="h-8 w-8 text-amber-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une classe puis un semestre pour voir les étudiants concernés par la
-              Session 2 (rattrapage).
+              {tx("screens.professionnel.admin.notes.rattrapages.page.choisissezUneClassePuisUnSemestre")}
             </p>
           </CardContent>
         </Card>
@@ -366,11 +363,10 @@ export default function RattrapagesPage() {
               <AlertTriangle className="h-8 w-8 text-red-500" />
             </div>
             <p className="text-red-700 max-w-md">
-              Impossible de charger les rattrapages :{" "}
-              {(rattrapagesQuery.error as any)?.message ?? "erreur inconnue"}
+              {txn("screens.professionnel.admin.notes.rattrapages.page.impossibleDeChargerLesRattrapages", { value: (rattrapagesQuery.error as any)?.message ?? tx("screens.common.erreurInconnue2") })}
             </p>
             <Button variant="outline" onClick={() => rattrapagesQuery.refetch()}>
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </CardContent>
         </Card>
@@ -381,14 +377,14 @@ export default function RattrapagesPage() {
               <CheckCircle2 className="h-8 w-8 text-green-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Aucun rattrapage sur ce semestre : toutes les ECUE notées sont validées.
+              {tx("screens.professionnel.admin.notes.rattrapages.page.aucunRattrapageSurCeSemestreToutes")}
             </p>
           </CardContent>
         </Card>
       ) : groupes.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucun étudiant ne correspond à « {search} ».
+            {txn("screens.professionnel.admin.notes.rattrapages.page.aucunEtudiantNeCorrespondA", { search })}
           </CardContent>
         </Card>
       ) : (
@@ -405,7 +401,7 @@ export default function RattrapagesPage() {
                   </span>
                 )}
                 <span className="ml-auto rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">
-                  {g.rows.length} ECUE à rattraper
+                  {txn("screens.professionnel.admin.notes.rattrapages.page.ecueARattraper", { rowsLength: g.rows.length })}
                 </span>
               </div>
               <CardContent className="p-0 overflow-x-auto">
@@ -415,16 +411,16 @@ export default function RattrapagesPage() {
                       <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">UE</th>
                       <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">ECUE</th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Devoirs (/20)
+                        {tx("screens.common.devoirs20")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Examen S1 (/20)
+                        {tx("screens.common.examenS120")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Note actuelle
+                        {tx("screens.common.noteActuelle")}
                       </th>
                       <th className="px-4 py-2.5 text-center font-medium whitespace-nowrap">
-                        Examen S2 (/20)
+                        {tx("screens.common.examenS220")}
                       </th>
                     </tr>
                   </thead>
@@ -442,21 +438,18 @@ export default function RattrapagesPage() {
 
       {semestreId && rows.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          La note saisie est enregistrée comme note d&apos;examen de{" "}
-          <span className="font-medium">Session 2</span> : elle remplace celle de Session 1 dans le
-          calcul de l&apos;ECUE. L&apos;étudiant sort de la liste dès que toutes ses ECUE sont
-          validées, et la note apparaît alors avec le badge{" "}
+          {tx("screens.professionnel.admin.notes.rattrapages.page.laNoteSaisieEstEnregistreeComme")}{" "}
+          <span className="font-medium">{tx("screens.common.session2")}</span> {tx("screens.professionnel.admin.notes.rattrapages.page.elleRemplaceCelleDeSession1")}{" "}
           <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
             S2
-          </span>{" "}
-          dans l&apos;
+          </span>{" "}{tx("screens.professionnel.admin.notes.rattrapages.page.dansL")}
           <Link
             href="/professionnel/admin/notes/historique"
             className="font-medium underline underline-offset-2"
           >
-            historique des notes
+            {tx("screens.professionnel.admin.notes.rattrapages.page.historiqueDesNotes")}
           </Link>
-          . Une note &lt; 5/20 reste éliminatoire pour l&apos;UE.
+          {tx("screens.professionnel.admin.notes.rattrapages.page.uneNote520ResteEliminatoire")}
         </p>
       )}
     </div>
@@ -489,7 +482,7 @@ function RattrapageLine({
     const v = parseFloat(raw.replace(",", "."));
     if (isNaN(v)) return;
     if (v < 0 || v > 20) {
-      onError("La note de rattrapage doit être comprise entre 0 et 20.");
+      onError(tx("screens.professionnel.admin.notes.rattrapages.page.laNoteDeRattrapageDoitEtre"));
       return;
     }
     if (row.note_examen_s2 != null && Number(row.note_examen_s2) === v) return;
@@ -507,7 +500,7 @@ function RattrapageLine({
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de l'enregistrement de la note de rattrapage.");
+      onError(e?.message ?? tx("screens.professionnel.admin.notes.rattrapages.page.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -519,7 +512,7 @@ function RattrapageLine({
       <td className="px-4 py-3 whitespace-nowrap">
         <span className="font-mono text-xs opacity-70">{row.ecue_code}</span> {row.ecue_libelle}
         {row.credits != null && (
-          <span className="text-xs text-muted-foreground"> · {row.credits} cr.</span>
+          <span className="text-xs text-muted-foreground"> {txn("screens.common.cr", { credits: row.credits })}</span>
         )}
       </td>
       <td className="px-4 py-3 text-center font-mono whitespace-nowrap">
@@ -533,7 +526,7 @@ function RattrapageLine({
           className={`inline-block rounded px-2.5 py-1 text-sm font-mono font-semibold ${
             row.eliminee ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"
           }`}
-          title={row.eliminee ? "Éliminatoire (< 5/20)" : "Insuffisant (< 10/20)"}
+          title={row.eliminee ? tx("screens.professionnel.admin.notes.rattrapages.page.eliminatoire520") : tx("screens.professionnel.admin.notes.rattrapages.page.insuffisant1020")}
         >
           {fmt(row.moyenne)}
         </span>
@@ -560,15 +553,15 @@ function RattrapageLine({
             // « Note actuelle » ci-contre montre le nouveau calcul.
             <span
               className="inline-flex items-center gap-1 text-xs font-medium text-green-600"
-              title="Note de rattrapage enregistrée et ECUE recalculée."
+              title={tx("screens.professionnel.admin.notes.rattrapages.page.noteDeRattrapageEnregistreeEtEcue")}
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Enregistré
+              {tx("screens.common.enregistre")}
             </span>
           ) : row.note_examen_s2 != null ? (
             <span
               className="rounded bg-amber-100 px-1 text-[10px] font-semibold text-amber-700"
-              title="Note de rattrapage enregistrée — elle remplace celle de Session 1."
+              title={tx("screens.professionnel.admin.notes.rattrapages.page.noteDeRattrapageEnregistreeElleRemplace")}
             >
               S2
             </span>

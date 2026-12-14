@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { 
   CreateCycle, 
@@ -36,16 +37,16 @@ interface CycleFormProps {
 }
 
 const cycleTypes: { value: CycleType; label: string }[] = [
-  { value: "academic", label: "Académique" },
-  { value: "professional", label: "Professionnel" },
-  { value: "short", label: "Formation courte" },
-  { value: "certification", label: "Certification" },
+  { value: "academic", get label() { return tx("screens.common.academique"); } },
+  { value: "professional", get label() { return tx("screens.common.professionnel"); } },
+  { value: "short", get label() { return tx("screens.common.formationCourte"); } },
+  { value: "certification", get label() { return tx("screens.common.certification"); } },
 ];
 
 const cycleStatuses: { value: CycleStatus; label: string }[] = [
-  { value: "draft", label: "Brouillon" },
-  { value: "active", label: "Actif" },
-  { value: "archived", label: "Archivé" },
+  { value: "draft", get label() { return tx("screens.common.brouillon"); } },
+  { value: "active", get label() { return tx("screens.common.actif"); } },
+  { value: "archived", get label() { return tx("screens.common.archive"); } },
 ];
 
 export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormProps) {
@@ -92,12 +93,12 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
     <Card className="w-full max-w-2xl">
       <CardHeader>
         <CardTitle>
-          {cycle ? "Modifier le cycle" : "Nouveau cycle"}
+          {cycle ? tx("screens.common.modifierLeCycle") : tx("screens.common.nouveauCycle")}
         </CardTitle>
         <CardDescription>
           {cycle 
-            ? "Modifiez les informations du cycle académique" 
-            : "Créez un nouveau cycle académique"
+            ? tx("screens.components.academic.cycleForm.modifiezLesInformationsDuCycleAcademique") 
+            : tx("screens.components.academic.cycleForm.creezUnNouveauCycleAcademique")
           }
         </CardDescription>
       </CardHeader>
@@ -106,12 +107,12 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Nom du cycle *</Label>
+              <Label htmlFor="name">{tx("screens.components.academic.cycleForm.nomDuCycle")}</Label>
               <Input
                 id="name"
                 value={formData.name}
                 onChange={(e) => handleChange("name", e.target.value)}
-                placeholder="Ex: BTS Services Informatiques"
+                placeholder={tx("screens.common.exBtsServicesInformatiques")}
                 className={errors.name ? "border-red-500" : ""}
               />
               {errors.name && (
@@ -120,12 +121,12 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="code">Code *</Label>
+              <Label htmlFor="code">{tx("screens.common.code4")}</Label>
               <Input
                 id="code"
                 value={formData.code}
                 onChange={(e) => handleChange("code", e.target.value)}
-                placeholder="Ex: BTS-SIO"
+                placeholder={tx("screens.common.exBtsSio")}
                 className={errors.code ? "border-red-500" : ""}
               />
               {errors.code && (
@@ -136,10 +137,10 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="type">Type *</Label>
+              <Label htmlFor="type">{tx("screens.components.academic.cycleForm.type")}</Label>
               <Select value={formData.type} onValueChange={(value) => handleChange("type", value)}>
                 <SelectTrigger className={errors.type ? "border-red-500" : ""}>
-                  <SelectValue placeholder="Sélectionnez un type" />
+                  <SelectValue placeholder={tx("screens.common.selectionnezUnType")} />
                 </SelectTrigger>
                 <SelectContent>
                   {cycleTypes.map((type) => (
@@ -155,23 +156,23 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="certificationLevel">Niveau de certification</Label>
+              <Label htmlFor="certificationLevel">{tx("screens.common.niveauDeCertification")}</Label>
               <Input
                 id="certificationLevel"
                 value={formData.certificationLevel}
                 onChange={(e) => handleChange("certificationLevel", e.target.value)}
-                placeholder="Ex: Bac+2, Bac+3"
+                placeholder={tx("screens.common.exBac2Bac3")}
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{tx("screens.common.description")}</Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => handleChange("description", e.target.value)}
-              placeholder="Description du cycle académique..."
+              placeholder={tx("screens.common.descriptionDuCycleAcademique")}
               rows={4}
             />
           </div>
@@ -179,11 +180,11 @@ export function CycleForm({ cycle, onSubmit, onCancel, isLoading }: CycleFormPro
           <div className="flex gap-3 pt-4">
             <Button type="submit" disabled={isLoading}>
               <Save className="h-4 w-4 mr-2" />
-              {isLoading ? "Enregistrement..." : "Enregistrer"}
+              {isLoading ? tx("screens.common.enregistrement") : tx("screens.common.enregistrer")}
             </Button>
             <Button type="button" variant="outline" onClick={onCancel}>
               <X className="h-4 w-4 mr-2" />
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
           </div>
         </form>

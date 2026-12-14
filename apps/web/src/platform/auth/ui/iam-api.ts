@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 /**
  * Appels NAVIGATEUR vers `/api/v1/iam/*` (réécriture Next -> API) pour les pages de compte.
  *
@@ -74,38 +75,38 @@ export async function apiFetch<T = unknown>(url: string, options: RequestOptions
 
 /** Message d'erreur affichable, en français, sans détail technique ni indice sur l'existence d'un compte. */
 export function explainIamError(error: unknown): string {
-  if (!(error instanceof IamClientError)) return "Une erreur est survenue. Réessayez.";
+  if (!(error instanceof IamClientError)) return tx("screens.platform.auth.ui.iamApi.uneErreurEstSurvenueReessayez");
   switch (error.code) {
     case "iam.invalid_credentials":
       return "Identifiants invalides.";
     case "iam.too_many_attempts": {
       const minutes = Math.max(1, Math.ceil((error.retryAfterSec ?? 60) / 60));
-      return `Trop de tentatives. Réessayez dans ${minutes} minute${minutes > 1 ? "s" : ""}.`;
+      return tx("screens.common.tropDeTentativesReessayezDansMinute", { minutes, value: minutes > 1 ? "s" : "" });
     }
     case "iam.password_policy":
-      return error.issues.length > 0 ? error.issues.join(" ") : "Le mot de passe ne respecte pas la politique de sécurité.";
+      return error.issues.length > 0 ? error.issues.join(" ") : tx("screens.platform.auth.ui.iamApi.leMotDePasseNeRespecte");
     case "iam.reset_token_invalid":
-      return "Ce lien n'est plus valable. Demandez-en un nouveau.";
+      return tx("screens.platform.auth.ui.iamApi.ceLienNEstPlusValable");
     case "iam.mfa_invalid_code":
-      return "Code invalide. Vérifiez l'heure de votre téléphone et réessayez.";
+      return tx("screens.common.codeInvalideVerifiezLHeureDe2");
     case "iam.mfa_challenge_invalid":
-      return "La vérification a expiré. Reconnectez-vous.";
+      return tx("screens.platform.auth.ui.iamApi.laVerificationAExpireReconnectezVous");
     case "iam.mfa_already_enabled":
-      return "La vérification en deux étapes est déjà activée.";
+      return tx("screens.platform.auth.ui.iamApi.laVerificationEnDeuxEtapesEst");
     case "iam.mfa_not_enabled":
-      return "La vérification en deux étapes n'est pas activée.";
+      return tx("screens.platform.auth.ui.iamApi.laVerificationEnDeuxEtapesN");
     case "iam.mfa_mandatory":
-      return "Votre rôle exige la vérification en deux étapes : elle ne peut pas être désactivée.";
+      return tx("screens.platform.auth.ui.iamApi.votreRoleExigeLaVerificationEn");
     case "iam.impersonation_forbidden":
-      return "Action impossible pendant une session d'assistance.";
+      return tx("screens.platform.auth.ui.iamApi.actionImpossiblePendantUneSessionD");
     case "iam.no_active_access":
-      return "Aucun accès actif pour cet établissement.";
+      return tx("screens.common.aucunAccesActifPourCetEtablissement");
     case "iam.forbidden":
-      return "Action non autorisée.";
+      return tx("screens.common.actionNonAutorisee");
     case "iam.unreachable":
-      return "Service d'authentification injoignable. Réessayez dans un instant.";
+      return tx("screens.platform.auth.ui.iamApi.serviceDAuthentificationInjoignableReessayez");
     default:
-      return error.status === 403 ? "Action non autorisée." : "Une erreur est survenue. Réessayez.";
+      return error.status === 403 ? tx("screens.common.actionNonAutorisee") : tx("screens.platform.auth.ui.iamApi.uneErreurEstSurvenueReessayez");
   }
 }
 

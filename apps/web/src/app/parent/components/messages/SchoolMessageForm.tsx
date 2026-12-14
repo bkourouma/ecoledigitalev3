@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -105,7 +106,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
       });
       setReplyContent('');
       setReplyChannels({ whatsapp: false, email: false });
-      toast.success('Réponse envoyée avec succès');
+      toast.success(tx("screens.common.reponseEnvoyeeAvecSucces"));
     } catch (error) {
       console.error('Failed to send reply:', error);
     } finally {
@@ -118,7 +119,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
     e.preventDefault();
     
     if (!newMessageData.childId || !newMessageData.subject.trim() || !newMessageData.content.trim()) {
-      toast.error('Veuillez remplir tous les champs');
+      toast.error(tx("screens.common.veuillezRemplirTousLesChamps"));
       return;
     }
 
@@ -131,7 +132,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
         sendEmail: channels.email,
       });
       
-      toast.success('Message envoyé à l\'établissement avec succès');
+      toast.success(tx("screens.parent.components.messages.schoolMessageForm.messageEnvoyeALEtablissementAvec"));
       setNewMessageData({ childId: '', subject: '', content: '' });
       setChannels({ whatsapp: false, email: false });
       setShowNewMessageForm(false);
@@ -151,7 +152,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-emerald-600" />
-            Messages à l'Établissement
+            {tx("screens.parent.components.messages.schoolMessageForm.messagesALEtablissement")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -170,13 +171,13 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-emerald-600" />
-            Messages à l'Établissement
+            {tx("screens.parent.components.messages.schoolMessageForm.messagesALEtablissement")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium mb-2">Erreur lors du chargement des conversations</p>
+            <p className="text-red-600 font-medium mb-2">{tx("screens.common.erreurLorsDuChargementDesConversations")}</p>
             <p className="text-gray-600 text-sm">{conversationsError.message}</p>
           </div>
         </CardContent>
@@ -193,10 +194,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-emerald-600" />
-                Messages à l'Établissement
+                {tx("screens.parent.components.messages.schoolMessageForm.messagesALEtablissement")}
               </CardTitle>
               <CardDescription>
-                Conversations avec l'administration de l'établissement
+                {tx("screens.parent.components.messages.schoolMessageForm.conversationsAvecLAdministrationDeL")}
               </CardDescription>
             </div>
             <Button
@@ -207,7 +208,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
               className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700"
             >
               <Plus className="h-4 w-4" />
-              Nouveau Message
+              {tx("screens.common.nouveauMessage2")}
             </Button>
           </div>
         </CardHeader>
@@ -220,10 +221,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                 onValueChange={(value) => setSelectedChildId(value === 'all' ? undefined : value)}
               >
                 <SelectTrigger className="w-full md:w-64">
-                  <SelectValue placeholder="Filtrer par enfant" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParEnfant")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child) => (
                     <SelectItem key={child.id} value={child.id}>
                       {child.name}
@@ -239,7 +240,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
             <Card className="mb-6 border-emerald-200 bg-emerald-50/50">
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Nouveau Message</CardTitle>
+                  <CardTitle className="text-lg">{tx("screens.common.nouveauMessage2")}</CardTitle>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -249,20 +250,20 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                   </Button>
                 </div>
                 <CardDescription>
-                  Envoyez un nouveau message à l'administration de l'établissement
+                  {tx("screens.parent.components.messages.schoolMessageForm.envoyezUnNouveauMessageAL")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSendNewMessage} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="new-child">Enfant concerné *</Label>
+                    <Label htmlFor="new-child">{tx("screens.parent.components.messages.schoolMessageForm.enfantConcerne")}</Label>
                     <Select
                       value={newMessageData.childId}
                       onValueChange={(value) => setNewMessageData({ ...newMessageData, childId: value })}
                       required
                     >
                       <SelectTrigger id="new-child">
-                        <SelectValue placeholder="Sélectionner un enfant" />
+                        <SelectValue placeholder={tx("screens.common.selectionnerUnEnfant")} />
                       </SelectTrigger>
                       <SelectContent>
                         {children.map((child) => (
@@ -275,10 +276,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="new-subject">Sujet *</Label>
+                    <Label htmlFor="new-subject">{tx("screens.common.sujet")}</Label>
                     <Input
                       id="new-subject"
-                      placeholder="Ex: Question sur les horaires..."
+                      placeholder={tx("screens.parent.components.messages.schoolMessageForm.exQuestionSurLesHoraires")}
                       value={newMessageData.subject}
                       onChange={(e) => setNewMessageData({ ...newMessageData, subject: e.target.value })}
                       disabled={sendMessageMutation.isPending}
@@ -287,10 +288,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="new-content">Message *</Label>
+                    <Label htmlFor="new-content">{tx("screens.common.message2")}</Label>
                     <Textarea
                       id="new-content"
-                      placeholder="Rédigez votre message..."
+                      placeholder={tx("screens.common.redigezVotreMessage")}
                       value={newMessageData.content}
                       onChange={(e) => setNewMessageData({ ...newMessageData, content: e.target.value })}
                       disabled={sendMessageMutation.isPending}
@@ -314,7 +315,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                       variant="outline"
                       onClick={() => setShowNewMessageForm(false)}
                     >
-                      Annuler
+                      {tx("screens.common.annuler")}
                     </Button>
                     <Button
                       type="submit"
@@ -324,12 +325,12 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                       {sendMessageMutation.isPending ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          Envoi...
+                          {tx("screens.common.envoi2")}
                         </>
                       ) : (
                         <>
                           <Send className="h-4 w-4" />
-                          Envoyer
+                          {tx("screens.common.envoyer")}
                         </>
                       )}
                     </Button>
@@ -343,8 +344,8 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
           {conversations.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Mail className="h-12 w-12 text-gray-400 mb-4" />
-              <p className="text-gray-600 font-medium mb-2">Aucune conversation</p>
-              <p className="text-gray-500 text-sm">Vous n'avez pas encore de conversations avec l'établissement</p>
+              <p className="text-gray-600 font-medium mb-2">{tx("screens.common.aucuneConversation")}</p>
+              <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.schoolMessageForm.vousNAvezPasEncoreDe")}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -366,7 +367,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                       </p>
                     </div>
                     <Badge className={conv.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}>
-                      {conv.status === 'active' ? 'Active' : conv.status}
+                      {conv.status === 'active' ? tx("screens.common.active") : conv.status}
                     </Badge>
                   </div>
                   {conv.lastMessage && (
@@ -393,10 +394,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <Building2 className="h-5 w-5 text-emerald-600" />
-                  {conversation?.subject || 'Conversation'}
+                  {conversation?.subject || tx("screens.common.conversation")}
                 </CardTitle>
                 <CardDescription>
-                  {conversation?.childName && `Enfant: ${conversation.childName}`}
+                  {conversation?.childName && tx("screens.common.enfant3", { childName: conversation.childName })}
                 </CardDescription>
               </div>
               <Button
@@ -421,7 +422,7 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                 {/* Messages */}
                 <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
                   {messages.length === 0 ? (
-                    <p className="text-center text-gray-500 py-8">Aucun message dans cette conversation</p>
+                    <p className="text-center text-gray-500 py-8">{tx("screens.parent.components.messages.schoolMessageForm.aucunMessageDansCetteConversation")}</p>
                   ) : (
                     messages.map((message) => {
                       const isParent = message.senderId === conversation?.parentId;
@@ -458,10 +459,10 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                 {conversation?.status !== 'closed' && (
                   <div className="border-t pt-4">
                     <div className="space-y-2">
-                      <Label htmlFor="reply">Répondre</Label>
+                      <Label htmlFor="reply">{tx("screens.common.repondre")}</Label>
                       <Textarea
                         id="reply"
-                        placeholder="Tapez votre réponse..."
+                        placeholder={tx("screens.common.tapezVotreReponse")}
                         value={replyContent}
                         onChange={(e) => setReplyContent(e.target.value)}
                         disabled={isReplying}
@@ -487,12 +488,12 @@ export function SchoolMessageForm({ children = [] }: SchoolMessageFormProps) {
                         {isReplying ? (
                           <>
                             <Loader2 className="h-4 w-4 animate-spin" />
-                            Envoi...
+                            {tx("screens.common.envoi2")}
                           </>
                         ) : (
                           <>
                             <Send className="h-4 w-4" />
-                            Envoyer la réponse
+                            {tx("screens.common.envoyerLaReponse")}
                           </>
                         )}
                       </Button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { Receipt, Search } from "lucide-react";
@@ -83,25 +84,23 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
         <div>
           <CardTitle className="flex items-center gap-2 text-base">
             <Receipt className="h-4 w-4" />
-            Journal de caisse
+            {tx("screens.components.owner.journalDeCaisse.journalDeCaisse")}
           </CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">
-            Reçus émis sur la période — pièce de contrôle interne et d&apos;audit.{" "}
+            {tx("screens.components.owner.journalDeCaisse.recusEmisSurLaPeriodePiece")}{" "}
             {journal.data
-              ? `${journal.data.totalCount} encaissement(s), ${formatFcfa(journal.data.totalAmount)} au total.`
+              ? tx("screens.components.owner.journalDeCaisse.encaissementSAuTotal", { totalCount: journal.data.totalCount, totalAmount: formatFcfa(journal.data.totalAmount) })
               : ""}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Daté à la date du versement, alors que les montants des autres blocs sont rattachés
-            à l&apos;année de la classe ouverte : les deux totaux peuvent différer sans que
-            l&apos;un des deux soit faux.
+            {tx("screens.components.owner.journalDeCaisse.dateALaDateDuVersement")}
           </p>
         </div>
         <ExportCsvButton
           endpoint="/api/v1/owner/tresorerie/journal"
           queryString={exportQuery}
           filename={exportFilename}
-          label="Exporter le journal"
+          label={tx("screens.components.owner.journalDeCaisse.exporterLeJournal")}
         />
       </CardHeader>
       <CardContent className="space-y-3">
@@ -117,14 +116,14 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
             <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="pl-8"
-              placeholder="Étudiant, matricule, n° de reçu…"
+              placeholder={tx("screens.components.owner.journalDeCaisse.etudiantMatriculeNDeRecu")}
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              aria-label="Rechercher dans le journal de caisse"
+              aria-label={tx("screens.components.owner.journalDeCaisse.rechercherDansLeJournalDeCaisse")}
             />
           </div>
           <Button type="submit" variant="outline" size="sm">
-            Rechercher
+            {tx("screens.common.rechercher2")}
           </Button>
         </form>
 
@@ -132,19 +131,19 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>Reçu</TableHead>
-                <TableHead>Étudiant</TableHead>
-                <TableHead>Filière</TableHead>
-                <TableHead>Mode</TableHead>
-                <TableHead className="text-right">Montant</TableHead>
+                <TableHead>{tx("screens.common.date")}</TableHead>
+                <TableHead>{tx("screens.common.recu")}</TableHead>
+                <TableHead>{tx("screens.common.etudiant")}</TableHead>
+                <TableHead>{tx("screens.common.filiere")}</TableHead>
+                <TableHead>{tx("screens.common.mode")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {!journal.data || journal.data.rows.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="text-sm text-muted-foreground">
-                    {journal.isLoading ? "Chargement…" : "Aucun encaissement sur cette période."}
+                    {journal.isLoading ? tx("screens.common.chargement") : tx("screens.components.owner.journalDeCaisse.aucunEncaissementSurCettePeriode")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -155,8 +154,8 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
                     </TableCell>
                     <TableCell className="font-mono text-xs">
                       {r.receiptNumber ?? (
-                        <span className="text-red-600" title="Encaissement sans numéro de reçu">
-                          manquant
+                        <span className="text-red-600" title={tx("screens.components.owner.journalDeCaisse.encaissementSansNumeroDeRecu")}>
+                          {tx("screens.components.owner.journalDeCaisse.manquant")}
                         </span>
                       )}
                     </TableCell>
@@ -184,8 +183,7 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>
               {(journal.data.page - 1) * journal.data.pageSize + 1}–
-              {Math.min(journal.data.page * journal.data.pageSize, journal.data.totalCount)} sur{" "}
-              {journal.data.totalCount}
+              {Math.min(journal.data.page * journal.data.pageSize, journal.data.totalCount)} {txn("screens.components.owner.journalDeCaisse.sur", { totalCount: journal.data.totalCount })}
             </span>
             <div className="flex gap-2">
               <Button
@@ -194,7 +192,7 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <Button
                 variant="outline"
@@ -202,15 +200,14 @@ export function JournalDeCaisse({ filters, exportFilename }: JournalDeCaisseProp
                 disabled={page * journal.data.pageSize >= journal.data.totalCount}
                 onClick={() => setPage((p) => p + 1)}
               >
-                Suivant
+                {tx("screens.common.suivant")}
               </Button>
             </div>
           </div>
         )}
 
         <p className="text-xs text-muted-foreground">
-          Le journal ne dit pas qui a encaissé : <code>professional_payments</code> ne stocke pas
-          l&apos;auteur de la saisie.
+          {tx("screens.components.owner.journalDeCaisse.leJournalNeDitPasQui")} <code>professional_payments</code> {tx("screens.components.owner.journalDeCaisse.neStockePasLAuteurDe")}
         </p>
       </CardContent>
     </Card>

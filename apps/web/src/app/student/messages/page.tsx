@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -99,7 +100,7 @@ export default function StudentMessagesPage() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to send reply' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToSendReply") }));
         throw new Error(error.message || 'Failed to send reply');
       }
 
@@ -110,10 +111,10 @@ export default function StudentMessagesPage() {
       setReplyContent({});
       setReplyChannels({ whatsapp: false, email: false });
       setSelectedMessageId(null);
-      toast.success('Réponse envoyée avec succès');
+      toast.success(tx("screens.common.reponseEnvoyeeAvecSucces"));
     },
     onError: (error: Error) => {
-      toast.error(error.message || 'Erreur lors de l\'envoi de la réponse');
+      toast.error(error.message || tx("screens.student.messages.page.erreurLorsDeLEnvoiDe"));
     },
   });
 
@@ -124,9 +125,9 @@ export default function StudentMessagesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold mb-2">Messages & Infos</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2">{tx("screens.student.messages.page.messagesInfos")}</h1>
               <p className="text-sm sm:text-base text-emerald-100">
-                Consultez vos messages et les annonces de l'établissement
+                {tx("screens.student.messages.page.consultezVosMessagesEtLesAnnonces")}
               </p>
             </div>
           </div>
@@ -139,11 +140,11 @@ export default function StudentMessagesPage() {
           <TabsList className="grid w-full grid-cols-2 gap-2">
             <TabsTrigger value="messages" className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4" />
-              Annonces de l'établissement
+              {tx("screens.student.messages.page.annoncesDeLEtablissement")}
             </TabsTrigger>
             <TabsTrigger value="announcements" className="flex items-center gap-2">
               <Megaphone className="h-4 w-4" />
-              Annonces des enseignants
+              {tx("screens.student.messages.page.annoncesDesEnseignants")}
             </TabsTrigger>
           </TabsList>
 
@@ -152,29 +153,29 @@ export default function StudentMessagesPage() {
             {/* Admin Messages Section */}
             <Card>
               <CardHeader>
-                <CardTitle>Annonces de l'établissement</CardTitle>
+                <CardTitle>{tx("screens.student.messages.page.annoncesDeLEtablissement")}</CardTitle>
                 <CardDescription>
-                  Annonces envoyées par l'administration de l'établissement
+                  {tx("screens.student.messages.page.annoncesEnvoyeesParLAdministrationDe")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 {isLoadingAdminMessages ? (
                   <div className="text-center py-12">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto"></div>
-                    <p className="text-sm text-gray-500 mt-4">Chargement des messages...</p>
+                    <p className="text-sm text-gray-500 mt-4">{tx("screens.common.chargementDesMessages")}</p>
                   </div>
                 ) : adminMessagesError ? (
                   <div className="text-center py-12 text-red-500">
-                    <p>Erreur lors du chargement des messages</p>
+                    <p>{tx("screens.common.erreurLorsDuChargementDesMessages")}</p>
                     <p className="text-sm mt-2">
-                      {adminMessagesError instanceof Error ? adminMessagesError.message : 'Une erreur est survenue'}
+                      {adminMessagesError instanceof Error ? adminMessagesError.message : tx("screens.common.uneErreurEstSurvenue")}
                     </p>
                   </div>
                 ) : adminMessages.length === 0 ? (
                   <div className="text-center py-12 text-gray-500">
                     <MessageSquare className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                    <p>Aucun message</p>
-                    <p className="text-sm mt-2">Aucun message de l'administration pour le moment</p>
+                    <p>{tx("screens.common.aucunMessage")}</p>
+                    <p className="text-sm mt-2">{tx("screens.common.aucunMessageDeLAdministrationPour")}</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -191,7 +192,7 @@ export default function StudentMessagesPage() {
                               <h3 className="font-semibold text-gray-900">{message.subject}</h3>
                               {!message.isRead && (
                                 <span className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800">
-                                  Nouveau
+                                  {tx("screens.common.nouveau")}
                                 </span>
                               )}
                               {message.priorityLevel && (
@@ -207,18 +208,18 @@ export default function StudentMessagesPage() {
                                   }`}
                                 >
                                   {message.priorityLevel === 'urgent'
-                                    ? 'Urgente'
+                                    ? tx("screens.common.urgente")
                                     : message.priorityLevel === 'high'
-                                    ? 'Haute'
+                                    ? tx("screens.common.haute")
                                     : message.priorityLevel === 'normal'
-                                    ? 'Normale'
-                                    : 'Basse'}
+                                    ? tx("screens.common.normale")
+                                    : tx("screens.common.basse")}
                                 </span>
                               )}
                             </div>
                             <p className="text-sm text-gray-600 mb-2 line-clamp-3">{message.content}</p>
                             <div className="flex items-center gap-4 text-xs text-gray-500">
-                              <span>De: {message.adminName}</span>
+                              <span>{txn("screens.common.de2", { adminName: message.adminName })}</span>
                               <span>•</span>
                               <span>
                                 {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
@@ -232,7 +233,7 @@ export default function StudentMessagesPage() {
                               {message.isRead && (
                                 <>
                                   <span>•</span>
-                                  <span className="text-green-600">Lu</span>
+                                  <span className="text-green-600">{tx("screens.common.lu")}</span>
                                 </>
                               )}
                             </div>
@@ -245,7 +246,7 @@ export default function StudentMessagesPage() {
                     {adminMessagesPagination && adminMessagesPagination.totalPages > 1 && (
                       <div className="flex items-center justify-between pt-4 border-t">
                         <p className="text-sm text-gray-500">
-                          Page {adminMessagesPagination.page} sur {adminMessagesPagination.totalPages} ({adminMessagesPagination.total} messages)
+                          {txn("screens.common.pageSurMessages2", { page: adminMessagesPagination.page, totalPages: adminMessagesPagination.totalPages, adminMessagesPagination: adminMessagesPagination.total })}
                         </p>
                         <div className="flex items-center gap-2">
                           <Button
@@ -254,7 +255,7 @@ export default function StudentMessagesPage() {
                             onClick={() => setMessagePage((p) => Math.max(1, p - 1))}
                             disabled={messagePage === 1}
                           >
-                            Précédent
+                            {tx("screens.common.precedent")}
                           </Button>
                           <Button
                             variant="outline"
@@ -262,7 +263,7 @@ export default function StudentMessagesPage() {
                             onClick={() => setMessagePage((p) => Math.min(adminMessagesPagination.totalPages, p + 1))}
                             disabled={messagePage === adminMessagesPagination.totalPages}
                           >
-                            Suivant
+                            {tx("screens.common.suivant")}
                           </Button>
                         </div>
                       </div>
@@ -278,29 +279,29 @@ export default function StudentMessagesPage() {
             {/* Teacher Messages Section */}
             <Card>
               <CardHeader>
-                <CardTitle>Annonces des enseignants</CardTitle>
+                <CardTitle>{tx("screens.student.messages.page.annoncesDesEnseignants")}</CardTitle>
                 <CardDescription>
-                  Messages et annonces envoyés par vos enseignants
+                  {tx("screens.student.messages.page.messagesEtAnnoncesEnvoyesParVos")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 {isLoadingTeacherMessages ? (
                   <div className="text-center py-12">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mx-auto"></div>
-                    <p className="text-sm text-gray-500 mt-4">Chargement des messages...</p>
+                    <p className="text-sm text-gray-500 mt-4">{tx("screens.common.chargementDesMessages")}</p>
                   </div>
                 ) : teacherMessagesError ? (
                   <div className="text-center py-12 text-red-500">
-                    <p>Erreur lors du chargement des messages</p>
+                    <p>{tx("screens.common.erreurLorsDuChargementDesMessages")}</p>
                     <p className="text-sm mt-2">
-                      {teacherMessagesError instanceof Error ? teacherMessagesError.message : 'Une erreur est survenue'}
+                      {teacherMessagesError instanceof Error ? teacherMessagesError.message : tx("screens.common.uneErreurEstSurvenue")}
                     </p>
                   </div>
                 ) : teacherMessages.length === 0 ? (
                   <div className="text-center py-12 text-gray-500">
                     <Megaphone className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-                    <p>Aucun message</p>
-                    <p className="text-sm mt-2">Aucun message de vos enseignants pour le moment</p>
+                    <p>{tx("screens.common.aucunMessage")}</p>
+                    <p className="text-sm mt-2">{tx("screens.student.messages.page.aucunMessageDeVosEnseignantsPour")}</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -317,7 +318,7 @@ export default function StudentMessagesPage() {
                               <h3 className="font-semibold text-gray-900">{message.subject}</h3>
                               {!message.isRead && (
                                 <span className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800">
-                                  Nouveau
+                                  {tx("screens.common.nouveau")}
                                 </span>
                               )}
                               {message.priorityLevel && (
@@ -333,18 +334,18 @@ export default function StudentMessagesPage() {
                                   }`}
                                 >
                                   {message.priorityLevel === 'urgent'
-                                    ? 'Urgente'
+                                    ? tx("screens.common.urgente")
                                     : message.priorityLevel === 'high'
-                                    ? 'Haute'
+                                    ? tx("screens.common.haute")
                                     : message.priorityLevel === 'normal'
-                                    ? 'Normale'
-                                    : 'Basse'}
+                                    ? tx("screens.common.normale")
+                                    : tx("screens.common.basse")}
                                 </span>
                               )}
                             </div>
                             <p className="text-sm text-gray-600 mb-2 whitespace-pre-wrap">{message.content}</p>
                             <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
-                              <span>De: {message.teacherName}</span>
+                              <span>{txn("screens.common.de", { teacherName: message.teacherName })}</span>
                               <span>•</span>
                               <span>
                                 {new Date(message.sentAt).toLocaleDateString(formatLocale(), {
@@ -358,7 +359,7 @@ export default function StudentMessagesPage() {
                               {message.isRead && (
                                 <>
                                   <span>•</span>
-                                  <span className="text-green-600">Lu</span>
+                                  <span className="text-green-600">{tx("screens.common.lu")}</span>
                                 </>
                               )}
                             </div>
@@ -384,7 +385,7 @@ export default function StudentMessagesPage() {
                                     onChange={(e) =>
                                       setReplyContent({ ...replyContent, [message.id]: e.target.value })
                                     }
-                                    placeholder="Tapez votre réponse..."
+                                    placeholder={tx("screens.common.tapezVotreReponse")}
                                     rows={3}
                                     disabled={replyMutation.isPending}
                                     className="resize-none"
@@ -407,7 +408,7 @@ export default function StudentMessagesPage() {
                                       }}
                                       disabled={replyMutation.isPending}
                                     >
-                                      Annuler
+                                      {tx("screens.common.annuler")}
                                     </Button>
                                     <Button
                                       type="submit"
@@ -418,12 +419,12 @@ export default function StudentMessagesPage() {
                                       {replyMutation.isPending ? (
                                         <>
                                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                          Envoi...
+                                          {tx("screens.common.envoi2")}
                                         </>
                                       ) : (
                                         <>
                                           <Send className="h-4 w-4 mr-2" />
-                                          Envoyer
+                                          {tx("screens.common.envoyer")}
                                         </>
                                       )}
                                     </Button>
@@ -438,7 +439,7 @@ export default function StudentMessagesPage() {
                                 className="mt-2"
                               >
                                 <Send className="h-4 w-4 mr-2" />
-                                Répondre
+                                {tx("screens.common.repondre")}
                               </Button>
                             )}
                           </div>
@@ -450,7 +451,7 @@ export default function StudentMessagesPage() {
                     {teacherMessagesPagination && teacherMessagesPagination.totalPages > 1 && (
                       <div className="flex items-center justify-between pt-4 border-t">
                         <p className="text-sm text-gray-500">
-                          Page {teacherMessagesPagination.page} sur {teacherMessagesPagination.totalPages} ({teacherMessagesPagination.total} messages)
+                          {txn("screens.student.messages.page.pageSurMessages", { page: teacherMessagesPagination.page, totalPages: teacherMessagesPagination.totalPages, teacherMessagesPagination: teacherMessagesPagination.total })}
                         </p>
                         <div className="flex items-center gap-2">
                           <Button
@@ -459,7 +460,7 @@ export default function StudentMessagesPage() {
                             onClick={() => setAnnouncementPage((p) => Math.max(1, p - 1))}
                             disabled={announcementPage === 1}
                           >
-                            Précédent
+                            {tx("screens.common.precedent")}
                           </Button>
                           <Button
                             variant="outline"
@@ -467,7 +468,7 @@ export default function StudentMessagesPage() {
                             onClick={() => setAnnouncementPage((p) => Math.min(teacherMessagesPagination.totalPages, p + 1))}
                             disabled={announcementPage === teacherMessagesPagination.totalPages}
                           >
-                            Suivant
+                            {tx("screens.common.suivant")}
                           </Button>
                         </div>
                       </div>

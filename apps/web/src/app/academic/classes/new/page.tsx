@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@ecoledigitale/ui";
@@ -38,14 +39,14 @@ function NewClassePageContent() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" onClick={() => router.push("/academic/classes")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle classe
+            {tx("screens.common.nouvelleClasse")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une nouvelle classe rattachée à une filière
+            {tx("screens.academic.classes.new.page.creezUneNouvelleClasseRattacheeA")}
           </p>
         </div>
       </div>

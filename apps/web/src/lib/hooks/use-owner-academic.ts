@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -16,7 +17,7 @@ export function useOwnerAcademic() {
       const res = await fetch("/api/v1/owner/academic", { headers });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Impossible de charger l’académique");
+        throw new Error((err as { message?: string }).message || tx("screens.lib.hooks.useOwnerAcademic.impossibleDeChargerLAcademique"));
       }
       return res.json();
     },

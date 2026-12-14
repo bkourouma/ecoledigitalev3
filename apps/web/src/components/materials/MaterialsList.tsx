@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -104,13 +105,13 @@ const formatDate = (dateString: string): string => {
 const getProcessingStatusBadge = (status: string) => {
   switch (status) {
     case 'completed':
-      return <Badge variant="default" className="bg-green-100 text-green-800">Completed</Badge>;
+      return <Badge variant="default" className="bg-green-100 text-green-800">{tx("screens.components.materials.materialsList.completed")}</Badge>;
     case 'processing':
-      return <Badge variant="default" className="bg-blue-100 text-blue-800">Processing</Badge>;
+      return <Badge variant="default" className="bg-blue-100 text-blue-800">{tx("screens.components.materials.materialsList.processing")}</Badge>;
     case 'pending':
-      return <Badge variant="secondary">Pending</Badge>;
+      return <Badge variant="secondary">{tx("screens.components.materials.materialsList.pending")}</Badge>;
     case 'failed':
-      return <Badge variant="destructive">Failed</Badge>;
+      return <Badge variant="destructive">{tx("screens.components.materials.materialsList.failed")}</Badge>;
     default:
       return <Badge variant="outline">{status}</Badge>;
   }
@@ -206,8 +207,8 @@ export function MaterialsList({
       {/* Header with controls */}
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
-          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Course Materials</h2>
-          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{filteredMaterials.length} of {materials.length} materials</p>
+          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.components.materials.materialsList.courseMaterials")}</h2>
+          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{txn("screens.components.materials.materialsList.ofMaterials", { filteredMaterialsLength: filteredMaterials.length, materialsLength: materials.length })}</p>
         </div>
         
         <div className="flex items-center gap-2">
@@ -233,7 +234,7 @@ export function MaterialsList({
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Search materials..."
+            placeholder={tx("screens.components.materials.materialsList.searchMaterials")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -242,10 +243,10 @@ export function MaterialsList({
         
         <Select value={fileTypeFilter} onValueChange={setFileTypeFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="File type" />
+            <SelectValue placeholder={tx("screens.components.materials.materialsList.fileType")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All types</SelectItem>
+            <SelectItem value="all">{tx("screens.components.materials.materialsList.allTypes")}</SelectItem>
             {uniqueFileTypes.map(type => (
               <SelectItem key={type} value={type}>
                 {type.charAt(0).toUpperCase() + type.slice(1)}s
@@ -256,14 +257,14 @@ export function MaterialsList({
 
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Status" />
+            <SelectValue placeholder={tx("screens.components.materials.materialsList.status")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            <SelectItem value="completed">Completed</SelectItem>
-            <SelectItem value="processing">Processing</SelectItem>
-            <SelectItem value="pending">Pending</SelectItem>
-            <SelectItem value="failed">Failed</SelectItem>
+            <SelectItem value="all">{tx("screens.components.materials.materialsList.allStatuses")}</SelectItem>
+            <SelectItem value="completed">{tx("screens.components.materials.materialsList.completed")}</SelectItem>
+            <SelectItem value="processing">{tx("screens.components.materials.materialsList.processing")}</SelectItem>
+            <SelectItem value="pending">{tx("screens.components.materials.materialsList.pending")}</SelectItem>
+            <SelectItem value="failed">{tx("screens.components.materials.materialsList.failed")}</SelectItem>
           </SelectContent>
         </Select>
 
@@ -273,15 +274,15 @@ export function MaterialsList({
           setSortOrder(order as SortOrder);
         }}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder={tx("screens.components.materials.materialsList.sortBy")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="createdAt-desc">Newest first</SelectItem>
-            <SelectItem value="createdAt-asc">Oldest first</SelectItem>
-            <SelectItem value="title-asc">Title A-Z</SelectItem>
-            <SelectItem value="title-desc">Title Z-A</SelectItem>
-            <SelectItem value="fileSize-desc">Largest first</SelectItem>
-            <SelectItem value="fileSize-asc">Smallest first</SelectItem>
+            <SelectItem value="createdAt-desc">{tx("screens.components.materials.materialsList.newestFirst")}</SelectItem>
+            <SelectItem value="createdAt-asc">{tx("screens.components.materials.materialsList.oldestFirst")}</SelectItem>
+            <SelectItem value="title-asc">{tx("screens.components.materials.materialsList.titleAZ")}</SelectItem>
+            <SelectItem value="title-desc">{tx("screens.components.materials.materialsList.titleZA")}</SelectItem>
+            <SelectItem value="fileSize-desc">{tx("screens.components.materials.materialsList.largestFirst")}</SelectItem>
+            <SelectItem value="fileSize-asc">{tx("screens.components.materials.materialsList.smallestFirst")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -289,11 +290,11 @@ export function MaterialsList({
       {/* Materials grid/list */}
       {loading ? (
         <div className="text-center py-8">
-          <p>Loading materials...</p>
+          <p>{tx("screens.components.materials.materialsList.loadingMaterials")}</p>
         </div>
       ) : filteredMaterials.length === 0 ? (
         <div className="text-center py-8">
-          <p className="text-gray-500">No materials found</p>
+          <p className="text-gray-500">{tx("screens.components.materials.materialsList.noMaterialsFound")}</p>
         </div>
       ) : (
         <div className={
@@ -318,15 +319,15 @@ export function MaterialsList({
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Material</AlertDialogTitle>
+            <AlertDialogTitle>{tx("screens.components.materials.materialsList.deleteMaterial")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete "{materialToDelete?.title}"? This action cannot be undone.
+              {txn("screens.components.materials.materialsList.areYouSureYouWantTo", { materialToDeleteTitle: materialToDelete?.title })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{tx("screens.components.materials.materialsList.cancel")}</AlertDialogCancel>
             <AlertDialogAction onClick={confirmDelete} className="bg-red-600 hover:bg-red-700">
-              Delete
+              {tx("screens.components.materials.materialsList.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -384,19 +385,19 @@ function MaterialCard({ material, viewMode, onView, onDownload, onDelete }: Mate
                   {onView && (
                     <DropdownMenuItem onClick={() => onView(material)}>
                       <Eye className="h-4 w-4 mr-2" />
-                      View
+                      {tx("screens.components.materials.materialsList.view")}
                     </DropdownMenuItem>
                   )}
                   {onDownload && (
                     <DropdownMenuItem onClick={() => onDownload(material)}>
                       <Download className="h-4 w-4 mr-2" />
-                      Download
+                      {tx("screens.common.download")}
                     </DropdownMenuItem>
                   )}
                   {material.canDelete && onDelete && (
                     <DropdownMenuItem onClick={onDelete} className="text-red-600">
                       <Trash2 className="h-4 w-4 mr-2" />
-                      Delete
+                      {tx("screens.components.materials.materialsList.delete")}
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
@@ -423,19 +424,19 @@ function MaterialCard({ material, viewMode, onView, onDownload, onDelete }: Mate
               {onView && (
                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onView(material); }}>
                   <Eye className="h-4 w-4 mr-2" />
-                  View
+                  {tx("screens.components.materials.materialsList.view")}
                 </DropdownMenuItem>
               )}
               {onDownload && (
                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onDownload(material); }}>
                   <Download className="h-4 w-4 mr-2" />
-                  Download
+                  {tx("screens.common.download")}
                 </DropdownMenuItem>
               )}
               {material.canDelete && onDelete && (
                 <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onDelete(); }} className="text-red-600">
                   <Trash2 className="h-4 w-4 mr-2" />
-                  Delete
+                  {tx("screens.components.materials.materialsList.delete")}
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>

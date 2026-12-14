@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { getSession, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -61,7 +62,7 @@ export default function SelectRolePage() {
       });
 
       if (!response.ok) {
-        setError("Impossible de changer de role actif.");
+        setError(tx("screens.selectRole.page.impossibleDeChangerDeRoleActif"));
         return;
       }
 
@@ -82,7 +83,7 @@ export default function SelectRolePage() {
       router.replace(routeForRole(data.user.activeRole));
       router.refresh();
     } catch {
-      setError("Erreur lors du changement de role.");
+      setError(tx("screens.selectRole.page.erreurLorsDuChangementDeRole"));
     } finally {
       setIsLoading(null);
     }
@@ -92,9 +93,9 @@ export default function SelectRolePage() {
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card variant="glass" className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle gradient>Choisir votre role actif</CardTitle>
+          <CardTitle gradient>{tx("screens.selectRole.page.choisirVotreRoleActif")}</CardTitle>
           <CardDescription>
-            Vos permissions seront limitees au role choisi. Vous pourrez le changer sans vous reconnecter.
+            {tx("screens.selectRole.page.vosPermissionsSerontLimiteesAuRole")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -107,11 +108,11 @@ export default function SelectRolePage() {
               onClick={() => chooseRole(role)}
             >
               <span>{role}</span>
-              <span>{isLoading === role ? "Activation..." : role === activeRole ? "Actuel" : "Choisir"}</span>
+              <span>{isLoading === role ? tx("screens.selectRole.page.activation") : role === activeRole ? tx("screens.common.actuel") : tx("screens.common.choisir")}</span>
             </Button>
           ))}
           {roles.length === 0 && (
-            <p className="text-sm text-muted-foreground">Aucun role disponible pour ce compte.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.selectRole.page.aucunRoleDisponiblePourCeCompte")}</p>
           )}
           {error && <p className="text-sm text-red-600">{error}</p>}
         </CardContent>

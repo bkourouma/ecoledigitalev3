@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -56,7 +57,7 @@ export function useEmergencyContacts() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch emergency contacts' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchEmergencyContacts") }));
         throw new Error(error.message || 'Failed to fetch emergency contacts');
       }
       
@@ -87,7 +88,7 @@ export function useAddEmergencyContact() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to add emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToAddEmergencyContact") }));
         throw new Error(error.message || 'Failed to add emergency contact');
       }
       
@@ -119,7 +120,7 @@ export function useUpdateEmergencyContact(contactId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToUpdateEmergencyContact") }));
         throw new Error(error.message || 'Failed to update emergency contact');
       }
       
@@ -147,7 +148,7 @@ export function useRemoveEmergencyContact() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to remove emergency contact' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToRemoveEmergencyContact") }));
         throw new Error(error.message || 'Failed to remove emergency contact');
       }
       
@@ -179,7 +180,7 @@ export function usePickupAuthorization() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch pickup authorization' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentEmergency.failedToFetchPickupAuthorization") }));
         throw new Error(error.message || 'Failed to fetch pickup authorization');
       }
       
@@ -210,7 +211,7 @@ export function useUpdatePickupAuthorization(relationshipId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update pickup authorization' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentEmergency.failedToUpdatePickupAuthorization") }));
         throw new Error(error.message || 'Failed to update pickup authorization');
       }
       
@@ -242,7 +243,7 @@ export function useRelationshipTypes() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch relationship types' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentEmergency.failedToFetchRelationshipTypes") }));
         throw new Error(error.message || 'Failed to fetch relationship types');
       }
       
@@ -273,7 +274,7 @@ export function useUpdateRelationshipType(relationshipId: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to update relationship type' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentEmergency.failedToUpdateRelationshipType") }));
         throw new Error(error.message || 'Failed to update relationship type');
       }
       
@@ -305,7 +306,7 @@ export function useDataAccess() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch data access information' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentEmergency.failedToFetchDataAccessInformation") }));
         throw new Error(error.message || 'Failed to fetch data access information');
       }
       

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Badge,
@@ -40,7 +41,7 @@ import { PROVENANCE_CANAL_LABELS } from "@ecoledigitale/contracts";
 
 function studentLabel(s: any): string {
   return (
-    `${s.user?.firstName ?? ""} ${s.user?.lastName ?? ""}`.trim() || s.user?.email || "Étudiant"
+    `${s.user?.firstName ?? ""} ${s.user?.lastName ?? ""}`.trim() || s.user?.email || tx("screens.common.etudiant")
   );
 }
 
@@ -92,7 +93,7 @@ export function ProvenanceEtudiantCard({ studentId }: { studentId: string }) {
       await setProvenance.mutateAsync({ studentId, provenance: parsed.value });
       setOuvert(false);
     } catch (error: any) {
-      setErreur(error?.message ?? "Enregistrement impossible.");
+      setErreur(error?.message ?? tx("screens.common.enregistrementImpossible"));
     }
   }
 
@@ -102,27 +103,27 @@ export function ProvenanceEtudiantCard({ studentId }: { studentId: string }) {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Megaphone className="h-5 w-5" />
-            Provenance
+            {tx("screens.common.provenance")}
           </CardTitle>
           <Button variant="outline" size="sm" onClick={ouvrir}>
             <Pencil className="mr-2 h-4 w-4" />
-            {renseignee ? "Modifier" : "Renseigner"}
+            {renseignee ? tx("screens.common.modifier") : tx("screens.components.prospection.provenanceEtudiantCard.renseigner")}
           </Button>
         </CardHeader>
         <CardContent className="space-y-4">
           {provenanceQuery.isLoading ? (
             <p className="text-sm text-muted-foreground">
               <Loader2 className="mr-2 inline h-4 w-4 animate-spin" />
-              Chargement…
+              {tx("screens.common.chargement")}
             </p>
           ) : !renseignee ? (
             <p className="text-sm text-muted-foreground">
-              Non renseignée — on ne sait pas comment cet étudiant nous a connus.
+              {tx("screens.components.prospection.provenanceEtudiantCard.nonRenseigneeOnNeSaitPas")}
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Canal</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.canal")}</p>
                 {/* `div` et non `p` : `Badge` rend un `div`, qu'un paragraphe
                     ne peut pas contenir. Le navigateur refermait le `<p>` avant
                     lui, l'arbre rendu ne correspondait plus à celui de React et
@@ -135,19 +136,19 @@ export function ProvenanceEtudiantCard({ studentId }: { studentId: string }) {
               </div>
               <div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  {row!.canal === "commercial" ? "Commercial" : "Référent"}
+                  {row!.canal === "commercial" ? tx("screens.common.commercial") : tx("screens.components.prospection.provenanceEtudiantCard.referent")}
                 </p>
                 <p>{referent || "—"}</p>
               </div>
               {row!.canal === "commercial" && (
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Taux de commission</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.components.prospection.provenanceEtudiantCard.tauxDeCommission")}</p>
                   <p>{row!.taux_commission ?? "—"} %</p>
                 </div>
               )}
               {row!.note && (
                 <div>
-                  <p className="text-sm font-medium text-muted-foreground">Commentaire</p>
+                  <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.commentaire")}</p>
                   <p>{row!.note}</p>
                 </div>
               )}
@@ -159,7 +160,7 @@ export function ProvenanceEtudiantCard({ studentId }: { studentId: string }) {
       <Dialog open={ouvert} onOpenChange={setOuvert}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Provenance de l&apos;étudiant</DialogTitle>
+            <DialogTitle>{tx("screens.components.prospection.provenanceEtudiantCard.provenanceDeLEtudiant")}</DialogTitle>
           </DialogHeader>
           {erreur && (
             <div className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -178,11 +179,11 @@ export function ProvenanceEtudiantCard({ studentId }: { studentId: string }) {
           />
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setOuvert(false)}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button onClick={() => void enregistrer()} disabled={setProvenance.isPending}>
               {setProvenance.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Enregistrer
+              {tx("screens.common.enregistrer")}
             </Button>
           </div>
         </DialogContent>

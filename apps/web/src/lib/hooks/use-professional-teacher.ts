@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 
@@ -28,7 +29,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }
@@ -177,7 +178,7 @@ export async function openProtectedMaterial(url: string): Promise<void> {
   delete (headers as any)["content-type"];
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    throw new Error(`Erreur HTTP ${res.status}`);
+    throw new Error(tx("screens.common.erreurHttp", { status: res.status }));
   }
   const blob = await res.blob();
   const blobUrl = URL.createObjectURL(blob);

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -60,10 +61,10 @@ import type {
 } from "@ecoledigitale/contracts";
 
 const MODE_LABELS: Record<OwnerFinancesProMode, string> = {
-  especes: "Espèces",
-  mobile_money: "Mobile Money",
-  virement: "Virement",
-  autre: "Autre",
+  get especes() { return tx("screens.common.especes"); },
+  get mobile_money() { return tx("screens.common.mobileMoney"); },
+  get virement() { return tx("screens.common.virement"); },
+  get autre() { return tx("screens.common.autre"); },
 };
 
 /**
@@ -76,10 +77,10 @@ const MODE_LABELS: Record<OwnerFinancesProMode, string> = {
  * mot qui promettrait autre chose.
  */
 const ETAT_LABELS = {
-  tous: "Non soldés (défaut)",
-  non_regle: "Non réglés",
-  partiel: "Partiels",
-  solde: "Soldés",
+  get tous() { return tx("screens.owner.finances.tresorerie.impayesProfessionnel.nonSoldesDefaut"); },
+  get non_regle() { return tx("screens.common.nonRegles"); },
+  get partiel() { return tx("screens.common.partiels"); },
+  get solde() { return tx("screens.common.soldes"); },
 } as const;
 
 /** Veille d'une date ISO, en UTC. */
@@ -200,10 +201,10 @@ export function ImpayesProfessionnel() {
     if (!data) return [];
     const f = data.enrollmentFunnel;
     return [
-      { etape: "Créées", valeur: f.created },
-      { etape: "Confirmées", valeur: f.confirmed },
-      { etape: "Terminées", valeur: f.completed },
-      { etape: "Annulées", valeur: f.cancelled },
+      { etape: tx("screens.owner.finances.tresorerie.impayesProfessionnel.creees"), valeur: f.created },
+      { etape: tx("screens.common.confirmees"), valeur: f.confirmed },
+      { etape: tx("screens.common.terminees"), valeur: f.completed },
+      { etape: tx("screens.common.annulees"), valeur: f.cancelled, critique: true },
     ];
   }, [data]);
 
@@ -381,7 +382,7 @@ export function ImpayesProfessionnel() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement du recouvrement…
+        {tx("screens.owner.finances.tresorerie.impayesProfessionnel.chargementDuRecouvrement")}
       </div>
     );
   }
@@ -390,10 +391,10 @@ export function ImpayesProfessionnel() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -409,11 +410,9 @@ export function ImpayesProfessionnel() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Impayés — Professionnel"
-        question="Qui me doit combien sur les inscriptions aux UE ?"
-        precision={`Du ${data.periodStart} au ${data.periodEnd}${
-          data.nomClasse ? ` · ${data.nomClasse.split("|").slice(1).join("|")}` : ""
-        }. Recouvrement des inscriptions aux UE, sur les classes ouvertes dans cette fenêtre. Le journal de caisse, lui, est sur l'écran « Paiements ».`}
+        title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.impayesProfessionnel")}
+        question={tx("screens.owner.finances.tresorerie.impayesProfessionnel.quiMeDoitCombienSurLes")}
+        precision={tx("screens.owner.finances.tresorerie.impayesProfessionnel.duAuRecouvrementDesInscriptionsAux", { periodStart: data.periodStart, periodEnd: data.periodEnd, value: data.nomClasse ? ` · ${data.nomClasse.split("|").slice(1).join("|")}` : "" })}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/finances/professionnel/export",
@@ -446,10 +445,8 @@ export function ImpayesProfessionnel() {
         <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            Dont <strong>{formatFcfa(conduite.expected)}</strong> d&apos;UE de
-            conduite ({formatFcfa(conduite.collected)} encaissés). L&apos;écran{" "}
-            <em>Paiements</em> de l&apos;administration ne les facture pas : son attendu sur ce
-            périmètre vaut{" "}
+            {tx("screens.common.dont")} <strong>{formatFcfa(conduite.expected)}</strong> {txn("screens.owner.finances.tresorerie.impayesProfessionnel.dUeDeConduiteEncaissesL", { collected: formatFcfa(conduite.collected) })}{" "}
+            <em>{tx("screens.common.paiements")}</em> {tx("screens.owner.finances.tresorerie.impayesProfessionnel.deLAdministrationNeLesFacture")}{" "}
             <strong>
               {formatFcfa(data.totals.expected - conduite.expected)}
             </strong>
@@ -469,7 +466,7 @@ export function ImpayesProfessionnel() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base">
-              Délai entre l&apos;inscription et le premier règlement
+              {tx("screens.owner.finances.tresorerie.impayesProfessionnel.delaiEntreLInscriptionEtLe")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
@@ -477,29 +474,28 @@ export function ImpayesProfessionnel() {
               <>
                 <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
                   <span>
-                    Moyenne{" "}
+                    {tx("screens.common.moyenne")}{" "}
                     <strong className="tabular-nums">
                       {treso.data.delaiPaiement.moyenJours} j
                     </strong>
                   </span>
                   <span>
-                    Médiane{" "}
+                    {tx("screens.owner.finances.tresorerie.impayesProfessionnel.mediane")}{" "}
                     <strong className="tabular-nums">
                       {treso.data.delaiPaiement.medianeJours} j
                     </strong>
                   </span>
                   <span className="text-muted-foreground">
-                    sur {treso.data.delaiPaiement.lotsPayes} inscription(s) réglée(s) · seuil
-                    d&apos;alerte {treso.data.delaiPaiement.seuilJours} j
+                    {txn("screens.owner.finances.tresorerie.impayesProfessionnel.surInscriptionSRegleeSSeuil", { lotsPayes: treso.data.delaiPaiement.lotsPayes, seuilJours: treso.data.delaiPaiement.seuilJours })}
                   </span>
                 </div>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Classe</TableHead>
-                      <TableHead className="text-right">Réglées</TableHead>
-                      <TableHead className="text-right">Délai moyen</TableHead>
-                      <TableHead className="text-right">Médiane</TableHead>
+                      <TableHead>{tx("screens.common.classe")}</TableHead>
+                      <TableHead className="text-right">{tx("screens.owner.finances.tresorerie.impayesProfessionnel.reglees")}</TableHead>
+                      <TableHead className="text-right">{tx("screens.owner.finances.tresorerie.impayesProfessionnel.delaiMoyen")}</TableHead>
+                      <TableHead className="text-right">{tx("screens.owner.finances.tresorerie.impayesProfessionnel.mediane")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -547,17 +543,12 @@ export function ImpayesProfessionnel() {
             <div className="space-y-1">
               {anomalies!.ordersPaidWithoutPayment.count > 0 && (
                 <p>
-                  <strong>{anomalies!.ordersPaidWithoutPayment.count}</strong> commande(s) marquée(s)
-                  « payée » sans aucune ligne de paiement, pour{" "}
-                  {formatFcfa(anomalies!.ordersPaidWithoutPayment.amount)}. Chaque ligne est un
-                  encaissement fantôme ou une erreur de saisie.
+                  <strong>{anomalies!.ordersPaidWithoutPayment.count}</strong> {txn("screens.owner.finances.tresorerie.impayesProfessionnel.commandeSMarqueeSPayeeSans", { amount: formatFcfa(anomalies!.ordersPaidWithoutPayment.amount) })}
                 </p>
               )}
               {anomalies!.paymentsWithoutReceipt.count > 0 && (
                 <p>
-                  <strong>{anomalies!.paymentsWithoutReceipt.count}</strong> encaissement(s) sans
-                  numéro de reçu depuis plus de 48 heures, pour{" "}
-                  {formatFcfa(anomalies!.paymentsWithoutReceipt.amount)}.
+                  <strong>{anomalies!.paymentsWithoutReceipt.count}</strong> {txn("screens.owner.finances.tresorerie.impayesProfessionnel.encaissementSSansNumeroDeRecu", { amount: formatFcfa(anomalies!.paymentsWithoutReceipt.amount) })}
                 </p>
               )}
             </div>
@@ -567,38 +558,38 @@ export function ImpayesProfessionnel() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          label="Chiffre d'affaires attendu"
+          label={tx("screens.owner.finances.tresorerie.impayesProfessionnel.chiffreDAffairesAttendu")}
           value={formatFcfa(data.totals.expected)}
-          hint="Commandes hors annulées"
+          hint={tx("screens.owner.finances.tresorerie.impayesProfessionnel.commandesHorsAnnulees")}
           icon={Banknote}
         />
         <StatCard
-          label="Encaissé"
+          label={tx("screens.common.encaisse")}
           value={formatFcfa(data.totals.collected)}
-          hint="Paiements confirmés uniquement"
+          hint={tx("screens.owner.finances.tresorerie.impayesProfessionnel.paiementsConfirmesUniquement")}
           icon={Coins}
         />
         <StatCard
-          label="Taux de recouvrement"
+          label={tx("screens.common.tauxDeRecouvrement")}
           value={formatPct(data.totals.recoveryRate)}
           hint={
             data.totals.recoveryRate === null
-              ? "Aucun montant attendu — le rapport n'a pas de dénominateur"
-              : "Encaissé / attendu"
+              ? tx("screens.owner.finances.tresorerie.impayesProfessionnel.aucunMontantAttenduLeRapportN")
+              : tx("screens.owner.finances.tresorerie.impayesProfessionnel.encaisseAttendu")
           }
           icon={Percent}
         />
         <StatCard
-          label="Reste à recouvrer"
+          label={tx("screens.owner.finances.tresorerie.impayesProfessionnel.resteARecouvrer")}
           value={formatFcfa(data.totals.outstanding)}
-          hint="Sur la cohorte de la période"
+          hint={tx("screens.owner.finances.tresorerie.impayesProfessionnel.surLaCohorteDeLaPeriode")}
           icon={Wallet}
           deltaPolarity="lower-is-better"
         />
         <StatCard
-          label="Étudiants non soldés"
+          label={tx("screens.owner.finances.tresorerie.impayesProfessionnel.etudiantsNonSoldes")}
           value={String(data.totals.unsettledStudents)}
-          hint="Reste dû supérieur à 0,5 FCFA"
+          hint={tx("screens.owner.finances.tresorerie.impayesProfessionnel.resteDuSuperieurA05")}
           icon={Users}
           deltaPolarity="lower-is-better"
         />
@@ -609,24 +600,24 @@ export function ImpayesProfessionnel() {
       <div className="grid gap-6 lg:grid-cols-2">
         <BarChartCard
           className="lg:col-span-2"
-          title="Encaissements mensuels"
-          subtitle="12 mois glissants, toutes cohortes confondues — indépendant du filtre de période ci-dessus."
+          title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.encaissementsMensuels")}
+          subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.n12MoisGlissantsToutesCohortesConfondues")}
           data={monthlyRows}
           categoryKey="mois"
           height={280}
-          series={[{ key: "montant", label: "Encaissé", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "montant", label: tx("screens.common.encaisse"), color: VIZ_SEQUENTIAL[2] }]}
           valueFormatter={formatFcfa}
           axisFormatter={formatFcfaCompact}
         />
 
         <LineChartCard
           className="lg:col-span-2"
-          title="Transactions mensuelles"
-          subtitle="Règlements distincts, et non lignes de paiement : un règlement unique touchant plusieurs commandes génère plusieurs lignes mais reste une seule transaction."
+          title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.transactionsMensuelles")}
+          subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.reglementsDistinctsEtNonLignesDe")}
           data={monthlyRows}
           categoryKey="mois"
           height={200}
-          series={[{ key: "transactions", label: "Transactions", color: VIZ_SEQUENTIAL[1] }]}
+          series={[{ key: "transactions", label: tx("screens.common.transactions"), color: VIZ_SEQUENTIAL[1] }]}
         />
       </div>
 
@@ -637,8 +628,7 @@ export function ImpayesProfessionnel() {
       {data.totals.outstanding === 0 && (
         <Card className="border-emerald-300/70 bg-emerald-50/50 dark:bg-emerald-950/20">
           <CardContent className="py-3 text-sm">
-            <strong>Aucun impayé sur ce périmètre.</strong> Tout ce qui était attendu
-            a été encaissé.
+            <strong>{tx("screens.owner.finances.tresorerie.impayesProfessionnel.aucunImpayeSurCePerimetre")}</strong> {tx("screens.owner.finances.tresorerie.impayesProfessionnel.toutCeQuiEtaitAttenduA")}
           </CardContent>
         </Card>
       )}
@@ -661,13 +651,13 @@ export function ImpayesProfessionnel() {
       {treso.data && (
         <>
           <LineChartCard
-            title="Courbe de trésorerie"
-            subtitle="Encaissements de la période, comparés à la même saison l'an dernier — le calendrier scolaire est trop saisonnier pour qu'un écart à la période précédente veuille dire quelque chose."
+            title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.courbeDeTresorerie")}
+            subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.encaissementsDeLaPeriodeComparesA")}
             data={treso.data.cashflow as unknown as Record<string, unknown>[]}
             categoryKey="label"
             series={[
-              { key: "total", label: "Encaissé", color: VIZ_SERIES[0] },
-              { key: "totalAnneePrecedente", label: "Même période N-1", color: VIZ_SERIES[1] },
+              { key: "total", label: tx("screens.common.encaisse"), color: VIZ_SERIES[0] },
+              { key: "totalAnneePrecedente", label: tx("screens.owner.finances.tresorerie.impayesProfessionnel.memePeriodeN1"), color: VIZ_SERIES[1] },
             ]}
             height={300}
             valueFormatter={formatFcfa}
@@ -679,20 +669,20 @@ export function ImpayesProfessionnel() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <DonutChartCard
-          title="Répartition par mode de règlement"
+          title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.repartitionParModeDeReglement")}
           slices={data.byPaymentMode.map((m) => ({
             key: m.mode,
             label: MODE_LABELS[m.mode],
             value: m.amount,
           }))}
           valueFormatter={formatFcfa}
-          centerLabel="encaissé"
+          centerLabel={tx("screens.owner.finances.tresorerie.impayesProfessionnel.encaisse")}
           centerValue={formatFcfaCompact(data.totals.collected)}
         />
 
         <BarChartCard
-          title="Recouvrement par filière"
-          subtitle="Attendu réparti au prorata des inscriptions : une commande peut porter des UE de plusieurs filières."
+          title={tx("screens.common.recouvrementParFiliere")}
+          subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.attenduRepartiAuProrataDesInscriptions")}
           data={data.recoveryByFiliere.map((r) => ({
             filiere: r.filiereName,
             taux: r.recoveryRate,
@@ -700,16 +690,16 @@ export function ImpayesProfessionnel() {
           categoryKey="filiere"
           orientation="horizontal"
           height={Math.max(220, data.recoveryByFiliere.length * 28 + 60)}
-          series={[{ key: "taux", label: "Taux de recouvrement", color: VIZ_STATUS.good }]}
+          series={[{ key: "taux", label: tx("screens.common.tauxDeRecouvrement"), color: VIZ_STATUS.good }]}
           colorByRow={(row) => recoveryColor(Number(row.taux))}
           valueFormatter={(v) => formatPct(v)}
           axisFormatter={(v) => `${v} %`}
-          footnote="Vert : au moins 80 %. Ambre : au moins 60 %. Rouge : en dessous."
+          footnote={tx("screens.owner.finances.tresorerie.impayesProfessionnel.vertAuMoins80AmbreAu")}
         />
 
         <BarChartCard
-          title="Chiffre d'affaires par UE"
-          subtitle="Somme des prix figés à l'inscription, et non le tarif courant de l'UE multiplié par l'effectif."
+          title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.chiffreDAffairesParUe")}
+          subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.sommeDesPrixFigesAL")}
           data={data.revenueByUe.map((u) => ({
             ue: `${u.code} — ${u.libelle}`,
             ca: u.revenue,
@@ -723,8 +713,8 @@ export function ImpayesProfessionnel() {
         />
 
         <ChartCard
-          title="Entonnoir des inscriptions"
-          subtitle="Sur la cohorte de commandes de la période."
+          title={tx("screens.owner.finances.tresorerie.impayesProfessionnel.entonnoirDesInscriptions")}
+          subtitle={tx("screens.owner.finances.tresorerie.impayesProfessionnel.surLaCohorteDeCommandesDe")}
           isEmpty={data.enrollmentFunnel.created === 0}
         >
           <ul className="space-y-3">
@@ -746,7 +736,7 @@ export function ImpayesProfessionnel() {
                       style={{
                         width: `${Math.min(100, share)}%`,
                         background:
-                          step.etape === "Annulées" ? VIZ_STATUS.critical : VIZ_SEQUENTIAL[2],
+                          "critique" in step && step.critique ? VIZ_STATUS.critical : VIZ_SEQUENTIAL[2],
                       }}
                     />
                   </div>
@@ -761,13 +751,13 @@ export function ImpayesProfessionnel() {
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <CardTitle className="text-base">Impayés</CardTitle>
+              <CardTitle className="text-base">{tx("screens.common.impayes")}</CardTitle>
               <p className="text-xs text-muted-foreground font-normal mt-1">
                 {data.totals.unsettledStudents > data.topUnpaid.length
-                  ? `Liste plafonnée à ${data.topUnpaid.length} ; ${data.totals.unsettledStudents} étudiants non soldés au total. Le reste à recouvrer ci-dessus porte sur tout le périmètre.`
-                  : "Restes à recouvrer, les plus élevés d'abord. Plafond de 20 lignes."}
+                  ? tx("screens.owner.finances.tresorerie.impayesProfessionnel.listePlafonneeAEtudiantsNonSoldes", { topUnpaidLength: data.topUnpaid.length, unsettledStudents: data.totals.unsettledStudents })
+                  : tx("screens.owner.finances.tresorerie.impayesProfessionnel.restesARecouvrerLesPlusEleves")}
                 {recherche && (
-                  <> Recherche « {recherche} » : elle ne restreint que ce tableau, pas les totaux.</>
+                  <> {txn("screens.owner.finances.tresorerie.impayesProfessionnel.rechercheElleNeRestreintQueCe", { recherche })}</>
                 )}
               </p>
             </div>
@@ -788,8 +778,8 @@ export function ImpayesProfessionnel() {
                 <Input
                   value={rechercheInput}
                   onChange={(e) => setRechercheInput(e.target.value)}
-                  placeholder="Étudiant…"
-                  aria-label="Rechercher un étudiant par nom ou matricule"
+                  placeholder={tx("screens.owner.finances.tresorerie.impayesProfessionnel.etudiant")}
+                  aria-label={tx("screens.owner.finances.tresorerie.impayesProfessionnel.rechercherUnEtudiantParNomOu")}
                 />
               </form>
               <div className="w-56">
@@ -816,13 +806,13 @@ export function ImpayesProfessionnel() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Étudiant</TableHead>
-                <TableHead>Matricule</TableHead>
-                <TableHead>Filières</TableHead>
-                <TableHead className="text-right">Dû</TableHead>
-                <TableHead className="text-right">Payé</TableHead>
-                <TableHead className="text-right">Reste</TableHead>
-                <TableHead className="text-right">Depuis</TableHead>
+                <TableHead>{tx("screens.common.etudiant")}</TableHead>
+                <TableHead>{tx("screens.common.matricule2")}</TableHead>
+                <TableHead>{tx("screens.common.filieres")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.du")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.paye")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.reste")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.finances.tresorerie.impayesProfessionnel.depuis")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -830,8 +820,8 @@ export function ImpayesProfessionnel() {
                 <TableRow>
                   <TableCell colSpan={7} className="text-muted-foreground text-sm">
                     {etat === "tous"
-                      ? "Aucun impayé sur ce périmètre."
-                      : "Aucun étudiant dans cet état de règlement sur la période."}
+                      ? tx("screens.owner.finances.tresorerie.impayesProfessionnel.aucunImpayeSurCePerimetre")
+                      : tx("screens.owner.finances.tresorerie.impayesProfessionnel.aucunEtudiantDansCetEtatDe")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -862,12 +852,12 @@ export function ImpayesProfessionnel() {
             </TableBody>
           </Table>
           <p className="text-xs text-muted-foreground mt-3">
-            Pour encaisser un règlement, rendez-vous sur{" "}
+            {tx("screens.owner.finances.tresorerie.impayesProfessionnel.pourEncaisserUnReglementRendezVous")}{" "}
             <Link
               href="/admin/finances/student-payments"
               className="underline underline-offset-2 hover:text-foreground"
             >
-              Paiements étudiants
+              {tx("screens.common.paiementsEtudiants")}
             </Link>
             .
           </p>
@@ -884,9 +874,7 @@ export function ImpayesProfessionnel() {
       */}
       {treso.data && (
         <p className="text-xs text-muted-foreground">
-          Trésorerie au {new Date(treso.data.computedAt).toLocaleString(formatLocale())}
-          {treso.isFetching ? " · actualisation en cours" : ""}. Le journal de caisse est
-          désormais sur l&apos;écran « Paiements ».
+          {txn("screens.owner.finances.tresorerie.impayesProfessionnel.tresorerieAuLeJournalDeCaisse", { value: new Date(treso.data.computedAt).toLocaleString(formatLocale()), value2: treso.isFetching ? (" " + tx("screens.owner.finances.tresorerie.impayesProfessionnel.actualisationEnCours")) : "" })}
         </p>
       )}
     </div>

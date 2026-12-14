@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Card, CardContent, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
 import {
@@ -187,11 +188,10 @@ export default function ParentProgressionPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent flex items-center gap-3 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <TrendingUp className="h-8 w-8 text-emerald-400 shrink-0" />
-          Progression de mon enfant
+          {tx("screens.common.progressionDeMonEnfant")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Le parcours scolaire année par année : classes suivies, résultats de
-          chaque semestre et assiduité.
+          {tx("screens.parent.progression.page.leParcoursScolaireAnneeParAnnee")}
         </p>
       </div>
 
@@ -199,11 +199,11 @@ export default function ParentProgressionPage() {
       <Card className="shadow-lg">
         <CardContent className="p-6">
           <div className="w-full lg:w-[32rem]">
-            <label className="text-sm font-medium text-foreground mb-1.5 block">Enfant</label>
+            <label className="text-sm font-medium text-foreground mb-1.5 block">{tx("screens.common.enfant2")}</label>
             <Select value={childId || undefined} onValueChange={setChildId}>
               <SelectTrigger className="h-11">
                 <Users className="h-4 w-4 mr-2 text-muted-foreground" />
-                <SelectValue placeholder={enCours ? "Chargement…" : "Choisir un enfant"} />
+                <SelectValue placeholder={enCours ? tx("screens.common.chargement") : tx("screens.common.choisirUnEnfant")} />
               </SelectTrigger>
               <SelectContent>
                 {children.map((c) => (
@@ -223,9 +223,9 @@ export default function ParentProgressionPage() {
             <div className="rounded-full bg-emerald-500/15 p-4">
               <GraduationCap className="h-8 w-8 text-emerald-400" />
             </div>
-            <h3 className="text-lg font-semibold">Choisissez un enfant</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.common.choisissezUnEnfant")}</h3>
             <p className="text-muted-foreground max-w-md">
-              Sélectionnez un enfant ci-dessus pour afficher son parcours scolaire.
+              {tx("screens.parent.progression.page.selectionnezUnEnfantCiDessusPour")}
             </p>
           </CardContent>
         </Card>
@@ -239,7 +239,7 @@ export default function ParentProgressionPage() {
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
               {(semestresQuery.error as Error)?.message ??
-                "Impossible de charger le parcours."}
+                tx("screens.common.impossibleDeChargerLeParcours")}
             </p>
           </CardContent>
         </Card>
@@ -250,7 +250,7 @@ export default function ParentProgressionPage() {
               <GraduationCap className="h-8 w-8 text-muted-foreground" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Aucun parcours enregistré pour le moment.
+              {tx("screens.common.aucunParcoursEnregistrePourLeMoment")}
             </p>
           </CardContent>
         </Card>
@@ -261,7 +261,7 @@ export default function ParentProgressionPage() {
           {parcours.length === 0 ? (
             <Card>
               <CardContent className="py-12 text-center text-muted-foreground">
-                Aucun semestre pour les filtres sélectionnés.
+                {tx("screens.common.aucunSemestrePourLesFiltresSelectionnes")}
               </CardContent>
             </Card>
           ) : (
@@ -271,26 +271,26 @@ export default function ParentProgressionPage() {
             <Repere
               icone={<CalendarRange className="h-5 w-5 text-sky-400" />}
               fond="bg-sky-500/15"
-              label="Années suivies"
+              label={tx("screens.common.anneesSuivies")}
               valeur={String(parcours.length)}
               detail={`${parcours[0].annee} → ${parcours[parcours.length - 1].annee}`}
             />
             <Repere
               icone={<Award className="h-5 w-5 text-emerald-400" />}
               fond="bg-emerald-500/15"
-              label="Semestres"
+              label={tx("screens.common.semestres")}
               valeur={String(semestres.length)}
-              detail="relevés disponibles"
+              detail={tx("screens.common.relevesDisponibles")}
             />
             <Repere
               icone={<UserCheck className="h-5 w-5 text-amber-400" />}
               fond="bg-amber-500/15"
-              label="Assiduité"
+              label={tx("screens.common.assiduite")}
               valeur={assiduite.taux == null ? "—" : fmtPct(assiduite.taux)}
               detail={
                 assiduite.total === 0
-                  ? "aucune séance pointée"
-                  : `${assiduite.presents}/${assiduite.total} séances`
+                  ? tx("screens.common.aucuneSeancePointee")
+                  : tx("screens.common.seances2", { presents: assiduite.presents, assiduite: assiduite.total })
               }
             />
           </div>
@@ -328,8 +328,7 @@ export default function ParentProgressionPage() {
           )}
 
           <p className="text-xs text-muted-foreground">
-            Les relevés officiels et les reçus se consultent depuis « Bulletins &
-            Reçus ».
+            {tx("screens.common.lesRelevesOfficielsEtLesRecus")}
           </p>
         </>
       )}
@@ -371,15 +370,15 @@ function SemestreCarte({
         {query.isLoading ? (
           <div className="flex items-center gap-2 py-3 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Chargement…
+            {tx("screens.common.chargement")}
           </div>
         ) : query.isError || !bulletin ? (
-          <p className="py-3 text-sm text-muted-foreground">Résultats indisponibles.</p>
+          <p className="py-3 text-sm text-muted-foreground">{tx("screens.common.resultatsIndisponibles")}</p>
         ) : (
           <>
             <div className="flex items-end justify-between gap-2">
               <div>
-                <p className="text-xs text-muted-foreground">Moyenne</p>
+                <p className="text-xs text-muted-foreground">{tx("screens.common.moyenne")}</p>
                 <p className={`text-2xl font-bold ${couleurNote(bulletin.moyenne_session)}`}>
                   {fmtNote(bulletin.moyenne_session)}
                 </p>
@@ -398,7 +397,7 @@ function SemestreCarte({
             {/* Crédits : la part validée dit la progression mieux qu'un total. */}
             <div>
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>Crédits validés</span>
+                <span>{tx("screens.common.creditsValides")}</span>
                 <span className="font-mono">
                   {credits?.valides ?? 0}/{credits?.total ?? 0}
                 </span>
@@ -435,10 +434,10 @@ function TauxAnnee({
   return (
     <span
       className={`ml-auto inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium ${couleur}`}
-      title={`${mesure.presents}/${mesure.total} séance(s) pointée(s) sur l'année`}
+      title={tx("screens.common.seanceSPointeeSSurL", { presents: mesure.presents, mesure: mesure.total })}
     >
       <UserCheck className="h-3.5 w-3.5" />
-      Présence {Math.round(mesure.taux)} %
+      {txn("screens.common.presence2", { taux: Math.round(mesure.taux) })}
       <span className="font-normal opacity-80">
         ({mesure.presents}/{mesure.total})
       </span>
@@ -455,14 +454,14 @@ function Presences({
   if (!assiduite || assiduite.prevues === 0) {
     return (
       <div className="border-t border-border pt-3 text-xs text-muted-foreground">
-        Présences · aucune séance programmée
+        {tx("screens.common.presencesAucuneSeanceProgrammee")}
       </div>
     );
   }
   if (assiduite.taux == null) {
     return (
       <div className="border-t border-border pt-3 text-xs text-muted-foreground">
-        Présences · {assiduite.prevues} séance(s), aucun appel effectué
+        {txn("screens.common.presencesSeanceSAucunAppelEffectue", { prevues: assiduite.prevues })}
       </div>
     );
   }
@@ -475,15 +474,13 @@ function Presences({
   return (
     <div className="border-t border-border pt-3">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>Présences</span>
+        <span>{tx("screens.common.presences")}</span>
         <span className={`font-semibold ${couleur}`}>
           {Math.round(assiduite.taux)} %
         </span>
       </div>
       <p className="mt-0.5 text-xs text-muted-foreground">
-        {assiduite.presents}/{assiduite.total} séance(s) pointée(s)
-        {assiduite.absents > 0 && ` · ${assiduite.absents} absence(s)`}
-        {assiduite.excuses > 0 && ` · ${assiduite.excuses} excusée(s)`}
+        {txn("screens.common.seanceSPointeeS", { presents: assiduite.presents, assiduite: assiduite.total, value: assiduite.absents > 0 && (" " + tx("screens.common.absenceS", { absents: assiduite.absents })), value2: assiduite.excuses > 0 && (" " + tx("screens.common.excuseeS", { excuses: assiduite.excuses })) })}
       </p>
     </div>
   );

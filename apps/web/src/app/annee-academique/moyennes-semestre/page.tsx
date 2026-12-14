@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -313,7 +314,7 @@ export default function MoyennesSemestrePage() {
         const n = parseGradeCell(raw);
         if (n === null) {
           const fullName = `${student.lastName ?? ""} ${student.firstName ?? ""}`.trim();
-          toast.error(`Moyenne invalide pour ${fullName} (${course.code})`);
+          toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.moyenneInvalidePour", { fullName, code: course.code }));
           return;
         }
         cells.push({ studentId: student.studentId, courseId: course.id, average: n });
@@ -327,17 +328,17 @@ export default function MoyennesSemestrePage() {
 
       if (row.absenceHours.trim() !== "" && absenceHours === null) {
         const fullName = `${student.lastName ?? ""} ${student.firstName ?? ""}`.trim();
-        toast.error(`Heures d'absence invalides pour ${fullName}`);
+        toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.heuresDAbsenceInvalidesPour", { fullName }));
         return;
       }
       if (row.justifiedHours.trim() !== "" && justifiedHours === null) {
         const fullName = `${student.lastName ?? ""} ${student.firstName ?? ""}`.trim();
-        toast.error(`Heures justifiées invalides pour ${fullName}`);
+        toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.heuresJustifieesInvalidesPour", { fullName }));
         return;
       }
       if ((justifiedHours ?? 0) > (absenceHours ?? 0)) {
         const fullName = `${student.lastName ?? ""} ${student.firstName ?? ""}`.trim();
-        toast.error(`Heures justifiées supérieures aux heures d'absence pour ${fullName}`);
+        toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.heuresJustifieesSuperieuresAuxHeuresD", { fullName }));
         return;
       }
       attendance.push({ studentId: student.studentId, absenceHours, justifiedHours });
@@ -345,22 +346,22 @@ export default function MoyennesSemestrePage() {
 
     try {
       await saveMatrix.mutateAsync({ classId, periodId, cells, attendance });
-      toast.success("Moyennes et assiduité enregistrées");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.moyennesEtAssiduiteEnregistrees"));
       matrixDraftContextRef.current = "";
       await matrixQuery.refetch();
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur d'enregistrement");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurDEnregistrement"));
     }
   };
 
   const buildExcel = () => {
     const m = matrixQuery.data?.data;
     if (!m || !classId || !periodId) {
-      toast.error("Chargez d'abord les données (classe et période)");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.chargezDAbordLesDonneesClasse"));
       return;
     }
     if (excelCourses.length === 0) {
-      toast.error("Aucune matière trouvée pour cette classe");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.aucuneMatiereTrouveePourCetteClasse"));
       return;
     }
     const header = [
@@ -384,18 +385,18 @@ export default function MoyennesSemestrePage() {
     XLSX.utils.book_append_sheet(wb, ws, "Moyennes");
     const safe = (m.className || "classe").replace(/[\\/:*?"<>|]/g, "-");
     XLSX.writeFile(wb, `moyennes-${safe}-${m.periodName || "periode"}.xlsx`);
-    toast.success("Fichier téléchargé — complétez les colonnes matières puis importez");
+    toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.fichierTelechargeCompletezLesColonnesMatiere"));
   };
 
   const onImportExcel = async (file: File | null) => {
     if (!file || !classId || !periodId) return;
     const m = matrixQuery.data?.data;
     if (!m) {
-      toast.error("Données matrice non chargées — sélectionnez classe et période");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.donneesMatriceNonChargeesSelectionnezClasse"));
       return;
     }
     if (excelCourses.length === 0) {
-      toast.error("Aucune matière trouvée pour cette classe");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.aucuneMatiereTrouveePourCetteClasse"));
       return;
     }
     try {
@@ -404,7 +405,7 @@ export default function MoyennesSemestrePage() {
       const sheet = wb.Sheets[wb.SheetNames[0]];
       const raw = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" }) as unknown[][];
       if (!raw.length) {
-        toast.error("Fichier vide");
+        toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.fichierVide"));
         return;
       }
       const headerRow = (raw[0] as unknown[]).map((h) => String(h).trim());
@@ -434,7 +435,7 @@ export default function MoyennesSemestrePage() {
       }
 
       if (cells.length === 0) {
-        toast.error("Aucune moyenne reconnue — vérifiez les codes matières (ligne 1) et les codes élèves (colonne A)");
+        toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.aucuneMoyenneReconnueVerifiezLesCodes"));
         return;
       }
 
@@ -448,12 +449,12 @@ export default function MoyennesSemestrePage() {
       });
 
       await saveMatrix.mutateAsync({ classId, periodId, cells, attendance });
-      toast.success(`${cells.length} cellule(s) synchronisée(s) depuis le fichier`);
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.celluleSSynchroniseeSDepuisLe", { cellsLength: cells.length }));
       /** Sans ça, l'effet brouillon ne reapplique pas les moyennes (même ctx classe/période/cours). */
       matrixDraftContextRef.current = "";
       await matrixQuery.refetch();
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Import impossible");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.importImpossible"));
     }
   };
 
@@ -465,13 +466,13 @@ export default function MoyennesSemestrePage() {
         await document.documentElement.requestFullscreen();
       }
     } catch {
-      toast.error("Impossible de basculer en plein écran");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.impossibleDeBasculerEnPleinEcran"));
     }
   };
 
   const handleGenerateAttendanceCertificates = async () => {
     if (!classId || !periodId) {
-      toast.error("Sélectionnez d'abord une classe et une période");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.selectionnezDAbordUneClasseEt"));
       return;
     }
     try {
@@ -481,9 +482,9 @@ export default function MoyennesSemestrePage() {
       window.open(url, "_blank", "noopener,noreferrer");
       // Let the new tab load the blob before releasing it.
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast.success("Attestations générées — ouverture dans un nouvel onglet");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.attestationsGenereesOuvertureDansUnNouvel"));
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de la génération des attestations");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurLorsDeLaGenerationDes"));
     } finally {
       setIsGeneratingCertificates(false);
     }
@@ -491,7 +492,7 @@ export default function MoyennesSemestrePage() {
 
   const handleGenerateAttendanceCertificatesHtml = async () => {
     if (!classId || !periodId) {
-      toast.error("Selectionnez d'abord une classe et une periode");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.selectionnezDAbordUneClasseEt2"));
       return;
     }
     try {
@@ -500,9 +501,9 @@ export default function MoyennesSemestrePage() {
       const url = URL.createObjectURL(blob);
       window.open(url, "_blank", "noopener,noreferrer");
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast.success("Attestations HTML generees dans un nouvel onglet");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.attestationsHtmlGenereesDansUnNouvel"));
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de la generation HTML des attestations");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurLorsDeLaGenerationHtml"));
     } finally {
       setIsGeneratingHtmlCertificates(false);
     }
@@ -510,7 +511,7 @@ export default function MoyennesSemestrePage() {
 
   const handleGenerateSingleAttendanceCertificateHtml = async (studentId: string) => {
     if (!classId || !periodId) {
-      toast.error("Selectionnez d'abord une classe et une periode");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.selectionnezDAbordUneClasseEt2"));
       return;
     }
     try {
@@ -519,9 +520,9 @@ export default function MoyennesSemestrePage() {
       const url = URL.createObjectURL(blob);
       window.open(url, "_blank", "noopener,noreferrer");
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast.success("Attestation generee dans un nouvel onglet");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.attestationGenereeDansUnNouvelOnglet"));
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de la generation de l'attestation");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurLorsDeLaGenerationDe"));
     } finally {
       setGeneratingStudentId(null);
     }
@@ -529,7 +530,7 @@ export default function MoyennesSemestrePage() {
 
   const handleGenerateReportCards = async () => {
     if (!classId || !periodId) {
-      toast.error("Selectionnez d'abord une classe et une periode");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.selectionnezDAbordUneClasseEt2"));
       return;
     }
     try {
@@ -538,9 +539,9 @@ export default function MoyennesSemestrePage() {
       const url = URL.createObjectURL(blob);
       window.open(url, "_blank", "noopener,noreferrer");
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast.success("Bulletins generes dans un nouvel onglet");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.bulletinsGeneresDansUnNouvelOnglet"));
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de la generation des bulletins");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurLorsDeLaGenerationDes2"));
     } finally {
       setIsGeneratingReportCards(false);
     }
@@ -548,7 +549,7 @@ export default function MoyennesSemestrePage() {
 
   const handleGenerateSingleReportCard = async (studentId: string) => {
     if (!classId || !periodId) {
-      toast.error("Selectionnez d'abord une classe et une periode");
+      toast.error(tx("screens.anneeAcademique.moyennesSemestre.page.selectionnezDAbordUneClasseEt2"));
       return;
     }
     try {
@@ -557,9 +558,9 @@ export default function MoyennesSemestrePage() {
       const url = URL.createObjectURL(blob);
       window.open(url, "_blank", "noopener,noreferrer");
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      toast.success("Bulletin genere dans un nouvel onglet");
+      toast.success(tx("screens.anneeAcademique.moyennesSemestre.page.bulletinGenereDansUnNouvelOnglet"));
     } catch (e: unknown) {
-      toast.error(e instanceof Error ? e.message : "Erreur lors de la generation du bulletin");
+      toast.error(e instanceof Error ? e.message : tx("screens.anneeAcademique.moyennesSemestre.page.erreurLorsDeLaGenerationDu"));
     } finally {
       setGeneratingReportCardStudentId(null);
     }
@@ -568,7 +569,7 @@ export default function MoyennesSemestrePage() {
   if (loadingYear) {
     return (
       <div className="container mx-auto px-4 py-8">
-        <p className="text-muted-foreground">Chargement…</p>
+        <p className="text-muted-foreground">{tx("screens.common.chargement")}</p>
       </div>
     );
   }
@@ -578,9 +579,9 @@ export default function MoyennesSemestrePage() {
       <div className="container mx-auto px-4 py-8 max-w-2xl">
         <Card className="border-orange-200 bg-orange-50">
           <CardHeader>
-            <CardTitle className="text-orange-800">Aucune année académique active</CardTitle>
+            <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive")}</CardTitle>
             <CardDescription>
-              Définissez une année active depuis « Démarrer Année » avant de saisir les moyennes.
+              {tx("screens.anneeAcademique.moyennesSemestre.page.definissezUneAnneeActiveDepuisDemarrer")}
             </CardDescription>
           </CardHeader>
         </Card>
@@ -595,31 +596,31 @@ export default function MoyennesSemestrePage() {
           <div>
             <h1 className="font-bold text-foreground mb-2 flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
               <Table2 className="h-8 w-8" />
-              Moyennes par semestre
+              {tx("screens.anneeAcademique.moyennesSemestre.page.moyennesParSemestre")}
             </h1>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Saisissez les moyennes sur 20 par matière et par période (semestre ou trimestre). Année active :{" "}
+              {tx("screens.anneeAcademique.moyennesSemestre.page.saisissezLesMoyennesSur20Par")}{" "}
               <span className="font-medium text-foreground">{activeYear.name}</span>
             </p>
           </div>
           <Button type="button" variant="outline" className="gap-2 shrink-0" onClick={() => void toggleFullscreen()}>
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-            {isFullscreen ? "Quitter le plein écran" : "Plein écran"}
+            {isFullscreen ? tx("screens.anneeAcademique.moyennesSemestre.page.quitterLePleinEcran") : tx("screens.anneeAcademique.moyennesSemestre.page.pleinEcran")}
           </Button>
         </div>
       </div>
 
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Période et classe</CardTitle>
-          <CardDescription>Choisissez le semestre / trimestre et la classe (commun aux deux modes).</CardDescription>
+          <CardTitle>{tx("screens.anneeAcademique.moyennesSemestre.page.periodeEtClasse")}</CardTitle>
+          <CardDescription>{tx("screens.anneeAcademique.moyennesSemestre.page.choisissezLeSemestreTrimestreEtLa")}</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <div>
-            <Label>Semestre / trimestre</Label>
+            <Label>{tx("screens.anneeAcademique.moyennesSemestre.page.semestreTrimestre")}</Label>
             <Select value={periodId} onValueChange={setPeriodId}>
               <SelectTrigger className="mt-1.5">
-                <SelectValue placeholder="Choisir une période" />
+                <SelectValue placeholder={tx("screens.anneeAcademique.moyennesSemestre.page.choisirUnePeriode")} />
               </SelectTrigger>
               <SelectContent>
                 {periods.map((p) => (
@@ -631,15 +632,15 @@ export default function MoyennesSemestrePage() {
             </Select>
             {periods.length === 0 && (
               <p className="text-sm text-orange-700 mt-2">
-                Aucune période pour cette année — ajoutez des semestres dans « Démarrer Année ».
+                {tx("screens.anneeAcademique.moyennesSemestre.page.aucunePeriodePourCetteAnneeAjoutez")}
               </p>
             )}
           </div>
           <div>
-            <Label>Classe</Label>
+            <Label>{tx("screens.common.classe")}</Label>
             <Select value={classId} onValueChange={setClassId} disabled={loadingClasses}>
               <SelectTrigger className="mt-1.5">
-                <SelectValue placeholder="Choisir une classe" />
+                <SelectValue placeholder={tx("screens.common.choisirUneClasse")} />
               </SelectTrigger>
               <SelectContent>
                 {btsClasses.map((c) => (
@@ -651,7 +652,7 @@ export default function MoyennesSemestrePage() {
             </Select>
             {!loadingClasses && !loadingProgrammes && !loadingCycles && btsClasses.length === 0 && (
               <p className="text-sm text-orange-700 mt-2">
-                Aucune classe rattachée à un cycle BTS pour cette année.
+                {tx("screens.anneeAcademique.moyennesSemestre.page.aucuneClasseRattacheeAUnCycle")}
               </p>
             )}
           </div>
@@ -660,9 +661,9 @@ export default function MoyennesSemestrePage() {
 
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Documents scolaires</CardTitle>
+          <CardTitle>{tx("screens.anneeAcademique.moyennesSemestre.page.documentsScolaires")}</CardTitle>
           <CardDescription>
-            Générez les attestations et les bulletins en un clic pour la classe et la période sélectionnées.
+            {tx("screens.anneeAcademique.moyennesSemestre.page.generezLesAttestationsEtLesBulletins")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -674,7 +675,7 @@ export default function MoyennesSemestrePage() {
               disabled={!classId || !periodId || isGeneratingCertificates || isGeneratingHtmlCertificates || isGeneratingReportCards}
             >
               <FileText className="h-4 w-4" />
-              {isGeneratingCertificates ? "Génération Word en cours..." : "Générer les attestations (modèle Word)"}
+              {isGeneratingCertificates ? tx("screens.anneeAcademique.moyennesSemestre.page.generationWordEnCours") : tx("screens.anneeAcademique.moyennesSemestre.page.genererLesAttestationsModeleWord")}
             </Button>
             <Button
               type="button"
@@ -683,7 +684,7 @@ export default function MoyennesSemestrePage() {
               disabled={!classId || !periodId || isGeneratingHtmlCertificates || isGeneratingCertificates || isGeneratingReportCards}
             >
               <FileText className="h-4 w-4" />
-              {isGeneratingHtmlCertificates ? "Génération HTML en cours..." : "Générer les attestations"}
+              {isGeneratingHtmlCertificates ? tx("screens.anneeAcademique.moyennesSemestre.page.generationHtmlEnCours") : tx("screens.anneeAcademique.moyennesSemestre.page.genererLesAttestations")}
             </Button>
             <Button
               type="button"
@@ -692,33 +693,32 @@ export default function MoyennesSemestrePage() {
               disabled={!classId || !periodId || isGeneratingReportCards || isGeneratingCertificates || isGeneratingHtmlCertificates}
             >
               <FileText className="h-4 w-4" />
-              {isGeneratingReportCards ? "Génération des bulletins..." : "Générer les bulletins"}
+              {isGeneratingReportCards ? tx("screens.anneeAcademique.moyennesSemestre.page.generationDesBulletins") : tx("screens.common.genererLesBulletins")}
             </Button>
           </div>
           <p className="text-sm text-muted-foreground mt-3">
-            Le PDF s&apos;ouvre dans un nouvel onglet pour impression ou telechargement.
+            {tx("screens.anneeAcademique.moyennesSemestre.page.lePdfSOuvreDansUn")}
           </p>
         </CardContent>
       </Card>
 
       <Tabs defaultValue="grille" className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-2">
-          <TabsTrigger value="grille">Grille de saisie</TabsTrigger>
-          <TabsTrigger value="excel">Fichier Excel</TabsTrigger>
+          <TabsTrigger value="grille">{tx("screens.anneeAcademique.moyennesSemestre.page.grilleDeSaisie")}</TabsTrigger>
+          <TabsTrigger value="excel">{tx("screens.anneeAcademique.moyennesSemestre.page.fichierExcel")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="grille" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Saisie des moyennes par matière</CardTitle>
+              <CardTitle>{tx("screens.anneeAcademique.moyennesSemestre.page.saisieDesMoyennesParMatiere")}</CardTitle>
               <CardDescription>
-                Après sélection du semestre et de la classe, saisissez les moyennes de chaque élève pour toutes les matières,
-                comme sur le tableau de référence.
+                {tx("screens.anneeAcademique.moyennesSemestre.page.apresSelectionDuSemestreEtDe")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {matrixQuery.isLoading && (
-                <p className="text-sm text-muted-foreground">Chargement des étudiants…</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.common.chargementDesEtudiants2")}</p>
               )}
               {matrixQuery.isError && (
                 <p className="text-sm text-destructive">{(matrixQuery.error as Error).message}</p>
@@ -727,11 +727,11 @@ export default function MoyennesSemestrePage() {
               {classId && periodId && matrix && matrix.students.length > 0 && matrix.courses.length > 0 && (
                 <>
                   <div className="max-w-md">
-                    <Label htmlFor="student-search">Rechercher par nom complet</Label>
+                    <Label htmlFor="student-search">{tx("screens.anneeAcademique.moyennesSemestre.page.rechercherParNomComplet")}</Label>
                     <Input
                       id="student-search"
                       type="text"
-                      placeholder="Ex: Kouame Nadia"
+                      placeholder={tx("screens.anneeAcademique.moyennesSemestre.page.exKouameNadia")}
                       value={studentSearch}
                       onChange={(e) => setStudentSearch(e.target.value)}
                       className="mt-1.5"
@@ -741,22 +741,22 @@ export default function MoyennesSemestrePage() {
                     <table className="w-full text-sm" data-testid="moyennes-matrix-table">
                       <thead>
                         <tr className="border-b bg-muted/50">
-                          <th className="text-left p-3 font-medium">Action</th>
-                          <th className="text-left p-3 font-medium">Code</th>
-                          <th className="text-left p-3 font-medium">Nom et prenom</th>
+                          <th className="text-left p-3 font-medium">{tx("screens.common.action")}</th>
+                          <th className="text-left p-3 font-medium">{tx("screens.common.code")}</th>
+                          <th className="text-left p-3 font-medium">{tx("screens.anneeAcademique.moyennesSemestre.page.nomEtPrenom")}</th>
                           {coursesForMatrix.map((course) => (
                             <th
                               key={course.id}
                               className="text-left p-3 font-medium min-w-[115px]"
-                              title={`${course.name || course.code} (coef ${course.coef})`}
+                              title={tx("screens.anneeAcademique.moyennesSemestre.page.coef", { value: course.name || course.code, coef: course.coef })}
                             >
                               {course.code}
                             </th>
                           ))}
-                          <th className="text-left p-3 font-medium min-w-[230px]">Assiduité (Abs./Just.)</th>
+                          <th className="text-left p-3 font-medium min-w-[230px]">{tx("screens.anneeAcademique.moyennesSemestre.page.assiduiteAbsJust")}</th>
                           <th className="text-left p-3 font-medium">TOT_</th>
-                          <th className="text-left p-3 font-medium">MOYG_</th>
-                          <th className="text-left p-3 font-medium">Rang_</th>
+                          <th className="text-left p-3 font-medium">{tx("screens.anneeAcademique.moyennesSemestre.page.moyg")}</th>
+                          <th className="text-left p-3 font-medium">{tx("screens.anneeAcademique.moyennesSemestre.page.rang")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -779,7 +779,7 @@ export default function MoyennesSemestrePage() {
                                   }
                                 >
                                   <FileText className="h-4 w-4" />
-                                  {generatingStudentId === s.studentId ? "Generation..." : "Attestation"}
+                                  {generatingStudentId === s.studentId ? tx("screens.anneeAcademique.moyennesSemestre.page.generation") : tx("screens.common.attestation")}
                                 </Button>
                                 <Button
                                   type="button"
@@ -795,7 +795,7 @@ export default function MoyennesSemestrePage() {
                                   }
                                 >
                                   <FileText className="h-4 w-4" />
-                                  {generatingReportCardStudentId === s.studentId ? "Generation..." : "Bulletin"}
+                                  {generatingReportCardStudentId === s.studentId ? tx("screens.anneeAcademique.moyennesSemestre.page.generation") : tx("screens.common.bulletin")}
                                 </Button>
                               </div>
                             </td>
@@ -846,7 +846,7 @@ export default function MoyennesSemestrePage() {
                                   inputMode="decimal"
                                   min={0}
                                   step={0.25}
-                                  placeholder="Abs."
+                                  placeholder={tx("screens.common.abs")}
                                   value={draftAttendance[s.studentId]?.absenceHours ?? ""}
                                   onChange={(e) =>
                                     setDraftAttendance((d) => ({
@@ -869,7 +869,7 @@ export default function MoyennesSemestrePage() {
                                   inputMode="decimal"
                                   min={0}
                                   step={0.25}
-                                  placeholder="Just."
+                                  placeholder={tx("screens.anneeAcademique.moyennesSemestre.page.just")}
                                   value={draftAttendance[s.studentId]?.justifiedHours ?? ""}
                                   onChange={(e) =>
                                     setDraftAttendance((d) => ({
@@ -910,7 +910,7 @@ export default function MoyennesSemestrePage() {
                               className="p-3 text-sm text-muted-foreground"
                               colSpan={coursesForMatrix.length + 7}
                             >
-                              Aucun élève trouvé pour cette recherche.
+                              {tx("screens.anneeAcademique.moyennesSemestre.page.aucunEleveTrouvePourCetteRecherche")}
                             </td>
                           </tr>
                         )}
@@ -923,17 +923,17 @@ export default function MoyennesSemestrePage() {
                     className="gap-2"
                   >
                     <Save className="h-4 w-4" />
-                    Enregistrer les moyennes et l&apos;assiduité
+                    {tx("screens.anneeAcademique.moyennesSemestre.page.enregistrerLesMoyennesEtLAssiduite")}
                   </Button>
                 </>
               )}
 
               {classId && periodId && matrix?.students?.length === 0 && (
-                <p className="text-muted-foreground text-sm">Aucun élève inscrit dans cette classe.</p>
+                <p className="text-muted-foreground text-sm">{tx("screens.anneeAcademique.moyennesSemestre.page.aucunEleveInscritDansCetteClasse")}</p>
               )}
               {classId && periodId && matrix?.courses?.length === 0 && (
                 <p className="text-muted-foreground text-sm">
-                  Aucune matière pour le programme de cette classe (vérifiez le programme et la page Matières).
+                  {tx("screens.anneeAcademique.moyennesSemestre.page.aucuneMatierePourLeProgrammeDe")}
                 </p>
               )}
             </CardContent>
@@ -943,14 +943,13 @@ export default function MoyennesSemestrePage() {
         <TabsContent value="excel" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Modèle Excel</CardTitle>
+              <CardTitle>{tx("screens.anneeAcademique.moyennesSemestre.page.modeleExcel")}</CardTitle>
               <CardDescription>
-                Téléchargez un tableau prérempli (codes élèves et colonnes par code matière). Remplissez les moyennes sur 20,
-                puis importez le fichier. Les colonnes TOT_, MOYG_, Rang_ sont optionnelles (non lues à l&apos;import).
+                {tx("screens.anneeAcademique.moyennesSemestre.page.telechargezUnTableauPrerempliCodesEleves")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {matrixQuery.isLoading && <p className="text-sm text-muted-foreground">Chargement…</p>}
+              {matrixQuery.isLoading && <p className="text-sm text-muted-foreground">{tx("screens.common.chargement")}</p>}
               {matrixQuery.isError && (
                 <p className="text-sm text-destructive">{(matrixQuery.error as Error).message}</p>
               )}
@@ -964,7 +963,7 @@ export default function MoyennesSemestrePage() {
                   disabled={!classId || !periodId || matrixQuery.isLoading || !matrixQuery.data}
                 >
                   <FileDown className="h-4 w-4" />
-                  Télécharger le modèle Excel
+                  {tx("screens.anneeAcademique.moyennesSemestre.page.telechargerLeModeleExcel")}
                 </Button>
                 <input
                   ref={excelFileRef}
@@ -985,14 +984,13 @@ export default function MoyennesSemestrePage() {
                   disabled={!classId || !periodId}
                 >
                   <FileUp className="h-4 w-4" />
-                  Importer un fichier rempli
+                  {tx("screens.anneeAcademique.moyennesSemestre.page.importerUnFichierRempli")}
                 </Button>
               </div>
 
               {matrixQuery.data?.data && (
                 <p className="text-sm text-muted-foreground">
-                  {matrixQuery.data.data.students.length} étudiant(s), {excelCourses.length} matière(s) —{" "}
-                  {matrixQuery.data.data.periodName}
+                  {txn("screens.anneeAcademique.moyennesSemestre.page.etudiantSMatiereS", { studentsLength: matrixQuery.data.data.students.length, excelCoursesLength: excelCourses.length, periodName: matrixQuery.data.data.periodName })}
                 </p>
               )}
             </CardContent>

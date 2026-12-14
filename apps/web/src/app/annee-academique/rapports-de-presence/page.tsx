@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -36,21 +37,21 @@ import { useStudents } from "@/lib/hooks/use-students";
 import toast from "react-hot-toast";
 
 const attendanceReportFormSchema = z.object({
-  studentId: z.string().uuid("L'ID de l'étudiant est requis"),
-  academicYearId: z.string().uuid("L'ID de l'année académique est requis"),
+  studentId: z.string().uuid(tx("screens.common.lIdDeLEtudiantEst")),
+  academicYearId: z.string().uuid(tx("screens.common.lIdDeLAnneeAcademique")),
   reportPeriod: z.string().optional(),
-  reportDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-  attendanceRate: z.number().min(0).max(100, "Le taux de présence doit être entre 0 et 100"),
-  totalDays: z.number().int().min(0, "Le nombre total de jours doit être positif ou nul"),
-  presentDays: z.number().int().min(0, "Le nombre de jours présents doit être positif ou nul"),
-  absentDays: z.number().int().min(0, "Le nombre de jours absents doit être positif ou nul"),
+  reportDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+  attendanceRate: z.number().min(0).max(100, tx("screens.anneeAcademique.rapportsDePresence.page.leTauxDePresenceDoitEtre")),
+  totalDays: z.number().int().min(0, tx("screens.anneeAcademique.rapportsDePresence.page.leNombreTotalDeJoursDoit")),
+  presentDays: z.number().int().min(0, tx("screens.anneeAcademique.rapportsDePresence.page.leNombreDeJoursPresentsDoit")),
+  absentDays: z.number().int().min(0, tx("screens.anneeAcademique.rapportsDePresence.page.leNombreDeJoursAbsentsDoit")),
   reportUrl: z.string().optional(),
   downloadable: z.boolean().optional(),
   viewable: z.boolean().optional(),
 }).refine(
   (data) => data.presentDays + data.absentDays <= data.totalDays,
   {
-    message: "La somme des jours présents et absents ne peut pas dépasser le nombre total de jours",
+    message: tx("screens.anneeAcademique.rapportsDePresence.page.laSommeDesJoursPresentsEt"),
     path: ["presentDays", "absentDays"],
   }
 );
@@ -141,11 +142,11 @@ export default function AttendanceReportsPage() {
         setAttendanceReports(result.data);
       } else {
         console.error('Failed to fetch attendance reports:', result);
-        toast.error('Erreur lors du chargement des rapports de présence');
+        toast.error(tx("screens.anneeAcademique.rapportsDePresence.page.erreurLorsDuChargementDesRapports"));
       }
     } catch (error) {
       console.error('Error fetching attendance reports:', error);
-      toast.error('Erreur lors du chargement des rapports de présence');
+      toast.error(tx("screens.anneeAcademique.rapportsDePresence.page.erreurLorsDuChargementDesRapports"));
     } finally {
       setLoading(false);
     }
@@ -189,23 +190,23 @@ export default function AttendanceReportsPage() {
           console.error('Failed to parse error response:', parseError);
         }
         
-        let errorMessage = 'Erreur lors du téléchargement du fichier';
+        let errorMessage = tx("screens.common.erreurLorsDuTelechargementDuFichier");
         
         switch (response.status) {
           case 400:
-            errorMessage = errorData.error || errorData.message || 'Fichier invalide ou données manquantes';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.fichierInvalideOuDonneesManquantes");
             break;
           case 401:
-            errorMessage = errorData.error || errorData.message || 'Authentification requise';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.authentificationRequise");
             break;
           case 413:
-            errorMessage = errorData.error || errorData.message || 'Le fichier est trop volumineux (max 10MB)';
+            errorMessage = errorData.error || errorData.message || tx("screens.common.leFichierEstTropVolumineuxMax");
             break;
           case 500:
-            errorMessage = errorData.error || errorData.message || errorData.details || 'Erreur du serveur lors du téléchargement';
+            errorMessage = errorData.error || errorData.message || errorData.details || tx("screens.common.erreurDuServeurLorsDuTelechargement");
             break;
           default:
-            errorMessage = errorData.error || errorData.message || `Erreur ${response.status}: ${response.statusText}`;
+            errorMessage = errorData.error || errorData.message || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -218,15 +219,15 @@ export default function AttendanceReportsPage() {
         }
       } catch (parseError) {
         console.error('Failed to parse success response:', parseError);
-        throw new Error('Erreur lors du traitement de la réponse du serveur');
+        throw new Error(tx("screens.common.erreurLorsDuTraitementDeLa"));
       }
 
       if (!data.success) {
-        throw new Error(data.error || data.message || 'Erreur lors du traitement du fichier');
+        throw new Error(data.error || data.message || tx("screens.common.erreurLorsDuTraitementDuFichier"));
       }
 
       if (!data.data || !data.data.fileUrl) {
-        throw new Error('URL du fichier manquante dans la réponse');
+        throw new Error(tx("screens.common.urlDuFichierManquanteDansLa"));
       }
 
       return data.data.fileUrl;
@@ -235,7 +236,7 @@ export default function AttendanceReportsPage() {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Erreur inconnue lors du téléchargement du fichier');
+      throw new Error(tx("screens.common.erreurInconnueLorsDuTelechargementDu"));
     } finally {
       setUploadingFile(false);
       setUploadProgress(0);
@@ -253,9 +254,9 @@ export default function AttendanceReportsPage() {
       if (selectedFile) {
         try {
           reportUrl = await handleFileUpload(selectedFile);
-          toast.success('Fichier téléchargé avec succès');
+          toast.success(tx("screens.common.fichierTelechargeAvecSucces"));
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement du fichier';
+          const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargementDuFichier");
           console.error('File upload failed:', error);
           toast.error(errorMessage);
           setSubmitting(false);
@@ -263,7 +264,7 @@ export default function AttendanceReportsPage() {
         }
       } else if (!editReport && !reportUrl) {
         // Require file for new reports
-        toast.error('Veuillez sélectionner un fichier PDF pour le rapport de présence');
+        toast.error(tx("screens.anneeAcademique.rapportsDePresence.page.veuillezSelectionnerUnFichierPdfPour"));
         setSubmitting(false);
         return;
       }
@@ -325,11 +326,11 @@ export default function AttendanceReportsPage() {
         }
       } catch (parseError) {
         console.error('❌ Failed to parse response:', parseError);
-        throw new Error('Erreur lors du traitement de la réponse du serveur');
+        throw new Error(tx("screens.common.erreurLorsDuTraitementDeLa"));
       }
 
       if (!response.ok) {
-        const errorMessage = result.error || result.message || result.details || `Erreur ${response.status}: ${response.statusText}`;
+        const errorMessage = result.error || result.message || result.details || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         console.error('❌ Error response:', {
           status: response.status,
           statusText: response.statusText,
@@ -347,20 +348,20 @@ export default function AttendanceReportsPage() {
 
       if (isSuccess) {
         console.log('✅ Attendance report saved successfully:', result);
-        toast.success(editReport ? 'Rapport de présence mis à jour avec succès' : 'Rapport de présence créé avec succès');
+        toast.success(editReport ? tx("screens.anneeAcademique.rapportsDePresence.page.rapportDePresenceMisAJour") : tx("screens.anneeAcademique.rapportsDePresence.page.rapportDePresenceCreeAvecSucces"));
         reset();
         setSelectedFile(null);
         setShowForm(false);
         setEditReport(null);
         fetchAttendanceReports();
       } else {
-        const errorMessage = result.error || result.message || result.details || 'Erreur lors de la sauvegarde';
+        const errorMessage = result.error || result.message || result.details || tx("screens.common.erreurLorsDeLaSauvegarde");
         console.error('❌ API returned success: false:', result);
         throw new Error(errorMessage);
       }
     } catch (error) {
       console.error('Error saving attendance report:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Erreur lors de la sauvegarde';
+      const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSauvegarde");
       toast.error(errorMessage);
     } finally {
       setSubmitting(false);
@@ -387,7 +388,7 @@ export default function AttendanceReportsPage() {
 
   // Handle delete
   const handleDelete = async (id: string) => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer ce rapport de présence ?')) return;
+    if (!confirm(tx("screens.anneeAcademique.rapportsDePresence.page.etesVousSurDeVouloirSupprimer"))) return;
 
     try {
       const response = await fetch(`/api/v1/attendance-reports/${id}`, {
@@ -406,7 +407,7 @@ export default function AttendanceReportsPage() {
           console.error('Failed to parse error response:', parseError);
         }
         
-        const errorMessage = errorData.message || errorData.error || `Erreur ${response.status}: ${response.statusText}`;
+        const errorMessage = errorData.message || errorData.error || tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         throw new Error(errorMessage);
       }
 
@@ -423,23 +424,23 @@ export default function AttendanceReportsPage() {
       }
 
       if (result.success !== false) {
-        toast.success('Rapport de présence supprimé avec succès');
+        toast.success(tx("screens.anneeAcademique.rapportsDePresence.page.rapportDePresenceSupprimeAvecSucces"));
         fetchAttendanceReports();
       } else {
-        throw new Error(result.error || result.message || 'Erreur lors de la suppression');
+        throw new Error(result.error || result.message || tx("screens.common.erreurLorsDeLaSuppression2"));
       }
     } catch (error) {
       console.error('Error deleting attendance report:', error);
-      toast.error(error instanceof Error ? error.message : 'Erreur lors de la suppression');
+      toast.error(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSuppression2"));
     }
   };
 
   // Get attendance rate badge
   const getAttendanceRateBadge = (rate: number) => {
-    if (rate >= 95) return { label: 'Excellent', variant: 'default' as const, color: 'text-green-600' };
-    if (rate >= 85) return { label: 'Très bon', variant: 'default' as const, color: 'text-blue-600' };
-    if (rate >= 75) return { label: 'Bon', variant: 'secondary' as const, color: 'text-yellow-600' };
-    return { label: 'À améliorer', variant: 'destructive' as const, color: 'text-red-600' };
+    if (rate >= 95) return { label: tx("screens.common.excellent"), variant: 'default' as const, color: 'text-green-600' };
+    if (rate >= 85) return { label: tx("screens.common.tresBon"), variant: 'default' as const, color: 'text-blue-600' };
+    if (rate >= 75) return { label: tx("screens.common.bon"), variant: 'secondary' as const, color: 'text-yellow-600' };
+    return { label: tx("screens.common.aAmeliorer"), variant: 'destructive' as const, color: 'text-red-600' };
   };
 
   return (
@@ -447,10 +448,10 @@ export default function AttendanceReportsPage() {
       <div className="mb-8">
         <h1 className="font-bold text-gray-900 mb-2 flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <FileText className="h-8 w-8 text-emerald-600" />
-          Rapports de Présence
+          {tx("screens.common.rapportsDePresence")}
         </h1>
         <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-          Gérez les rapports de présence des étudiants (taux de présence, jours présents/absents)
+          {tx("screens.anneeAcademique.rapportsDePresence.page.gerezLesRapportsDePresenceDes")}
         </p>
       </div>
 
@@ -458,30 +459,30 @@ export default function AttendanceReportsPage() {
       <Dialog open={showForm} onOpenChange={setShowForm}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{editReport ? 'Modifier le rapport de présence' : 'Créer un rapport de présence'}</DialogTitle>
+            <DialogTitle>{editReport ? tx("screens.anneeAcademique.rapportsDePresence.page.modifierLeRapportDePresence") : tx("screens.anneeAcademique.rapportsDePresence.page.creerUnRapportDePresence")}</DialogTitle>
             <DialogDescription>
-              {editReport ? 'Modifiez les informations du rapport de présence' : 'Ajoutez un nouveau rapport de présence'}
+              {editReport ? tx("screens.anneeAcademique.rapportsDePresence.page.modifiezLesInformationsDuRapportDe") : tx("screens.anneeAcademique.rapportsDePresence.page.ajoutezUnNouveauRapportDePresence")}
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="studentId">Étudiant *</Label>
+                <Label htmlFor="studentId">{tx("screens.common.etudiant2")}</Label>
                 <Select
                   value={watch('studentId') || ''}
                   onValueChange={(value) => setValue('studentId', value)}
                   disabled={isLoadingStudents}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un étudiant" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnEtudiant")} />
                   </SelectTrigger>
                   <SelectContent>
                     {students.map((student: any) => (
                       <SelectItem key={student.id} value={student.id}>
                         {student.user?.firstName && student.user?.lastName
                           ? `${student.user.firstName} ${student.user.lastName}`
-                          : student.user?.name || `Étudiant ${student.studentNumber || student.id.slice(0, 8)}`}
+                          : student.user?.name || tx("screens.common.etudiant3", { value: student.studentNumber || student.id.slice(0, 8) })}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -492,14 +493,14 @@ export default function AttendanceReportsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="academicYearId">Année Académique *</Label>
+                <Label htmlFor="academicYearId">{tx("screens.common.anneeAcademique3")}</Label>
                 <Select
                   value={watch('academicYearId') || ''}
                   onValueChange={(value) => setValue('academicYearId', value)}
                   disabled={isLoadingYears}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner une année académique" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUneAnneeAcademique")} />
                   </SelectTrigger>
                   <SelectContent>
                     {academicYears.map((year: any) => (
@@ -517,12 +518,12 @@ export default function AttendanceReportsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="reportPeriod">Période du rapport</Label>
+                <Label htmlFor="reportPeriod">{tx("screens.anneeAcademique.rapportsDePresence.page.periodeDuRapport")}</Label>
                 <Input
                   id="reportPeriod"
                   type="text"
                   {...register('reportPeriod')}
-                  placeholder="Ex: Q1 2024, Semestre 1, Janvier 2024"
+                  placeholder={tx("screens.anneeAcademique.rapportsDePresence.page.exQ12024Semestre1Janvier")}
                 />
                 {errors.reportPeriod && (
                   <p className="text-sm text-red-600">{errors.reportPeriod.message}</p>
@@ -530,7 +531,7 @@ export default function AttendanceReportsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="reportDate">Date du rapport *</Label>
+                <Label htmlFor="reportDate">{tx("screens.anneeAcademique.rapportsDePresence.page.dateDuRapport")}</Label>
                 <Input
                   id="reportDate"
                   type="date"
@@ -544,13 +545,13 @@ export default function AttendanceReportsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="totalDays">Nombre total de jours *</Label>
+                <Label htmlFor="totalDays">{tx("screens.anneeAcademique.rapportsDePresence.page.nombreTotalDeJours")}</Label>
                 <Input
                   id="totalDays"
                   type="number"
                   min="0"
                   {...register('totalDays', { valueAsNumber: true })}
-                  placeholder="Ex: 30"
+                  placeholder={tx("screens.anneeAcademique.rapportsDePresence.page.ex30")}
                 />
                 {errors.totalDays && (
                   <p className="text-sm text-red-600">{errors.totalDays.message}</p>
@@ -558,7 +559,7 @@ export default function AttendanceReportsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="attendanceRate">Taux de présence (%) *</Label>
+                <Label htmlFor="attendanceRate">{tx("screens.anneeAcademique.rapportsDePresence.page.tauxDePresence")}</Label>
                 <Input
                   id="attendanceRate"
                   type="number"
@@ -566,7 +567,7 @@ export default function AttendanceReportsPage() {
                   max="100"
                   step="0.01"
                   {...register('attendanceRate', { valueAsNumber: true })}
-                  placeholder="Ex: 95.5"
+                  placeholder={tx("screens.anneeAcademique.rapportsDePresence.page.ex955")}
                 />
                 {errors.attendanceRate && (
                   <p className="text-sm text-red-600">{errors.attendanceRate.message}</p>
@@ -576,13 +577,13 @@ export default function AttendanceReportsPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="presentDays">Jours présents *</Label>
+                <Label htmlFor="presentDays">{tx("screens.anneeAcademique.rapportsDePresence.page.joursPresents")}</Label>
                 <Input
                   id="presentDays"
                   type="number"
                   min="0"
                   {...register('presentDays', { valueAsNumber: true })}
-                  placeholder="Ex: 28"
+                  placeholder={tx("screens.anneeAcademique.rapportsDePresence.page.ex28")}
                 />
                 {errors.presentDays && (
                   <p className="text-sm text-red-600">{errors.presentDays.message}</p>
@@ -590,13 +591,13 @@ export default function AttendanceReportsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="absentDays">Jours absents *</Label>
+                <Label htmlFor="absentDays">{tx("screens.anneeAcademique.rapportsDePresence.page.joursAbsents")}</Label>
                 <Input
                   id="absentDays"
                   type="number"
                   min="0"
                   {...register('absentDays', { valueAsNumber: true })}
-                  placeholder="Ex: 2"
+                  placeholder={tx("screens.anneeAcademique.rapportsDePresence.page.ex2")}
                 />
                 {errors.absentDays && (
                   <p className="text-sm text-red-600">{errors.absentDays.message}</p>
@@ -605,7 +606,7 @@ export default function AttendanceReportsPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="reportFile">Fichier du rapport (PDF) *</Label>
+              <Label htmlFor="reportFile">{tx("screens.anneeAcademique.rapportsDePresence.page.fichierDuRapportPdf")}</Label>
               <div className="space-y-2">
                 <Input
                   id="reportFile"
@@ -616,14 +617,14 @@ export default function AttendanceReportsPage() {
                     if (file) {
                       // Validate file type
                       if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                        toast.error('Seuls les fichiers PDF sont acceptés');
+                        toast.error(tx("screens.common.seulsLesFichiersPdfSontAcceptes"));
                         e.target.value = '';
                         return;
                       }
                       // Validate file size (max 10MB)
                       const maxSize = 10 * 1024 * 1024; // 10MB
                       if (file.size > maxSize) {
-                        toast.error('Le fichier est trop volumineux (max 10MB)');
+                        toast.error(tx("screens.common.leFichierEstTropVolumineuxMax"));
                         e.target.value = '';
                         return;
                       }
@@ -646,7 +647,7 @@ export default function AttendanceReportsPage() {
                 {editReport && editReport.reportUrl && !selectedFile && (
                   <div className="flex items-center gap-2 text-sm text-emerald-600">
                     <FileText className="h-4 w-4" />
-                    <span>Fichier actuel: </span>
+                    <span>{tx("screens.common.fichierActuel")} </span>
                     <button
                       type="button"
                       onClick={async () => {
@@ -655,12 +656,12 @@ export default function AttendanceReportsPage() {
                           await downloadFileWithAuth(editReport.reportUrl!);
                         } catch (error) {
                           console.error('Error viewing attendance report:', error);
-                          toast.error('Erreur lors de l\'ouverture du rapport');
+                          toast.error(tx("screens.anneeAcademique.rapportsDePresence.page.erreurLorsDeLOuvertureDu"));
                         }
                       }}
                       className="underline hover:text-emerald-700 cursor-pointer"
                     >
-                      Voir le rapport
+                      {tx("screens.anneeAcademique.rapportsDePresence.page.voirLeRapport")}
                     </button>
                   </div>
                 )}
@@ -668,7 +669,7 @@ export default function AttendanceReportsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Téléchargement en cours... {uploadProgress}%</span>
+                      <span>{txn("screens.common.telechargementEnCours", { uploadProgress })}</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
@@ -680,7 +681,7 @@ export default function AttendanceReportsPage() {
                 )}
               </div>
               <p className="text-xs text-gray-500">
-                Téléchargez un fichier PDF du rapport de présence (max 10MB). Si vous ne téléchargez pas de nouveau fichier lors de la modification, le fichier actuel sera conservé.
+                {tx("screens.anneeAcademique.rapportsDePresence.page.telechargezUnFichierPdfDuRapport")}
               </p>
             </div>
 
@@ -693,7 +694,7 @@ export default function AttendanceReportsPage() {
                   className="rounded border-gray-300"
                 />
                 <Label htmlFor="downloadable" className="cursor-pointer">
-                  Téléchargeable
+                  {tx("screens.common.telechargeable")}
                 </Label>
               </div>
 
@@ -705,7 +706,7 @@ export default function AttendanceReportsPage() {
                   className="rounded border-gray-300"
                 />
                 <Label htmlFor="viewable" className="cursor-pointer">
-                  Visualisable
+                  {tx("screens.common.visualisable")}
                 </Label>
               </div>
             </div>
@@ -722,18 +723,18 @@ export default function AttendanceReportsPage() {
                 }}
                 disabled={submitting || uploadingFile}
               >
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button type="submit" disabled={submitting || uploadingFile}>
                 {submitting || uploadingFile ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    {uploadingFile ? 'Téléchargement...' : editReport ? 'Modification...' : 'Création...'}
+                    {uploadingFile ? tx("screens.common.telechargement") : editReport ? tx("screens.common.modification") : tx("screens.common.creation")}
                   </>
                 ) : (
                   <>
                     <CheckCircle className="h-4 w-4 mr-2" />
-                    {editReport ? 'Modifier' : 'Créer'}
+                    {editReport ? tx("screens.common.modifier") : tx("screens.common.creer")}
                   </>
                 )}
               </Button>
@@ -747,9 +748,9 @@ export default function AttendanceReportsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Rapports de Présence</CardTitle>
+              <CardTitle>{tx("screens.common.rapportsDePresence")}</CardTitle>
               <CardDescription>
-                Liste de tous les rapports de présence
+                {tx("screens.anneeAcademique.rapportsDePresence.page.listeDeTousLesRapportsDe")}
               </CardDescription>
             </div>
             <Button onClick={() => {
@@ -759,7 +760,7 @@ export default function AttendanceReportsPage() {
               setShowForm(true);
             }}>
               <Plus className="h-4 w-4 mr-2" />
-              Ajouter un rapport
+              {tx("screens.anneeAcademique.rapportsDePresence.page.ajouterUnRapport")}
             </Button>
           </div>
         </CardHeader>
@@ -767,12 +768,12 @@ export default function AttendanceReportsPage() {
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <span className="ml-2">Chargement...</span>
+              <span className="ml-2">{tx("screens.common.chargement2")}</span>
             </div>
           ) : attendanceReports.length === 0 ? (
             <div className="text-center py-12">
               <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 mb-4">Aucun rapport de présence</p>
+              <p className="text-gray-600 mb-4">{tx("screens.anneeAcademique.rapportsDePresence.page.aucunRapportDePresence")}</p>
               <Button onClick={() => {
                 reset();
                 setEditReport(null);
@@ -780,7 +781,7 @@ export default function AttendanceReportsPage() {
                 setShowForm(true);
               }}>
                 <Plus className="h-4 w-4 mr-2" />
-                Créer le premier rapport
+                {tx("screens.anneeAcademique.rapportsDePresence.page.creerLePremierRapport")}
               </Button>
             </div>
           ) : (
@@ -822,13 +823,13 @@ export default function AttendanceReportsPage() {
                           </div>
                           <div className="grid grid-cols-3 gap-4 text-sm text-gray-600 mb-2">
                             <div>
-                              <span className="font-medium">Total:</span> {report.totalDays} jours
+                              <span className="font-medium">{tx("screens.common.total2")}</span> {txn("screens.anneeAcademique.rapportsDePresence.page.jours", { totalDays: report.totalDays })}
                             </div>
                             <div>
-                              <span className="font-medium text-green-600">Présents:</span> {report.presentDays} jours
+                              <span className="font-medium text-green-600">{tx("screens.common.presents")}</span> {txn("screens.anneeAcademique.rapportsDePresence.page.jours2", { presentDays: report.presentDays })}
                             </div>
                             <div>
-                              <span className="font-medium text-red-600">Absents:</span> {report.absentDays} jours
+                              <span className="font-medium text-red-600">{tx("screens.common.absents")}</span> {txn("screens.anneeAcademique.rapportsDePresence.page.jours3", { absentDays: report.absentDays })}
                             </div>
                           </div>
                           {report.reportUrl && (
@@ -841,12 +842,12 @@ export default function AttendanceReportsPage() {
                                     await downloadFileWithAuth(report.reportUrl!);
                                   } catch (error) {
                                     console.error('Error viewing attendance report:', error);
-                                    toast.error('Erreur lors de l\'ouverture du rapport');
+                                    toast.error(tx("screens.anneeAcademique.rapportsDePresence.page.erreurLorsDeLOuvertureDu"));
                                   }
                                 }}
                                 className="text-emerald-600 hover:underline cursor-pointer"
                               >
-                                Voir le rapport
+                                {tx("screens.anneeAcademique.rapportsDePresence.page.voirLeRapport")}
                               </button>
                             </div>
                           )}

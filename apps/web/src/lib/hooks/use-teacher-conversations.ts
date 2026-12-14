@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -87,7 +88,7 @@ export function useTeacherConversations(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversations' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversations") }));
         throw new Error(error.message || 'Failed to fetch conversations');
       }
 
@@ -127,7 +128,7 @@ export function useTeacherConversationThread(conversationId: string | null) {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch conversation thread' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchConversationThread") }));
         throw new Error(error.message || 'Failed to fetch conversation thread');
       }
 
@@ -163,7 +164,7 @@ export function useReplyToTeacherConversation() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to reply to conversation' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useTeacherConversations.failedToReplyToConversation") }));
         throw new Error(error.message || 'Failed to reply to conversation');
       }
 
@@ -211,7 +212,7 @@ export function useStartTeacherConversation() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to start conversation' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToStartConversation") }));
         throw new Error(error.message || 'Failed to start conversation');
       }
 

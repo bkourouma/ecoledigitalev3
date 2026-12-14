@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -33,39 +34,39 @@ import { useSession } from 'next-auth/react';
 
 // Sample data for charts
 const monthlyData = [
-  { name: 'Jan', students: 400, courses: 24, completion: 78 },
-  { name: 'Fév', students: 300, courses: 32, completion: 82 },
-  { name: 'Mar', students: 500, courses: 28, completion: 85 },
-  { name: 'Avr', students: 280, courses: 35, completion: 89 },
-  { name: 'Mai', students: 590, courses: 42, completion: 92 },
-  { name: 'Jun', students: 320, courses: 38, completion: 88 }
+  { get name() { return tx("screens.common.jan"); }, students: 400, courses: 24, completion: 78 },
+  { get name() { return tx("screens.common.fev"); }, students: 300, courses: 32, completion: 82 },
+  { get name() { return tx("screens.common.mar"); }, students: 500, courses: 28, completion: 85 },
+  { get name() { return tx("screens.common.avr"); }, students: 280, courses: 35, completion: 89 },
+  { get name() { return tx("screens.common.mai"); }, students: 590, courses: 42, completion: 92 },
+  { get name() { return tx("screens.common.jun"); }, students: 320, courses: 38, completion: 88 }
 ];
 
 const pieData = [
-  { name: 'Terminé', value: 65, color: 'rgb(16 185 129)' },
-  { name: 'En cours', value: 25, color: 'rgb(59 130 246)' },
-  { name: 'Non commencé', value: 10, color: 'rgb(249 115 22)' }
+  { get name() { return tx("screens.common.termine"); }, value: 65, color: 'rgb(16 185 129)' },
+  { get name() { return tx("screens.common.enCours"); }, value: 25, color: 'rgb(59 130 246)' },
+  { get name() { return tx("screens.common.nonCommence"); }, value: 10, color: 'rgb(249 115 22)' }
 ];
 
 const DashboardStats = ({ userRole }: { userRole: string }) => {
   const statsConfig = {
     admin: [
-      { title: "Étudiants actifs", value: "1,234", icon: Users, color: "text-blue-500", change: "+12%", trend: "up" },
-      { title: "Cours créés", value: "89", icon: BookOpen, color: "text-emerald-500", change: "+5%", trend: "up" },
-      { title: "Taux de réussite", value: "94%", icon: TrendingUp, color: "text-orange-500", change: "+3%", trend: "up" },
-      { title: "Nouveaux inscrits", value: "156", icon: GraduationCap, color: "text-purple-500", change: "+18%", trend: "up" }
+      { title: tx("screens.common.etudiantsActifs2"), value: "1,234", icon: Users, color: "text-blue-500", change: "+12%", trend: "up" },
+      { title: tx("screens.dashboard.page.coursCrees"), value: "89", icon: BookOpen, color: "text-emerald-500", change: "+5%", trend: "up" },
+      { title: tx("screens.common.tauxDeReussite"), value: "94%", icon: TrendingUp, color: "text-orange-500", change: "+3%", trend: "up" },
+      { title: tx("screens.dashboard.page.nouveauxInscrits"), value: "156", icon: GraduationCap, color: "text-purple-500", change: "+18%", trend: "up" }
     ],
     student: [
-      { title: "Cours suivis", value: "8", icon: BookOpen, color: "text-emerald-500", change: "+2", trend: "up" },
-      { title: "Évaluations", value: "5", icon: FileText, color: "text-blue-500", change: "+2", trend: "up" },
-      { title: "Progression", value: "76%", icon: TrendingUp, color: "text-orange-500", change: "+8%", trend: "up" },
-      { title: "Certifications", value: "3", icon: Award, color: "text-purple-500", change: "+1", trend: "up" }
+      { title: tx("screens.dashboard.page.coursSuivis"), value: "8", icon: BookOpen, color: "text-emerald-500", change: "+2", trend: "up" },
+      { title: tx("screens.common.evaluations"), value: "5", icon: FileText, color: "text-blue-500", change: "+2", trend: "up" },
+      { title: tx("screens.common.progression2"), value: "76%", icon: TrendingUp, color: "text-orange-500", change: "+8%", trend: "up" },
+      { title: tx("screens.dashboard.page.certifications"), value: "3", icon: Award, color: "text-purple-500", change: "+1", trend: "up" }
     ],
     parent: [
-      { title: "Cours enfant", value: "6", icon: BookOpen, color: "text-emerald-500", change: "=", trend: "stable" },
-      { title: "Moyenne", value: "15.2/20", icon: Star, color: "text-orange-500", change: "+0.5", trend: "up" },
-      { title: "Présence", value: "96%", icon: Calendar, color: "text-blue-500", change: "+2%", trend: "up" },
-      { title: "Devoirs", value: "18/20", icon: GraduationCap, color: "text-purple-500", change: "+3", trend: "up" }
+      { title: tx("screens.dashboard.page.coursEnfant"), value: "6", icon: BookOpen, color: "text-emerald-500", change: "=", trend: "stable" },
+      { title: tx("screens.common.moyenne"), value: "15.2/20", icon: Star, color: "text-orange-500", change: "+0.5", trend: "up" },
+      { title: tx("screens.common.presence"), value: "96%", icon: Calendar, color: "text-blue-500", change: "+2%", trend: "up" },
+      { title: tx("screens.common.devoirs"), value: "18/20", icon: GraduationCap, color: "text-purple-500", change: "+3", trend: "up" }
     ]
   };
 
@@ -100,7 +101,7 @@ const DashboardStats = ({ userRole }: { userRole: string }) => {
                   stat.trend === 'up' ? 'text-emerald-600' : 
                   stat.trend === 'down' ? 'text-red-600' : 'text-gray-600'
                 }`}>
-                  {stat.change} ce mois
+                  {txn("screens.dashboard.page.ceMois", { change: stat.change })}
                 </span>
               </div>
             </CardContent>
@@ -125,7 +126,7 @@ const ChartsSection = ({ userRole }: { userRole: string }) => {
       >
         <Card variant="glass">
           <CardHeader>
-            <CardTitle>Évolution mensuelle</CardTitle>
+            <CardTitle>{tx("screens.dashboard.page.evolutionMensuelle")}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -166,7 +167,7 @@ const ChartsSection = ({ userRole }: { userRole: string }) => {
       >
         <Card variant="glass">
           <CardHeader>
-            <CardTitle>Taux de complétion</CardTitle>
+            <CardTitle>{tx("screens.common.tauxDeCompletion")}</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -213,7 +214,7 @@ const PieChartSection = () => {
     >
       <Card variant="glass">
         <CardHeader>
-          <CardTitle>Répartition des cours</CardTitle>
+          <CardTitle>{tx("screens.dashboard.page.repartitionDesCours")}</CardTitle>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
@@ -262,9 +263,9 @@ export default function DashboardPage() {
   const userRole = (session as any)?.roles?.[0] || 'student';
 
   const pageTitle = {
-    admin: "Tableau de Bord Administrateur",
-    student: "Mon Tableau de Bord",
-    parent: "Tableau de Bord Parent"
+    admin: tx("screens.dashboard.page.tableauDeBordAdministrateur"),
+    student: tx("screens.dashboard.page.monTableauDeBord"),
+    parent: tx("screens.dashboard.page.tableauDeBordParent")
   };
 
   return (
@@ -280,7 +281,7 @@ export default function DashboardPage() {
           {pageTitle[userRole as keyof typeof pageTitle]}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Suivez vos performances et votre progression en temps réel
+          {tx("screens.dashboard.page.suivezVosPerformancesEtVotreProgression")}
         </p>
       </motion.div>
 

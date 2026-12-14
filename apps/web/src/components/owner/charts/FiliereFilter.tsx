@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Check, ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -30,10 +31,10 @@ export function FiliereFilter({ filieres, value, onChange, disabled }: FiliereFi
 
   const label =
     value.length === 0
-      ? "Toutes les filières"
+      ? tx("screens.common.toutesLesFilieres")
       : value.length === 1
-        ? (filieres.find((f) => f.id === value[0])?.name ?? "1 filière")
-        : `${value.length} filières`;
+        ? (filieres.find((f) => f.id === value[0])?.name ?? tx("screens.components.owner.charts.filiereFilter.n1Filiere"))
+        : tx("screens.components.owner.charts.filiereFilter.filieres", { length: value.length });
 
   function toggle(id: string) {
     onChange(selected.has(id) ? value.filter((v) => v !== id) : [...value, id]);
@@ -74,11 +75,11 @@ export function FiliereFilter({ filieres, value, onChange, disabled }: FiliereFi
                 className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
-                Tout effacer
+                {tx("screens.components.owner.charts.filiereFilter.toutEffacer")}
               </button>
             ) : null}
             {filieres.length === 0 ? (
-              <p className="px-2 py-3 text-sm text-muted-foreground">Aucune filière.</p>
+              <p className="px-2 py-3 text-sm text-muted-foreground">{tx("screens.components.owner.charts.filiereFilter.aucuneFiliere")}</p>
             ) : (
               filieres.map((f) => {
                 const isSelected = selected.has(f.id);

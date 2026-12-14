@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { ReactNode } from "react";
 import {
   Dialog,
@@ -36,8 +37,8 @@ export function AcademicModal({
   onSubmit,
   onCancel,
   isSubmitting = false,
-  submitLabel = "Enregistrer",
-  cancelLabel = "Annuler",
+  submitLabel = tx("screens.common.enregistrer"),
+  cancelLabel = tx("screens.common.annuler"),
   showFooter = true,
   size = "md",
 }: AcademicModalProps) {
@@ -94,7 +95,7 @@ export function AcademicModal({
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Enregistrement...
+                  {tx("screens.common.enregistrement")}
                 </>
               ) : (
                 submitLabel

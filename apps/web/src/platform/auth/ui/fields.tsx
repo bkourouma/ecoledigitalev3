@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { Input } from "antd";
 import { Label } from "@/components/ui/label";
@@ -68,7 +69,7 @@ export const PasswordField = forwardRef<HTMLInputElement, Omit<TextFieldProps, "
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-pressed={visible}
-          aria-label={visible ? "Masquer la saisie" : "Afficher la saisie"}
+          aria-label={visible ? tx("screens.platform.auth.ui.fields.masquerLaSaisie") : tx("screens.platform.auth.ui.fields.afficherLaSaisie")}
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

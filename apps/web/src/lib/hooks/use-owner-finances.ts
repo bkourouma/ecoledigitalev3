@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -45,12 +46,12 @@ export function useOwnerFinances(params: OwnerFinancesQueryParams) {
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "Impossible de charger les encaissements"
+          (err as { message?: string }).message || tx("screens.lib.hooks.useOwnerFinances.impossibleDeChargerLesEncaissements")
         );
       }
       const json = (await res.json()) as OwnerFinancesResponse | null;
       if (!json || typeof json !== "object" || !("totals" in json)) {
-        throw new Error("Impossible de charger les encaissements");
+        throw new Error(tx("screens.lib.hooks.useOwnerFinances.impossibleDeChargerLesEncaissements"));
       }
       // Une API pas encore redémarrée peut omettre ces tableaux. Sans défaut,
       // l'écran lisait `.length` sur `undefined` et tombait entièrement.

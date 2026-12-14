@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -56,7 +57,7 @@ export function useOwnerFinancesPro(params: OwnerFinancesProParams) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
           (err as { message?: string }).message ||
-            "Impossible de charger le recouvrement du module professionnel"
+            tx("screens.lib.hooks.useOwnerFinancesPro.impossibleDeChargerLeRecouvrementDu")
         );
       }
       return res.json();

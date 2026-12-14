@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -202,10 +203,10 @@ export function ownerFilterScopeFor(
 }
 
 const PERIOD_LABELS: Record<OwnerPeriod, string> = {
-  month: "Ce mois",
-  quarter: "Ce trimestre",
-  year: "Année scolaire",
-  custom: "Personnalisée",
+  get month() { return tx("screens.common.ceMois"); },
+  get quarter() { return tx("screens.components.owner.filters.ownerFilterBar.ceTrimestre"); },
+  get year() { return tx("screens.common.anneeScolaire"); },
+  get custom() { return tx("screens.components.owner.filters.ownerFilterBar.personnalisee"); },
 };
 
 const ALL_PERIODS: OwnerPeriod[] = ["month", "quarter", "year", "custom"];
@@ -223,9 +224,9 @@ function anneeEnCoursLocale(): string {
 
 /** Catégories d'UE, vocabulaire du module professionnel. */
 const CATEGORIE_LABELS: Record<string, string> = {
-  fondamentale: "Fondamentale",
-  specialite: "Spécialité",
-  culture_generale: "Culture générale",
+  get fondamentale() { return tx("screens.common.fondamentale"); },
+  get specialite() { return tx("screens.common.specialite"); },
+  get culture_generale() { return tx("screens.common.cultureGenerale"); },
 };
 
 /**
@@ -486,7 +487,7 @@ export function OwnerFilterBar({
       <div className="flex flex-wrap items-end gap-4">
         {show("year") && (
           <div className="flex-1 min-w-[180px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Année scolaire</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.anneeScolaire")}</Label>
             <Select
               value={anneeScolaire ?? OWNER_FILTER_ALL}
               onValueChange={(v) =>
@@ -505,9 +506,9 @@ export function OwnerFilterBar({
                   placeholder={
                     anneeObligatoire
                       ? anneesOffertes.length === 0 && !optionsLoading
-                        ? "Aucune année"
+                        ? tx("screens.components.owner.filters.ownerFilterBar.aucuneAnnee")
                         : "…"
-                      : "Toutes"
+                      : tx("screens.common.toutes")
                   }
                 />
               </SelectTrigger>
@@ -520,7 +521,7 @@ export function OwnerFilterBar({
                   année précise.
                 */}
                 {!anneeObligatoire && (
-                  <SelectItem value={OWNER_FILTER_ALL}>Toutes les années</SelectItem>
+                  <SelectItem value={OWNER_FILTER_ALL}>{tx("screens.common.toutesLesAnnees")}</SelectItem>
                 )}
                 {/*
                   Les années DÉRIVÉES des ouvertures de classe, pas les lignes de
@@ -531,7 +532,7 @@ export function OwnerFilterBar({
                 {anneesOffertes.map((a) => (
                   <SelectItem key={a} value={a}>
                     {a}
-                    {a === anneeEnCours ? " · en cours" : ""}
+                    {a === anneeEnCours ? (" " + tx("screens.components.owner.filters.ownerFilterBar.enCours")) : ""}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -541,7 +542,7 @@ export function OwnerFilterBar({
 
         {show("cycle") && (
           <div className="flex-1 min-w-[180px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Cycle</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.cycle")}</Label>
             <Select
               value={cycleId ?? OWNER_FILTER_ALL}
               // Le nettoyage des filières et du semestre est fait par
@@ -551,10 +552,10 @@ export function OwnerFilterBar({
               disabled={optionsLoading}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Tous" />
+                <SelectValue placeholder={tx("screens.common.tous")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={OWNER_FILTER_ALL}>Tous les cycles</SelectItem>
+                <SelectItem value={OWNER_FILTER_ALL}>{tx("screens.common.tousLesCycles")}</SelectItem>
                 {(options?.cycles ?? []).map((c) => (
                   <SelectItem key={c.id} value={c.id}>
                     {c.name}
@@ -567,7 +568,7 @@ export function OwnerFilterBar({
 
         {show("filieres") && (
           <div className="flex-1 min-w-[200px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Filières</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.filieres")}</Label>
             <FiliereFilter
               filieres={filiereOptions}
               value={filiereIds}
@@ -579,7 +580,7 @@ export function OwnerFilterBar({
 
         {show("nomClasse") && (
           <div className="flex-1 min-w-[260px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Nom de classe</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.nomDeClasse")}</Label>
             {/*
               Sélection unique et recherchable, comme sur l'écran Paiements : la
               liste est déjà restreinte à l'année, et l'établissement compte
@@ -592,11 +593,11 @@ export function OwnerFilterBar({
             <SearchableSelect
               value={nomClasse ?? OWNER_FILTER_ALL}
               onChange={(v) => setNomClasse(v === OWNER_FILTER_ALL ? undefined : v)}
-              placeholder="Tous les noms de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.tousLesNomsDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               disabled={optionsLoading}
               options={[
-                { value: OWNER_FILTER_ALL, label: "Tous les noms de classe" },
+                { value: OWNER_FILTER_ALL, label: tx("screens.common.tousLesNomsDeClasse") },
                 ...nomClasseOptions.map((n) => ({ value: n.value, label: n.nom })),
               ]}
             />
@@ -605,17 +606,17 @@ export function OwnerFilterBar({
 
         {show("semestre") && (
           <div className="flex-1 min-w-[190px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Semestre</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.semestre")}</Label>
             <Select
               value={semestreId ?? OWNER_FILTER_ALL}
               onValueChange={(v) => setSemestreId(v === OWNER_FILTER_ALL ? undefined : v)}
               disabled={optionsLoading}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Tous" />
+                <SelectValue placeholder={tx("screens.common.tous")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={OWNER_FILTER_ALL}>Tous les semestres</SelectItem>
+                <SelectItem value={OWNER_FILTER_ALL}>{tx("screens.common.tousLesSemestres")}</SelectItem>
                 {semestreOptions.map((s) => (
                   <SelectItem key={s.id} value={s.id}>
                     {s.libelle}
@@ -628,16 +629,16 @@ export function OwnerFilterBar({
 
         {show("categorie") && (
           <div className="flex-1 min-w-[180px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Catégorie d&apos;UE</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.components.owner.filters.ownerFilterBar.categorieDUe")}</Label>
             <Select
               value={categorie ?? OWNER_FILTER_ALL}
               onValueChange={(v) => setCategorie(v === OWNER_FILTER_ALL ? undefined : v)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Toutes" />
+                <SelectValue placeholder={tx("screens.common.toutes")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={OWNER_FILTER_ALL}>Toutes les catégories</SelectItem>
+                <SelectItem value={OWNER_FILTER_ALL}>{tx("screens.common.toutesLesCategories")}</SelectItem>
                 {Object.entries(CATEGORIE_LABELS).map(([k, v]) => (
                   <SelectItem key={k} value={k}>
                     {v}
@@ -650,7 +651,7 @@ export function OwnerFilterBar({
 
         {show("period") && (
           <div className="flex-1 min-w-[160px] space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Période</Label>
+            <Label className="text-xs text-muted-foreground">{tx("screens.common.periode")}</Label>
             <Select value={period} onValueChange={(v) => setPeriod(v as OwnerPeriod)}>
               <SelectTrigger>
                 <SelectValue />
@@ -669,23 +670,23 @@ export function OwnerFilterBar({
         {show("period") && period === "custom" && (
           <div className="flex items-end gap-2">
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">Du</Label>
+              <Label className="text-xs text-muted-foreground">{tx("screens.common.du2")}</Label>
               <input
                 type="date"
                 value={dateDebut ?? ""}
                 onChange={(e) => setCustomRange(e.target.value || undefined, dateFin)}
                 className="h-9 rounded-md border bg-background px-3 text-sm"
-                aria-label="Date de début"
+                aria-label={tx("screens.common.dateDeDebut2")}
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground">Au</Label>
+              <Label className="text-xs text-muted-foreground">{tx("screens.common.au")}</Label>
               <input
                 type="date"
                 value={dateFin ?? ""}
                 onChange={(e) => setCustomRange(dateDebut, e.target.value || undefined)}
                 className="h-9 rounded-md border bg-background px-3 text-sm"
-                aria-label="Date de fin"
+                aria-label={tx("screens.common.dateDeFin")}
               />
             </div>
           </div>
@@ -701,7 +702,7 @@ export function OwnerFilterBar({
         {isFiltered && !(anneeObligatoire && anneeScolaire === anneeParDefaut) && (
           <Button variant="ghost" size="sm" onClick={reset} className="ml-auto">
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            Réinitialiser
+            {tx("screens.common.reinitialiser")}
           </Button>
         )}
       </div>
@@ -713,8 +714,7 @@ export function OwnerFilterBar({
       */}
       {show("year") && academicYearName && !anneeScolaire && (
         <p className="mt-2 text-xs text-muted-foreground">
-          Aucune année du module professionnel ne correspond à «&nbsp;{academicYearName}&nbsp;» :
-          les indicateurs professionnels de cet écran ne sont pas restreints à cette année.
+          {txn("screens.components.owner.filters.ownerFilterBar.aucuneAnneeDuModuleProfessionnelNe", { academicYearName })}
         </p>
       )}
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE } from "@/platform/i18n/config";
+import "@/platform/i18n/catalogs.server";
 import { getMessages } from "@/platform/i18n/messages";
+import { getRequestLocale } from "@/platform/i18n/server";
 import { OfflineSchedulePanel } from "@/platform/offline/OfflineSchedulePanel";
 import { RetryLink } from "@/platform/pwa/RetryLink";
 
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
 
 /**
  * Page affichée par le service worker quand une navigation échoue faute de réseau (public/sw.js).
- * Statique et sans donnée privée : elle est pré-cachée à l'installation du service worker.
+ * Sans donnée privée : elle est pré-cachée à l'installation du service worker, dans la langue de la personne à ce moment-là.
  */
-export default function OfflinePage() {
-  const t = getMessages(DEFAULT_LOCALE).pwa;
+export default async function OfflinePage() {
+  const t = getMessages(await getRequestLocale()).pwa;
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
       <h1 className="text-2xl font-semibold">{t.offlineTitle}</h1>

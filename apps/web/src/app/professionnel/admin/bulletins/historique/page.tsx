@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -149,18 +150,18 @@ export default function HistoriqueBulletinsPage() {
     if (allDefinitif && sumT > 0 && sumV >= sumT) {
       return {
         kind: "validee" as const,
-        label: "Classe validée",
-        detail: `${sumV}/${sumT} crédits`,
+        label: tx("screens.professionnel.admin.bulletins.historique.page.classeValidee"),
+        detail: tx("screens.professionnel.admin.bulletins.historique.page.credits", { sumV, sumT }),
       };
     }
     if (allGenerated && allTerminee && sumV < sumT) {
       return {
         kind: "incomplet" as const,
-        label: "Crédits incomplets",
-        detail: `${sumV}/${sumT} crédits`,
+        label: tx("screens.professionnel.admin.bulletins.historique.page.creditsIncomplets"),
+        detail: tx("screens.professionnel.admin.bulletins.historique.page.credits", { sumV, sumT }),
       };
     }
-    return { kind: "en_cours" as const, label: "En cours", detail: `${sumV}/${sumT} crédits` };
+    return { kind: "en_cours" as const, label: tx("screens.common.enCours"), detail: tx("screens.professionnel.admin.bulletins.historique.page.credits", { sumV, sumT }) };
   }
 
   const stats = useMemo(() => {
@@ -196,7 +197,7 @@ export default function HistoriqueBulletinsPage() {
       bulletinBy.has(`${st.student_id}|${semestre.id}`)
     );
     if (cibles.length === 0) {
-      setError(`Aucun bulletin généré pour « ${semestre.libelle} » dans cette sélection.`);
+      setError(tx("screens.professionnel.admin.bulletins.historique.page.aucunBulletinGenerePourDansCette", { libelle: semestre.libelle }));
       return;
     }
     // L'onglet s'ouvre dans le geste de clic, sinon la popup est bloquée.
@@ -211,7 +212,7 @@ export default function HistoriqueBulletinsPage() {
         const tous = await fetchFullBulletins(semestre.id);
         const ids = new Set(cibles.map((st) => String(st.student_id)));
         const retenus = (tous ?? []).filter((b: any) => ids.has(String(b.student?.id)));
-        if (retenus.length === 0) throw new Error("Aucun bulletin à ouvrir pour ce semestre.");
+        if (retenus.length === 0) throw new Error(tx("screens.common.aucunBulletinAOuvrirPourCe"));
         await openAllBulletinsPdf(retenus, win);
       } else {
         const datas = await enParallele(
@@ -220,12 +221,12 @@ export default function HistoriqueBulletinsPage() {
           4
         );
         const retenus = datas.filter(Boolean);
-        if (retenus.length === 0) throw new Error("Aucun bulletin BTS à ouvrir pour ce semestre.");
+        if (retenus.length === 0) throw new Error(tx("screens.professionnel.admin.bulletins.historique.page.aucunBulletinBtsAOuvrirPour"));
         await openAllBulletinsBtsPdf(retenus, win);
       }
     } catch (err: any) {
       win.close();
-      setError(err?.message ?? "Impossible d'ouvrir les bulletins de ce semestre.");
+      setError(err?.message ?? tx("screens.professionnel.admin.bulletins.historique.page.impossibleDOuvrirLesBulletinsDe"));
     } finally {
       setBusyBloc(null);
     }
@@ -258,18 +259,17 @@ export default function HistoriqueBulletinsPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <History className="h-7 w-7 text-indigo-500" />
-            Historique des bulletins
+            {tx("screens.common.historiqueDesBulletins")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Tous les bulletins générés par classe et par session : les trois semestres de chaque
-            étudiant, avec le statut global de la classe.
+            {tx("screens.professionnel.admin.bulletins.historique.page.tousLesBulletinsGeneresParClasse")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/professionnel/admin/bulletins">
             <Button variant="outline">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           </Link>
           <ExportButtons
@@ -299,8 +299,8 @@ export default function HistoriqueBulletinsPage() {
               setPeriode("");
             }}
             icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-            placeholder={nomsQuery.isLoading ? "Chargement…" : "Année scolaire"}
-            searchPlaceholder="Rechercher une année…"
+            placeholder={nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+            searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
             options={anneeClasseOptions}
           />
           <SearchableSelect
@@ -311,8 +311,8 @@ export default function HistoriqueBulletinsPage() {
             }}
             icon={<Layers className="h-4 w-4 text-gray-400" />}
             disabled={!anneeClasse}
-            placeholder="Nom de classe"
-            searchPlaceholder="Rechercher un nom de classe…"
+            placeholder={tx("screens.common.nomDeClasse")}
+            searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
             options={nomOptions}
           />
           <SearchableSelect
@@ -321,17 +321,17 @@ export default function HistoriqueBulletinsPage() {
             icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
             placeholder={
               !nomKey
-                ? "Choisir un nom de classe"
+                ? tx("screens.common.choisirUnNomDeClasse")
                 : historyQuery.isLoading
-                ? "Chargement…"
+                ? tx("screens.common.chargement")
                 : periodes.length === 0
-                ? "Aucune session"
-                : "Année scolaire"
+                ? tx("screens.common.aucuneSession")
+                : tx("screens.common.anneeScolaire")
             }
-            searchPlaceholder="Rechercher une année…"
+            searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
             options={periodes.map((p) => ({
               value: p.annee,
-              label: `${p.annee} · ${p.statut === "en_cours" ? "en cours" : "terminée"}`,
+              label: `${p.annee} · ${p.statut === "en_cours" ? tx("screens.professionnel.admin.bulletins.historique.page.enCours") : tx("screens.professionnel.admin.bulletins.historique.page.terminee")}`,
             }))}
           />
         </CardContent>
@@ -340,14 +340,14 @@ export default function HistoriqueBulletinsPage() {
       {/* Stats */}
       {ready && !historyQuery.isLoading && (
         <div className="grid grid-cols-3 gap-4">
-          <StatCard label="Étudiants" value={stats.etudiants} color="from-indigo-500 to-blue-600" />
+          <StatCard label={tx("screens.common.etudiants")} value={stats.etudiants} color="from-indigo-500 to-blue-600" />
           <StatCard
-            label="Bulletins générés"
+            label={tx("screens.common.bulletinsGeneres")}
             value={stats.generes}
             color="from-emerald-500 to-green-600"
           />
           <StatCard
-            label="Classe validée"
+            label={tx("screens.professionnel.admin.bulletins.historique.page.classeValidee")}
             value={stats.validees}
             color="from-amber-500 to-orange-600"
           />
@@ -356,7 +356,7 @@ export default function HistoriqueBulletinsPage() {
 
       {/* Contenu */}
       {!filiereId ? (
-        <EmptyState text="Choisissez une classe puis une année scolaire pour afficher l'historique." />
+        <EmptyState text={tx("screens.professionnel.admin.bulletins.historique.page.choisissezUneClassePuisUneAnnee")} />
       ) : historyQuery.isLoading ? (
         <div className="flex justify-center py-16">
           <Loader2 className="h-10 w-10 animate-spin text-indigo-500" />
@@ -365,21 +365,21 @@ export default function HistoriqueBulletinsPage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(historyQuery.error as Error)?.message ?? "Impossible de charger l'historique."}</p>
+            <p>{(historyQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLHistorique")}</p>
           </CardContent>
         </Card>
       ) : !periode ? (
         <EmptyState
           text={
             periodes.length === 0
-              ? "Aucune session pour cette classe."
-              : "Sélectionnez une année scolaire pour afficher le tableau."
+              ? tx("screens.professionnel.admin.bulletins.historique.page.aucuneSessionPourCetteClasse")
+              : tx("screens.professionnel.admin.bulletins.historique.page.selectionnezUneAnneeScolairePourAfficher")
           }
         />
       ) : !ready ? (
-        <EmptyState text="Aucun semestre ne correspond à cette sélection." />
+        <EmptyState text={tx("screens.professionnel.admin.bulletins.historique.page.aucunSemestreNeCorrespondACette")} />
       ) : students.length === 0 ? (
-        <EmptyState text="Aucun étudiant inscrit dans cette classe." />
+        <EmptyState text={tx("screens.professionnel.admin.bulletins.historique.page.aucunEtudiantInscritDansCetteClasse")} />
       ) : (
         <Card className="shadow-sm overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-border bg-muted/40 px-4 py-3">
@@ -387,7 +387,7 @@ export default function HistoriqueBulletinsPage() {
               <FileSpreadsheet className="h-4 w-4 text-indigo-500 shrink-0" />
               <span className="font-semibold">{history?.filiere?.name}</span>
               <span className="text-xs text-muted-foreground whitespace-nowrap">
-                · {periode} · {shownSemestres.length} semestre{shownSemestres.length > 1 ? "s" : ""}
+                {txn("screens.professionnel.admin.bulletins.historique.page.semestre", { periode, shownSemestresLength: shownSemestres.length, value: shownSemestres.length > 1 ? "s" : "" })}
               </span>
             </div>
             <div className="relative sm:ml-auto sm:w-64">
@@ -395,7 +395,7 @@ export default function HistoriqueBulletinsPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher un étudiant…"
+                placeholder={tx("screens.common.rechercherUnEtudiant3")}
                 className="pl-9 h-9"
               />
             </div>
@@ -405,7 +405,7 @@ export default function HistoriqueBulletinsPage() {
               <thead>
                 <tr className="bg-muted/60 border-b border-border">
                   <th className="sticky left-0 top-0 z-30 bg-muted/60 px-5 py-3 text-left font-medium border-r border-border whitespace-nowrap">
-                    Étudiant
+                    {tx("screens.common.etudiant")}
                   </th>
                   {shownSemestres.map((sm) => (
                     <th
@@ -425,24 +425,24 @@ export default function HistoriqueBulletinsPage() {
                         }`}
                         title={
                           sm.bulletins_clotures_at
-                            ? `Bulletins clôturés le ${new Date(
+                            ? tx("screens.professionnel.admin.bulletins.historique.page.bulletinsCloturesLeLectureSeule", { value: new Date(
                                 sm.bulletins_clotures_at
-                              ).toLocaleDateString(formatLocale())} — lecture seule.`
+                              ).toLocaleDateString(formatLocale()) })
                             : undefined
                         }
                       >
                         {sm.bulletins_clotures_at
-                          ? "clôturé"
+                          ? tx("screens.professionnel.admin.bulletins.historique.page.cloture")
                           : sm.statut === "terminee"
-                            ? "terminé"
-                            : "en cours"}
+                            ? tx("screens.professionnel.admin.bulletins.historique.page.termine")
+                            : tx("screens.professionnel.admin.bulletins.historique.page.enCours")}
                       </span>
                       {/* Tous les bulletins du semestre en un seul document :
                           un étudiant par page, dans l'ordre du tableau. */}
                       <div className="mt-2 flex items-center justify-center gap-1.5 font-normal">
                         <BlocButton
-                          label="Bulletins"
-                          title={`Ouvrir en un seul PDF les relevés de notes de ${sm.libelle} pour tous les étudiants affichés`}
+                          label={tx("screens.common.bulletins")}
+                          title={tx("screens.professionnel.admin.bulletins.historique.page.ouvrirEnUnSeulPdfLes", { libelle: sm.libelle })}
                           busy={busyBloc === `${sm.id}|releve`}
                           disabled={busyBloc !== null}
                           onClick={() => ouvrirBloc(sm, "releve")}
@@ -450,7 +450,7 @@ export default function HistoriqueBulletinsPage() {
                         {btsEligible && (
                           <BlocButton
                             label="BTS"
-                            title={`Ouvrir en un seul PDF les bulletins BTS de ${sm.libelle} pour tous les étudiants affichés`}
+                            title={tx("screens.professionnel.admin.bulletins.historique.page.ouvrirEnUnSeulPdfLes2", { libelle: sm.libelle })}
                             busy={busyBloc === `${sm.id}|bts`}
                             disabled={busyBloc !== null}
                             onClick={() => ouvrirBloc(sm, "bts")}
@@ -460,7 +460,7 @@ export default function HistoriqueBulletinsPage() {
                     </th>
                   ))}
                   <th className="sticky top-0 z-20 bg-muted/60 px-4 py-3 text-center font-semibold whitespace-nowrap">
-                    Statut classe
+                    {tx("screens.professionnel.admin.bulletins.historique.page.statutClasse")}
                   </th>
                 </tr>
               </thead>
@@ -497,7 +497,7 @@ export default function HistoriqueBulletinsPage() {
                                   {fmt(b.moyenne_session)}
                                 </span>
                                 <span className="font-mono text-xs text-muted-foreground">
-                                  {b.credits_valides}/{b.credits_total} cr.
+                                  {txn("screens.professionnel.admin.bulletins.historique.page.cr", { credits_valides: b.credits_valides, credits_total: b.credits_total })}
                                 </span>
                                 <span
                                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
@@ -507,14 +507,14 @@ export default function HistoriqueBulletinsPage() {
                                   }`}
                                   title={
                                     b.statut === "definitif"
-                                      ? "Bulletin définitif"
-                                      : "Bulletin provisoire — en attente de Session 2"
+                                      ? tx("screens.common.bulletinDefinitif")
+                                      : tx("screens.professionnel.admin.bulletins.historique.page.bulletinProvisoireEnAttenteDeSession")
                                   }
                                 >
-                                  {b.statut === "definitif" ? "Définitif" : "Provisoire"}
+                                  {b.statut === "definitif" ? tx("screens.common.definitif") : tx("screens.common.provisoire")}
                                 </span>
                                 <span className="text-[10px] text-muted-foreground">
-                                  généré le {new Date(b.generated_at).toLocaleDateString(formatLocale())}
+                                  {txn("screens.professionnel.admin.bulletins.historique.page.genereLe", { value: new Date(b.generated_at).toLocaleDateString(formatLocale()) })}
                                 </span>
                                 <Link
                                   href={`/professionnel/admin/bulletins/${st.student_id}?semestre=${sm.id}`}
@@ -523,11 +523,11 @@ export default function HistoriqueBulletinsPage() {
                                   className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-800"
                                 >
                                   <Eye className="h-3 w-3" />
-                                  Consulter
+                                  {tx("screens.common.consulter")}
                                 </Link>
                               </div>
                             ) : (
-                              <span className="text-xs text-muted-foreground">Non généré</span>
+                              <span className="text-xs text-muted-foreground">{tx("screens.professionnel.admin.bulletins.historique.page.nonGenere")}</span>
                             )}
                           </td>
                         );
@@ -565,9 +565,7 @@ export default function HistoriqueBulletinsPage() {
 
       {ready && (
         <p className="text-xs text-muted-foreground">
-          « Classe validée » = les {shownSemestres.length} bulletins sont définitifs et la totalité
-          des crédits est acquise. « En cours » = semestres ou rattrapages encore ouverts. « Crédits
-          incomplets » = sessions terminées sans la totalité des crédits.
+          {txn("screens.professionnel.admin.bulletins.historique.page.classeValideeLesBulletinsSontDefinitifs", { shownSemestresLength: shownSemestres.length })}
         </p>
       )}
     </div>

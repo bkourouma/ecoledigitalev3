@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { AlertTriangle, CalendarClock, DoorOpen, Users } from "lucide-react";
@@ -48,11 +49,11 @@ function fillColor(taux: number | null): string | undefined {
 }
 
 function fillLabel(taux: number | null): string {
-  if (taux === null) return "capacité non renseignée";
+  if (taux === null) return tx("screens.owner.ouvertures.page.capaciteNonRenseignee");
   if (taux > 100) return "surbooking";
-  if (taux < 50) return "à arbitrer";
-  if (taux < 70) return "sous la cible";
-  return "dans la cible";
+  if (taux < 50) return tx("screens.owner.ouvertures.page.aArbitrer");
+  if (taux < 70) return tx("screens.owner.ouvertures.page.sousLaCible");
+  return tx("screens.owner.ouvertures.page.dansLaCible");
 }
 
 function FillCell({ taux }: { taux: number | null }) {
@@ -129,12 +130,12 @@ export default function OwnerRemplissagePage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-base text-red-800">Remplissage indisponible</CardTitle>
+          <CardTitle className="text-base text-red-800">{tx("screens.owner.ouvertures.page.remplissageIndisponible")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-red-700">
-          <p>{error instanceof Error ? error.message : "Chargement impossible."}</p>
+          <p>{error instanceof Error ? error.message : tx("screens.common.chargementImpossible")}</p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Réessayer
+            {tx("screens.common.reessayer")}
           </Button>
         </CardContent>
       </Card>
@@ -268,13 +269,11 @@ export default function OwnerRemplissagePage() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Ouvertures, salles & planning"
-        question="Mes classes sont-elles pleines, mes salles occupées ?"
-        precision={`Capacités, cohortes à arbitrer, conflits de salle et d'enseignant. Une capacité non renseignée n'est jamais comptée comme un taux de zéro. ${
-          anneeScolaire
-            ? `Périmètre : classes ouvertes en ${anneeScolaire}.`
-            : "Toutes années cumulées."
-        }`}
+        title={tx("screens.common.ouverturesSallesPlanning")}
+        question={tx("screens.owner.ouvertures.page.mesClassesSontEllesPleinesMes")}
+        precision={tx("screens.owner.ouvertures.page.capacitesCohortesAArbitrerConflitsDe", { value: anneeScolaire
+            ? tx("screens.owner.ouvertures.page.perimetreClassesOuvertesEn", { anneeScolaire })
+            : tx("screens.owner.ouvertures.page.toutesAnneesCumulees") })}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/remplissage",
@@ -290,17 +289,15 @@ export default function OwnerRemplissagePage() {
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <p className="font-medium">
-                {urgentes.length} cohorte(s) démarrent sous 14 jours et ne se rempliront plus.
+                {txn("screens.owner.ouvertures.page.cohorteSDemarrentSous14Jours", { urgentesLength: urgentes.length })}
               </p>
               <ul className="mt-1 space-y-0.5">
                 {urgentes.slice(0, 5).map((c) => (
                   <li key={c.sessionId}>
-                    {c.ueCode} · {c.libelle} — {c.inscrits} inscrit(s)
-                    {c.capacite ? ` sur ${c.capacite}` : ""}, démarrage dans{" "}
-                    {c.joursAvantDebut} jour(s)
+                    {txn("screens.owner.ouvertures.page.inscritSDemarrageDansJourS", { ueCode: c.ueCode, libelle: c.libelle, inscrits: c.inscrits, value: c.capacite ? (" " + tx("screens.owner.ouvertures.page.sur", { capacite: c.capacite })) : "", joursAvantDebut: c.joursAvantDebut })}
                   </li>
                 ))}
-                {urgentes.length > 5 && <li>… et {urgentes.length - 5} autre(s)</li>}
+                {urgentes.length > 5 && <li>{txn("screens.owner.ouvertures.page.etAutreS", { value: urgentes.length - 5 })}</li>}
               </ul>
             </div>
           </CardContent>
@@ -310,7 +307,7 @@ export default function OwnerRemplissagePage() {
       {/* Indicateurs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
-          label="Remplissage cohortes"
+          label={tx("screens.owner.ouvertures.page.remplissageCohortes")}
           value={
             isLoading && !data
               ? "…"
@@ -321,25 +318,23 @@ export default function OwnerRemplissagePage() {
           tone={fillColor(k?.tauxRemplissageCohortes ?? null)}
           hint={
             k
-              ? `${k.cohortesActives} cohorte(s), dont ${k.cohortesOuvertes} encore ouverte(s)${
-                  k.cohortesSansCapacite > 0
-                    ? ` · ${k.cohortesSansCapacite} hors calcul, sans capacité`
-                    : ""
-                }`
+              ? tx("screens.owner.ouvertures.page.cohorteSDontEncoreOuverteS", { cohortesActives: k.cohortesActives, cohortesOuvertes: k.cohortesOuvertes, value: k.cohortesSansCapacite > 0
+                    ? (" " + tx("screens.owner.ouvertures.page.horsCalculSansCapacite", { cohortesSansCapacite: k.cohortesSansCapacite }))
+                    : "" })
               : undefined
           }
         />
         <Stat
-          label="Cohortes sans inscrit"
+          label={tx("screens.owner.ouvertures.page.cohortesSansInscrit")}
           value={isLoading && !data ? "…" : String(k?.cohortesVides ?? 0)}
           tone={(k?.cohortesVides ?? 0) > 0 ? VIZ_STATUS.critical : VIZ_STATUS.good}
-          hint="Salle et enseignant immobilisés pour rien"
+          hint={tx("screens.owner.ouvertures.page.salleEtEnseignantImmobilisesPourRien")}
         />
         <Stat
-          label="Conflits de planning"
+          label={tx("screens.owner.ouvertures.page.conflitsDePlanning")}
           value={isLoading && !data ? "…" : String(k?.conflitsPlanning ?? 0)}
           tone={(k?.conflitsPlanning ?? 0) > 0 ? VIZ_STATUS.critical : VIZ_STATUS.good}
-          hint="Même salle ou même enseignant, deux fois"
+          hint={tx("screens.owner.ouvertures.page.memeSalleOuMemeEnseignantDeux")}
         />
       </div>
 
@@ -349,13 +344,13 @@ export default function OwnerRemplissagePage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <CalendarClock className="h-4 w-4" />
-              Complétude du planning
+              {tx("screens.owner.ouvertures.page.completudeDuPlanning")}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-3">
             <div>
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Créneaux sans salle
+                {tx("screens.owner.ouvertures.page.creneauxSansSalle")}
               </div>
               <div
                 className="text-xl font-semibold tabular-nums"
@@ -366,7 +361,7 @@ export default function OwnerRemplissagePage() {
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Créneaux sans enseignant
+                {tx("screens.owner.ouvertures.page.creneauxSansEnseignant")}
               </div>
               <div
                 className="text-xl font-semibold tabular-nums"
@@ -378,17 +373,16 @@ export default function OwnerRemplissagePage() {
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Respect du planning
+                {tx("screens.owner.ouvertures.page.respectDuPlanning")}
               </div>
               <div className="text-xl font-semibold tabular-nums">
                 {k.tauxRespectPlanning === null ? "—" : `${k.tauxRespectPlanning} %`}
               </div>
               <div className="text-xs text-muted-foreground">
-                {k.heuresTenues} h tenues sur {k.heuresPlanifiees} h planifiées
+                {txn("screens.owner.ouvertures.page.hTenuesSurHPlanifiees", { heuresTenues: k.heuresTenues, heuresPlanifiees: k.heuresPlanifiees })}
                 {k.seancesSansHoraire > 0 && (
                   <>
-                    {" "}
-                    · {k.seancesSansHoraire} séance(s) sans horaire saisi, exclues du calcul
+                    {" "}{txn("screens.owner.ouvertures.page.seanceSSansHoraireSaisiExclues", { seancesSansHoraire: k.seancesSansHoraire })}
                   </>
                 )}
               </div>
@@ -401,22 +395,20 @@ export default function OwnerRemplissagePage() {
       {data && data.conflits.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Conflits de planning</CardTitle>
+            <CardTitle className="text-base">{tx("screens.owner.ouvertures.page.conflitsDePlanning")}</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Deux créneaux qui se chevauchent le même jour sur la même salle ou le même enseignant,
-              avec des périodes de validité qui se recouvrent. Aucun contrôle n&apos;existe à la
-              saisie : ces conflits se découvrent en salle.
+              {tx("screens.owner.ouvertures.page.deuxCreneauxQuiSeChevauchentLe")}
             </p>
           </CardHeader>
           <CardContent className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Ressource</TableHead>
-                  <TableHead>Jour</TableHead>
-                  <TableHead>Premier cours</TableHead>
-                  <TableHead>Second cours</TableHead>
+                  <TableHead>{tx("screens.common.type2")}</TableHead>
+                  <TableHead>{tx("screens.owner.ouvertures.page.ressource")}</TableHead>
+                  <TableHead>{tx("screens.common.jour")}</TableHead>
+                  <TableHead>{tx("screens.owner.ouvertures.page.premierCours")}</TableHead>
+                  <TableHead>{tx("screens.owner.ouvertures.page.secondCours")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -429,7 +421,7 @@ export default function OwnerRemplissagePage() {
                         ) : (
                           <Users className="h-3.5 w-3.5" />
                         )}
-                        {c.type === "salle" ? "Salle" : "Enseignant"}
+                        {c.type === "salle" ? tx("screens.common.salle") : tx("screens.common.enseignant")}
                       </span>
                     </TableCell>
                     <TableCell className="font-medium">{c.ressource}</TableCell>
@@ -453,11 +445,9 @@ export default function OwnerRemplissagePage() {
       {/* Ouvertures de classe, vues comme des lignes économiques. */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Ouvertures de classe</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.ouverturesDeClasse")}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Classées par remplissage croissant : ce qu&apos;il faut arbitrer d&apos;abord.
-            Chaque ouverture est une ligne économique — c&apos;est la décision d&apos;ouvrir, de
-            fusionner ou d&apos;annuler.
+            {tx("screens.owner.ouvertures.page.classeesParRemplissageCroissantCeQu")}
           </p>
           {/*
             Un remplissage seul ne décide de rien : une classe à 40 % dont les
@@ -474,23 +464,23 @@ export default function OwnerRemplissagePage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Filière</TableHead>
-                <TableHead>UE / ouverture</TableHead>
-                <TableHead>Début</TableHead>
-                <TableHead className="text-right">Inscrits</TableHead>
-                <TableHead className="text-right">Remplissage</TableHead>
-                <TableHead className="text-right">Attendu</TableHead>
-                <TableHead className="text-right">Encaissé</TableHead>
-                <TableHead className="text-right">Reste dû</TableHead>
-                <TableHead className="text-right">Coût ens.</TableHead>
-                <TableHead className="text-right">Solde</TableHead>
+                <TableHead>{tx("screens.common.filiere")}</TableHead>
+                <TableHead>{tx("screens.owner.ouvertures.page.ueOuverture")}</TableHead>
+                <TableHead>{tx("screens.common.debut")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.inscrits")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.ouvertures.page.remplissage")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.attendu")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.resteDu")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.ouvertures.page.coutEns")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.ouvertures.page.solde")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {cohortesAffichees.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={10} className="text-sm text-muted-foreground">
-                    {isLoading ? "Chargement…" : "Aucune ouverture en cours ou à venir."}
+                    {isLoading ? tx("screens.common.chargement") : tx("screens.owner.ouvertures.page.aucuneOuvertureEnCoursOuA")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -505,7 +495,7 @@ export default function OwnerRemplissagePage() {
                       {c.dateDebut ? new Date(c.dateDebut).toLocaleDateString(formatLocale()) : "—"}
                       {c.joursAvantDebut !== null && c.joursAvantDebut >= 0 && (
                         <div className="text-xs text-muted-foreground">
-                          dans {c.joursAvantDebut} j
+                          {txn("screens.owner.ouvertures.page.dansJ", { joursAvantDebut: c.joursAvantDebut })}
                         </div>
                       )}
                     </TableCell>
@@ -534,7 +524,7 @@ export default function OwnerRemplissagePage() {
                         enseignant gratuit, et le solde qui en découle serait faux. */}
                     <TableCell className="text-right tabular-nums">
                       {c.coutEnseignant === null ? (
-                        <span className="text-xs italic text-muted-foreground">non mesuré</span>
+                        <span className="text-xs italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
                       ) : (
                         formatFcfa(c.coutEnseignant)
                       )}
@@ -555,7 +545,7 @@ export default function OwnerRemplissagePage() {
           {/* Aucune troncature silencieuse : on dit ce qui n'est pas montré. */}
           {data && data.cohortes.length > cohortesAffichees.length && (
             <Button variant="outline" size="sm" onClick={() => setShowAllCohortes(true)}>
-              Afficher les {data.cohortes.length - cohortesAffichees.length} cohortes restantes
+              {txn("screens.owner.ouvertures.page.afficherLesCohortesRestantes", { value: data.cohortes.length - cohortesAffichees.length })}
             </Button>
           )}
         </CardContent>
@@ -566,20 +556,19 @@ export default function OwnerRemplissagePage() {
       {data && data.couverture.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Couverture du planning</CardTitle>
+            <CardTitle className="text-base">{tx("screens.owner.ouvertures.page.couvertureDuPlanning")}</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Part des ECUE d&apos;un semestre qui ont effectivement un horaire. Doit atteindre
-              100 % avant la rentrée.
+              {tx("screens.owner.ouvertures.page.partDesEcueDUnSemestre")}
             </p>
           </CardHeader>
           <CardContent className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Filière</TableHead>
-                  <TableHead>Semestre</TableHead>
-                  <TableHead className="text-right">ECUE programmées</TableHead>
-                  <TableHead className="text-right">Couverture</TableHead>
+                  <TableHead>{tx("screens.common.filiere")}</TableHead>
+                  <TableHead>{tx("screens.common.semestre")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.ouvertures.page.ecueProgrammees")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.ouvertures.page.couverture")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -603,7 +592,7 @@ export default function OwnerRemplissagePage() {
 
       {data && (
         <p className="text-xs text-muted-foreground">
-          Données au {new Date(data.computedAt).toLocaleString(formatLocale())}.
+          {txn("screens.common.donneesAu", { value: new Date(data.computedAt).toLocaleString(formatLocale()) })}
         </p>
       )}
     </div>

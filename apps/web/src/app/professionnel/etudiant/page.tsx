@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -91,10 +92,10 @@ export default function ProfessionalStudentPage() {
     try {
       await enrollMut.mutateAsync(session.id);
       setSuccess(
-        `Inscription à « ${session.libelle} » enregistrée. Elle sera validée par l'administration après règlement.`
+        tx("screens.professionnel.etudiant.page.inscriptionAEnregistreeElleSeraValidee", { libelle: session.libelle })
       );
     } catch (e: any) {
-      setError(e?.message ?? "Inscription refusée.");
+      setError(e?.message ?? tx("screens.professionnel.etudiant.page.inscriptionRefusee"));
     } finally {
       setEnrolling(null);
     }
@@ -114,13 +115,13 @@ export default function ProfessionalStudentPage() {
         await enrollMut.mutateAsync(it.session.id);
         done += 1;
       } catch (e: any) {
-        errs.push(`${it.ue.code} : ${e?.message ?? "refusé"}`);
+        errs.push(`${it.ue.code} : ${e?.message ?? tx("screens.professionnel.etudiant.page.refuse")}`);
       }
     }
     setBulkEnrolling(null);
     if (done > 0)
       setSuccess(
-        `${done} inscription(s) enregistrée(s) pour « ${g.title} ». Elles seront validées après règlement.`
+        tx("screens.professionnel.etudiant.page.inscriptionSEnregistreeSPourElles", { done, gTitle: g.title })
       );
     if (errs.length) setError(errs.slice(0, 3).join(" · "));
   }
@@ -131,15 +132,15 @@ export default function ProfessionalStudentPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-500 to-blue-500 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Inscription aux sessions
+            {tx("screens.professionnel.etudiant.page.inscriptionAuxSessions")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Choisissez une filière et inscrivez-vous directement aux sessions souhaitées.
+            {tx("screens.professionnel.etudiant.page.choisissezUneFiliereEtInscrivezVous")}
           </p>
         </div>
         <Button variant="outline" onClick={() => router.push("/student/courses")}>
           <GraduationCap className="h-4 w-4 mr-2" />
-          Mes cours
+          {tx("screens.common.mesCours2")}
         </Button>
       </div>
 
@@ -147,9 +148,7 @@ export default function ProfessionalStudentPage() {
       <div className="flex items-start gap-2 rounded-lg border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm text-blue-300">
         <Info className="h-4 w-4 shrink-0 mt-0.5" />
         <p>
-          Le paiement se fait <strong>hors système</strong> : après votre inscription, l'administration
-          la <strong>valide une fois le règlement effectué</strong>. Suivez l'état de vos inscriptions
-          dans « Mes inscriptions ».
+          {tx("screens.professionnel.etudiant.page.lePaiementSeFait")} <strong>{tx("screens.professionnel.etudiant.page.horsSysteme")}</strong> {tx("screens.professionnel.etudiant.page.apresVotreInscriptionLAdministrationLa")} <strong>{tx("screens.professionnel.etudiant.page.valideUneFoisLeReglementEffectue")}</strong>{tx("screens.professionnel.etudiant.page.suivezLEtatDeVosInscriptions")}
         </p>
       </div>
 
@@ -170,16 +169,16 @@ export default function ProfessionalStudentPage() {
       <Card className="shadow-lg">
         <CardContent className="p-6">
           <div className="w-full lg:w-[32rem]">
-            <label className="text-sm font-medium text-foreground mb-1.5 block">Filière</label>
+            <label className="text-sm font-medium text-foreground mb-1.5 block">{tx("screens.common.filiere")}</label>
             <SearchableSelect
               value={programmeId}
               onChange={setProgrammeId}
               icon={<GraduationCap className="h-4 w-4 text-muted-foreground" />}
-              placeholder={programmesQuery.isLoading ? "Chargement…" : "Choisir une filière"}
-              searchPlaceholder="Rechercher une filière…"
+              placeholder={programmesQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.choisirUneFiliere")}
+              searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
               options={programmes.map((p) => ({
                 value: p.id,
-                label: `${p.name} (${p.nb_ue_inscriptibles} UE${p.nb_ue_inscriptibles > 1 ? "s" : ""})`,
+                label: tx("screens.professionnel.etudiant.page.ue", { pName: p.name, nb_ue_inscriptibles: p.nb_ue_inscriptibles, value: p.nb_ue_inscriptibles > 1 ? "s" : "" }),
               }))}
             />
           </div>
@@ -194,9 +193,9 @@ export default function ProfessionalStudentPage() {
               <div className="bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-full w-20 h-20 flex items-center justify-center mb-4">
                 <GraduationCap className="h-10 w-10 text-green-400" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Sélectionnez une filière</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-2">{tx("screens.professionnel.etudiant.page.selectionnezUneFiliere")}</h3>
               <p className="text-muted-foreground">
-                Choisissez une filière ci-dessus pour découvrir ses sessions disponibles.
+                {tx("screens.professionnel.etudiant.page.choisissezUneFiliereCiDessusPour")}
               </p>
             </CardContent>
           </Card>
@@ -247,7 +246,7 @@ export default function ProfessionalStudentPage() {
                         ) : (
                           <Plus className="h-4 w-4 mr-2" />
                         )}
-                        Tout prendre ({enrollable.length})
+                        {txn("screens.professionnel.etudiant.page.toutPrendre", { enrollableLength: enrollable.length })}
                       </Button>
                     )}
                   </div>
@@ -283,12 +282,12 @@ export default function ProfessionalStudentPage() {
                             <p className="text-xs text-muted-foreground">
                               {ue.nb_uv} UV · {fmtFCFA(ue.prix)}
                               {s.places_restantes != null && (
-                                <span className="ml-1">· {s.places_restantes} place(s)</span>
+                                <span className="ml-1">{txn("screens.professionnel.etudiant.page.placeS", { places_restantes: s.places_restantes })}</span>
                               )}
                             </p>
                             {Array.isArray(ecue) && ecue.length > 0 && (
                               <p className="text-xs text-muted-foreground mt-1">
-                                <span className="font-medium">ECUE :</span>{" "}
+                                <span className="font-medium">{tx("screens.professionnel.etudiant.page.ecue")}</span>{" "}
                                 {ecue.map((e: any) => e.libelle).join(" · ")}
                               </p>
                             )}
@@ -297,11 +296,11 @@ export default function ProfessionalStudentPage() {
                         {s.deja_inscrit ? (
                           <span className="inline-flex items-center gap-1.5 rounded-md bg-green-500/15 px-3 py-1.5 text-sm font-medium text-green-400 whitespace-nowrap">
                             <CheckCircle2 className="h-4 w-4" />
-                            Inscrit(e)
+                            {tx("screens.professionnel.etudiant.page.inscritE")}
                           </span>
                         ) : verrouille ? (
                           <span className="rounded-md bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-400 whitespace-nowrap">
-                            Verrouillée
+                            {tx("screens.professionnel.etudiant.page.verrouillee")}
                           </span>
                         ) : (
                           <Button
@@ -315,7 +314,7 @@ export default function ProfessionalStudentPage() {
                             ) : (
                               <>
                                 <Plus className="h-4 w-4 mr-1" />
-                                S'inscrire
+                                {tx("screens.professionnel.etudiant.page.sInscrire")}
                               </>
                             )}
                           </Button>
@@ -334,9 +333,9 @@ export default function ProfessionalStudentPage() {
               <div className="bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-full w-20 h-20 flex items-center justify-center mb-4">
                 <BookOpen className="h-10 w-10 text-green-400" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">Aucune session ouverte</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-2">{tx("screens.professionnel.etudiant.page.aucuneSessionOuverte")}</h3>
               <p className="text-muted-foreground">
-                Aucune session ouverte pour cette filière pour le moment.
+                {tx("screens.professionnel.etudiant.page.aucuneSessionOuvertePourCetteFiliere")}
               </p>
             </CardContent>
           </Card>

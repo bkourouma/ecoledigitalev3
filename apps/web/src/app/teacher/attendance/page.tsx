@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -180,7 +181,7 @@ export default function TeacherAttendancePage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(sessionsQuery.error as Error)?.message ?? "Impossible de charger vos sessions."}</p>
+            <p>{(sessionsQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerVosSessions")}</p>
           </CardContent>
         </Card>
       </div>
@@ -194,10 +195,10 @@ export default function TeacherAttendancePage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <UserCheck className="h-7 w-7 text-indigo-500" />
-            Présences
+            {tx("screens.common.presences")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Historique de vos présences. Cliquez sur « Nouvelle présence » pour faire l'appel.
+            {tx("screens.teacher.attendance.page.historiqueDeVosPresencesCliquezSur")}
           </p>
         </div>
         <Button
@@ -206,7 +207,7 @@ export default function TeacherAttendancePage() {
           className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouvelle présence
+          {tx("screens.common.nouvellePresence")}
         </Button>
       </div>
 
@@ -214,29 +215,29 @@ export default function TeacherAttendancePage() {
       <Card className="shadow-sm">
         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="text-sm font-medium">Année scolaire</label>
+            <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
             <div className="mt-1.5">
               <SearchableSelect
                 value={annee}
                 onChange={changeAnnee}
                 icon={<CalendarDays className="h-4 w-4 text-gray-400" />}
-                placeholder="Toutes les années"
-                searchPlaceholder="Rechercher une année…"
-                options={[{ value: "all", label: "Toutes les années" }, ...anneeOptions]}
+                placeholder={tx("screens.common.toutesLesAnnees")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+                options={[{ value: "all", label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
               />
             </div>
           </div>
           <div>
-            <label className="text-sm font-medium">Nom de classe</label>
+            <label className="text-sm font-medium">{tx("screens.common.nomDeClasse")}</label>
             <div className="mt-1.5">
               <SearchableSelect
                 value={filiere}
                 onChange={changeFiliere}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
-                placeholder="Tous les noms de classe"
-                searchPlaceholder="Rechercher un nom de classe…"
+                placeholder={tx("screens.common.tousLesNomsDeClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                 options={[
-                  { value: "all", label: "Tous les noms de classe" },
+                  { value: "all", label: tx("screens.common.tousLesNomsDeClasse") },
                   ...filiereOptions,
                 ]}
               />
@@ -250,9 +251,9 @@ export default function TeacherAttendancePage() {
         <CardContent className="p-0">
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted/30">
             <History className="h-4 w-4 text-indigo-500" />
-            <span className="font-semibold">Historique des présences</span>
+            <span className="font-semibold">{tx("screens.teacher.attendance.page.historiqueDesPresences")}</span>
             <span className="text-sm text-muted-foreground">
-              · {filteredHistory.length} séance{filteredHistory.length > 1 ? "s" : ""}
+              {txn("screens.teacher.attendance.page.seance", { filteredHistoryLength: filteredHistory.length, value: filteredHistory.length > 1 ? "s" : "" })}
             </span>
           </div>
           {filteredHistory.length === 0 ? (
@@ -262,8 +263,8 @@ export default function TeacherAttendancePage() {
               </div>
               <p className="text-muted-foreground mt-3 max-w-md mx-auto">
                 {history.length === 0
-                  ? "Aucune séance planifiée. Cliquez sur « Nouvelle présence » pour planifier une séance et faire l'appel."
-                  : "Aucune séance ne correspond à ces filtres."}
+                  ? tx("screens.teacher.attendance.page.aucuneSeancePlanifieeCliquezSurNouvelle")
+                  : tx("screens.teacher.attendance.page.aucuneSeanceNeCorrespondACes")}
               </p>
             </div>
           ) : (
@@ -271,14 +272,14 @@ export default function TeacherAttendancePage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b border-border bg-muted/20">
-                    <th className="px-4 py-2.5 font-medium">Date</th>
-                    <th className="px-4 py-2.5 font-medium">Séance</th>
+                    <th className="px-4 py-2.5 font-medium">{tx("screens.common.date")}</th>
+                    <th className="px-4 py-2.5 font-medium">{tx("screens.common.seance")}</th>
                     <th className="px-4 py-2.5 font-medium">ECUE</th>
-                    <th className="px-3 py-2.5 font-medium text-center">Prés.</th>
-                    <th className="px-3 py-2.5 font-medium text-center">Abs.</th>
-                    <th className="px-3 py-2.5 font-medium text-center">Ret.</th>
-                    <th className="px-3 py-2.5 font-medium text-center">Exc.</th>
-                    <th className="px-4 py-2.5 font-medium text-right">Action</th>
+                    <th className="px-3 py-2.5 font-medium text-center">{tx("screens.teacher.attendance.page.pres")}</th>
+                    <th className="px-3 py-2.5 font-medium text-center">{tx("screens.common.abs")}</th>
+                    <th className="px-3 py-2.5 font-medium text-center">{tx("screens.teacher.attendance.page.ret")}</th>
+                    <th className="px-3 py-2.5 font-medium text-center">{tx("screens.teacher.attendance.page.exc")}</th>
+                    <th className="px-4 py-2.5 font-medium text-right">{tx("screens.common.action")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -302,7 +303,7 @@ export default function TeacherAttendancePage() {
                       ) : (
                         <td className="px-3 py-2.5 text-center" colSpan={4}>
                           <span className="inline-block rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-xs font-medium">
-                            Appel à faire
+                            {tx("screens.common.appelAFaire")}
                           </span>
                         </td>
                       )}
@@ -314,7 +315,7 @@ export default function TeacherAttendancePage() {
                           onClick={() => router.push(`/teacher/attendance/${h.seance_id}`)}
                         >
                           <Eye className="h-3.5 w-3.5 mr-1.5" />
-                          Détails
+                          {tx("screens.common.details")}
                         </Button>
                       </td>
                     </tr>
@@ -326,7 +327,7 @@ export default function TeacherAttendancePage() {
           {filteredHistory.length > 0 && (
             <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>Lignes par page</span>
+                <span>{tx("screens.common.lignesParPage")}</span>
                 <Select value={String(pageSize)} onValueChange={changePageSize}>
                   <SelectTrigger className="h-8 w-[4.5rem]">
                     <SelectValue />
@@ -340,7 +341,7 @@ export default function TeacherAttendancePage() {
                   </SelectContent>
                 </Select>
                 <span>
-                  {firstIndex + 1}–{firstIndex + pagedHistory.length} sur {filteredHistory.length}
+                  {txn("screens.teacher.attendance.page.sur", { value: firstIndex + 1, value2: firstIndex + pagedHistory.length, filteredHistoryLength: filteredHistory.length })}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -352,10 +353,10 @@ export default function TeacherAttendancePage() {
                   onClick={() => setPage(currentPage - 1)}
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-muted-foreground whitespace-nowrap">
-                  Page {currentPage} / {totalPages}
+                  {txn("screens.common.page2", { currentPage, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -364,7 +365,7 @@ export default function TeacherAttendancePage() {
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage(currentPage + 1)}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>

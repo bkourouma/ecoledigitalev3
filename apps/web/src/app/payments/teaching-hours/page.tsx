@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -90,24 +91,24 @@ export default function TeachingHoursValidationPage() {
         
         if ((data.data || []).length === 0) {
           toast({ 
-            title: "Aucune donnée", 
-            description: "Aucune session trouvée avec les filtres sélectionnés", 
+            title: tx("screens.common.aucuneDonnee"), 
+            description: tx("screens.payments.teachingHours.page.aucuneSessionTrouveeAvecLesFiltres"), 
             variant: "default" 
           });
         }
       } else {
-        const errorData = await response.json().catch(() => ({ message: "Erreur inconnue" }));
+        const errorData = await response.json().catch(() => ({ message: tx("screens.common.erreurInconnue") }));
         toast({ 
-          title: "Erreur", 
-          description: errorData.message || "Impossible de charger les sessions", 
+          title: tx("screens.common.erreur"), 
+          description: errorData.message || tx("screens.payments.teachingHours.page.impossibleDeChargerLesSessions"), 
           variant: "destructive" 
         });
       }
     } catch (error) {
       console.error("Fetch error:", error);
       toast({ 
-        title: "Erreur", 
-        description: error instanceof Error ? error.message : "Erreur de connexion", 
+        title: tx("screens.common.erreur"), 
+        description: error instanceof Error ? error.message : tx("screens.common.erreurDeConnexion"), 
         variant: "destructive" 
       });
     } finally {
@@ -140,8 +141,8 @@ export default function TeachingHoursValidationPage() {
     if (!session || !isSelectable(session.status)) {
       // Don't allow selecting non-selectable sessions
       toast({
-        title: "Sélection impossible",
-        description: "Seules les sessions en attente ou en brouillon peuvent être sélectionnées",
+        title: tx("screens.payments.teachingHours.page.selectionImpossible"),
+        description: tx("screens.payments.teachingHours.page.seulesLesSessionsEnAttenteOu"),
         variant: "destructive"
       });
       return;
@@ -161,8 +162,8 @@ export default function TeachingHoursValidationPage() {
   const handleValidate = async () => {
     if (selectedIds.size === 0) {
       toast({ 
-        title: "Sélection requise", 
-        description: "Veuillez sélectionner des sessions à valider.", 
+        title: tx("screens.common.selectionRequise"), 
+        description: tx("screens.payments.teachingHours.page.veuillezSelectionnerDesSessionsAValider"), 
         variant: "destructive" 
       });
       return;
@@ -179,8 +180,8 @@ export default function TeachingHoursValidationPage() {
       if (response.ok) {
         const result = await response.json();
         toast({
-          title: '✅ Heures validées avec succès',
-          description: `${result.data.validated} session(s) validée(s)`,
+          title: tx("screens.payments.teachingHours.page.heuresValideesAvecSucces"),
+          description: tx("screens.payments.teachingHours.page.sessionSValideeS", { validated: result.data.validated }),
           duration: 5000
         });
         await fetchSessions(); // Refresh the data
@@ -188,16 +189,16 @@ export default function TeachingHoursValidationPage() {
       } else {
         const err = await response.json().catch(() => ({}));
         toast({ 
-          title: 'Erreur de validation', 
-          description: err.message || 'Impossible de valider les heures', 
+          title: tx("screens.payments.teachingHours.page.erreurDeValidation"), 
+          description: err.message || tx("screens.payments.teachingHours.page.impossibleDeValiderLesHeures"), 
           variant: 'destructive' 
         });
       }
     } catch (error) {
       console.error('Validation error:', error);
       toast({ 
-        title: 'Erreur', 
-        description: 'Erreur de connexion', 
+        title: tx("screens.common.erreur"), 
+        description: tx("screens.common.erreurDeConnexion"), 
         variant: 'destructive' 
       });
     } finally {
@@ -209,15 +210,15 @@ export default function TeachingHoursValidationPage() {
     const normalizedStatus = status?.toLowerCase();
     switch (normalizedStatus) {
       case 'completed':
-        return <Badge className="bg-green-500/15 text-green-300 border-green-500/30">Validé</Badge>;
+        return <Badge className="bg-green-500/15 text-green-300 border-green-500/30">{tx("screens.common.valide")}</Badge>;
       case 'pending':
-        return <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30">En attente</Badge>;
+        return <Badge className="bg-amber-500/15 text-amber-300 border-amber-500/30">{tx("screens.common.enAttente2")}</Badge>;
       case 'draft':
-        return <Badge variant="outline" className="bg-muted/40 text-foreground border-border">Brouillon</Badge>;
+        return <Badge variant="outline" className="bg-muted/40 text-foreground border-border">{tx("screens.common.brouillon")}</Badge>;
       case 'rejected':
-        return <Badge variant="destructive">Rejeté</Badge>;
+        return <Badge variant="destructive">{tx("screens.common.rejete")}</Badge>;
       default:
-        return <Badge variant="outline">{status || 'Inconnu'}</Badge>;
+        return <Badge variant="outline">{status || tx("screens.common.inconnu")}</Badge>;
     }
   };
 
@@ -283,32 +284,32 @@ export default function TeachingHoursValidationPage() {
     <div className="space-y-6 pb-4">
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Validation des Heures Enseignées</h1>
+          <h1 className="text-2xl font-bold text-white">{tx("screens.payments.teachingHours.page.validationDesHeuresEnseignees")}</h1>
           <p className="text-slate-300 whitespace-nowrap text-sm md:text-base text-muted-foreground">
-            Contrôlez et validez les séances soumises par les enseignants avant le calcul des paiements.
+            {tx("screens.payments.teachingHours.page.controlezEtValidezLesSeancesSoumises")}
           </p>
         </div>
         <Button variant="outline" onClick={fetchSessions} disabled={fetching} className="bg-white/10 text-white hover:bg-white/20">
           <RefreshCcw className={`w-4 h-4 mr-2 ${fetching ? 'animate-spin' : ''}`} /> 
-          Rafraîchir
+          {tx("screens.payments.teachingHours.page.rafraichir")}
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Sessions</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.common.totalSessions")}</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{filteredSessions.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">Période filtrée</p>
+            <p className="text-xs text-muted-foreground mt-1">{tx("screens.payments.teachingHours.page.periodeFiltree")}</p>
           </CardContent>
         </Card>
 
         <Card className="border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Heures</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.common.totalHeures")}</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -319,26 +320,26 @@ export default function TeachingHoursValidationPage() {
 
         <Card className="border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">En Attente</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.common.enAttente")}</CardTitle>
             <AlertCircle className="h-4 w-4 text-yellow-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-yellow-600">{totals.pendingHours}h</div>
             <p className="text-xs text-muted-foreground mt-1">
-              {filteredSessions.filter(s => s.status?.toLowerCase() === 'pending').length} session(s)
+              {filteredSessions.filter(s => s.status?.toLowerCase() === 'pending').length} {tx("screens.payments.teachingHours.page.sessionS")}
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-border/60">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Validées</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.common.validees")}</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">{totals.validatedHours}h</div>
             <p className="text-xs text-muted-foreground mt-1">
-              {filteredSessions.filter(s => s.status?.toLowerCase() === 'completed').length} session(s)
+              {filteredSessions.filter(s => s.status?.toLowerCase() === 'completed').length} {tx("screens.payments.teachingHours.page.sessionS")}
             </p>
           </CardContent>
         </Card>
@@ -346,17 +347,17 @@ export default function TeachingHoursValidationPage() {
 
       <Card className="border-border/60">
         <CardHeader>
-          <CardTitle>Filtres</CardTitle>
-          <CardDescription>Choisissez les critères pour lister les sessions d'heures enseignées.</CardDescription>
+          <CardTitle>{tx("screens.common.filtres")}</CardTitle>
+          <CardDescription>{tx("screens.payments.teachingHours.page.choisissezLesCriteresPourListerLes")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid md:grid-cols-4 gap-4">
             <div>
-              <Label className="mb-1.5 block">Enseignant</Label>
+              <Label className="mb-1.5 block">{tx("screens.common.enseignant")}</Label>
               <Select value={teacherId} onValueChange={setTeacherId}>
-                <SelectTrigger><SelectValue placeholder="Tous" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder={tx("screens.common.tous")} /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">Tous</SelectItem>
+                  <SelectItem value="ALL">{tx("screens.common.tous")}</SelectItem>
                   {teachers.map(t => (
                     <SelectItem key={t.id} value={t.id}>{t.firstName} {t.lastName}</SelectItem>
                   ))}
@@ -364,22 +365,22 @@ export default function TeachingHoursValidationPage() {
               </Select>
             </div>
             <div>
-              <Label className="mb-1.5 block">Du</Label>
+              <Label className="mb-1.5 block">{tx("screens.common.du2")}</Label>
               <DatePickerFr value={fromDate} onChange={(iso) => setFromDate(iso)} />
             </div>
             <div>
-              <Label className="mb-1.5 block">Au</Label>
+              <Label className="mb-1.5 block">{tx("screens.common.au")}</Label>
               <DatePickerFr value={toDate} onChange={(iso) => setToDate(iso)} />
             </div>
             <div>
-              <Label className="mb-1.5 block">Statut</Label>
+              <Label className="mb-1.5 block">{tx("screens.common.statut")}</Label>
               <Select value={statusFilter} onValueChange={(v: any) => setStatusFilter(v)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="pending">En attente</SelectItem>
-                  <SelectItem value="completed">Validées</SelectItem>
-                  <SelectItem value="draft">Brouillons</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="pending">{tx("screens.common.enAttente2")}</SelectItem>
+                  <SelectItem value="completed">{tx("screens.common.validees")}</SelectItem>
+                  <SelectItem value="draft">{tx("screens.common.brouillons")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -396,10 +397,10 @@ export default function TeachingHoursValidationPage() {
               }}
               disabled={fetching}
             >
-              Réinitialiser
+              {tx("screens.common.reinitialiser")}
             </Button>
             <Button onClick={fetchSessions} disabled={fetching}>
-              {fetching ? "Chargement..." : "Appliquer"}
+              {fetching ? tx("screens.common.chargement2") : tx("screens.payments.teachingHours.page.appliquer")}
             </Button>
           </div>
         </CardContent>
@@ -407,15 +408,15 @@ export default function TeachingHoursValidationPage() {
 
       <Card className="border-border/60">
         <CardHeader>
-          <CardTitle>Sessions d'Heures Enseignées</CardTitle>
-          <CardDescription>Sélectionnez les sessions à valider</CardDescription>
+          <CardTitle>{tx("screens.payments.teachingHours.page.sessionsDHeuresEnseignees")}</CardTitle>
+          <CardDescription>{tx("screens.payments.teachingHours.page.selectionnezLesSessionsAValider")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="mb-4 rounded-lg border border-border/70 bg-muted/30 p-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-2 text-foreground">
-              <Users className="w-4 h-4" /> {filteredSessions.length} session(s)
+              <Users className="w-4 h-4" /> {txn("screens.payments.teachingHours.page.sessionS2", { filteredSessionsLength: filteredSessions.length })}
               <Badge variant="secondary" className="ml-2">
-                Sélection: {selectedSummary.count} | {selectedSummary.hours}h | {formatAmount(selectedSummary.amount)}
+                {txn("screens.payments.teachingHours.page.selectionH", { selectedSummaryCount: selectedSummary.count, hours: selectedSummary.hours, amount: formatAmount(selectedSummary.amount) })}
               </Badge>
             </div>
             <div className="flex items-center gap-2">
@@ -429,7 +430,7 @@ export default function TeachingHoursValidationPage() {
                 className="cursor-pointer"
               />
               <Label htmlFor="select-all" className="text-sm text-muted-foreground">
-                Tout sélectionner (en attente / brouillon)
+                {tx("screens.payments.teachingHours.page.toutSelectionnerEnAttenteBrouillon")}
               </Label>
             </div>
           </div>
@@ -439,15 +440,15 @@ export default function TeachingHoursValidationPage() {
               <thead>
                 <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground border-b bg-muted/50">
                   <th className="py-3 px-3"></th>
-                  <th className="py-3 pr-3">Date</th>
-                  <th className="py-3 pr-3">Enseignant</th>
-                  <th className="py-3 pr-3">Cours</th>
-                  <th className="py-3 pr-3">Classe</th>
-                  <th className="py-3 pr-3">Titre de la séance</th>
-                  <th className="py-3 pr-3">Horaires</th>
-                  <th className="py-3 pr-3">Durée</th>
-                  <th className="py-3 pr-3">Montant</th>
-                  <th className="py-3 pr-3">Statut</th>
+                  <th className="py-3 pr-3">{tx("screens.common.date")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.enseignant")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.cours")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.classe")}</th>
+                  <th className="py-3 pr-3">{tx("screens.payments.teachingHours.page.titreDeLaSeance")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.horaires")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.duree")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.montant")}</th>
+                  <th className="py-3 pr-3">{tx("screens.common.statut")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -482,7 +483,7 @@ export default function TeachingHoursValidationPage() {
                       </td>
                       <td className="py-3 pr-3 text-foreground">{formatDate(session.date)}</td>
                       <td className="py-3 pr-3 text-foreground">
-                        {session.teacherName || 'Enseignant'}
+                        {session.teacherName || tx("screens.common.enseignant")}
                       </td>
                       <td className="py-3 pr-3 text-foreground">
                         {session.courseName} ({session.courseCode})
@@ -504,7 +505,7 @@ export default function TeachingHoursValidationPage() {
                 {filteredSessions.length === 0 && (
                   <tr>
                     <td colSpan={10} className="py-8 text-center text-muted-foreground">
-                      Aucune session trouvée avec les filtres sélectionnés
+                      {tx("screens.payments.teachingHours.page.aucuneSessionTrouveeAvecLesFiltres")}
                     </td>
                   </tr>
                 )}
@@ -521,12 +522,12 @@ export default function TeachingHoursValidationPage() {
               {submitting ? (
                 <>
                   <RefreshCcw className="w-4 h-4 mr-2 animate-spin" />
-                  Traitement...
+                  {tx("screens.common.traitement")}
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="w-4 h-4 mr-2" />
-                  Valider les sessions sélectionnées ({selectedIds.size})
+                  {txn("screens.payments.teachingHours.page.validerLesSessionsSelectionnees", { size: selectedIds.size })}
                 </>
               )}
             </Button>

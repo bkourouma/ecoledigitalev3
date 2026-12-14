@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import type { ReceiptData } from "@/lib/receipt-pdf";
 import {
@@ -27,7 +28,7 @@ export function fmtDate(v?: string | null): string {
 }
 
 export function nomComplet(p: { firstName?: string | null; lastName?: string | null }): string {
-  return `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim() || "Étudiant";
+  return `${p.firstName ?? ""} ${p.lastName ?? ""}`.trim() || tx("screens.common.etudiant");
 }
 
 export function libelleLigne(ligne: LigneKey | string): string {
@@ -124,8 +125,8 @@ export function buildReceipt(lot: LotDetail, t: Transaction): ReceiptData {
     total_du: lot.du,
     total_paye: t.totalPaye,
     objet: estScolarite
-      ? { titre: "OBJET DU PAIEMENT — UNITÉS D'ENSEIGNEMENT", colonne: "Unité d'enseignement (UE)" }
-      : { titre: "OBJET DU PAIEMENT — FRAIS DE SCOLARITÉ", colonne: "Frais" },
+      ? { titre: tx("screens.lib.scolaritePaiements.objetDuPaiementUnitesDEnseignement"), colonne: tx("screens.common.uniteDEnseignementUe") }
+      : { titre: tx("screens.lib.scolaritePaiements.objetDuPaiementFraisDeScolarite"), colonne: tx("screens.lib.scolaritePaiements.frais") },
     ues:
       estScolarite && lot.ues.length > 0
         ? lot.ues.map((u) => ({ libelle: u.ue_libelle, code: u.ue_code, montant: u.montant }))

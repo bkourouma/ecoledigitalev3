@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,18 +66,18 @@ export function ParentProfileComponent() {
     const errors: Record<string, string> = {};
 
     if (!formData.firstName || formData.firstName.trim() === '') {
-      errors.firstName = 'Le prénom est requis';
+      errors.firstName = tx("screens.common.lePrenomEstRequis");
     }
 
     if (!formData.lastName || formData.lastName.trim() === '') {
-      errors.lastName = 'Le nom est requis';
+      errors.lastName = tx("screens.common.leNomEstRequis");
     }
 
     // Validate phone format if provided
     if (formData.phone && formData.phone.trim() !== '') {
       const phoneRegex = /^[\d\s\-\+\(\)]+$/;
       if (!phoneRegex.test(formData.phone)) {
-        errors.phone = 'Format de numéro de téléphone invalide';
+        errors.phone = tx("screens.common.formatDeNumeroDeTelephoneInvalide");
       }
     }
 
@@ -84,7 +85,7 @@ export function ParentProfileComponent() {
     if (formData.dateOfBirth && formData.dateOfBirth.trim() !== '') {
       const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
       if (!dateRegex.test(formData.dateOfBirth)) {
-        errors.dateOfBirth = 'Format de date invalide. Utilisez YYYY-MM-DD';
+        errors.dateOfBirth = tx("screens.parent.components.settings.parentProfile.formatDeDateInvalideUtilisezYyyy");
       }
     }
 
@@ -111,7 +112,7 @@ export function ParentProfileComponent() {
       setFormErrors({});
     } catch (error: any) {
       console.error('Error updating profile:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors de la mise à jour du profil' });
+      setFormErrors({ submit: error.message || tx("screens.parent.components.settings.parentProfile.uneErreurEstSurvenueLorsDe") });
     }
   };
 
@@ -125,10 +126,10 @@ export function ParentProfileComponent() {
   // Loading state
   if (isLoading) {
     return (
-      <Card role="region" aria-label="Chargement du profil">
+      <Card role="region" aria-label={tx("screens.parent.components.settings.parentProfile.chargementDuProfil")}>
         <CardHeader>
-          <CardTitle>Profil</CardTitle>
-          <CardDescription>Informations de votre profil</CardDescription>
+          <CardTitle>{tx("screens.common.profil")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.parentProfile.informationsDeVotreProfil")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -144,24 +145,24 @@ export function ParentProfileComponent() {
   // Error state
   if (error) {
     return (
-      <Card role="alert" aria-live="polite" aria-label="Erreur de chargement du profil">
+      <Card role="alert" aria-live="polite" aria-label={tx("screens.parent.components.settings.parentProfile.erreurDeChargementDuProfil")}>
         <CardHeader>
-          <CardTitle>Profil</CardTitle>
-          <CardDescription>Informations de votre profil</CardDescription>
+          <CardTitle>{tx("screens.common.profil")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.parentProfile.informationsDeVotreProfil")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => window.location.reload()}
               className="mt-4"
-              aria-label="Réessayer de charger le profil"
+              aria-label={tx("screens.parent.components.settings.parentProfile.reessayerDeChargerLeProfil")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -174,14 +175,14 @@ export function ParentProfileComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Profil</CardTitle>
-          <CardDescription>Informations de votre profil</CardDescription>
+          <CardTitle>{tx("screens.common.profil")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.parentProfile.informationsDeVotreProfil")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-12">
             <User className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun profil trouvé</h3>
-            <p className="text-gray-600 text-sm">Impossible de charger votre profil.</p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.parent.components.settings.parentProfile.aucunProfilTrouve")}</h3>
+            <p className="text-gray-600 text-sm">{tx("screens.parent.components.settings.parentProfile.impossibleDeChargerVotreProfil")}</p>
           </div>
         </CardContent>
       </Card>
@@ -193,8 +194,8 @@ export function ParentProfileComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Profil</CardTitle>
-            <CardDescription>Informations de votre profil</CardDescription>
+            <CardTitle>{tx("screens.common.profil")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.settings.parentProfile.informationsDeVotreProfil")}</CardDescription>
           </div>
           {!isEditing && (
             <Button
@@ -204,7 +205,7 @@ export function ParentProfileComponent() {
               className="flex items-center gap-2"
             >
               <Edit className="h-4 w-4" />
-              Modifier
+              {tx("screens.common.modifier")}
             </Button>
           )}
         </div>
@@ -221,7 +222,7 @@ export function ParentProfileComponent() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="firstName">Prénom *</Label>
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
                 <Input
                   id="firstName"
                   value={formData.firstName}
@@ -234,7 +235,7 @@ export function ParentProfileComponent() {
               </div>
 
               <div>
-                <Label htmlFor="lastName">Nom *</Label>
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
                 <Input
                   id="lastName"
                   value={formData.lastName}
@@ -258,11 +259,11 @@ export function ParentProfileComponent() {
                   className="bg-gray-50"
                 />
               </div>
-              <p className="text-xs text-gray-500 mt-1">L'email ne peut pas être modifié</p>
+              <p className="text-xs text-gray-500 mt-1">{tx("screens.parent.components.settings.parentProfile.lEmailNePeutPasEtre")}</p>
             </div>
 
             <div>
-              <Label htmlFor="phone">Téléphone</Label>
+              <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gray-400" />
                 <Input
@@ -280,21 +281,21 @@ export function ParentProfileComponent() {
             </div>
 
             <div>
-              <Label htmlFor="address">Adresse</Label>
+              <Label htmlFor="address">{tx("screens.common.adresse")}</Label>
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-gray-400 mt-2.5" />
                 <Textarea
                   id="address"
                   value={formData.address || ''}
                   onChange={(e) => handleChange('address', e.target.value || null)}
-                  placeholder="Votre adresse complète"
+                  placeholder={tx("screens.common.votreAdresseComplete")}
                   rows={3}
                 />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="dateOfBirth">Date de naissance</Label>
+              <Label htmlFor="dateOfBirth">{tx("screens.common.dateDeNaissance")}</Label>
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-gray-400" />
                 <Input
@@ -312,16 +313,16 @@ export function ParentProfileComponent() {
 
             {profile.profilePictureUrl && (
               <div>
-                <Label>Photo de profil</Label>
+                <Label>{tx("screens.parent.components.settings.parentProfile.photoDeProfil")}</Label>
                 <div className="flex items-center gap-4 mt-2">
                   <ImageIcon className="h-4 w-4 text-gray-400" />
                   <img
                     src={profile.profilePictureUrl}
-                    alt="Photo de profil"
+                    alt={tx("screens.parent.components.settings.parentProfile.photoDeProfil")}
                     className="h-20 w-20 rounded-full object-cover"
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">La photo de profil ne peut pas être modifiée ici</p>
+                <p className="text-xs text-gray-500 mt-1">{tx("screens.parent.components.settings.parentProfile.laPhotoDeProfilNePeut")}</p>
               </div>
             )}
 
@@ -333,7 +334,7 @@ export function ParentProfileComponent() {
                 disabled={updateProfile.isPending}
               >
                 <X className="h-4 w-4 mr-2" />
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button
                 type="submit"
@@ -343,12 +344,12 @@ export function ParentProfileComponent() {
                 {updateProfile.isPending ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                    Enregistrement...
+                    {tx("screens.common.enregistrement")}
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    Enregistrer
+                    {tx("screens.common.enregistrer")}
                   </>
                 )}
               </Button>
@@ -360,7 +361,7 @@ export function ParentProfileComponent() {
               <div className="flex items-start gap-3">
                 <User className="h-5 w-5 text-gray-400 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Nom complet</p>
+                  <p className="text-sm font-medium text-gray-500">{tx("screens.common.nomComplet")}</p>
                   <p className="text-base font-semibold text-gray-900">
                     {profile.firstName} {profile.lastName}
                   </p>
@@ -379,7 +380,7 @@ export function ParentProfileComponent() {
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Téléphone</p>
+                    <p className="text-sm font-medium text-gray-500">{tx("screens.common.telephone")}</p>
                     <p className="text-base font-semibold text-gray-900">{profile.phone}</p>
                   </div>
                 </div>
@@ -389,7 +390,7 @@ export function ParentProfileComponent() {
                 <div className="flex items-start gap-3">
                   <Calendar className="h-5 w-5 text-gray-400 mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-gray-500">Date de naissance</p>
+                    <p className="text-sm font-medium text-gray-500">{tx("screens.common.dateDeNaissance")}</p>
                     <p className="text-base font-semibold text-gray-900">
                       {new Date(profile.dateOfBirth).toLocaleDateString(formatLocale(), {
                         day: 'numeric',
@@ -406,7 +407,7 @@ export function ParentProfileComponent() {
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-gray-400 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Adresse</p>
+                  <p className="text-sm font-medium text-gray-500">{tx("screens.common.adresse")}</p>
                   <p className="text-base font-semibold text-gray-900 whitespace-pre-line">
                     {profile.address}
                   </p>
@@ -418,10 +419,10 @@ export function ParentProfileComponent() {
               <div className="flex items-start gap-3">
                 <ImageIcon className="h-5 w-5 text-gray-400 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-500 mb-2">Photo de profil</p>
+                  <p className="text-sm font-medium text-gray-500 mb-2">{tx("screens.parent.components.settings.parentProfile.photoDeProfil")}</p>
                   <img
                     src={profile.profilePictureUrl}
-                    alt="Photo de profil"
+                    alt={tx("screens.parent.components.settings.parentProfile.photoDeProfil")}
                     className="h-24 w-24 rounded-full object-cover"
                   />
                 </div>

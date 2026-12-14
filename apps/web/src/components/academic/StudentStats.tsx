@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import {
   Card,
@@ -76,33 +77,33 @@ export function StudentStats({ students, isLoading }: StudentStatsProps) {
 
   const statCards: StatCard[] = [
     {
-      title: "Total Étudiants",
+      title: tx("screens.common.totalEtudiants"),
       value: stats.total,
-      description: "Nombre total d'étudiants inscrits",
+      description: tx("screens.components.academic.studentStats.nombreTotalDEtudiantsInscrits"),
       icon: Users,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700",
     },
     {
-      title: "Étudiants Actifs",
+      title: tx("screens.common.etudiantsActifs"),
       value: stats.byStatus.active || 0,
-      description: "Étudiants actuellement actifs",
+      description: tx("screens.components.academic.studentStats.etudiantsActuellementActifs"),
       icon: UserCheck,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-emerald-500 via-green-600 to-teal-700",
     },
     {
-      title: "Diplômés",
+      title: tx("screens.common.diplomes2"),
       value: stats.byStatus.graduated || 0,
-      description: "Étudiants ayant obtenu leur diplôme",
+      description: tx("screens.components.academic.studentStats.etudiantsAyantObtenuLeurDiplome"),
       icon: GraduationCap,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-purple-500 via-violet-600 to-indigo-700",
     },
     {
-      title: "Nouveaux (30j)",
+      title: tx("screens.components.academic.studentStats.nouveaux30j"),
       value: stats.recentlyAdded,
-      description: "Étudiants ajoutés ce mois",
+      description: tx("screens.components.academic.studentStats.etudiantsAjoutesCeMois"),
       icon: TrendingUp,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-orange-500 via-amber-600 to-yellow-600",
@@ -112,17 +113,17 @@ export function StudentStats({ students, isLoading }: StudentStatsProps) {
   // Additional stats for problematic cases
   const problemStats = [
     {
-      title: "Suspendus",
+      title: tx("screens.components.academic.studentStats.suspendus"),
       value: stats.byStatus.suspended || 0,
-      description: "Étudiants suspendus",
+      description: tx("screens.components.academic.studentStats.etudiantsSuspendus"),
       icon: AlertTriangle,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-red-500 via-rose-600 to-pink-700",
     },
     {
-      title: "Abandons",
+      title: tx("screens.components.academic.studentStats.abandons"),
       value: stats.byStatus.dropped || 0,
-      description: "Étudiants ayant abandonné",
+      description: tx("screens.components.academic.studentStats.etudiantsAyantAbandonne"),
       icon: UserX,
       color: "text-white",
       bgColor: "bg-gradient-to-br from-slate-500 via-gray-600 to-zinc-700",
@@ -141,9 +142,9 @@ export function StudentStats({ students, isLoading }: StudentStatsProps) {
   const yearStats = Object.entries(stats.byYear)
     .sort(([a], [b]) => parseInt(a) - parseInt(b))
     .map(([year, count], index) => ({
-      title: `Année ${year}`,
+      title: tx("screens.components.academic.studentStats.annee", { year }),
       value: count,
-      description: `Étudiants en ${year}${parseInt(year) === 1 ? 'ère' : 'ème'} année`,
+      description: tx("screens.components.academic.studentStats.etudiantsEnAnnee", { year }),
       icon: BookOpen,
       color: "text-white",
       bgColor: yearColors[index % yearColors.length],

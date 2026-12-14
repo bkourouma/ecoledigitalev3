@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -54,7 +55,7 @@ export function useOwnerTresorerie(filters: TresorerieFilters) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Chargement impossible");
+        throw new Error((err as { message?: string }).message || tx("screens.common.chargementImpossible2"));
       }
       return res.json();
     },
@@ -118,7 +119,7 @@ export async function fetchCashRegisterPourRapport(
   const res = await fetch(`/api/v1/owner/tresorerie/journal?${qs}`, {
     headers: createApiHeaders(session as never),
   });
-  if (!res.ok) throw new Error("Journal de caisse indisponible");
+  if (!res.ok) throw new Error(tx("screens.lib.hooks.useOwnerTresorerie.journalDeCaisseIndisponible"));
   const data = (await res.json()) as OwnerCashRegisterResponse;
   return {
     rows: data.rows,
@@ -140,7 +141,7 @@ export function useOwnerCashRegister(filters: CashRegisterFilters) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { message?: string }).message || "Chargement impossible");
+        throw new Error((err as { message?: string }).message || tx("screens.common.chargementImpossible2"));
       }
       return res.json();
     },

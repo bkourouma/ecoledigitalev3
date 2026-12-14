@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -61,13 +62,13 @@ const PAGE_SIZES = [10, 20, 50];
  * Les autres valeurs restent listées pour les bulletins antérieurs.
  */
 const STATUT_LABELS: Record<string, string> = {
-  paid: "Payé",
-  approved: "Impayé",
+  get paid() { return tx("screens.common.paye"); },
+  get approved() { return tx("screens.professionnel.admin.remuneration.historique.page.impaye"); },
   // Abandonné depuis la 0114, conservé pour d'éventuelles données anciennes.
-  unpaid: "Impayé",
-  calculated: "Calculé",
-  disputed: "Contesté",
-  cancelled: "Annulé",
+  get unpaid() { return tx("screens.professionnel.admin.remuneration.historique.page.impaye"); },
+  get calculated() { return tx("screens.common.calcule"); },
+  get disputed() { return tx("screens.common.conteste"); },
+  get cancelled() { return tx("screens.common.annule"); },
 };
 
 const STATUT_STYLES: Record<string, string> = {
@@ -84,27 +85,28 @@ const STATUT_STYLES: Record<string, string> = {
 /** Un bulletin arrêté mais pas encore versé — au sens comptable du mot. */
 const estImpaye = (statut: string): boolean => statut === "approved" || statut === "unpaid";
 
-const MOIS = [
-  "janvier",
-  "février",
-  "mars",
-  "avril",
-  "mai",
-  "juin",
-  "juillet",
-  "août",
-  "septembre",
-  "octobre",
-  "novembre",
-  "décembre",
+/** Noms des mois, dans la langue active (évalués à l'appel). */
+const nomsDesMois = (): string[] => [
+  tx("screens.common.janvier2"),
+  tx("screens.common.fevrier2"),
+  tx("screens.common.mars2"),
+  tx("screens.common.avril2"),
+  tx("screens.common.mai2"),
+  tx("screens.common.juin2"),
+  tx("screens.common.juillet2"),
+  tx("screens.common.aout2"),
+  tx("screens.common.septembre2"),
+  tx("screens.common.octobre2"),
+  tx("screens.common.novembre2"),
+  tx("screens.common.decembre2"),
 ];
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const TYPE_LABELS: Record<string, string> = {
-  salary: "Salaire fixe",
-  hourly: "Taux horaire",
-  mixed: "Mixte",
+  get salary() { return tx("screens.common.salaireFixe"); },
+  get hourly() { return tx("screens.common.tauxHoraire"); },
+  get mixed() { return tx("screens.common.mixte"); },
 };
 
 const fmtMontant = (v: number, devise: string): string =>
@@ -166,11 +168,11 @@ const anneeScolaire = (b: BulletinArchive): string | null => {
 const libellePeriode = (b: BulletinArchive): string => {
   const [anD, moisD] = b.periode_debut.split("-").map(Number);
   const [anF, moisF] = b.periode_fin.split("-").map(Number);
-  const premier = majuscule(`${MOIS[moisD - 1]} ${anD}`);
+  const premier = majuscule(`${nomsDesMois()[moisD - 1]} ${anD}`);
   const annee = anneeScolaire(b);
-  const suffixe = annee ? ` — année ${annee}` : "";
+  const suffixe = annee ? (" " + tx("screens.common.annee3", { annee })) : "";
   if (anD === anF && moisD === moisF) return premier + suffixe;
-  return `${premier} → ${MOIS[moisF - 1]} ${anF}${suffixe}`;
+  return `${premier} → ${nomsDesMois()[moisF - 1]} ${anF}${suffixe}`;
 };
 
 const fmtHeures = (v: number | null): string => {
@@ -225,8 +227,8 @@ function Contenu() {
         kind: r.verses > 0 ? "ok" : "warn",
         text:
           r.verses > 0
-            ? `${r.verses} versement(s) enregistré(s).`
-            : "Aucun bulletin à verser : ils sont déjà réglés ou pas encore arrêtés.",
+            ? tx("screens.professionnel.admin.remuneration.historique.page.versementSEnregistreS", { verses: r.verses })
+            : tx("screens.professionnel.admin.remuneration.historique.page.aucunBulletinAVerserIlsSont"),
       });
     } catch (error) {
       setRetour({ kind: "warn", text: (error as Error).message });
@@ -354,11 +356,10 @@ function Contenu() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <History className="h-7 w-7 text-indigo-500" />
-            Historique des paiements
+            {tx("screens.common.historiqueDesPaiements2")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Toutes les générations archivées, la plus récente en premier. Un bulletin n'apparaît ici
-            qu'une fois archivé depuis l'écran des bulletins.
+            {tx("screens.professionnel.admin.remuneration.historique.page.toutesLesGenerationsArchiveesLaPlus")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -377,15 +378,15 @@ function Contenu() {
       <Card className="shadow-sm">
         <CardContent className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Enseignant</span>
+            <span className="text-muted-foreground">{tx("screens.common.enseignant")}</span>
             <SearchableSelect
               value={enseignantId}
               onChange={changeEnseignant}
               icon={<UserRound className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les enseignants"
-              searchPlaceholder="Rechercher un enseignant…"
+              placeholder={tx("screens.common.tousLesEnseignants")}
+              searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
               options={[
-                { value: "", label: "Tous les enseignants" },
+                { value: "", label: tx("screens.common.tousLesEnseignants") },
                 ...enseignants
                   .filter((e) => e.nb_bulletins_archives > 0)
                   .map((e) => ({
@@ -395,38 +396,37 @@ function Contenu() {
               ]}
             />
             <span className="text-xs text-muted-foreground">
-              Seuls les enseignants ayant au moins un bulletin archivé sont proposés.
+              {tx("screens.professionnel.admin.remuneration.historique.page.seulsLesEnseignantsAyantAuMoins")}
             </span>
           </label>
 
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Année scolaire</span>
+            <span className="text-muted-foreground">{tx("screens.common.anneeScolaire")}</span>
             <SearchableSelect
               value={anneeActive}
               onChange={changeAnnee}
               icon={<CalendarRange className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Toutes les années"
-              searchPlaceholder="Rechercher une année…"
-              options={[{ value: "", label: "Toutes les années" }, ...anneeOptions]}
+              placeholder={tx("screens.common.toutesLesAnnees")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+              options={[{ value: "", label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
             />
             <span className="text-xs text-muted-foreground">
-              Année rattachée à la période de paie du bulletin.
+              {tx("screens.professionnel.admin.remuneration.historique.page.anneeRattacheeALaPeriodeDe")}
             </span>
           </label>
 
           <label className="flex flex-col gap-1 text-sm md:col-span-2">
-            <span className="text-muted-foreground">Période de paiement</span>
+            <span className="text-muted-foreground">{tx("screens.common.periodeDePaiement")}</span>
             <SearchableSelect
               value={periodeActive}
               onChange={changePeriode}
               icon={<CalendarClock className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Toutes les périodes"
-              searchPlaceholder="Rechercher une période…"
-              options={[{ value: "", label: "Toutes les périodes" }, ...periodeOptions]}
+              placeholder={tx("screens.common.toutesLesPeriodes")}
+              searchPlaceholder={tx("screens.common.rechercherUnePeriode")}
+              options={[{ value: "", label: tx("screens.common.toutesLesPeriodes") }, ...periodeOptions]}
             />
             <span className="text-xs text-muted-foreground">
-              Le mois et l&apos;année scolaire sont déduits de l&apos;intervalle de dates de la
-              période.
+              {tx("screens.professionnel.admin.remuneration.historique.page.leMoisEtLAnneeScolaire")}
             </span>
           </label>
         </CardContent>
@@ -435,14 +435,14 @@ function Contenu() {
       {/* Indicateurs du périmètre affiché */}
       <div className="grid grid-cols-2 gap-4">
         <Carte
-          label="Bulletins archivés"
+          label={tx("screens.professionnel.admin.remuneration.historique.page.bulletinsArchives")}
           valeur={String(stats.total)}
           icone={<FileText className="h-5 w-5" />}
         />
         <Carte
-          label="Montant cumulé"
+          label={tx("screens.common.montantCumule")}
           valeur={fmtMontant(stats.montant, stats.devise)}
-          hint={enseignantId ? "pour cet enseignant" : "tous enseignants"}
+          hint={enseignantId ? tx("screens.professionnel.admin.remuneration.historique.page.pourCetEnseignant") : tx("screens.professionnel.admin.remuneration.historique.page.tousEnseignants")}
           icone={<Wallet className="h-5 w-5" />}
         />
       </div>
@@ -456,15 +456,14 @@ function Contenu() {
             <BadgeCheck className="h-5 w-5 shrink-0 text-amber-500" />
             <p className="text-sm">
               <span className="font-semibold text-amber-400">
-                {stats.impayes.length} bulletin(s) impayé(s)
+                {txn("screens.professionnel.admin.remuneration.historique.page.bulletinSImpayeS", { impayesLength: stats.impayes.length })}
               </span>{" "}
               <span className="text-muted-foreground">
                 —{" "}
                 {fmtMontant(
                   stats.impayes.reduce((s, b) => s + (b.montant ?? 0), 0),
                   stats.devise
-                )}{" "}
-                restant à verser
+                )}{" "}{tx("screens.professionnel.admin.remuneration.historique.page.restantAVerser")}
               </span>
             </p>
             <button
@@ -478,7 +477,7 @@ function Contenu() {
               ) : (
                 <BadgeCheck className="h-4 w-4" />
               )}
-              Marquer versés ({stats.impayes.length})
+              {txn("screens.professionnel.admin.remuneration.historique.page.marquerVerses", { impayesLength: stats.impayes.length })}
             </button>
           </CardContent>
         </Card>
@@ -499,17 +498,17 @@ function Contenu() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(query.error as Error)?.message ?? "Impossible de charger l'historique."}</p>
+            <p>{(query.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLHistorique")}</p>
           </CardContent>
         </Card>
       ) : filtres.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
             {items.length > 0
-              ? "Aucun bulletin archivé ne correspond à ces filtres."
+              ? tx("screens.professionnel.admin.remuneration.historique.page.aucunBulletinArchiveNeCorrespondA")
               : enseignantId
-              ? "Aucun bulletin archivé pour cet enseignant."
-              : "Aucun bulletin archivé pour l'instant. Générez puis archivez depuis l'écran des bulletins."}
+              ? tx("screens.professionnel.admin.remuneration.historique.page.aucunBulletinArchivePourCetEnseignant")
+              : tx("screens.professionnel.admin.remuneration.historique.page.aucunBulletinArchivePourLInstant")}
           </CardContent>
         </Card>
       ) : (
@@ -527,7 +526,7 @@ function Contenu() {
           <Card>
             <CardContent className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>Lignes par page</span>
+                <span>{tx("screens.common.lignesParPage")}</span>
                 <Select value={String(pageSize)} onValueChange={changePageSize}>
                   <SelectTrigger className="h-8 w-[4.5rem]">
                     <SelectValue />
@@ -541,7 +540,7 @@ function Contenu() {
                   </SelectContent>
                 </Select>
                 <span>
-                  {firstIndex + 1}–{firstIndex + pageItems.length} sur {filtres.length}
+                  {txn("screens.common.sur2", { value: firstIndex + 1, value2: firstIndex + pageItems.length, filtresLength: filtres.length })}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -553,10 +552,10 @@ function Contenu() {
                   onClick={() => setPage(currentPage - 1)}
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-muted-foreground whitespace-nowrap">
-                  Page {currentPage} / {totalPages}
+                  {txn("screens.common.page2", { currentPage, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -565,7 +564,7 @@ function Contenu() {
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage(currentPage + 1)}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
@@ -600,7 +599,7 @@ function LigneBulletin({
       <CardContent className="p-4 flex flex-col lg:flex-row lg:items-center gap-4">
         <div className="lg:w-56 shrink-0">
           {avecNom && (
-            <div className="font-semibold break-words">{b.enseignant_nom ?? "Enseignant"}</div>
+            <div className="font-semibold break-words">{b.enseignant_nom ?? tx("screens.common.enseignant")}</div>
           )}
           <div className="text-sm text-muted-foreground">{b.periode_nom}</div>
           <div className="text-xs text-muted-foreground">
@@ -609,30 +608,30 @@ function LigneBulletin({
         </div>
 
         <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 min-w-0">
-          <Donnee label="Montant" valeur={fmtMontant(b.montant, b.devise)} fort />
+          <Donnee label={tx("screens.common.montant")} valeur={fmtMontant(b.montant, b.devise)} fort />
           <Donnee
-            label="Rémunération"
+            label={tx("screens.common.remuneration")}
             valeur={TYPE_LABELS[b.type_paiement] ?? b.type_paiement}
           />
           {/* Un salaire fixe n'a pas d'heures valorisées : la colonne est
               retirée, pas remplie d'un tiret. Un « — » se lit comme une donnée
               manquante, alors que la question ne se pose simplement pas. */}
           {b.type_paiement !== "salary" && (
-            <Donnee label="Heures" valeur={fmtHeures(heures)} />
+            <Donnee label={tx("screens.common.heures")} valeur={fmtHeures(heures)} />
           )}
           {/* Deux dates, deux actes. « Archivé le » dit quand le montant a été
               arrêté ; « Versé le » quand l'argent est parti. Les confondre est
               précisément ce qui avait produit 35 bulletins déclarés payés sans
               qu'aucun décaissement n'ait été enregistré. */}
           <Donnee
-            label="Archivé le"
+            label={tx("screens.common.archiveLe")}
             valeur={fmtDate(b.archive_le)}
             hint={b.archive_par || undefined}
             title={fmtHorodatage(b.archive_le)}
           />
           {b.verse_le && (
             <Donnee
-              label="Versé le"
+              label={tx("screens.common.verseLe")}
               valeur={fmtDate(b.verse_le)}
               title={fmtHorodatage(b.verse_le)}
             />
@@ -654,11 +653,11 @@ function LigneBulletin({
               type="button"
               onClick={() => onVerser([b.id])}
               disabled={versementEnCours}
-              title="Enregistrer le versement de ce bulletin"
+              title={tx("screens.professionnel.admin.remuneration.historique.page.enregistrerLeVersementDeCeBulletin")}
               className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed whitespace-nowrap"
             >
               <BadgeCheck className="h-4 w-4" />
-              Marquer versé
+              {tx("screens.professionnel.admin.remuneration.historique.page.marquerVerse")}
             </button>
           )}
 
@@ -674,11 +673,11 @@ function LigneBulletin({
             <button
               type="button"
               disabled
-              title="Bulletin impayé : enregistrez le versement pour pouvoir éditer le document."
+              title={tx("screens.professionnel.admin.remuneration.historique.page.bulletinImpayeEnregistrezLeVersementPour")}
               className="inline-flex items-center gap-2 rounded-lg bg-muted px-3 py-2 text-sm font-medium text-muted-foreground cursor-not-allowed whitespace-nowrap"
             >
               <FileText className="h-4 w-4" />
-              Bulletin
+              {tx("screens.common.bulletin")}
             </button>
           ) : (
             <a
@@ -688,7 +687,7 @@ function LigneBulletin({
               className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700 whitespace-nowrap"
             >
               <FileText className="h-4 w-4" />
-              Bulletin
+              {tx("screens.common.bulletin")}
             </a>
           )}
         </div>

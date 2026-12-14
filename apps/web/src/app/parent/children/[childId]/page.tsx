@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
@@ -50,10 +51,10 @@ import { useFiltresScolaires } from "@/components/FiltresScolaires";
  */
 
 const ATT_STATUT: Record<string, { label: string; cls: string; Icon: any }> = {
-  present: { label: "Présent", cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300", Icon: CheckCircle2 },
-  absent: { label: "Absent", cls: "border-red-500/40 bg-red-500/15 text-red-300", Icon: XCircle },
-  retard: { label: "Retard", cls: "border-amber-500/40 bg-amber-500/15 text-amber-300", Icon: Timer },
-  excuse: { label: "Excusé", cls: "border-sky-500/40 bg-sky-500/15 text-sky-300", Icon: ShieldCheck },
+  present: { get label() { return tx("screens.common.present"); }, cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300", Icon: CheckCircle2 },
+  absent: { get label() { return tx("screens.common.absent"); }, cls: "border-red-500/40 bg-red-500/15 text-red-300", Icon: XCircle },
+  retard: { get label() { return tx("screens.common.retard"); }, cls: "border-amber-500/40 bg-amber-500/15 text-amber-300", Icon: Timer },
+  excuse: { get label() { return tx("screens.common.excuse"); }, cls: "border-sky-500/40 bg-sky-500/15 text-sky-300", Icon: ShieldCheck },
 };
 
 function noteColor(x: number | null | undefined): string {
@@ -136,7 +137,7 @@ export default function ChildDetailPage() {
           <Link href="/parent/children">
             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground -ml-2">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour à la liste
+              {tx("screens.common.retourALaListe")}
             </Button>
           </Link>
 
@@ -165,7 +166,7 @@ export default function ChildDetailPage() {
                   {child.date_of_birth && (
                     <span className="flex items-center gap-1.5">
                       <Calendar className="h-4 w-4" />
-                      Né(e) le {fmtDate(child.date_of_birth)}
+                      {txn("screens.parent.children.pChildId.page.neELe", { date_of_birth: fmtDate(child.date_of_birth) })}
                     </span>
                   )}
                 </div>
@@ -174,19 +175,19 @@ export default function ChildDetailPage() {
                 <Link href={`/parent/children/${childId}/schedule`}>
                   <Button variant="outline" size="sm">
                     <Clock className="h-4 w-4 mr-2" />
-                    Emploi du temps
+                    {tx("screens.common.emploiDuTemps")}
                   </Button>
                 </Link>
                 <Link href="/parent/homework">
                   <Button variant="outline" size="sm">
                     <BookOpen className="h-4 w-4 mr-2" />
-                    Devoirs & notes
+                    {tx("screens.parent.children.pChildId.page.devoirsNotes")}
                   </Button>
                 </Link>
                 <Link href="/parent/messages">
                   <Button size="sm" className="bg-emerald-600 hover:bg-emerald-500 text-white">
                     <MessageSquare className="h-4 w-4 mr-2" />
-                    Contacter
+                    {tx("screens.parent.children.pChildId.page.contacter")}
                   </Button>
                 </Link>
               </div>
@@ -204,9 +205,9 @@ export default function ChildDetailPage() {
         ) : childrenQuery.isError ? (
           <Card className="border-red-500/30 bg-red-500/5">
             <CardContent className="pt-6 text-center py-8">
-              <p className="text-red-400 font-medium">Erreur lors du chargement</p>
+              <p className="text-red-400 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
               <p className="text-muted-foreground text-sm mt-2">
-                {(childrenQuery.error as Error)?.message ?? "Impossible de charger l'enfant."}
+                {(childrenQuery.error as Error)?.message ?? tx("screens.parent.children.pChildId.page.impossibleDeChargerLEnfant")}
               </p>
             </CardContent>
           </Card>
@@ -214,7 +215,7 @@ export default function ChildDetailPage() {
           <Card>
             <CardContent className="pt-6 text-center py-8">
               <p className="text-muted-foreground">
-                Enfant non trouvé ou non rattaché à votre compte.
+                {tx("screens.parent.children.pChildId.page.enfantNonTrouveOuNonRattache")}
               </p>
             </CardContent>
           </Card>
@@ -258,7 +259,7 @@ function AttendanceSection({ childId }: { childId: string }) {
     <section>
       <div className="flex items-center gap-2 mb-4">
         <CalendarCheck className="h-5 w-5 text-emerald-400" />
-        <h2 className="text-xl font-bold text-foreground">Présences & absences</h2>
+        <h2 className="text-xl font-bold text-foreground">{tx("screens.common.presencesAbsences")}</h2>
       </div>
 
       {toutes.length > 0 && <div className="mb-4">{barre}</div>}
@@ -272,25 +273,23 @@ function AttendanceSection({ childId }: { childId: string }) {
           <CardContent className="flex items-center gap-3 py-8 text-red-300">
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="text-sm">
-              {(query.error as Error)?.message ?? "Impossible de charger les présences."}
+              {(query.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesPresences")}
             </p>
           </CardContent>
         </Card>
       ) : (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <AttStat icon={<CheckCircle2 className="h-5 w-5 text-emerald-400" />} label="Présences" value={stats.present} />
-            <AttStat icon={<XCircle className="h-5 w-5 text-red-400" />} label="Absences" value={stats.absent} />
-            <AttStat icon={<Timer className="h-5 w-5 text-amber-400" />} label="Retards" value={stats.retard} />
-            <AttStat icon={<ShieldCheck className="h-5 w-5 text-sky-400" />} label="Excusés" value={stats.excuse} />
+            <AttStat icon={<CheckCircle2 className="h-5 w-5 text-emerald-400" />} label={tx("screens.common.presences")} value={stats.present} />
+            <AttStat icon={<XCircle className="h-5 w-5 text-red-400" />} label={tx("screens.common.absences")} value={stats.absent} />
+            <AttStat icon={<Timer className="h-5 w-5 text-amber-400" />} label={tx("screens.common.retards")} value={stats.retard} />
+            <AttStat icon={<ShieldCheck className="h-5 w-5 text-sky-400" />} label={tx("screens.common.excuses")} value={stats.excuse} />
           </div>
 
           {stats.taux != null && (
             <p className="text-sm text-muted-foreground">
-              Taux de présence :{" "}
-              <span className="font-semibold text-foreground">{stats.taux}%</span> sur{" "}
-              {stats.pointes} séance{stats.pointes > 1 ? "s" : ""} pointée
-              {stats.pointes > 1 ? "s" : ""}.
+              {tx("screens.common.tauxDePresence2")}{" "}
+              <span className="font-semibold text-foreground">{stats.taux}%</span> {txn("screens.common.surSeancePointee", { pointes: stats.pointes, value: stats.pointes > 1 ? "s" : "" })}
             </p>
           )}
 
@@ -298,10 +297,10 @@ function AttendanceSection({ childId }: { childId: string }) {
             <Card>
               <CardContent className="py-12 text-center text-muted-foreground">
                 {toutes.length === 0
-                  ? "Aucun pointage de présence pour le moment."
+                  ? tx("screens.common.aucunPointageDePresencePourLe")
                   : records.length === 0
-                    ? "Aucune séance pour les filtres sélectionnés."
-                    : "Aucun pointage de présence sur cette sélection."}
+                    ? tx("screens.common.aucuneSeancePourLesFiltresSelectionnes")
+                    : tx("screens.common.aucunPointageDePresenceSurCette")}
               </CardContent>
             </Card>
           ) : (
@@ -311,10 +310,10 @@ function AttendanceSection({ childId }: { childId: string }) {
                   <table className="min-w-full text-sm border-collapse">
                     <thead>
                       <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                        <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">Date</th>
-                        <th className="px-3 py-2.5 text-left font-medium">Matière (ECUE)</th>
-                        <th className="px-3 py-2.5 text-left font-medium">Unité (UE)</th>
-                        <th className="px-3 py-2.5 text-center font-medium">Statut</th>
+                        <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.date")}</th>
+                        <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.matiereEcue")}</th>
+                        <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.uniteUe")}</th>
+                        <th className="px-3 py-2.5 text-center font-medium">{tx("screens.common.statut")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -405,12 +404,12 @@ function NotesSection({ childId }: { childId: string }) {
       <div className="flex items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <Award className="h-5 w-5 text-emerald-400" />
-          <h2 className="text-xl font-bold text-foreground">Historique des notes</h2>
+          <h2 className="text-xl font-bold text-foreground">{tx("screens.common.historiqueDesNotes")}</h2>
         </div>
         <Link href="/parent/homework">
           <Button variant="outline" size="sm">
             <BookOpen className="h-4 w-4 mr-2" />
-            Détail des devoirs
+            {tx("screens.parent.children.pChildId.page.detailDesDevoirs")}
           </Button>
         </Link>
       </div>
@@ -426,7 +425,7 @@ function NotesSection({ childId }: { childId: string }) {
           <CardContent className="flex items-center gap-3 py-8 text-red-300">
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="text-sm">
-              {(semestresQuery.error as Error)?.message ?? "Impossible de charger les notes."}
+              {(semestresQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesNotes")}
             </p>
           </CardContent>
         </Card>
@@ -434,8 +433,8 @@ function NotesSection({ childId }: { childId: string }) {
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
             {semestres.length === 0
-              ? "Aucune note disponible : l'enfant n'est inscrit à aucun semestre pour l'instant."
-              : "Aucun semestre pour les filtres sélectionnés."}
+              ? tx("screens.parent.children.pChildId.page.aucuneNoteDisponibleLEnfantN")
+              : tx("screens.common.aucunSemestrePourLesFiltresSelectionnes")}
           </CardContent>
         </Card>
       ) : (
@@ -482,10 +481,10 @@ function SemesterOverview({ childId, semestre }: { childId: string; semestre: an
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">
               <TrendingUp className="h-3.5 w-3.5 mr-1" />
-              Moyenne {fmtNote(bulletin.moyenne_session)} · {appreciation(bulletin.moyenne_session)}
+              {txn("screens.parent.children.pChildId.page.moyenne", { moyenne_session: fmtNote(bulletin.moyenne_session), moyenne_session2: appreciation(bulletin.moyenne_session) })}
             </Badge>
             <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">
-              {bulletin.credits_valides ?? 0}/{bulletin.credits_total ?? 0} crédits
+              {txn("screens.common.credits3", { value: bulletin.credits_valides ?? 0, value2: bulletin.credits_total ?? 0 })}
             </Badge>
             <DecisionBadge decision={bulletin.decision} />
           </div>
@@ -500,21 +499,21 @@ function SemesterOverview({ childId, semestre }: { childId: string; semestre: an
         ) : query.isError ? (
           <div className="flex items-center gap-3 px-4 py-8 text-red-300">
             <AlertCircle className="h-5 w-5 shrink-0" />
-            <p className="text-sm">{(query.error as Error)?.message ?? "Erreur."}</p>
+            <p className="text-sm">{(query.error as Error)?.message ?? tx("screens.common.erreur6")}</p>
           </div>
         ) : ues.length === 0 ? (
           <div className="px-4 py-10 text-center text-muted-foreground text-sm">
-            Aucune note disponible pour ce semestre pour l'instant.
+            {tx("screens.common.aucuneNoteDisponiblePourCeSemestre")}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5 text-left font-medium">Unité d'enseignement</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Moyenne /20</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Crédits</th>
-                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">Statut</th>
+                  <th className="px-4 py-2.5 text-left font-medium">{tx("screens.common.uniteDEnseignement")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.parent.children.pChildId.page.moyenne20")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.credits2")}</th>
+                  <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">{tx("screens.common.statut")}</th>
                 </tr>
               </thead>
               <tbody>

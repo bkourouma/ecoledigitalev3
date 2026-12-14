@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Button } from '@/components/ui/button';
@@ -236,7 +237,7 @@ export function MaterialsUpload({
             i.id === item.id ? { 
               ...i, 
               status: 'error' as const, 
-              error: error instanceof Error ? error.message : 'Upload failed'
+              error: error instanceof Error ? error.message : tx("screens.common.uploadFailed")
             } : i
           )
         );
@@ -262,7 +263,7 @@ export function MaterialsUpload({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Upload className="h-5 w-5" />
-          Upload Course Materials
+          {tx("screens.components.materials.materialsUpload.uploadCourseMaterials")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -281,14 +282,14 @@ export function MaterialsUpload({
           <input {...getInputProps()} />
           <Upload className="h-12 w-12 mx-auto mb-4 text-gray-400" />
           {isDragActive ? (
-            <p className="text-blue-600">Drop the files here...</p>
+            <p className="text-blue-600">{tx("screens.components.materials.materialsUpload.dropTheFilesHere")}</p>
           ) : (
             <div>
               <p className="text-lg font-medium text-gray-900 mb-2">
-                Drag & drop files here, or click to select
+                {tx("screens.components.materials.materialsUpload.dragDropFilesHereOrClick")}
               </p>
               <p className="text-sm text-gray-500">
-                Supports PDF, PowerPoint, Images, and Videos (max {maxFiles} files)
+                {txn("screens.components.materials.materialsUpload.supportsPdfPowerpointImagesAndVideos", { maxFiles })}
               </p>
             </div>
           )}
@@ -298,7 +299,7 @@ export function MaterialsUpload({
         {uploadItems.length > 0 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-medium">Files to Upload</h3>
+              <h3 className="text-lg font-medium">{tx("screens.components.materials.materialsUpload.filesToUpload")}</h3>
               <div className="flex gap-2">
                 {hasCompletedItems && (
                   <Button
@@ -307,7 +308,7 @@ export function MaterialsUpload({
                     onClick={clearCompleted}
                     disabled={isUploading}
                   >
-                    Clear Completed
+                    {tx("screens.components.materials.materialsUpload.clearCompleted")}
                   </Button>
                 )}
                 {hasPendingItems && (
@@ -317,7 +318,7 @@ export function MaterialsUpload({
                     className="flex items-center gap-2"
                   >
                     {isUploading && <Loader2 className="h-4 w-4 animate-spin" />}
-                    Téléverser les fichiers
+                    {tx("screens.components.materials.materialsUpload.televerserLesFichiers")}
                   </Button>
                 )}
               </div>
@@ -334,7 +335,7 @@ export function MaterialsUpload({
                   <div className="flex-1 space-y-2">
                     <div className="flex items-center gap-2">
                       <Label htmlFor={`title-${item.id}`} className="text-sm font-medium">
-                        Title:
+                        {tx("screens.components.materials.materialsUpload.title")}
                       </Label>
                       <Input
                         id={`title-${item.id}`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Card,
@@ -115,7 +116,7 @@ export default function OnlineEvaluationSubmission({
         },
       });
     } catch (error) {
-      setSaveError(error instanceof Error ? error.message : 'Erreur lors de la sauvegarde');
+      setSaveError(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSauvegarde"));
     } finally {
       setIsSaving(false);
     }
@@ -132,7 +133,7 @@ export default function OnlineEvaluationSubmission({
       // Show review modal
       setShowReviewModal(true);
     } catch (error) {
-      setSaveError(error instanceof Error ? error.message : 'Erreur lors de la sauvegarde');
+      setSaveError(error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLaSauvegarde"));
     }
   }, [submission, saveProgress]);
 
@@ -198,7 +199,7 @@ export default function OnlineEvaluationSubmission({
           answers: {},
         });
       } catch (error) {
-        setSaveError(error instanceof Error ? error.message : 'Erreur lors du démarrage');
+        setSaveError(error instanceof Error ? error.message : tx("screens.components.assignments.onlineEvaluationSubmission.erreurLorsDuDemarrage"));
       }
     }
   };
@@ -287,11 +288,11 @@ export default function OnlineEvaluationSubmission({
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="true" id={`${question.id}-true`} />
-              <Label htmlFor={`${question.id}-true`}>Vrai</Label>
+              <Label htmlFor={`${question.id}-true`}>{tx("screens.common.vrai")}</Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="false" id={`${question.id}-false`} />
-              <Label htmlFor={`${question.id}-false`}>Faux</Label>
+              <Label htmlFor={`${question.id}-false`}>{tx("screens.common.faux")}</Label>
             </div>
           </RadioGroup>
         );
@@ -301,7 +302,7 @@ export default function OnlineEvaluationSubmission({
           <Input
             value={answer || ''}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder="Votre réponse..."
+            placeholder={tx("screens.common.votreReponse2")}
             disabled={disabled || submission?.status !== 'in_progress'}
           />
         );
@@ -311,14 +312,14 @@ export default function OnlineEvaluationSubmission({
           <Textarea
             value={answer || ''}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder="Complétez votre réponse..."
+            placeholder={tx("screens.components.assignments.onlineEvaluationSubmission.completezVotreReponse")}
             className="min-h-[100px]"
             disabled={disabled || submission?.status !== 'in_progress'}
           />
         );
 
       default:
-        return <p className="text-gray-500">Type de question non supporté</p>;
+        return <p className="text-gray-500">{tx("screens.common.typeDeQuestionNonSupporte")}</p>;
     }
   };
 
@@ -332,7 +333,7 @@ export default function OnlineEvaluationSubmission({
         <CardContent className="p-6">
           <div className="flex items-center justify-center py-8">
             <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-            <span className="ml-2">Chargement de l'évaluation...</span>
+            <span className="ml-2">{tx("screens.components.assignments.onlineEvaluationSubmission.chargementDeLEvaluation")}</span>
           </div>
         </CardContent>
       </Card>
@@ -346,13 +347,13 @@ export default function OnlineEvaluationSubmission({
           <div className="text-center py-8">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Erreur de chargement
+              {tx("screens.common.erreurDeChargement")}
             </h3>
             <p className="text-gray-600 mb-4">
-              {questionsError.message || 'Impossible de charger les questions de l\'évaluation.'}
+              {questionsError.message || tx("screens.components.assignments.onlineEvaluationSubmission.impossibleDeChargerLesQuestionsDe")}
             </p>
             <Button onClick={() => window.location.reload()}>
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -366,7 +367,7 @@ export default function OnlineEvaluationSubmission({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Play className="h-5 w-5 text-emerald-600" />
-            Évaluation en ligne
+            {tx("screens.common.evaluationEnLigne")}
           </CardTitle>
           <div className="text-sm text-muted-foreground">
             {assignmentInfo && (
@@ -376,15 +377,13 @@ export default function OnlineEvaluationSubmission({
                   {assignmentInfo.course_code} - {assignmentInfo.course_name}
                 </div>
                 <div className="text-sm">
-                  {finalQuestions.length} questions • {questionsMeta?.total_points || 0} points
-                  {timeLimit && ` • Temps limite: ${timeLimit} minutes`}
+                  {txn("screens.components.assignments.onlineEvaluationSubmission.questionsPoints", { finalQuestionsLength: finalQuestions.length, value: questionsMeta?.total_points || 0, value2: timeLimit && (" " + tx("screens.components.assignments.onlineEvaluationSubmission.tempsLimiteMinutes", { timeLimit })) })}
                 </div>
               </div>
             )}
             {!assignmentInfo && (
               <>
-                Cette évaluation contient {finalQuestions.length} questions.
-                {timeLimit && ` Temps limite: ${timeLimit} minutes.`}
+                {txn("screens.components.assignments.onlineEvaluationSubmission.cetteEvaluationContientQuestions", { finalQuestionsLength: finalQuestions.length, value: timeLimit && (" " + tx("screens.components.assignments.onlineEvaluationSubmission.tempsLimiteMinutes2", { timeLimit })) })}
               </>
             )}
           </div>
@@ -392,10 +391,9 @@ export default function OnlineEvaluationSubmission({
         <CardContent className="space-y-4">
           <div className="text-center py-8">
             <Play className="h-16 w-16 text-emerald-600 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">Prêt à commencer ?</h3>
+            <h3 className="text-lg font-semibold mb-2">{tx("screens.components.assignments.onlineEvaluationSubmission.pretACommencer")}</h3>
             <p className="text-gray-600 mb-6">
-              Une fois commencée, l'évaluation ne peut pas être mise en pause.
-              {timeLimit && ` Vous aurez ${timeLimit} minutes pour la terminer.`}
+              {txn("screens.components.assignments.onlineEvaluationSubmission.uneFoisCommenceeLEvaluationNe", { value: timeLimit && (" " + tx("screens.components.assignments.onlineEvaluationSubmission.vousAurezMinutesPourLaTerminer", { timeLimit })) })}
             </p>
             <Button
               onClick={handleStart}
@@ -406,12 +404,12 @@ export default function OnlineEvaluationSubmission({
               {createSubmissionMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Démarrage...
+                  {tx("screens.common.demarrage")}
                 </>
               ) : (
                 <>
                   <Play className="h-4 w-4 mr-2" />
-                  Commencer l'évaluation
+                  {tx("screens.common.commencerLEvaluation")}
                 </>
               )}
             </Button>
@@ -428,10 +426,10 @@ export default function OnlineEvaluationSubmission({
           <div className="text-center py-8">
             <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Aucune question disponible
+              {tx("screens.components.assignments.onlineEvaluationSubmission.aucuneQuestionDisponible")}
             </h3>
             <p className="text-gray-600">
-              Cette évaluation ne contient pas encore de questions.
+              {tx("screens.components.assignments.onlineEvaluationSubmission.cetteEvaluationNeContientPasEncore")}
             </p>
           </div>
         </CardContent>
@@ -447,11 +445,11 @@ export default function OnlineEvaluationSubmission({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div>
-                <p className="text-sm text-gray-600">Question {currentQuestionIndex + 1} sur {finalQuestions.length}</p>
+                <p className="text-sm text-gray-600">{txn("screens.components.assignments.onlineEvaluationSubmission.questionSur", { value: currentQuestionIndex + 1, finalQuestionsLength: finalQuestions.length })}</p>
                 <Progress value={progress} className="w-32 mt-1" />
               </div>
               <div className="text-sm text-gray-600">
-                {answeredCount}/{finalQuestions.length} répondues
+                {txn("screens.components.assignments.onlineEvaluationSubmission.repondues", { answeredCount, finalQuestionsLength: finalQuestions.length })}
               </div>
             </div>
             
@@ -469,8 +467,8 @@ export default function OnlineEvaluationSubmission({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
-            <span>Question {currentQuestionIndex + 1}</span>
-            <span className="text-sm font-normal text-gray-600">{currentQuestion?.points} points</span>
+            <span>{txn("screens.common.question", { value: currentQuestionIndex + 1 })}</span>
+            <span className="text-sm font-normal text-gray-600">{txn("screens.components.assignments.onlineEvaluationSubmission.points", { points: currentQuestion?.points })}</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -506,7 +504,7 @@ export default function OnlineEvaluationSubmission({
               disabled={currentQuestionIndex === 0 || disabled || submission?.status !== 'in_progress'}
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Précédent
+              {tx("screens.common.precedent")}
             </Button>
 
             <div className="flex items-center gap-2">
@@ -518,12 +516,12 @@ export default function OnlineEvaluationSubmission({
                 {isSaving ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Sauvegarde...
+                    {tx("screens.common.sauvegarde")}
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4 mr-2" />
-                    Sauvegarder
+                    {tx("screens.common.sauvegarder")}
                   </>
                 )}
               </Button>
@@ -533,7 +531,7 @@ export default function OnlineEvaluationSubmission({
                   onClick={handleNextQuestion}
                   disabled={disabled || submission?.status !== 'in_progress'}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               ) : (
@@ -545,12 +543,12 @@ export default function OnlineEvaluationSubmission({
                   {submitAssignmentMutation.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Soumission...
+                      {tx("screens.common.soumission")}
                     </>
                   ) : (
                     <>
                       <Send className="h-4 w-4 mr-2" />
-                      Soumettre
+                      {tx("screens.common.soumettre")}
                     </>
                   )}
                 </Button>
@@ -574,8 +572,8 @@ export default function OnlineEvaluationSubmission({
           <CheckCircle className="h-4 w-4" />
           <AlertDescription>
             {submission?.status === 'submitted' 
-              ? 'Votre évaluation a été soumise avec succès et est en cours de correction.'
-              : 'Votre évaluation a été corrigée. Consultez l\'onglet Feedback pour voir vos résultats.'
+              ? tx("screens.components.assignments.onlineEvaluationSubmission.votreEvaluationAEteSoumiseAvec")
+              : tx("screens.components.assignments.onlineEvaluationSubmission.votreEvaluationAEteCorrigeeConsultez")
             }
           </AlertDescription>
         </Alert>

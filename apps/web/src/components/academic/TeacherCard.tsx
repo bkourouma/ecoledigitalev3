@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { Teacher, TeacherStatus, ContractType } from "@ecoledigitale/contracts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Badge, Button } from "@ecoledigitale/ui";
@@ -18,9 +19,9 @@ const statusConfig: Record<TeacherStatus, {
   label: string; 
   variant: "default" | "secondary" | "success" | "warning" | "destructive";
 }> = {
-  active: { label: "Actif", variant: "success" },
-  inactive: { label: "Inactif", variant: "secondary" },
-  suspended: { label: "Suspendu", variant: "destructive" },
+  active: { get label() { return tx("screens.common.actif"); }, variant: "success" },
+  inactive: { get label() { return tx("screens.common.inactif"); }, variant: "secondary" },
+  suspended: { get label() { return tx("screens.common.suspendu"); }, variant: "destructive" },
 };
 
 const contractConfig: Record<ContractType, {
@@ -29,7 +30,7 @@ const contractConfig: Record<ContractType, {
 }> = {
   permanent: { label: "CDI", variant: "default" },
   temporary: { label: "CDD", variant: "secondary" },
-  freelance: { label: "Vacataire", variant: "outline" },
+  freelance: { get label() { return tx("screens.common.vacataire"); }, variant: "outline" },
 };
 
 export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: TeacherCardProps) {
@@ -86,7 +87,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
         {teacher.hireDate && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Calendar className="h-4 w-4 text-amber-600" />
-            <span>Embauché le {new Date(teacher.hireDate).toLocaleDateString(formatLocale())}</span>
+            <span>{txn("screens.common.embaucheLe", { value: new Date(teacher.hireDate).toLocaleDateString(formatLocale()) })}</span>
           </div>
         )}
         
@@ -99,7 +100,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
         
         {teacher.specialties && teacher.specialties.length > 0 && (
           <div className="space-y-1">
-            <p className="text-sm font-medium text-slate-800">Spécialités:</p>
+            <p className="text-sm font-medium text-slate-800">{tx("screens.components.academic.teacherCard.specialites")}</p>
             <div className="flex flex-wrap gap-1.5">
               {teacher.specialties.slice(0, 3).map((specialty, index) => (
                 <Badge
@@ -126,7 +127,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
           <div className="space-y-1">
             <p className="text-sm font-medium flex items-center gap-1">
               <Award className="h-4 w-4" />
-              Qualifications:
+              {tx("screens.components.academic.teacherCard.qualifications")}
             </p>
             <ul className="text-sm text-muted-foreground space-y-1">
               {teacher.qualifications.slice(0, 2).map((qualification, index) => (
@@ -137,7 +138,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
               ))}
               {teacher.qualifications.length > 2 && (
                 <li className="text-xs text-muted-foreground">
-                  +{teacher.qualifications.length - 2} autres qualifications...
+                  {txn("screens.components.academic.teacherCard.autresQualifications", { value: teacher.qualifications.length - 2 })}
                 </li>
               )}
             </ul>
@@ -152,7 +153,7 @@ export function TeacherCard({ teacher, onEdit, onView, onDelete, isDeleting }: T
         
         <div className="flex items-center justify-between pt-2 border-t">
           <span className="text-xs text-muted-foreground">
-            Créé le {new Date(teacher.createdAt).toLocaleDateString(formatLocale())}
+            {txn("screens.common.creeLe2", { value: new Date(teacher.createdAt).toLocaleDateString(formatLocale()) })}
           </span>
 
           <div className="flex gap-1">

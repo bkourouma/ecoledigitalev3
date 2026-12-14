@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
@@ -94,11 +95,11 @@ function EvalTypeBadge({ type }: { type: string }) {
 function NatureBadge({ type }: { type: string }) {
   return type === "examen" ? (
     <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-300">
-      Examen
+      {tx("screens.common.examen")}
     </Badge>
   ) : (
     <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-300">
-      Devoir
+      {tx("screens.common.devoir")}
     </Badge>
   );
 }
@@ -239,11 +240,10 @@ export default function TeacherCorrectionsPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-3 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <ClipboardCheck className="h-8 w-8 text-green-500 shrink-0" />
-            Corrections
+            {tx("screens.teacher.corrections.page.corrections")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Tous vos devoirs et examens en attente de correction, toutes filières
-            et unités d'enseignement confondues.
+            {tx("screens.teacher.corrections.page.tousVosDevoirsEtExamensEn")}
           </p>
         </div>
         <Button
@@ -252,7 +252,7 @@ export default function TeacherCorrectionsPage() {
           disabled={filtered.length === 0}
         >
           <Download className="h-4 w-4 mr-2" />
-          Exporter CSV
+          {tx("screens.teacher.corrections.page.exporterCsv")}
         </Button>
       </div>
 
@@ -262,25 +262,25 @@ export default function TeacherCorrectionsPage() {
           <StatCard
             icon={<Hourglass className="h-6 w-6 text-amber-400" />}
             iconBg="bg-amber-500/15"
-            label="Copies à corriger"
+            label={tx("screens.common.copiesACorriger")}
             value={stats.copies}
           />
           <StatCard
             icon={<ClipboardList className="h-6 w-6 text-indigo-400" />}
             iconBg="bg-indigo-500/15"
-            label="Évaluations concernées"
+            label={tx("screens.teacher.corrections.page.evaluationsConcernees")}
             value={stats.evals}
           />
           <StatCard
             icon={<FileText className="h-6 w-6 text-sky-400" />}
             iconBg="bg-sky-500/15"
-            label="Devoirs en attente"
+            label={tx("screens.teacher.corrections.page.devoirsEnAttente")}
             value={stats.devoirs}
           />
           <StatCard
             icon={<GraduationCap className="h-6 w-6 text-purple-400" />}
             iconBg="bg-purple-500/15"
-            label="Examens en attente"
+            label={tx("screens.teacher.corrections.page.examensEnAttente")}
             value={stats.examens}
           />
         </div>
@@ -300,10 +300,10 @@ export default function TeacherCorrectionsPage() {
               >
                 <SelectTrigger>
                   <Layers className="h-4 w-4 mr-2 text-muted-foreground" />
-                  <SelectValue placeholder="Filière" />
+                  <SelectValue placeholder={tx("screens.common.filiere")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>Toutes les filières</SelectItem>
+                  <SelectItem value={ALL}>{tx("screens.common.toutesLesFilieres")}</SelectItem>
                   {filiereOptions.map((f) => (
                     <SelectItem key={f.value} value={f.value}>
                       {f.label}
@@ -317,7 +317,7 @@ export default function TeacherCorrectionsPage() {
                   <SelectValue placeholder="ECUE" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>Toutes les ECUE</SelectItem>
+                  <SelectItem value={ALL}>{tx("screens.teacher.corrections.page.toutesLesEcue")}</SelectItem>
                   {ecueOptions.map((s) => (
                     <SelectItem key={s.value} value={s.value}>
                       {s.label}
@@ -327,12 +327,12 @@ export default function TeacherCorrectionsPage() {
               </Select>
               <Select value={correctionFilter} onValueChange={setCorrectionFilter}>
                 <SelectTrigger>
-                  <SelectValue placeholder="État" />
+                  <SelectValue placeholder={tx("screens.common.etat")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="pending">À corriger</SelectItem>
-                  <SelectItem value="done">Corrigées</SelectItem>
-                  <SelectItem value={ALL}>Toutes</SelectItem>
+                  <SelectItem value="pending">{tx("screens.common.aCorriger")}</SelectItem>
+                  <SelectItem value="done">{tx("screens.common.corrigees")}</SelectItem>
+                  <SelectItem value={ALL}>{tx("screens.common.toutes")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -345,19 +345,19 @@ export default function TeacherCorrectionsPage() {
         <div className="flex items-center justify-center py-16">
           <Loader2 className="h-8 w-8 animate-spin text-green-500" />
           <span className="ml-2 text-lg text-muted-foreground">
-            Chargement des corrections…
+            {tx("screens.teacher.corrections.page.chargementDesCorrections")}
           </span>
         </div>
       ) : query.isError ? (
         <Card>
           <CardContent className="p-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">Erreur</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">{tx("screens.common.erreur")}</h3>
             <p className="text-muted-foreground mb-4">
               {(query.error as Error)?.message ??
-                "Impossible de charger les évaluations."}
+                tx("screens.teacher.corrections.page.impossibleDeChargerLesEvaluations")}
             </p>
-            <Button onClick={() => query.refetch()}>Réessayer</Button>
+            <Button onClick={() => query.refetch()}>{tx("screens.common.reessayer")}</Button>
           </CardContent>
         </Card>
       ) : filtered.length === 0 ? (
@@ -368,13 +368,13 @@ export default function TeacherCorrectionsPage() {
             </div>
             <h3 className="text-xl font-semibold text-foreground">
               {correctionFilter === "pending"
-                ? "Aucune copie en attente de correction"
-                : "Aucune évaluation trouvée"}
+                ? tx("screens.teacher.corrections.page.aucuneCopieEnAttenteDeCorrection")
+                : tx("screens.common.aucuneEvaluationTrouvee")}
             </h3>
             <p className="text-muted-foreground max-w-md">
               {correctionFilter === "pending"
-                ? "Toutes les copies soumises ont été corrigées. Les nouvelles soumissions apparaîtront ici."
-                : "Aucune évaluation ne correspond aux filtres sélectionnés."}
+                ? tx("screens.teacher.corrections.page.toutesLesCopiesSoumisesOntEte")
+                : tx("screens.teacher.corrections.page.aucuneEvaluationNeCorrespondAuxFiltres")}
             </p>
           </CardContent>
         </Card>
@@ -385,14 +385,14 @@ export default function TeacherCorrectionsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-muted-foreground">Évaluation</TableHead>
-                    <TableHead className="text-muted-foreground">Nature</TableHead>
-                    <TableHead className="text-muted-foreground">Filière / UE / ECUE</TableHead>
-                    <TableHead className="text-muted-foreground whitespace-nowrap">Échéance</TableHead>
-                    <TableHead className="text-muted-foreground text-center">Soumis</TableHead>
-                    <TableHead className="text-muted-foreground text-center">Notés</TableHead>
-                    <TableHead className="text-muted-foreground text-center">À corriger</TableHead>
-                    <TableHead className="text-muted-foreground text-right">Action</TableHead>
+                    <TableHead className="text-muted-foreground">{tx("screens.common.evaluation")}</TableHead>
+                    <TableHead className="text-muted-foreground">{tx("screens.common.nature")}</TableHead>
+                    <TableHead className="text-muted-foreground">{tx("screens.teacher.corrections.page.filiereUeEcue")}</TableHead>
+                    <TableHead className="text-muted-foreground whitespace-nowrap">{tx("screens.common.echeance2")}</TableHead>
+                    <TableHead className="text-muted-foreground text-center">{tx("screens.common.soumis")}</TableHead>
+                    <TableHead className="text-muted-foreground text-center">{tx("screens.common.notes3")}</TableHead>
+                    <TableHead className="text-muted-foreground text-center">{tx("screens.common.aCorriger")}</TableHead>
+                    <TableHead className="text-muted-foreground text-right">{tx("screens.common.action")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -445,7 +445,7 @@ export default function TeacherCorrectionsPage() {
                               variant="outline"
                               className="border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
                             >
-                              À jour
+                              {tx("screens.teacher.corrections.page.aJour")}
                             </Badge>
                           ) : (
                             <span className="text-muted-foreground">—</span>
@@ -458,7 +458,7 @@ export default function TeacherCorrectionsPage() {
                             className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
                           >
                             <ClipboardList className="h-4 w-4 mr-1.5" />
-                            Corriger
+                            {tx("screens.common.corriger")}
                           </Button>
                           {a.ue_session_id && (
                             <Button
@@ -466,7 +466,7 @@ export default function TeacherCorrectionsPage() {
                               size="sm"
                               variant="outline"
                               className="ml-1"
-                              title="Ouvrir la session"
+                              title={tx("screens.common.ouvrirLaSession")}
                             >
                               <Link href={`/teacher/courses/${a.ue_session_id}`}>
                                 <ExternalLink className="h-4 w-4" />

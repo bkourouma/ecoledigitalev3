@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Button,
@@ -61,26 +62,26 @@ export function ClasseForm({
     const trimmedCode = code.trim();
 
     if (!filiereId) {
-      setError("La filière est requise.");
+      setError(tx("screens.components.academic.classeForm.laFiliereEstRequise"));
       return;
     }
     if (!trimmedName) {
-      setError("Le nom de la classe est requis.");
+      setError(tx("screens.components.academic.classeForm.leNomDeLaClasseEst"));
       return;
     }
     if (!trimmedCode) {
-      setError("Le code est requis.");
+      setError(tx("screens.components.academic.classeForm.leCodeEstRequis"));
       return;
     }
     if (!cycleId) {
-      setError("Le cycle est requis.");
+      setError(tx("screens.components.academic.classeForm.leCycleEstRequis"));
       return;
     }
 
     try {
       await onSubmit({ filiereId, name: trimmedName, code: trimmedCode, cycleId });
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement de la classe.");
+      setError(err?.message ?? tx("screens.components.academic.classeForm.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -88,51 +89,51 @@ export function ClasseForm({
     <Card className="shadow-lg max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle>
-          {classe ? "Modifier la classe" : "Informations de la classe"}
+          {classe ? tx("screens.common.modifierLaClasse") : tx("screens.common.informationsDeLaClasse")}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1.5">
-            <Label>Cycle *</Label>
+            <Label>{tx("screens.components.academic.classeForm.cycle")}</Label>
             <SearchableSelect
               value={cycleId}
               onChange={setCycleId}
-              placeholder="Sélectionner un cycle"
-              searchPlaceholder="Rechercher un cycle…"
+              placeholder={tx("screens.common.selectionnerUnCycle")}
+              searchPlaceholder={tx("screens.common.rechercherUnCycle")}
               options={cycles.map((cycle) => ({ value: cycle.id, label: cycle.name }))}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label>Filière *</Label>
+            <Label>{tx("screens.common.filiere3")}</Label>
             <SearchableSelect
               value={filiereId}
               onChange={setFiliereId}
-              placeholder="Sélectionner une filière"
-              searchPlaceholder="Rechercher une filière…"
+              placeholder={tx("screens.common.selectionnerUneFiliere")}
+              searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
               options={filieres.map((f) => ({ value: f.id, label: f.name }))}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="classe-name">Nom de la classe *</Label>
+            <Label htmlFor="classe-name">{tx("screens.common.nomDeLaClasse2")}</Label>
             <Input
               id="classe-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ex. : MASTER 2 AUDIT ET CONTROLE DE GESTION"
+              placeholder={tx("screens.components.academic.classeForm.exMaster2AuditEtControle")}
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="classe-code">Code *</Label>
+            <Label htmlFor="classe-code">{tx("screens.common.code4")}</Label>
             <Input
               id="classe-code"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="Ex. : M2ACG"
+              placeholder={tx("screens.components.academic.classeForm.exM2acg")}
               maxLength={20}
               required
             />
@@ -145,7 +146,7 @@ export function ClasseForm({
           <div className="flex justify-end gap-3 pt-2">
             <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
               <X className="h-4 w-4 mr-2" />
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
@@ -153,7 +154,7 @@ export function ClasseForm({
               ) : (
                 <Save className="h-4 w-4 mr-2" />
               )}
-              Enregistrer
+              {tx("screens.common.enregistrer")}
             </Button>
           </div>
         </form>

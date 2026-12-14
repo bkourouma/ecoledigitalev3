@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import type { LucideIcon } from "lucide-react";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -64,7 +65,7 @@ export function StatCard({
             >
               <DeltaIcon className="h-3.5 w-3.5" aria-hidden />
               {flat
-                ? "stable"
+                ? tx("screens.components.owner.charts.statCard.stable")
                 : `${(delta as number) > 0 ? "+" : ""}${(delta as number).toFixed(1)}${deltaSuffix}`}
             </span>
           ) : null}

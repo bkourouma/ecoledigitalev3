@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
@@ -75,7 +76,7 @@ export default function StudentProfilePage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
-          <p className="text-gray-600">Chargement de votre profil...</p>
+          <p className="text-gray-600">{tx("screens.student.profile.page.chargementDeVotreProfil")}</p>
         </div>
       </div>
     );
@@ -102,9 +103,9 @@ export default function StudentProfilePage() {
                 <AlertCircle className="h-8 w-8 text-amber-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Profil etudiant introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.student.profile.page.profilEtudiantIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Ce compte n&apos;est pas encore rattache a une fiche etudiant. Veuillez contacter l&apos;administrateur.
+                  {tx("screens.common.ceCompteNEstPasEncore")}
                 </p>
               </div>
             </div>
@@ -118,7 +119,7 @@ export default function StudentProfilePage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-red-600 mb-4">Erreur lors du chargement de votre profil</p>
+          <p className="text-red-600 mb-4">{tx("screens.student.profile.page.erreurLorsDuChargementDeVotre")}</p>
           <p className="text-gray-600 text-sm">{studentError.message}</p>
         </div>
       </div>
@@ -152,7 +153,7 @@ export default function StudentProfilePage() {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la sauvegarde');
+        throw new Error(tx("screens.common.erreurLorsDeLaSauvegarde"));
       }
 
       // Recharger les données de l'étudiant
@@ -160,7 +161,7 @@ export default function StudentProfilePage() {
       setIsEditing(false);
     } catch (error) {
       console.error('Erreur lors de la sauvegarde:', error);
-      alert('Erreur lors de la sauvegarde. Veuillez réessayer.');
+      alert(tx("screens.student.profile.page.erreurLorsDeLaSauvegardeVeuillez"));
     }
   };
 
@@ -184,7 +185,7 @@ export default function StudentProfilePage() {
   };
 
   const formatDate = (dateString: string | undefined) => {
-    if (!dateString) return 'Non spécifié';
+    if (!dateString) return tx("screens.common.nonSpecifie");
     try {
       return new Date(dateString).toLocaleDateString(formatLocale(), {
         day: 'numeric',
@@ -208,27 +209,27 @@ export default function StudentProfilePage() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                Mon Profil
+                {tx("screens.common.monProfil")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Gérez vos informations personnelles et académiques
+                {tx("screens.student.profile.page.gerezVosInformationsPersonnellesEtAcademique")}
               </p>
             </div>
             <div className="flex items-center space-x-4">
               {!isEditing ? (
                 <Button onClick={() => setIsEditing(true)} className="bg-emerald-600 hover:bg-emerald-700">
                   <Edit className="h-4 w-4 mr-2" />
-                  Modifier
+                  {tx("screens.common.modifier")}
                 </Button>
               ) : (
                 <div className="flex space-x-2">
                   <Button onClick={handleSave} className="bg-emerald-600 hover:bg-emerald-700">
                     <Save className="h-4 w-4 mr-2" />
-                    Sauvegarder
+                    {tx("screens.common.sauvegarder")}
                   </Button>
                   <Button onClick={handleCancel} variant="outline">
                     <X className="h-4 w-4 mr-2" />
-                    Annuler
+                    {tx("screens.common.annuler")}
                   </Button>
                 </div>
               )}
@@ -262,10 +263,10 @@ export default function StudentProfilePage() {
                   )}
                 </div>
                 <h2 className="text-xl font-bold text-white mb-1">
-                  {formData.firstName || (session?.user as any)?.firstName || 'Étudiant'} {formData.lastName || (session?.user as any)?.lastName || ''}
+                  {formData.firstName || (session?.user as any)?.firstName || tx("screens.common.etudiant")} {formData.lastName || (session?.user as any)?.lastName || ''}
                 </h2>
-                <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{formData.program || 'Non spécifié'}</p>
-                <p className="text-sm text-gray-500">N° Étudiant: {formData.studentNumber || 'Non assigné'}</p>
+                <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{formData.program || tx("screens.common.nonSpecifie")}</p>
+                <p className="text-sm text-gray-500">{txn("screens.student.profile.page.nEtudiant", { value: formData.studentNumber || tx("screens.common.nonAssigne") })}</p>
               </CardContent>
             </Card>
 
@@ -274,21 +275,21 @@ export default function StudentProfilePage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-white">
                   <GraduationCap className="h-5 w-5" />
-                  Informations Académiques
+                  {tx("screens.student.profile.page.informationsAcademiques")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Programme</Label>
-                  <p className="text-gray-900">{formData.program || 'Non spécifié'}</p>
+                  <Label className="text-sm font-medium text-gray-600">{tx("screens.common.programme3")}</Label>
+                  <p className="text-gray-900">{formData.program || tx("screens.common.nonSpecifie")}</p>
                 </div>
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Année Académique</Label>
-                  <p className="text-gray-900">{formData.academicYear || 'Non spécifié'}</p>
+                  <Label className="text-sm font-medium text-gray-600">{tx("screens.common.anneeAcademique")}</Label>
+                  <p className="text-gray-900">{formData.academicYear || tx("screens.common.nonSpecifie")}</p>
                 </div>
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Date d'Inscription</Label>
-                  <p className="text-gray-900">{formData.enrollmentDate ? formatDate(formData.enrollmentDate) : 'Non spécifié'}</p>
+                  <Label className="text-sm font-medium text-gray-600">{tx("screens.student.profile.page.dateDInscription")}</Label>
+                  <p className="text-gray-900">{formData.enrollmentDate ? formatDate(formData.enrollmentDate) : tx("screens.common.nonSpecifie")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -300,16 +301,16 @@ export default function StudentProfilePage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-white">
                   <User className="h-5 w-5" />
-                  Informations Personnelles
+                  {tx("screens.common.informationsPersonnelles2")}
                 </CardTitle>
                 <CardDescription>
-                  Vos informations personnelles et de contact
+                  {tx("screens.student.profile.page.vosInformationsPersonnellesEtDeContact")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="firstName">Prénom</Label>
+                    <Label htmlFor="firstName">{tx("screens.common.prenom2")}</Label>
                     {isEditing ? (
                       <Input
                         id="firstName"
@@ -318,11 +319,11 @@ export default function StudentProfilePage() {
                         className="mt-1"
                       />
                     ) : (
-                      <p className="mt-1 text-gray-900">{formData.firstName || (session?.user as any)?.firstName || 'Non spécifié'}</p>
+                      <p className="mt-1 text-gray-900">{formData.firstName || (session?.user as any)?.firstName || tx("screens.common.nonSpecifie")}</p>
                     )}
                   </div>
                   <div>
-                    <Label htmlFor="lastName">Nom</Label>
+                    <Label htmlFor="lastName">{tx("screens.common.nom2")}</Label>
                     {isEditing ? (
                       <Input
                         id="lastName"
@@ -331,7 +332,7 @@ export default function StudentProfilePage() {
                         className="mt-1"
                       />
                     ) : (
-                      <p className="mt-1 text-gray-900">{formData.lastName || (session?.user as any)?.lastName || 'Non spécifié'}</p>
+                      <p className="mt-1 text-gray-900">{formData.lastName || (session?.user as any)?.lastName || tx("screens.common.nonSpecifie")}</p>
                     )}
                   </div>
                 </div>
@@ -350,14 +351,14 @@ export default function StudentProfilePage() {
                       className="mt-1"
                     />
                   ) : (
-                    <p className="mt-1 text-gray-900">{formData.email || session?.user?.email || 'Non spécifié'}</p>
+                    <p className="mt-1 text-gray-900">{formData.email || session?.user?.email || tx("screens.common.nonSpecifie")}</p>
                   )}
                 </div>
 
                 <div>
                   <Label htmlFor="phone" className="flex items-center gap-2">
                     <Phone className="h-4 w-4" />
-                    Téléphone
+                    {tx("screens.common.telephone")}
                   </Label>
                   {isEditing ? (
                     <Input
@@ -367,14 +368,14 @@ export default function StudentProfilePage() {
                       className="mt-1"
                     />
                   ) : (
-                    <p className="mt-1 text-gray-900">{formData.phone || 'Non spécifié'}</p>
+                    <p className="mt-1 text-gray-900">{formData.phone || tx("screens.common.nonSpecifie")}</p>
                   )}
                 </div>
 
                 <div>
                   <Label htmlFor="address" className="flex items-center gap-2">
                     <MapPin className="h-4 w-4" />
-                    Adresse
+                    {tx("screens.common.adresse")}
                   </Label>
                   {isEditing ? (
                     <Input
@@ -384,14 +385,14 @@ export default function StudentProfilePage() {
                       className="mt-1"
                     />
                   ) : (
-                    <p className="mt-1 text-gray-900">{formData.address || 'Non spécifié'}</p>
+                    <p className="mt-1 text-gray-900">{formData.address || tx("screens.common.nonSpecifie")}</p>
                   )}
                 </div>
 
                 <div>
                   <Label htmlFor="dateOfBirth" className="flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
-                    Date de Naissance
+                    {tx("screens.student.profile.page.dateDeNaissance")}
                   </Label>
                   {isEditing ? (
                     <Input
@@ -402,18 +403,18 @@ export default function StudentProfilePage() {
                       className="mt-1"
                     />
                   ) : (
-                    <p className="mt-1 text-gray-900">{formData.dateOfBirth ? formatDate(formData.dateOfBirth) : 'Non spécifié'}</p>
+                    <p className="mt-1 text-gray-900">{formData.dateOfBirth ? formatDate(formData.dateOfBirth) : tx("screens.common.nonSpecifie")}</p>
                   )}
                 </div>
 
                 <div>
                   <Label htmlFor="studentNumber" className="flex items-center gap-2">
                     <CreditCard className="h-4 w-4" />
-                    Numéro Étudiant
+                    {tx("screens.student.profile.page.numeroEtudiant")}
                   </Label>
-                  <p className="mt-1 text-gray-900">{formData.studentNumber || 'Non assigné'}</p>
+                  <p className="mt-1 text-gray-900">{formData.studentNumber || tx("screens.common.nonAssigne")}</p>
                   <p className="text-xs text-gray-500 mt-1">
-                    Le numéro étudiant ne peut pas être modifié
+                    {tx("screens.student.profile.page.leNumeroEtudiantNePeutPas")}
                   </p>
                 </div>
               </CardContent>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,7 +31,7 @@ const TYPE_BADGE: Record<RecipientType, string> = {
 };
 
 const FILTERS: Array<{ value: 'all' | RecipientType; label: string }> = [
-  { value: 'all', label: 'Tous' },
+  { value: 'all', get label() { return tx("screens.common.tous"); } },
   { value: 'parent', label: RECIPIENT_TYPE_LABELS.parent },
   { value: 'teacher', label: RECIPIENT_TYPE_LABELS.teacher },
   { value: 'student', label: RECIPIENT_TYPE_LABELS.student },
@@ -61,11 +62,10 @@ export function EmailInbox({ onReply }: Props) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Inbox className="h-4 w-4 text-primary" />
-          Boîte de réception
+          {tx("screens.common.boiteDeReception")}
         </CardTitle>
         <CardDescription>
-          Messages adressés à l&apos;établissement depuis les espaces parent, enseignant et étudiant.
-          Consultation seule : la réponse se fait par email.
+          {tx("screens.gDashboard.admin.components.messages.emailInbox.messagesAdressesALEtablissementDepuis")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -97,7 +97,7 @@ export function EmailInbox({ onReply }: Props) {
         {isLoading ? (
           <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
-            Chargement des messages reçus…
+            {tx("screens.gDashboard.admin.components.messages.emailInbox.chargementDesMessagesRecus")}
           </div>
         ) : error ? (
           <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
@@ -107,10 +107,9 @@ export function EmailInbox({ onReply }: Props) {
         ) : messages.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-12 text-center">
             <Inbox className="h-10 w-10 text-muted-foreground/40" />
-            <p className="font-medium">Aucun message reçu</p>
+            <p className="font-medium">{tx("screens.gDashboard.admin.components.messages.emailInbox.aucunMessageRecu")}</p>
             <p className="text-sm text-muted-foreground">
-              Les messages envoyés à l&apos;établissement par les parents, les enseignants et les
-              étudiants apparaîtront ici.
+              {tx("screens.gDashboard.admin.components.messages.emailInbox.lesMessagesEnvoyesALEtablissement")}
             </p>
           </div>
         ) : (
@@ -135,13 +134,13 @@ export function EmailInbox({ onReply }: Props) {
                         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <User className="h-3 w-3" />
-                            {message.senderName || 'Expéditeur inconnu'}
+                            {message.senderName || tx("screens.gDashboard.admin.components.messages.emailInbox.expediteurInconnu")}
                           </span>
                           <span className="flex items-center gap-1">
                             <Clock className="h-3 w-3" />
                             {formatDate(message.sentAt)}
                           </span>
-                          {message.childName && <span>Élève : {message.childName}</span>}
+                          {message.childName && <span>{txn("screens.gDashboard.admin.components.messages.emailInbox.eleve", { childName: message.childName })}</span>}
                         </p>
                       </div>
                       <Badge variant="outline" className={`shrink-0 ${TYPE_BADGE[message.senderRole]}`}>
@@ -160,7 +159,7 @@ export function EmailInbox({ onReply }: Props) {
                       </p>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs text-muted-foreground">
-                          {message.senderEmail || 'Aucune adresse email connue'}
+                          {message.senderEmail || tx("screens.gDashboard.admin.components.messages.emailInbox.aucuneAdresseEmailConnue")}
                         </span>
                         {onReply && message.senderEmail && (
                           <Button
@@ -171,7 +170,7 @@ export function EmailInbox({ onReply }: Props) {
                             className="gap-2"
                           >
                             <Reply className="h-4 w-4" />
-                            Répondre par email
+                            {tx("screens.gDashboard.admin.components.messages.emailInbox.repondreParEmail")}
                           </Button>
                         )}
                       </div>
@@ -193,10 +192,10 @@ export function EmailInbox({ onReply }: Props) {
               className="gap-1"
             >
               <ChevronLeft className="h-4 w-4" />
-              Précédent
+              {tx("screens.common.precedent")}
             </Button>
             <span className="text-sm text-muted-foreground">
-              Page {pagination.page} sur {pagination.totalPages} · {pagination.total} message(s)
+              {txn("screens.gDashboard.admin.components.messages.emailInbox.pageSurMessageS", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
             </span>
             <Button
               variant="outline"
@@ -205,7 +204,7 @@ export function EmailInbox({ onReply }: Props) {
               disabled={page >= pagination.totalPages}
               className="gap-1"
             >
-              Suivant
+              {tx("screens.common.suivant")}
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>

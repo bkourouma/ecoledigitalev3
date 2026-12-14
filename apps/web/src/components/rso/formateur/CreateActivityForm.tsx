@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,11 +35,11 @@ import { RSOInstallation } from "@/lib/rso/installations";
 
 // Schema de validation pour activité
 const activityFormSchema = z.object({
-  installationId: z.number().min(1, "L'installation est requise"),
-  type: z.string().min(1, "Le type d'activité est requis"),
-  titre: z.string().min(1, "Le titre est requis").max(255, "Le titre est trop long"),
+  installationId: z.number().min(1, tx("screens.common.lInstallationEstRequise")),
+  type: z.string().min(1, tx("screens.common.leTypeDActiviteEstRequis")),
+  titre: z.string().min(1, tx("screens.common.leTitreEstRequis")).max(255, tx("screens.common.leTitreEstTropLong")),
   description: z.string().optional(),
-  dateActivite: z.string().min(1, "La date de l'activité est requise"),
+  dateActivite: z.string().min(1, tx("screens.common.laDateDeLActiviteEst")),
   statut: z.enum(["planifie", "en_cours", "termine", "annule"]).optional(),
 });
 
@@ -83,7 +84,7 @@ export function CreateActivityForm({
         setActivityTypes(types);
       } catch (error: any) {
         console.error("Error loading activity types:", error);
-        toast.error("Erreur lors du chargement des types d'activités");
+        toast.error(tx("screens.common.erreurLorsDuChargementDesTypes"));
       } finally {
         setLoadingTypes(false);
       }
@@ -105,14 +106,14 @@ export function CreateActivityForm({
         statut: data.statut || "planifie",
       });
 
-      toast.success("Activité créée avec succès");
+      toast.success(tx("screens.components.rso.formateur.createActivityForm.activiteCreeeAvecSucces"));
       form.reset();
       onOpenChange(false);
       onSuccess();
     } catch (error: any) {
       console.error("Error creating activity:", error);
-      setError(error.message || "Erreur lors de la création de l'activité");
-      toast.error(error.message || "Erreur lors de la création de l'activité");
+      setError(error.message || tx("screens.components.rso.formateur.createActivityForm.erreurLorsDeLaCreationDe"));
+      toast.error(error.message || tx("screens.components.rso.formateur.createActivityForm.erreurLorsDeLaCreationDe"));
     } finally {
       setLoading(false);
     }
@@ -122,9 +123,9 @@ export function CreateActivityForm({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Créer une nouvelle activité</DialogTitle>
+          <DialogTitle>{tx("screens.components.rso.formateur.createActivityForm.creerUneNouvelleActivite")}</DialogTitle>
           <DialogDescription>
-            Remplissez les informations pour créer une nouvelle activité de sûreté portuaire
+            {tx("screens.components.rso.formateur.createActivityForm.remplissezLesInformationsPourCreerUne")}
           </DialogDescription>
         </DialogHeader>
 
@@ -141,14 +142,14 @@ export function CreateActivityForm({
               name="installationId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Installation *</FormLabel>
+                  <FormLabel>{tx("screens.components.rso.formateur.createActivityForm.installation")}</FormLabel>
                   <Select
                     onValueChange={(value) => field.onChange(parseInt(value, 10))}
                     value={field.value?.toString()}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner une installation" />
+                        <SelectValue placeholder={tx("screens.common.selectionnerUneInstallation")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -172,19 +173,19 @@ export function CreateActivityForm({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Type d'activité *</FormLabel>
+                  <FormLabel>{tx("screens.components.rso.formateur.createActivityForm.typeDActivite")}</FormLabel>
                   {loadingTypes ? (
                     <div className="flex items-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin" />
                       <span className="text-sm text-muted-foreground">
-                        Chargement des types...
+                        {tx("screens.common.chargementDesTypes")}
                       </span>
                     </div>
                   ) : (
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner un type" />
+                          <SelectValue placeholder={tx("screens.common.selectionnerUnType")} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -206,9 +207,9 @@ export function CreateActivityForm({
               name="titre"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Titre *</FormLabel>
+                  <FormLabel>{tx("screens.common.titre")}</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="Titre de l'activité" />
+                    <Input {...field} placeholder={tx("screens.common.titreDeLActivite")} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -220,7 +221,7 @@ export function CreateActivityForm({
               name="dateActivite"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Date de l'activité *</FormLabel>
+                  <FormLabel>{tx("screens.components.rso.formateur.createActivityForm.dateDeLActivite")}</FormLabel>
                   <FormControl>
                     <Input
                       type="datetime-local"
@@ -237,21 +238,21 @@ export function CreateActivityForm({
               name="statut"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Statut</FormLabel>
+                  <FormLabel>{tx("screens.common.statut")}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     value={field.value || "planifie"}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner un statut" />
+                        <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="planifie">Planifié</SelectItem>
-                      <SelectItem value="en_cours">En cours</SelectItem>
-                      <SelectItem value="termine">Terminé</SelectItem>
-                      <SelectItem value="annule">Annulé</SelectItem>
+                      <SelectItem value="planifie">{tx("screens.common.planifie")}</SelectItem>
+                      <SelectItem value="en_cours">{tx("screens.common.enCours")}</SelectItem>
+                      <SelectItem value="termine">{tx("screens.common.termine")}</SelectItem>
+                      <SelectItem value="annule">{tx("screens.common.annule")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -264,11 +265,11 @@ export function CreateActivityForm({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{tx("screens.common.description")}</FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
-                      placeholder="Description détaillée de l'activité"
+                      placeholder={tx("screens.common.descriptionDetailleeDeLActivite")}
                       rows={4}
                     />
                   </FormControl>
@@ -284,16 +285,16 @@ export function CreateActivityForm({
                 onClick={() => onOpenChange(false)}
                 disabled={loading}
               >
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button type="submit" disabled={loading}>
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Création...
+                    {tx("screens.common.creation")}
                   </>
                 ) : (
-                  "Créer l'activité"
+                  tx("screens.components.rso.formateur.createActivityForm.creerLActivite")
                 )}
               </Button>
             </div>

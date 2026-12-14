@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -141,8 +142,8 @@ export default function OwnerDashboardPage() {
    * une décision sur le mauvais périmètre.
    */
   const titreCourbe = anneeScolaire
-    ? `Encaissements de l'année ${pulse.data?.academicYearLabel ?? ""}`.trim()
-    : "Encaissements des 12 derniers mois";
+    ? tx("screens.owner.dashboard.page.encaissementsDeLAnnee", { value: pulse.data?.academicYearLabel ?? "" }).trim()
+    : tx("screens.owner.dashboard.page.encaissementsDes12DerniersMois");
 
   /**
    * « Situation au JJ/MM/AAAA » : une page, les huit chiffres puis les deux
@@ -225,9 +226,9 @@ export default function OwnerDashboardPage() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Tableau de bord"
-        question="Comment va l'école, là, maintenant ?"
-        precision="Scolaire et professionnel consolidés. L'année couverte est annoncée sous les indicateurs."
+        title={tx("screens.common.tableauDeBord2")}
+        question={tx("screens.owner.dashboard.page.commentVaLEcoleLaMaintenant")}
+        precision={tx("screens.owner.dashboard.page.scolaireEtProfessionnelConsolidesLAnnee")}
         pdf={construireRapport}
       />
 
@@ -235,12 +236,12 @@ export default function OwnerDashboardPage() {
 
       <LineChartCard
         title={titreCourbe}
-        subtitle="Comparés au même mois l'an dernier — le calendrier scolaire est trop saisonnier pour qu'un écart au mois précédent veuille dire quelque chose."
+        subtitle={tx("screens.owner.dashboard.page.comparesAuMemeMoisLAn")}
         data={courbe}
         categoryKey="mois"
         series={[
-          { key: "total", label: "Encaissé", color: VIZ_SERIES[0] },
-          { key: "totalAnneePrecedente", label: "Même mois N-1", color: VIZ_SERIES[1] },
+          { key: "total", label: tx("screens.common.encaisse"), color: VIZ_SERIES[0] },
+          { key: "totalAnneePrecedente", label: tx("screens.owner.dashboard.page.memeMoisN1"), color: VIZ_SERIES[1] },
         ]}
         valueFormatter={formatFcfa}
         axisFormatter={formatFcfaCompact}
@@ -249,14 +250,14 @@ export default function OwnerDashboardPage() {
       <Card>
           <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
             <div>
-              <CardTitle className="text-base">Où se concentre le reste à recouvrer</CardTitle>
+              <CardTitle className="text-base">{tx("screens.owner.dashboard.page.ouSeConcentreLeResteA")}</CardTitle>
               <p className="mt-1 text-sm text-muted-foreground">
-                Les {TOP_FILIERES} filières qui pèsent le plus, classées par montant échu.
+                {txn("screens.owner.dashboard.page.lesFilieresQuiPesentLePlus", { topFilieres: TOP_FILIERES })}
               </p>
             </div>
             <Button variant="ghost" size="sm" asChild>
               <Link href="/owner/finances/tresorerie">
-                Détail
+                {tx("screens.owner.dashboard.page.detail")}
                 <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
@@ -265,9 +266,9 @@ export default function OwnerDashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Filière</TableHead>
-                  <TableHead className="text-right">À échoir</TableHead>
-                  <TableHead className="text-right">Échu</TableHead>
+                  <TableHead>{tx("screens.common.filiere")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.dashboard.page.aEchoir")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.dashboard.page.echu")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -275,10 +276,10 @@ export default function OwnerDashboardPage() {
                   <TableRow>
                     <TableCell colSpan={3} className="text-sm text-muted-foreground">
                       {tresorerie.isLoading
-                        ? "Chargement…"
+                        ? tx("screens.common.chargement")
                         : anneeScolaire
-                          ? "Rien à recouvrer sur cette année."
-                          : "Rien à recouvrer sur les douze derniers mois."}
+                          ? tx("screens.owner.dashboard.page.rienARecouvrerSurCetteAnnee")
+                          : tx("screens.owner.dashboard.page.rienARecouvrerSurLesDouze")}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -299,8 +300,7 @@ export default function OwnerDashboardPage() {
                     {autres.count > 0 && (
                       <TableRow>
                         <TableCell className="text-muted-foreground">
-                          {autres.count} autre{autres.count > 1 ? "s" : ""} filière
-                          {autres.count > 1 ? "s" : ""}
+                          {txn("screens.owner.dashboard.page.autreFiliere", { autresCount: autres.count, value: autres.count > 1 ? "s" : "" })}
                         </TableCell>
                         <TableCell />
                         <TableCell className="text-right tabular-nums text-muted-foreground">
@@ -309,7 +309,7 @@ export default function OwnerDashboardPage() {
                       </TableRow>
                     )}
                     <TableRow>
-                      <TableCell className="font-semibold">Total échu</TableCell>
+                      <TableCell className="font-semibold">{tx("screens.owner.dashboard.page.totalEchu")}</TableCell>
                       <TableCell />
                       <TableCell className="text-right tabular-nums font-semibold">
                         {formatFcfa(totalEchu)}

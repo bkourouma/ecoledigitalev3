@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { 
   BarChart3, 
   BookOpen, 
@@ -24,41 +25,41 @@ export interface NavigationItem {
 const navigationByRole = {
   admin: [
     { 
-      label: "Tableau de bord", 
+      get label() { return tx("screens.common.tableauDeBord2"); }, 
       icon: BarChart3, 
       href: "/dashboard",
       color: "text-blue-500"
     },
     { 
-      label: "Gestion des cours", 
+      get label() { return tx("screens.lib.hooks.useNavigation.gestionDesCours"); }, 
       icon: BookOpen, 
       href: "/courses",
       color: "text-blue-500",
       children: [
-        { label: "Tous les cours", icon: BookOpen, href: "/courses", color: "text-blue-400" },
-        { label: "Créer un cours", icon: BookOpen, href: "/courses/create", color: "text-blue-400" },
-        { label: "Catégories", icon: BookOpen, href: "/courses/categories", color: "text-blue-400" }
+        { get label() { return tx("screens.common.tousLesCours"); }, icon: BookOpen, href: "/courses", color: "text-blue-400" },
+        { get label() { return tx("screens.lib.hooks.useNavigation.creerUnCours"); }, icon: BookOpen, href: "/courses/create", color: "text-blue-400" },
+        { get label() { return tx("screens.lib.hooks.useNavigation.categories"); }, icon: BookOpen, href: "/courses/categories", color: "text-blue-400" }
       ]
     },
     { 
-      label: "Utilisateurs", 
+      get label() { return tx("screens.common.utilisateurs"); }, 
       icon: Users, 
       href: "/users",
       color: "text-blue-500",
       children: [
-        { label: "Étudiants", icon: GraduationCap, href: "/users/students", color: "text-blue-400" },
-        { label: "Parents", icon: Users, href: "/users/parents", color: "text-blue-400" },
-        { label: "Enseignants", icon: User, href: "/users/teachers", color: "text-blue-400" }
+        { get label() { return tx("screens.common.etudiants"); }, icon: GraduationCap, href: "/users/students", color: "text-blue-400" },
+        { get label() { return tx("screens.common.parents"); }, icon: Users, href: "/users/parents", color: "text-blue-400" },
+        { get label() { return tx("screens.common.enseignants"); }, icon: User, href: "/users/teachers", color: "text-blue-400" }
       ]
     },
     { 
-      label: "Rapports", 
+      get label() { return tx("screens.common.rapports"); }, 
       icon: FileText, 
       href: "/reports",
       color: "text-blue-500"
     },
     { 
-      label: "Paramètres", 
+      get label() { return tx("screens.common.parametres"); }, 
       icon: Settings, 
       href: "/settings",
       color: "text-blue-500"
@@ -66,36 +67,36 @@ const navigationByRole = {
   ],
   student: [
     { 
-      label: "Accueil", 
+      get label() { return tx("screens.common.accueil"); }, 
       icon: Home, 
       href: "/dashboard",
       color: "text-emerald-500"
     },
     { 
-      label: "Mes cours", 
+      get label() { return tx("screens.common.mesCours2"); }, 
       icon: BookOpen, 
       href: "/courses",
       color: "text-emerald-500",
       children: [
-        { label: "Cours actifs", icon: Play, href: "/courses/active", color: "text-emerald-400" },
-        { label: "Cours terminés", icon: BookOpen, href: "/courses/completed", color: "text-emerald-400" },
-        { label: "Favoris", icon: BookOpen, href: "/courses/favorites", color: "text-emerald-400" }
+        { get label() { return tx("screens.common.coursActifs"); }, icon: Play, href: "/courses/active", color: "text-emerald-400" },
+        { get label() { return tx("screens.lib.hooks.useNavigation.coursTermines"); }, icon: BookOpen, href: "/courses/completed", color: "text-emerald-400" },
+        { get label() { return tx("screens.lib.hooks.useNavigation.favoris"); }, icon: BookOpen, href: "/courses/favorites", color: "text-emerald-400" }
       ]
     },
     { 
-      label: "E-learning", 
+      get label() { return tx("screens.common.eLearning"); }, 
       icon: Play, 
       href: "/elearning",
       color: "text-emerald-500"
     },
     { 
-      label: "Mes notes", 
+      get label() { return tx("screens.common.mesNotes"); }, 
       icon: GraduationCap, 
       href: "/grades",
       color: "text-emerald-500"
     },
     { 
-      label: "Profil", 
+      get label() { return tx("screens.common.profil"); }, 
       icon: User, 
       href: "/profile",
       color: "text-emerald-500"
@@ -103,37 +104,37 @@ const navigationByRole = {
   ],
   parent: [
     { 
-      label: "Tableau de bord", 
+      get label() { return tx("screens.common.tableauDeBord2"); }, 
       icon: Home, 
       href: "/dashboard",
       color: "text-orange-500"
     },
     { 
-      label: "Suivi enfant", 
+      get label() { return tx("screens.lib.hooks.useNavigation.suiviEnfant"); }, 
       icon: Users, 
       href: "/children",
       color: "text-orange-500",
       children: [
-        { label: "Progression", icon: BarChart3, href: "/children/progress", color: "text-orange-400" },
-        { label: "Emploi du temps", icon: FileText, href: "/children/schedule", color: "text-orange-400" },
-        { label: "Absences", icon: FileText, href: "/children/absences", color: "text-orange-400" }
+        { get label() { return tx("screens.common.progression2"); }, icon: BarChart3, href: "/children/progress", color: "text-orange-400" },
+        { get label() { return tx("screens.common.emploiDuTemps"); }, icon: FileText, href: "/children/schedule", color: "text-orange-400" },
+        { get label() { return tx("screens.common.absences"); }, icon: FileText, href: "/children/absences", color: "text-orange-400" }
       ]
     },
     { 
-      label: "Cours & devoirs", 
+      get label() { return tx("screens.lib.hooks.useNavigation.coursDevoirs"); }, 
       icon: BookOpen, 
       href: "/homework",
       color: "text-orange-500"
     },
     { 
-      label: "Communications", 
+      get label() { return tx("screens.common.communications"); }, 
       icon: MessageCircle, 
       href: "/messages",
       color: "text-orange-500",
       badge: 3
     },
     { 
-      label: "Paramètres", 
+      get label() { return tx("screens.common.parametres"); }, 
       icon: Settings, 
       href: "/settings",
       color: "text-orange-500"
@@ -144,15 +145,15 @@ const navigationByRole = {
 // Role badge configurations
 export const roleBadges = {
   admin: {
-    label: "Administrateur",
+    get label() { return tx("screens.common.administrateur"); },
     className: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
   },
   student: {
-    label: "Étudiant",
+    get label() { return tx("screens.common.etudiant"); },
     className: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
   },
   parent: {
-    label: "Parent",
+    get label() { return tx("screens.common.parent"); },
     className: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200"
   }
 } as const;

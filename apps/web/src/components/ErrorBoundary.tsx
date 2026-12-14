@@ -5,6 +5,7 @@
  * Specifically designed to handle key duplication errors and other rendering issues.
  */
 
+import { tx } from "@/platform/i18n/tx";
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { Button } from '@ecoledigitale/ui';
@@ -66,17 +67,17 @@ class ErrorBoundary extends Component<Props, State> {
           <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              Oops! Une erreur s'est produite
+              {tx("screens.components.errorBoundary.oopsUneErreurSEstProduite")}
             </h2>
             <p className="text-gray-600 mb-4">
-              Une erreur inattendue s'est produite lors du chargement de cette page.
+              {tx("screens.components.errorBoundary.uneErreurInattendueSEstProduite")}
             </p>
             
             {/* Show error details in development */}
             {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="text-left bg-gray-100 rounded p-3 mb-4">
                 <summary className="cursor-pointer font-medium text-sm">
-                  Détails de l'erreur (développement)
+                  {tx("screens.components.errorBoundary.detailsDeLErreurDeveloppement")}
                 </summary>
                 <pre className="text-xs mt-2 overflow-auto">
                   {this.state.error.toString()}
@@ -91,13 +92,13 @@ class ErrorBoundary extends Component<Props, State> {
                 className="flex items-center gap-2"
               >
                 <RefreshCw className="h-4 w-4" />
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => window.location.reload()}
               >
-                Recharger la page
+                {tx("screens.common.rechargerLaPage")}
               </Button>
             </div>
           </div>
@@ -134,7 +135,7 @@ export function withErrorBoundary<P extends object>(
     </ErrorBoundary>
   );
 
-  WrappedComponent.displayName = `withErrorBoundary(${Component.displayName || Component.name})`;
+  WrappedComponent.displayName = tx("screens.components.errorBoundary.witherrorboundary", { value: Component.displayName || Component.name });
   
   return WrappedComponent;
 }

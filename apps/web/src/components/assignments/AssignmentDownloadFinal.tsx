@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadFinal({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -60,7 +61,7 @@ export default function AssignmentDownloadFinal({
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
           success = true;
-          toast.success('Téléchargement réussi !');
+          toast.success(tx("screens.common.telechargementReussi"));
         }
       } catch (error) {
         console.log('Method 1 failed:', error);
@@ -72,7 +73,7 @@ export default function AssignmentDownloadFinal({
           const fallbackUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
           window.open(fallbackUrl, '_blank');
           success = true;
-          toast.success('Ouverture du fichier dans un nouvel onglet');
+          toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
         } catch (error) {
           console.log('Method 2 failed:', error);
         }
@@ -91,19 +92,19 @@ export default function AssignmentDownloadFinal({
           link.click();
           document.body.removeChild(link);
           success = true;
-          toast.success('Téléchargement via API réussi !');
+          toast.success(tx("screens.common.telechargementViaApiReussi"));
         } catch (error) {
           console.log('Method 3 failed:', error);
         }
       }
       
       if (!success) {
-        throw new Error('Toutes les méthodes de téléchargement ont échoué');
+        throw new Error(tx("screens.common.toutesLesMethodesDeTelechargementOnt"));
       }
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error('Impossible de télécharger le fichier. Vérifiez votre connexion.');
+      toast.error(tx("screens.common.impossibleDeTelechargerLeFichierVerifiez"));
     } finally {
       setIsDownloading(false);
     }
@@ -122,7 +123,7 @@ export default function AssignmentDownloadFinal({
       ) : (
         <Download className="w-4 h-4 mr-2" />
       )}
-      {isDownloading ? 'Téléchargement...' : 'Télécharger'}
+      {isDownloading ? tx("screens.common.telechargement") : tx("screens.common.telecharger")}
     </Button>
   );
 }

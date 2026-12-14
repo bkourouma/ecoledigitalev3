@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -71,7 +72,7 @@ export default function EditProfessionalEcuePage() {
       });
       router.push(LIST_URL);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLEnregistrement2"));
     }
   }
 
@@ -81,7 +82,7 @@ export default function EditProfessionalEcuePage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-3">Chargement de l'ECUE…</p>
+            <p className="text-gray-600 mt-3">{tx("screens.common.chargementDeLEcue")}</p>
           </CardContent>
         </Card>
       </div>
@@ -93,10 +94,10 @@ export default function EditProfessionalEcuePage() {
       <div className="max-w-7xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {(ecueQuery.error as Error)?.message ?? "ECUE introuvable."}
+          {(ecueQuery.error as Error)?.message ?? tx("screens.common.ecueIntrouvable")}
         </div>
       </div>
     );
@@ -107,11 +108,11 @@ export default function EditProfessionalEcuePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'ECUE
+            {tx("screens.professionnel.admin.matieres.pId.edit.page.modifierLEcue")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
             {ecue?.code} — {ecue?.libelle}
@@ -128,43 +129,43 @@ export default function EditProfessionalEcuePage() {
       <div className="max-w-4xl mx-auto w-full space-y-6">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de l'ECUE</CardTitle>
+            <CardTitle>{tx("screens.common.informationsDeLEcue")}</CardTitle>
             <CardDescription>
               {linkedUe.length > 0
-                ? `Mutualisée dans ${linkedUe.length} UE : ${linkedUe
+                ? tx("screens.professionnel.admin.matieres.pId.edit.page.mutualiseeDansUe", { linkedUeLength: linkedUe.length, map: linkedUe
                     .map((u: any) => u.code)
-                    .join(", ")}`
-                : "Cette ECUE n'est encore rattachée à aucune UE."}
+                    .join(", ") })
+                : tx("screens.professionnel.admin.matieres.pId.edit.page.cetteEcueNEstEncoreRattachee")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Code</label>
+                  <label className="text-sm font-medium">{tx("screens.common.code")}</label>
                   <Input
                     value={form.code}
                     onChange={(e) => setForm({ ...form, code: e.target.value })}
-                    placeholder="Ex. : ECUE-COMPTA-1"
+                    placeholder={tx("screens.common.exEcueCompta1")}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Libellé</label>
+                  <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                   <Input
                     value={form.libelle}
                     onChange={(e) => setForm({ ...form, libelle: e.target.value })}
-                    placeholder="Ex. : Comptabilité générale"
+                    placeholder={tx("screens.common.exComptabiliteGenerale")}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Crédits</label>
+                  <label className="text-sm font-medium">{tx("screens.common.credits2")}</label>
                   <Input
                     type="number"
                     min={0}
                     step={1}
                     value={form.credits}
                     onChange={(e) => setForm({ ...form, credits: e.target.value })}
-                    placeholder="Ex. : 4"
+                    placeholder={tx("screens.common.ex4")}
                   />
                 </div>
               </div>
@@ -176,16 +177,16 @@ export default function EditProfessionalEcuePage() {
                   onClick={() => router.push(LIST_URL)}
                   disabled={updateMut.isPending}
                 >
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
                 <Button type="submit" disabled={updateMut.isPending}>
                   {updateMut.isPending ? (
                     <span className="flex items-center">
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Enregistrement…
+                      {tx("screens.common.enregistrement2")}
                     </span>
                   ) : (
-                    "Enregistrer"
+                    tx("screens.common.enregistrer")
                   )}
                 </Button>
               </div>

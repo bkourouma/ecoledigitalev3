@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import {
@@ -61,7 +62,7 @@ export default function ProfessionalSemestreDetailPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-            <p className="text-gray-600 mt-3">Chargement du semestre…</p>
+            <p className="text-gray-600 mt-3">{tx("screens.common.chargementDuSemestre")}</p>
           </CardContent>
         </Card>
       </div>
@@ -73,13 +74,13 @@ export default function ProfessionalSemestreDetailPage() {
       <div className="max-w-7xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600" />
             <p className="text-muted-foreground mt-3">
-              {(semestreQuery.error as Error)?.message ?? "Semestre introuvable."}
+              {(semestreQuery.error as Error)?.message ?? tx("screens.common.semestreIntrouvable")}
             </p>
           </CardContent>
         </Card>
@@ -96,7 +97,7 @@ export default function ProfessionalSemestreDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
@@ -116,14 +117,14 @@ export default function ProfessionalSemestreDetailPage() {
           className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white"
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
       {/* Tableau de bord */}
       <div>
         <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-          Tableau de bord
+          {tx("screens.common.tableauDeBord2")}
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <StatCard
@@ -133,13 +134,13 @@ export default function ProfessionalSemestreDetailPage() {
             gradient="from-indigo-500 to-purple-600"
           />
           <StatCard
-            label="Crédits UE (UV)"
+            label={tx("screens.professionnel.admin.semestres.pId.page.creditsUeUv")}
             value={detail.nb_uv ?? 0}
             icon={GraduationCap}
             gradient="from-purple-500 to-pink-600"
           />
           <StatCard
-            label="Crédits ECUE"
+            label={tx("screens.professionnel.admin.semestres.pId.page.creditsEcue")}
             value={detail.nb_credits_ecue ?? 0}
             icon={BookOpen}
             gradient="from-blue-500 to-indigo-600"
@@ -150,12 +151,12 @@ export default function ProfessionalSemestreDetailPage() {
       {/* Composition : UE → ECUE */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Composition du semestre</CardTitle>
+          <CardTitle>{tx("screens.professionnel.admin.semestres.pId.page.compositionDuSemestre")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
           {ues.length === 0 ? (
             <p className="text-sm text-muted-foreground py-4">
-              Aucune UE rattachée à ce semestre.
+              {tx("screens.professionnel.admin.semestres.pId.page.aucuneUeRattacheeACeSemestre")}
             </p>
           ) : (
             ues.map((u) => {
@@ -178,7 +179,7 @@ export default function ProfessionalSemestreDetailPage() {
                     <div className="flex items-center gap-3 text-sm whitespace-nowrap">
                       <span className="inline-flex items-center gap-1 font-medium">
                         <GraduationCap className="h-4 w-4 text-indigo-600" />
-                        {u.nb_uv ?? 0} crédit{(u.nb_uv ?? 0) > 1 ? "s" : ""} UE
+                        {txn("screens.professionnel.admin.semestres.pId.page.creditUe", { value: u.nb_uv ?? 0, value2: (u.nb_uv ?? 0) > 1 ? "s" : "" })}
                       </span>
                       {Number(u.prix) > 0 && (
                         <span className="text-muted-foreground">
@@ -191,15 +192,15 @@ export default function ProfessionalSemestreDetailPage() {
                   {/* ECUE de l'UE */}
                   {ecues.length === 0 ? (
                     <p className="text-sm text-muted-foreground px-4 py-3">
-                      Aucune ECUE rattachée à cette UE.
+                      {tx("screens.common.aucuneEcueRattacheeACetteUe")}
                     </p>
                   ) : (
                     <table className="w-full text-sm">
                       <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                         <tr>
-                          <th className="py-2 px-4">Code</th>
+                          <th className="py-2 px-4">{tx("screens.common.code")}</th>
                           <th className="py-2 pr-4">ECUE</th>
-                          <th className="py-2 pr-4">Crédits</th>
+                          <th className="py-2 pr-4">{tx("screens.common.credits2")}</th>
                         </tr>
                       </thead>
                       <tbody>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -94,13 +95,13 @@ export default function TeacherSettingsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Profil introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.profilIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Votre profil enseignant n'a pas été trouvé. Veuillez contacter l'administrateur.
+                  {tx("screens.common.votreProfilEnseignantNAPas")}
                 </p>
               </div>
               <Link href="/teacher/profile">
-                <Button variant="outline">Retour au profil</Button>
+                <Button variant="outline">{tx("screens.common.retourAuProfil")}</Button>
               </Link>
             </div>
           </CardContent>
@@ -131,7 +132,7 @@ export default function TeacherSettingsPage() {
       setIsEditing(false);
     } catch (error) {
       console.error('Error updating settings:', error);
-      alert('Erreur lors de la sauvegarde des paramètres');
+      alert(tx("screens.teacher.settings.page.erreurLorsDeLaSauvegardeDes"));
     } finally {
       setIsSaving(false);
     }
@@ -157,22 +158,22 @@ export default function TeacherSettingsPage() {
               <Link href="/teacher/profile">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Retour
+                  {tx("screens.common.retour")}
                 </Button>
               </Link>
               <div>
                 <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
-                  Paramètres
+                  {tx("screens.common.parametres")}
                 </h1>
                 <p className="whitespace-nowrap text-gray-600 text-muted-foreground text-sm md:text-base">
-                  Gérez vos préférences et informations de contact
+                  {tx("screens.teacher.settings.page.gerezVosPreferencesEtInformationsDe")}
                 </p>
               </div>
             </div>
             {!isEditing ? (
               <Button onClick={() => setIsEditing(true)} className="bg-purple-600 hover:bg-purple-700">
                 <Settings className="h-4 w-4 mr-2" />
-                Modifier
+                {tx("screens.common.modifier")}
               </Button>
             ) : (
               <div className="flex gap-2">
@@ -184,18 +185,18 @@ export default function TeacherSettingsPage() {
                   {isSaving ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Enregistrement...
+                      {tx("screens.common.enregistrement")}
                     </>
                   ) : (
                     <>
                       <Save className="h-4 w-4 mr-2" />
-                      Enregistrer
+                      {tx("screens.common.enregistrer")}
                     </>
                   )}
                 </Button>
                 <Button onClick={handleCancel} variant="outline">
                   <X className="h-4 w-4 mr-2" />
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
               </div>
             )}
@@ -211,10 +212,10 @@ export default function TeacherSettingsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <User className="h-5 w-5" />
-                Informations de Contact
+                {tx("screens.common.informationsDeContact")}
               </CardTitle>
               <CardDescription>
-                Mettez à jour vos informations de contact. Ces informations seront utilisées pour vous contacter.
+                {tx("screens.teacher.settings.page.mettezAJourVosInformationsDe")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -233,7 +234,7 @@ export default function TeacherSettingsPage() {
                     placeholder="votre.email@exemple.com"
                   />
                 ) : (
-                  <p className="mt-1 text-gray-900">{teacher.email || 'Non spécifié'}</p>
+                  <p className="mt-1 text-gray-900">{teacher.email || tx("screens.common.nonSpecifie")}</p>
                 )}
               </div>
 
@@ -242,7 +243,7 @@ export default function TeacherSettingsPage() {
               <div>
                 <Label htmlFor="phone" className="flex items-center gap-2">
                   <Phone className="h-4 w-4" />
-                  Téléphone
+                  {tx("screens.common.telephone")}
                 </Label>
                 {isEditing ? (
                   <Input
@@ -253,7 +254,7 @@ export default function TeacherSettingsPage() {
                     placeholder="+225 07 07 12 34 56"
                   />
                 ) : (
-                  <p className="mt-1 text-gray-900">{teacher.phone || 'Non spécifié'}</p>
+                  <p className="mt-1 text-gray-900">{teacher.phone || tx("screens.common.nonSpecifie")}</p>
                 )}
               </div>
             </CardContent>
@@ -264,18 +265,18 @@ export default function TeacherSettingsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Lock className="h-5 w-5" />
-                Informations du Compte
+                {tx("screens.teacher.settings.page.informationsDuCompte")}
               </CardTitle>
               <CardDescription>
-                Informations de base de votre compte
+                {tx("screens.teacher.settings.page.informationsDeBaseDeVotreCompte")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label>Nom complet</Label>
+                <Label>{tx("screens.common.nomComplet")}</Label>
                 <p className="mt-1 text-gray-900">{teacher.firstName} {teacher.lastName}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Le nom ne peut pas être modifié depuis cette page. Contactez l'administrateur pour toute modification.
+                  {tx("screens.teacher.settings.page.leNomNePeutPasEtre")}
                 </p>
               </div>
 
@@ -283,10 +284,10 @@ export default function TeacherSettingsPage() {
                 <>
                   <Separator />
                   <div>
-                    <Label>Numéro d'employé</Label>
+                    <Label>{tx("screens.common.numeroDEmploye")}</Label>
                     <p className="mt-1 text-gray-900">{teacher.employeeNumber}</p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Le numéro d'employé ne peut pas être modifié.
+                      {tx("screens.teacher.settings.page.leNumeroDEmployeNePeut")}
                     </p>
                   </div>
                 </>
@@ -299,17 +300,17 @@ export default function TeacherSettingsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bell className="h-5 w-5" />
-                Préférences
+                {tx("screens.teacher.settings.page.preferences")}
               </CardTitle>
               <CardDescription>
-                Gérez vos préférences de notification et d'affichage
+                {tx("screens.teacher.settings.page.gerezVosPreferencesDeNotificationEt")}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="text-center py-8">
                 <Bell className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                 <p className="text-muted-foreground">
-                  Les préférences de notification seront disponibles prochainement
+                  {tx("screens.teacher.settings.page.lesPreferencesDeNotificationSerontDisponible")}
                 </p>
               </div>
             </CardContent>

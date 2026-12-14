@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -88,11 +89,11 @@ function ClassesPageContent() {
       recherche: searchQuery.trim() || undefined,
       filiere:
         filiereFilter === "all"
-          ? "Toutes les filières"
+          ? tx("screens.common.toutesLesFilieres")
           : (filieres.find((f) => f.id === filiereFilter)?.name ?? filiereFilter),
       cycle:
         cycleFilter === "all"
-          ? "Tous les cycles"
+          ? tx("screens.common.tousLesCycles")
           : (cycles.find((c) => c.id === cycleFilter)?.name ?? cycleFilter),
     }),
     [searchQuery, filiereFilter, cycleFilter, filieres, cycles]
@@ -113,15 +114,14 @@ function ClassesPageContent() {
 
   const handleDelete = async (classe: Programme) => {
     const confirmMessage =
-      `Êtes-vous sûr de vouloir supprimer la classe "${classe.name}" ?` +
-      `\n\nCette action est irréversible et emporte les UE, semestres et cours rattachés.`;
+      tx("screens.academic.classes.page.etesVousSurDeVouloirSupprimer", { classeName: classe.name });
 
     if (!window.confirm(confirmMessage)) return;
 
     try {
       await deleteMutation.mutateAsync(classe.id);
     } catch (err: any) {
-      alert(err?.message ?? "Erreur lors de la suppression de la classe.");
+      alert(err?.message ?? tx("screens.academic.classes.page.erreurLorsDeLaSuppressionDe"));
     }
   };
 
@@ -129,15 +129,15 @@ function ClassesPageContent() {
     return (
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-bold">Classes</h2>
+          <h2 className="text-2xl font-bold">{tx("screens.common.classes")}</h2>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les classes rattachées à chaque filière
+            {tx("screens.academic.classes.page.gerezLesClassesRattacheesAChaque")}
           </p>
         </div>
         <Card className="shadow-lg">
           <CardContent className="flex items-center gap-3 py-10 text-red-600">
             <AlertCircle className="h-6 w-6" />
-            <p>Impossible de charger les classes. Vérifiez votre connexion.</p>
+            <p>{tx("screens.academic.classes.page.impossibleDeChargerLesClassesVerifiez")}</p>
           </CardContent>
         </Card>
       </div>
@@ -150,7 +150,7 @@ function ClassesPageContent() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Classes
+            {tx("screens.common.classes")}
           </h1>
         </div>
         <div className="flex gap-2">
@@ -164,7 +164,7 @@ function ClassesPageContent() {
             className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle classe
+            {tx("screens.common.nouvelleClasse")}
           </Button>
         </div>
       </div>
@@ -175,7 +175,7 @@ function ClassesPageContent() {
           <div className="bg-gradient-to-br from-violet-500 to-purple-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total classes</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.common.totalClasses")}</p>
                 <p className="text-3xl font-bold mt-1">{classes.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -187,7 +187,7 @@ function ClassesPageContent() {
           <div className="bg-gradient-to-br from-pink-500 to-rose-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Filières couvertes</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.academic.classes.page.filieresCouvertes")}</p>
                 <p className="text-3xl font-bold mt-1">
                   {new Set(classes.map((c) => c.filiereId).filter(Boolean)).size}
                 </p>
@@ -201,7 +201,7 @@ function ClassesPageContent() {
           <div className="bg-gradient-to-br from-cyan-500 to-blue-600 p-6 rounded-xl text-white shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Cycles utilisés</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.academic.classes.page.cyclesUtilises")}</p>
                 <p className="text-3xl font-bold mt-1">
                   {new Set(classes.map((c) => c.cycleId)).size}
                 </p>
@@ -221,7 +221,7 @@ function ClassesPageContent() {
             <div className="relative flex-1 min-w-[220px]">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, code ou filière..."
+                placeholder={tx("screens.academic.classes.page.rechercherParNomCodeOuFiliere")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-violet-500 focus:ring-violet-500"
@@ -241,10 +241,10 @@ function ClassesPageContent() {
                 value={filiereFilter}
                 onChange={setFiliereFilter}
                 icon={<BookOpen className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par filière"
-                searchPlaceholder="Rechercher une filière…"
+                placeholder={tx("screens.common.filtrerParFiliere")}
+                searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
                 options={[
-                  { value: "all", label: "Toutes les filières" },
+                  { value: "all", label: tx("screens.common.toutesLesFilieres") },
                   ...filieres.map((f) => ({ value: f.id, label: f.name })),
                 ]}
               />
@@ -255,10 +255,10 @@ function ClassesPageContent() {
                 value={cycleFilter}
                 onChange={setCycleFilter}
                 icon={<GraduationCap className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par cycle"
-                searchPlaceholder="Rechercher un cycle…"
+                placeholder={tx("screens.academic.classes.page.filtrerParCycle")}
+                searchPlaceholder={tx("screens.common.rechercherUnCycle")}
                 options={[
-                  { value: "all", label: "Tous les cycles" },
+                  { value: "all", label: tx("screens.common.tousLesCycles") },
                   ...cycles.map((cycle) => ({ value: cycle.id, label: cycle.name })),
                 ]}
               />
@@ -267,7 +267,7 @@ function ClassesPageContent() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filtered.length}</span>
               <span className="ml-1">
-                {filtered.length === 1 ? "classe trouvée" : "classes trouvées"}
+                {filtered.length === 1 ? tx("screens.common.classeTrouvee") : tx("screens.common.classesTrouvees")}
               </span>
             </div>
           </div>
@@ -282,7 +282,7 @@ function ClassesPageContent() {
               <div className="bg-gradient-to-br from-violet-100 to-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-violet-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des classes...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.classes.page.chargementDesClasses")}</p>
             </div>
           </CardContent>
         </Card>
@@ -303,15 +303,15 @@ function ClassesPageContent() {
 
                 <div className="space-y-2 mb-4">
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Code:</span> {classe.code}
+                    <span className="font-medium">{tx("screens.common.code2")}</span> {classe.code}
                   </p>
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Filière:</span>{" "}
-                    {classe.filiere?.name ?? "Non rattachée"}
+                    <span className="font-medium">{tx("screens.common.filiere2")}</span>{" "}
+                    {classe.filiere?.name ?? tx("screens.academic.classes.page.nonRattachee")}
                   </p>
                   {classe.cycle?.name && (
                     <p className="text-white/90 text-sm">
-                      <span className="font-medium">Cycle:</span> {classe.cycle.name}
+                      <span className="font-medium">{tx("screens.common.cycle2")}</span> {classe.cycle.name}
                     </p>
                   )}
                 </div>
@@ -325,7 +325,7 @@ function ClassesPageContent() {
                       e.stopPropagation();
                       handleView(classe);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -337,7 +337,7 @@ function ClassesPageContent() {
                       e.stopPropagation();
                       handleEdit(classe);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -350,7 +350,7 @@ function ClassesPageContent() {
                       handleDelete(classe);
                     }}
                     disabled={deleteMutation.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -380,13 +380,13 @@ function ClassesPageContent() {
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {classes.length === 0
-                    ? "Aucune classe"
-                    : "Aucune classe ne correspond à vos critères"}
+                    ? tx("screens.common.aucuneClasse")
+                    : tx("screens.academic.classes.page.aucuneClasseNeCorrespondAVos")}
                 </h3>
                 <p className="text-gray-600 text-lg">
                   {classes.length === 0
-                    ? "Commencez par créer votre première classe."
-                    : "Modifiez vos filtres pour élargir la recherche."}
+                    ? tx("screens.common.commencezParCreerVotrePremiereClasse")
+                    : tx("screens.academic.classes.page.modifiezVosFiltresPourElargirLa")}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
@@ -400,7 +400,7 @@ function ClassesPageContent() {
                     }}
                   >
                     <X className="h-4 w-4 mr-2" />
-                    Effacer les filtres
+                    {tx("screens.common.effacerLesFiltres")}
                   </Button>
                 )}
                 <Button
@@ -408,7 +408,7 @@ function ClassesPageContent() {
                   className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle classe
+                  {tx("screens.common.nouvelleClasse")}
                 </Button>
               </div>
             </div>

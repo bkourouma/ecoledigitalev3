@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, ExternalLink } from 'lucide-react';
@@ -24,7 +25,7 @@ export default function AssignmentDownloadSimple({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -42,11 +43,11 @@ export default function AssignmentDownloadSimple({
       // The browser will handle the error gracefully
       window.open(fullUrl, '_blank');
       
-      toast.success('Ouverture du fichier dans un nouvel onglet');
+      toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error('Erreur lors de l\'ouverture du fichier');
+      toast.error(tx("screens.components.assignments.assignmentDownloadSimple.erreurLorsDeLOuvertureDu"));
     } finally {
       setIsDownloading(false);
     }
@@ -66,7 +67,7 @@ export default function AssignmentDownloadSimple({
         ) : (
           <ExternalLink className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Ouverture...' : 'Ouvrir PDF'}
+        {isDownloading ? tx("screens.components.assignments.assignmentDownloadSimple.ouverture") : tx("screens.components.assignments.assignmentDownloadSimple.ouvrirPdf")}
       </Button>
       
       {fileUrl && (

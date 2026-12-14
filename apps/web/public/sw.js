@@ -4,7 +4,9 @@
  * Ce qu'il met en cache (et RIEN d'autre) :
  *   - l'« app shell » hors ligne : /offline, le manifeste et les icônes (pré-cache à l'installation) ;
  *   - les fichiers statiques VERSIONNÉS de Next (/_next/static/... dont le nom contient un hash de contenu),
- *     en cache-first : leur contenu ne change jamais pour une URL donnée.
+ *     en cache-first : leur contenu ne change jamais pour une URL donnée ;
+ *   - au même titre, les catalogues de traduction (/i18n/<langue>-<hash>.js) : textes d'interface publics, versionnés
+ *     par leur contenu, nécessaires pour afficher /offline dans la langue de la personne.
  *
  * Ce qu'il ne met JAMAIS en cache :
  *   - toute requête /api/ (authentifiée ou non), toute requête avec en-tête Authorization,
@@ -54,8 +56,11 @@ function isNeverCache(request, url) {
   return false;
 }
 
+// Catalogue de traduction d'une langue : /i18n/<langue>-<hash de contenu>.js (voir app/i18n/[file]/route.ts).
+const I18N_CATALOG_RE = /^\/i18n\/[a-z]{2}(?:-[A-Z]{2})?-[0-9a-f]{8,}\.js$/;
+
 function isVersionedStaticAsset(url) {
-  return HASHED_STATIC_RE.test(url.pathname);
+  return HASHED_STATIC_RE.test(url.pathname) || I18N_CATALOG_RE.test(url.pathname);
 }
 
 function isCacheableResponse(response) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import {
@@ -23,11 +24,11 @@ export default function TeacherStudentDetailPage() {
 
   const getStatusBadge = (status: StudentStatus) => {
     const statusConfig = {
-      active: { label: "Actif", variant: "default" as const, className: "bg-green-100 text-green-800" },
-      graduated: { label: "Diplômé", variant: "secondary" as const, className: "bg-blue-100 text-blue-800" },
-      suspended: { label: "Suspendu", variant: "destructive" as const, className: "bg-red-100 text-red-800" },
-      dropped: { label: "Abandonné", variant: "outline" as const, className: "bg-gray-100 text-gray-800" },
-      transfer: { label: "Transféré", variant: "outline" as const, className: "bg-yellow-100 text-yellow-800" },
+      active: { label: tx("screens.common.actif"), variant: "default" as const, className: "bg-green-100 text-green-800" },
+      graduated: { label: tx("screens.common.diplome"), variant: "secondary" as const, className: "bg-blue-100 text-blue-800" },
+      suspended: { label: tx("screens.common.suspendu"), variant: "destructive" as const, className: "bg-red-100 text-red-800" },
+      dropped: { label: tx("screens.common.abandonne"), variant: "outline" as const, className: "bg-gray-100 text-gray-800" },
+      transfer: { label: tx("screens.common.transfere"), variant: "outline" as const, className: "bg-yellow-100 text-yellow-800" },
     };
 
     const config = statusConfig[status] || statusConfig.active;
@@ -51,11 +52,11 @@ export default function TeacherStudentDetailPage() {
     return (
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div className="text-center">
-          <h1 className="font-bold text-foreground mb-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">Étudiant non trouvé</h1>
-          <p className="text-muted-foreground mb-4 whitespace-nowrap text-sm md:text-base">L'étudiant demandé n'existe pas ou vous n'y avez pas accès.</p>
+          <h1 className="font-bold text-foreground mb-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.etudiantNonTrouve")}</h1>
+          <p className="text-muted-foreground mb-4 whitespace-nowrap text-sm md:text-base">{tx("screens.teacher.students.pId.page.lEtudiantDemandeNExistePas")}</p>
           <Button onClick={() => router.push('/teacher/students')}>
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour aux étudiants
+            {tx("screens.teacher.students.pId.page.retourAuxEtudiants")}
           </Button>
         </div>
       </div>
@@ -73,7 +74,7 @@ export default function TeacherStudentDetailPage() {
             className="flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
@@ -82,7 +83,7 @@ export default function TeacherStudentDetailPage() {
               </h1>
               {getStatusBadge(student.status)}
             </div>
-            <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">Matricule: {student.studentNumber}</p>
+            <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{txn("screens.common.matricule", { studentNumber: student.studentNumber })}</p>
           </div>
         </div>
 
@@ -94,19 +95,19 @@ export default function TeacherStudentDetailPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <User className="w-5 h-5 text-purple-400" />
-                  Informations personnelles
+                  {tx("screens.common.informationsPersonnelles")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium text-muted-foreground">Matricule</label>
+                    <label className="text-sm font-medium text-muted-foreground">{tx("screens.common.matricule2")}</label>
                     <p className="text-lg font-semibold text-foreground">{student.studentNumber}</p>
                   </div>
                   {student.currentYear && (
                     <div>
-                      <label className="text-sm font-medium text-muted-foreground">Année académique</label>
-                      <p className="text-lg font-semibold text-foreground">Année {student.currentYear}</p>
+                      <label className="text-sm font-medium text-muted-foreground">{tx("screens.common.anneeAcademique2")}</label>
+                      <p className="text-lg font-semibold text-foreground">{txn("screens.common.annee4", { currentYear: student.currentYear })}</p>
                     </div>
                   )}
                 </div>
@@ -125,7 +126,7 @@ export default function TeacherStudentDetailPage() {
                   <div>
                     <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
                       <Phone className="w-4 h-4" />
-                      Téléphone
+                      {tx("screens.common.telephone")}
                     </label>
                     <p className="text-sm text-foreground">{student.user.phone}</p>
                   </div>
@@ -135,7 +136,7 @@ export default function TeacherStudentDetailPage() {
                   <div>
                     <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
-                      Date de naissance
+                      {tx("screens.common.dateDeNaissance")}
                     </label>
                     <p className="text-sm text-foreground">
                       {new Date(student.dateOfBirth).toLocaleDateString(formatLocale())}
@@ -147,7 +148,7 @@ export default function TeacherStudentDetailPage() {
                   <div>
                     <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
                       <MapPin className="w-4 h-4" />
-                      Lieu de naissance
+                      {tx("screens.common.lieuDeNaissance")}
                     </label>
                     <p className="text-sm text-foreground">{student.placeOfBirth}</p>
                   </div>
@@ -160,14 +161,14 @@ export default function TeacherStudentDetailPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <GraduationCap className="w-5 h-5 text-purple-400" />
-                  Informations académiques
+                  {tx("screens.teacher.students.pId.page.informationsAcademiques")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {student.currentYear && (
                   <div>
-                    <label className="text-sm font-medium text-muted-foreground">Année actuelle</label>
-                    <p className="text-lg font-semibold text-foreground">Année {student.currentYear}</p>
+                    <label className="text-sm font-medium text-muted-foreground">{tx("screens.teacher.students.pId.page.anneeActuelle")}</label>
+                    <p className="text-lg font-semibold text-foreground">{txn("screens.common.annee4", { currentYear: student.currentYear })}</p>
                   </div>
                 )}
               </CardContent>
@@ -179,13 +180,13 @@ export default function TeacherStudentDetailPage() {
             {/* Quick Stats */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Statistiques</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.common.statistiques")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground flex items-center gap-2">
                     <Award className="w-4 h-4" />
-                    Statut
+                    {tx("screens.common.statut")}
                   </span>
                   {getStatusBadge(student.status)}
                 </div>
@@ -193,9 +194,9 @@ export default function TeacherStudentDetailPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground flex items-center gap-2">
                       <BookOpen className="w-4 h-4" />
-                      Année
+                      {tx("screens.common.annee2")}
                     </span>
-                    <span className="font-semibold text-foreground">Année {student.currentYear}</span>
+                    <span className="font-semibold text-foreground">{txn("screens.common.annee4", { currentYear: student.currentYear })}</span>
                   </div>
                 )}
               </CardContent>

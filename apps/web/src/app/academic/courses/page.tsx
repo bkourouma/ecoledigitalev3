@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
@@ -36,7 +37,7 @@ export default function CoursesPage() {
   };
 
   const handleDelete = async (course: Course) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer le cours "${course.name}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.courses.page.etesVousSurDeVouloirSupprimer", { courseName: course.name });
 
     if (window.confirm(confirmMessage)) {
       try {
@@ -45,13 +46,13 @@ export default function CoursesPage() {
         console.log("Course deleted successfully");
       } catch (error: any) {
         console.error("Error deleting course:", error);
-        const errorMessage = error?.message || "Erreur inconnue lors de la suppression";
+        const errorMessage = error?.message || tx("screens.common.erreurInconnueLorsDeLaSuppression");
         
         // Check if error mentions materials or assignments
         const hasMaterials = errorMessage.toLowerCase().includes("matériaux");
         const hasAssignments = errorMessage.toLowerCase().includes("devoirs");
         
-        let fullMessage = `Erreur lors de la suppression du cours:\n\n${errorMessage}`;
+        let fullMessage = tx("screens.academic.courses.page.erreurLorsDeLaSuppressionDu", { errorMessage });
         
         if (hasMaterials || hasAssignments) {
           fullMessage += `\n\nSouhaitez-vous accéder à la page de détails du cours pour supprimer les éléments associés ?`;
@@ -67,7 +68,7 @@ export default function CoursesPage() {
 
 
   const getDayName = (day?: number) => {
-    const days = ["", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+    const days = ["", tx("screens.common.lundi"), tx("screens.common.mardi"), tx("screens.common.mercredi"), tx("screens.common.jeudi"), tx("screens.common.vendredi"), tx("screens.common.samedi"), tx("screens.common.dimanche")];
     return day ? days[day] : "";
   };
 
@@ -76,9 +77,9 @@ export default function CoursesPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Matières</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.courses.page.matieres")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les matières et contenus pédagogiques
+              {tx("screens.academic.courses.page.gerezLesMatieresEtContenusPedagogiques")}
             </p>
           </div>
         </div>
@@ -90,13 +91,13 @@ export default function CoursesPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les matières. Vérifiez votre connexion.
+                  {tx("screens.academic.courses.page.impossibleDeChargerLesMatieresVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -110,10 +111,10 @@ export default function CoursesPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Matières
+            {tx("screens.academic.courses.page.matieres")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les matières et contenus pédagogiques
+            {tx("screens.academic.courses.page.gerezLesMatieresEtContenusPedagogiques")}
           </p>
         </div>
         <Button
@@ -121,7 +122,7 @@ export default function CoursesPage() {
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouvelle matière
+          {tx("screens.common.nouvelleMatiere")}
         </Button>
       </div>
 
@@ -132,7 +133,7 @@ export default function CoursesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total matières
+                  {tx("screens.academic.courses.page.totalMatieres")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{courses.length}</p>
               </div>
@@ -146,7 +147,7 @@ export default function CoursesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Programmes liés
+                  {tx("screens.academic.courses.page.programmesLies")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {new Set(courses.map(c => c.programmeId)).size}
@@ -169,10 +170,10 @@ export default function CoursesPage() {
               <Select value={programmeFilter} onValueChange={setProgrammeFilter}>
                 <SelectTrigger className="h-11 border-gray-200 focus:border-green-500 focus:ring-green-500">
                   <BookOpen className="h-4 w-4 mr-2 text-gray-400" />
-                  <SelectValue placeholder="Filtrer par programme" />
+                  <SelectValue placeholder={tx("screens.common.filtrerParProgramme")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les programmes</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesProgrammes")}</SelectItem>
                   {programmes.map((programme) => (
                     <SelectItem key={programme.id} value={programme.id}>
                       {programme.name}
@@ -186,7 +187,7 @@ export default function CoursesPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredCourses.length}</span>
               <span className="ml-1">
-                {filteredCourses.length === 1 ? 'matière affichée' : 'matières affichées'}
+                {filteredCourses.length === 1 ? tx("screens.academic.courses.page.matiereAffichee") : tx("screens.academic.courses.page.matieresAffichees")}
               </span>
             </div>
           </div>
@@ -201,7 +202,7 @@ export default function CoursesPage() {
               <div className="bg-gradient-to-br from-green-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-green-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des matières...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.courses.page.chargementDesMatieres")}</p>
             </div>
           </CardContent>
         </Card>
@@ -225,12 +226,12 @@ export default function CoursesPage() {
                   <div className="grid grid-cols-2 gap-2 mb-4 text-sm">
                     {programme && (
                       <p className="text-white/90 col-span-2">
-                        <span className="font-medium">Programme:</span> {programme.name}
+                        <span className="font-medium">{tx("screens.common.programme2")}</span> {programme.name}
                       </p>
                     )}
                     {course.bilanType && (
                       <p className="text-white/90 col-span-2">
-                        <span className="font-medium">Type de bilan:</span> {course.bilanType.name}
+                        <span className="font-medium">{tx("screens.academic.courses.page.typeDeBilan")}</span> {course.bilanType.name}
                       </p>
                     )}
                     {course.cm && (
@@ -250,7 +251,7 @@ export default function CoursesPage() {
                     )}
                     {course.coef !== undefined && (
                       <p className="text-white/90">
-                        <span className="font-medium">COEF:</span> {course.coef}
+                        <span className="font-medium">{tx("screens.academic.courses.page.coef")}</span> {course.coef}
                       </p>
                     )}
                     {course.vhh && (
@@ -267,7 +268,7 @@ export default function CoursesPage() {
                     {course.classroom && (
                       <p className="text-white/90 col-span-2 flex items-center">
                         <MapPin className="w-4 h-4 mr-1" />
-                        Salle {course.classroom}
+                        {txn("screens.common.salle2", { classroom: course.classroom })}
                       </p>
                     )}
                   </div>
@@ -287,7 +288,7 @@ export default function CoursesPage() {
                         e.stopPropagation();
                         router.push(`/academic/courses/${course.id}`);
                       }}
-                      title="Voir les détails"
+                      title={tx("screens.common.voirLesDetails")}
                     >
                       <Eye className="w-4 h-4" />
                     </Button>
@@ -299,7 +300,7 @@ export default function CoursesPage() {
                         e.stopPropagation();
                         handleEdit(course);
                       }}
-                      title="Modifier"
+                      title={tx("screens.common.modifier")}
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
@@ -312,7 +313,7 @@ export default function CoursesPage() {
                         handleDelete(course);
                       }}
                       disabled={deleteCourseMutation.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteCourseMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -339,9 +340,9 @@ export default function CoursesPage() {
                 <Calendar className="h-10 w-10 text-green-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucune matière trouvée</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.academic.courses.page.aucuneMatiereTrouvee")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre première matière
+                  {tx("screens.academic.courses.page.commencezParCreerVotrePremiereMatiere")}
                 </p>
               </div>
               <Button
@@ -349,7 +350,7 @@ export default function CoursesPage() {
                 className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer une matière
+                {tx("screens.academic.courses.page.creerUneMatiere")}
               </Button>
             </div>
           </CardContent>
@@ -365,9 +366,9 @@ export default function CoursesPage() {
                 <BookOpen className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucune matière ne correspond au programme sélectionné
+                  {tx("screens.academic.courses.page.aucuneMatiereNeCorrespondAuProgramme")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -379,14 +380,14 @@ export default function CoursesPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer les filtres
+                  {tx("screens.common.effacerLesFiltres")}
                 </Button>
                 <Button
                   onClick={handleCreateNew}
                   className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle matière
+                  {tx("screens.common.nouvelleMatiere")}
                 </Button>
               </div>
             </div>

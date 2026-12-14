@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -55,9 +56,9 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
   const [cycleId, setCycleId] = useState("");
   const [programmeId, setProgrammeId] = useState("");
   const [installments, setInstallments] = useState<Installment[]>([
-    { percentage: 40, dueDate: "", label: "1er Trimestre" },
-    { percentage: 30, dueDate: "", label: "2eme Trimestre" },
-    { percentage: 30, dueDate: "", label: "3eme Trimestre" },
+    { percentage: 40, dueDate: "", label: tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.n1erTrimestre") },
+    { percentage: 30, dueDate: "", label: tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.n2emeTrimestre") },
+    { percentage: 30, dueDate: "", label: tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.n3emeTrimestre") },
   ]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -78,7 +79,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
   const { updateSchedule } = useUpdateTuitionSchedule();
 
   const cycleOptions = [
-    { id: null, name: "Tous les cycles" },
+    { id: null, name: tx("screens.common.tousLesCycles") },
     ...cycles.map((cycle: any) => ({ id: cycle.id, name: cycle.name })),
   ];
 
@@ -102,7 +103,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
   const addInstallment = () => {
     setInstallments([
       ...installments,
-      { percentage: 0, dueDate: "", label: `${installments.length + 1}eme Echeance` },
+      { percentage: 0, dueDate: "", label: tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.emeEcheance", { value: installments.length + 1 }) },
     ]);
   };
 
@@ -122,47 +123,47 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
     const formErrors: string[] = [];
 
     if (!scheduleName.trim()) {
-      formErrors.push("Le nom de l'echeancier est requis");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.leNomDeLEcheancierEst"));
     }
 
     if (!academicYearId) {
-      formErrors.push("L'annee academique est requise");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lAnneeAcademiqueEstRequise"));
     }
 
     if (cycleId && cycleId !== "all" && !programmeId) {
-      formErrors.push("La filiere est requise quand un cycle est selectionne");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.laFiliereEstRequiseQuandUn"));
     }
 
     if (installments.length === 0) {
-      formErrors.push("Au moins une echeance est requise");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.auMoinsUneEcheanceEstRequise"));
     }
 
     const totalPercentage = installments.reduce((sum, inst) => sum + inst.percentage, 0);
     if (Math.abs(totalPercentage - 100) > 0.01) {
-      formErrors.push("Le total des pourcentages doit etre egal a 100%");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.leTotalDesPourcentagesDoitEtre"));
     }
 
     installments.forEach((inst, index) => {
       if (!inst.label.trim()) {
-        formErrors.push(`Le libelle de l'echeance ${index + 1} est requis`);
+        formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.leLibelleDeLEcheanceEst", { value: index + 1 }));
       }
       if (!inst.dueDate) {
-        formErrors.push(`La date d'echeance ${index + 1} est requise`);
+        formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.laDateDEcheanceEstRequise", { value: index + 1 }));
       }
       if (inst.percentage <= 0) {
-        formErrors.push(`Le pourcentage de l'echeance ${index + 1} doit etre superieur a 0`);
+        formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lePourcentageDeLEcheanceDoit", { value: index + 1 }));
       }
     });
 
     const dates = installments.map(inst => inst.dueDate).filter(Boolean);
     const uniqueDates = new Set(dates);
     if (dates.length !== uniqueDates.size) {
-      formErrors.push("Les dates d'echeance doivent etre uniques");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lesDatesDEcheanceDoiventEtre"));
     }
 
     const sortedDates = [...dates].sort();
     if (JSON.stringify(dates) !== JSON.stringify(sortedDates)) {
-      formErrors.push("Les echeances doivent etre dans l'ordre chronologique");
+      formErrors.push(tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lesEcheancesDoiventEtreDansL"));
     }
 
     return formErrors;
@@ -208,9 +209,9 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
         try {
           await generateInstallments({ scheduleId: created.id, overwriteExisting: false });
         } catch (genError: any) {
-          const errorMessage = genError?.message || genError?.error || "Erreur inconnue lors de la generation des echeances";
+          const errorMessage = genError?.message || genError?.error || tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.erreurInconnueLorsDeLaGeneration");
           setErrors([
-            `L'echeancier a ete cree mais la generation automatique des echeances a echoue: ${errorMessage}. Vous pourrez generer les echeances manuellement depuis la liste des echeanciers.`,
+            tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lEcheancierAEteCreeMais", { errorMessage }),
           ]);
           onSuccess();
           return;
@@ -219,19 +220,16 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
 
       onSuccess();
     } catch (error: any) {
-      let errorMessage = error instanceof Error ? error.message : "Erreur lors de la sauvegarde. Veuillez reessayer.";
+      let errorMessage = error instanceof Error ? error.message : tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.erreurLorsDeLaSauvegardeVeuillez");
 
       if (errorMessage.includes("already exists") || errorMessage.includes("Duplicate Schedule")) {
         const existingScheduleId = error?.existingScheduleId;
 
         if (existingScheduleId) {
-          errorMessage = `Un echeancier avec le nom "${scheduleName}" existe deja pour cette annee academique et ce cycle.\n\n` +
-            `Souhaitez-vous modifier l'echeancier existant ?\n\n` +
-            `Si vous souhaitez creer un nouvel echeancier, veuillez utiliser un nom different.`;
-          setErrors([errorMessage, `ID_EXISTING_SCHEDULE:${existingScheduleId}`]);
+          errorMessage = tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.unEcheancierAvecLeNomExiste", { scheduleName });
+          setErrors([errorMessage, tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.idExistingSchedule", { existingScheduleId })]);
         } else {
-          errorMessage = `Un echeancier avec le nom "${scheduleName}" existe deja pour cette annee academique et ce cycle.\n\n` +
-            `Veuillez utiliser un nom different ou modifier l'echeancier existant.`;
+          errorMessage = tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.unEcheancierAvecLeNomExiste2", { scheduleName });
           setErrors([errorMessage]);
         }
       } else {
@@ -249,28 +247,28 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
     <form onSubmit={handleSubmit} className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Informations Generales</CardTitle>
+          <CardTitle>{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.informationsGenerales")}</CardTitle>
           <CardDescription>
-            Definissez les parametres de base de l'echeancier
+            {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.definissezLesParametresDeBaseDe")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="scheduleName">Nom de l'Echeancier *</Label>
+              <Label htmlFor="scheduleName">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.nomDeLEcheancier")}</Label>
               <Input
                 id="scheduleName"
                 value={scheduleName}
                 onChange={(e) => setScheduleName(e.target.value)}
-                placeholder="Ex: Echeancier Standard 2024-2025"
+                placeholder={tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.exEcheancierStandard20242025")}
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="academicYear">Annee Academique *</Label>
+              <Label htmlFor="academicYear">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.anneeAcademique")}</Label>
               <Select value={academicYearId} onValueChange={setAcademicYearId} disabled={loadingAcademicYears}>
                 <SelectTrigger>
-                  <SelectValue placeholder={loadingAcademicYears ? "Chargement..." : "Selectionner l'annee"} />
+                  <SelectValue placeholder={loadingAcademicYears ? tx("screens.common.chargement2") : tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.selectionnerLAnnee")} />
                 </SelectTrigger>
                 <SelectContent>
                   {(academicYears || []).map((year) => (
@@ -284,10 +282,10 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="cycle">Cycle (optionnel)</Label>
+            <Label htmlFor="cycle">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.cycleOptionnel")}</Label>
             <Select value={cycleId} onValueChange={setCycleId} disabled={loadingCycles}>
               <SelectTrigger>
-                <SelectValue placeholder={loadingCycles ? "Chargement..." : "Selectionner le cycle"} />
+                <SelectValue placeholder={loadingCycles ? tx("screens.common.chargement2") : tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.selectionnerLeCycle")} />
               </SelectTrigger>
               <SelectContent>
                 {cycleOptions.map((cycle) => (
@@ -298,12 +296,12 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
               </SelectContent>
             </Select>
             <p className="text-sm text-gray-600">
-              Laissez vide pour appliquer a tous les cycles
+              {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.laissezVidePourAppliquerATous")}
             </p>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="programme">Filiere {cycleId && cycleId !== "all" ? "*" : "(optionnel)"}</Label>
+            <Label htmlFor="programme">{txn("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.filiere", { value: cycleId && cycleId !== "all" ? "*" : tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.optionnel") })}</Label>
             <Select
               value={!cycleId || cycleId === "all" ? (programmeId || "all") : programmeId}
               onValueChange={(value) => setProgrammeId(value === "all" ? "" : value)}
@@ -313,15 +311,15 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
                 <SelectValue
                   placeholder={
                     !cycleId || cycleId === "all"
-                      ? "Selectionnez d'abord un cycle"
+                      ? tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.selectionnezDAbordUnCycle")
                       : loadingProgrammes
-                        ? "Chargement..."
-                        : "Selectionner la filiere"
+                        ? tx("screens.common.chargement2")
+                        : tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.selectionnerLaFiliere")
                   }
                 />
               </SelectTrigger>
               <SelectContent>
-                {(!cycleId || cycleId === "all") ? <SelectItem value="all">Toutes les filieres</SelectItem> : null}
+                {(!cycleId || cycleId === "all") ? <SelectItem value="all">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.toutesLesFilieres")}</SelectItem> : null}
                 {(programmes || []).map((programme: any) => (
                   <SelectItem key={programme.id} value={programme.id}>
                     {programme.name} ({programme.code})
@@ -330,7 +328,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
               </SelectContent>
             </Select>
             <p className="text-sm text-gray-600">
-              La liste des filieres est filtree selon le cycle choisi.
+              {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.laListeDesFilieresEstFiltree")}
             </p>
           </div>
         </CardContent>
@@ -340,14 +338,14 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Echeances de Paiement</CardTitle>
+              <CardTitle>{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.echeancesDePaiement")}</CardTitle>
               <CardDescription>
-                Definissez les pourcentages et dates d'echeance
+                {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.definissezLesPourcentagesEtDatesD")}
               </CardDescription>
             </div>
             <Button type="button" variant="outline" onClick={addInstallment}>
               <Plus className="h-4 w-4 mr-2" />
-              Ajouter
+              {tx("screens.common.ajouter")}
             </Button>
           </div>
         </CardHeader>
@@ -361,7 +359,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
               className="border rounded-lg p-4 space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h4 className="font-medium">Echeance {index + 1}</h4>
+                <h4 className="font-medium">{txn("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.echeance", { value: index + 1 })}</h4>
                 {installments.length > 1 && (
                   <Button
                     type="button"
@@ -377,16 +375,16 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
-                  <Label>Libelle *</Label>
+                  <Label>{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.libelle")}</Label>
                   <Input
                     value={installment.label}
                     onChange={(e) => updateInstallment(index, "label", e.target.value)}
-                    placeholder="Ex: 1er Trimestre"
+                    placeholder={tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.ex1erTrimestre")}
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Pourcentage *</Label>
+                  <Label>{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.pourcentage")}</Label>
                   <div className="relative">
                     <Input
                       type="number"
@@ -402,7 +400,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Date d'Echeance *</Label>
+                  <Label>{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.dateDEcheance")}</Label>
                   <div className="relative">
                     <DatePickerFr
                       value={installment.dueDate}
@@ -417,7 +415,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
 
           <div className="bg-gray-50 p-4 rounded-lg">
             <div className="flex items-center justify-between">
-              <span className="font-medium">Total des Pourcentages:</span>
+              <span className="font-medium">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.totalDesPourcentages")}</span>
               <div className="flex items-center gap-2">
                 <span className={`font-bold text-lg ${
                   isPercentageValid ? "text-green-600" : "text-red-600"
@@ -433,7 +431,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
             </div>
             {!isPercentageValid && (
               <p className="text-sm text-red-600 mt-2">
-                Le total doit etre egal a 100%
+                {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.leTotalDoitEtreEgalA")}
               </p>
             )}
           </div>
@@ -453,7 +451,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
             </ul>
             {errors.some(error => error.startsWith("ID_EXISTING_SCHEDULE:")) && (
               <div className="mt-4 pt-4 border-t border-red-200">
-                <p className="text-sm font-medium mb-2">Actions possibles :</p>
+                <p className="text-sm font-medium mb-2">{tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.actionsPossibles")}</p>
                 <div className="flex gap-2 flex-wrap">
                   {onEditExisting && (
                     <Button
@@ -468,7 +466,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
                         }
                       }}
                     >
-                      Modifier l&apos;echeancier existant
+                      {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.modifierLEcheancierExistant")}
                     </Button>
                   )}
                   <Button
@@ -480,7 +478,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
                       setErrors([]);
                     }}
                   >
-                    Utiliser un nom different
+                    {tx("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.utiliserUnNomDifferent")}
                   </Button>
                 </div>
               </div>
@@ -498,7 +496,7 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
           className="flex-1"
         >
           <X className="h-4 w-4 mr-2" />
-          Annuler
+          {tx("screens.common.annuler")}
         </Button>
         <Button
           type="submit"
@@ -508,12 +506,12 @@ export function CreateScheduleForm({ initialData, onSuccess, onCancel, onEditExi
           {(isSubmitting || creating) ? (
             <>
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              Sauvegarde...
+              {tx("screens.common.sauvegarde")}
             </>
           ) : (
             <>
               <Save className="h-4 w-4 mr-2" />
-              {initialData ? "Modifier" : "Creer"} l'Echeancier
+              {txn("screens.gDashboard.admin.finances.tuitionSchedules.components.createScheduleForm.lEcheancier", { value: initialData ? tx("screens.common.modifier") : tx("screens.common.creer2") })}
             </>
           )}
         </Button>

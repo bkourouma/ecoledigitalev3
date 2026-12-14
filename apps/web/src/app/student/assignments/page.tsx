@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -45,10 +46,10 @@ interface Assignment {
 type FilterKey = 'all' | 'pending' | 'submitted' | 'graded';
 
 const FILTER_TABS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'Tous' },
-  { key: 'pending', label: 'À faire' },
-  { key: 'submitted', label: 'Soumis' },
-  { key: 'graded', label: 'Notés' },
+  { key: 'all', get label() { return tx("screens.common.tous"); } },
+  { key: 'pending', get label() { return tx("screens.common.aFaire"); } },
+  { key: 'submitted', get label() { return tx("screens.common.soumis"); } },
+  { key: 'graded', get label() { return tx("screens.common.notes3"); } },
 ];
 
 function priorityBadgeClass(priority: string) {
@@ -101,7 +102,7 @@ export default function StudentAssignmentsPage() {
 
         if (!response.ok) {
           const errorText = await response.text();
-          throw new Error(`Erreur ${response.status}: ${errorText}`);
+          throw new Error(tx("screens.common.erreur7", { status: response.status, errorText }));
         }
 
         const data = await response.json();
@@ -112,7 +113,7 @@ export default function StudentAssignmentsPage() {
           setAssignments([]);
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Erreur lors du chargement des devoirs');
+        setError(err instanceof Error ? err.message : tx("screens.student.assignments.page.erreurLorsDuChargementDesDevoirs"));
         setAssignments([]);
       } finally {
         setLoading(false);
@@ -144,13 +145,13 @@ export default function StudentAssignmentsPage() {
   const getStatusText = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'À faire';
+        return tx("screens.common.aFaire");
       case 'submitted':
-        return 'Soumis';
+        return tx("screens.common.soumis");
       case 'graded':
-        return 'Noté';
+        return tx("screens.common.note2");
       case 'expired':
-        return 'Expiré';
+        return tx("screens.common.expire");
       default:
         return status;
     }
@@ -196,10 +197,10 @@ export default function StudentAssignmentsPage() {
         <div className="mx-auto flex max-w-lg flex-col items-center justify-center px-4 py-24">
           <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-8 text-center">
             <AlertCircle className="mx-auto mb-4 h-12 w-12 text-destructive" />
-            <h2 className="mb-2 text-xl font-semibold text-foreground">Erreur de chargement</h2>
+            <h2 className="mb-2 text-xl font-semibold text-foreground">{tx("screens.common.erreurDeChargement")}</h2>
             <p className="mb-6 text-muted-foreground whitespace-nowrap text-sm md:text-base">{error}</p>
             <Button variant="outline" onClick={() => window.location.reload()}>
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </div>
@@ -217,15 +218,15 @@ export default function StudentAssignmentsPage() {
                 <ClipboardList className="h-6 w-6" />
               </div>
               <div>
-                <h1 className="font-bold tracking-tight text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Mes devoirs</h1>
+                <h1 className="font-bold tracking-tight text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.student.assignments.page.mesDevoirs")}</h1>
                 <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                  Consultez les échéances, téléchargez les sujets et accédez à vos soumissions.
+                  {tx("screens.student.assignments.page.consultezLesEcheancesTelechargezLesSujets")}
                 </p>
               </div>
             </div>
             {counts.pending > 0 && (
               <Badge variant="outline" className="w-fit border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200">
-                {counts.pending} à rendre
+                {txn("screens.student.assignments.page.aRendre", { pending: counts.pending })}
               </Badge>
             )}
           </div>
@@ -234,7 +235,7 @@ export default function StudentAssignmentsPage() {
         <div
           className="mb-6 flex flex-wrap gap-1 rounded-lg border border-border bg-muted/40 p-1"
           role="tablist"
-          aria-label="Filtrer les devoirs"
+          aria-label={tx("screens.student.assignments.page.filtrerLesDevoirs")}
         >
           {FILTER_TABS.map(({ key, label }) => {
             const count =
@@ -311,10 +312,10 @@ export default function StudentAssignmentsPage() {
                       <Badge variant="outline" className={cn(priorityBadgeClass(assignment.priority))}>
                         {assignment.priority === 'high' && <AlertCircle className="mr-1 h-3 w-3" />}
                         {assignment.priority === 'high'
-                          ? 'Urgent'
+                          ? tx("screens.common.urgent")
                           : assignment.priority === 'medium'
-                            ? 'Moyen'
-                            : 'Faible'}
+                            ? tx("screens.common.moyen")
+                            : tx("screens.common.faible")}
                       </Badge>
                       <Badge variant="outline" className={cn(statusBadgeClass(assignment.status))}>
                         {getStatusText(assignment.status)}
@@ -347,23 +348,23 @@ export default function StudentAssignmentsPage() {
                       <div className="flex items-center gap-1.5">
                         <FileText className="h-4 w-4 shrink-0 opacity-80" />
                         {assignment.submission_type === 'evaluation'
-                          ? 'Évaluation en ligne'
+                          ? tx("screens.common.evaluationEnLigne")
                           : assignment.submission_type === 'homework'
-                            ? 'Devoir fichier'
+                            ? tx("screens.student.assignments.page.devoirFichier")
                             : assignment.submission_type}
                       </div>
-                      <span className="font-medium text-foreground">{assignment.max_points} pts</span>
+                      <span className="font-medium text-foreground">{txn("screens.student.assignments.page.pts", { max_points: assignment.max_points })}</span>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-end gap-2 sm:justify-end">
                       {isUrgent && (
                         <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
                           {daysUntilDue < 0
-                            ? 'En retard'
+                            ? tx("screens.common.enRetard2")
                             : daysUntilDue === 0
-                              ? "Aujourd'hui"
+                              ? tx("screens.common.aujourdHui")
                               : daysUntilDue === 1
-                                ? 'Demain'
+                                ? tx("screens.student.assignments.page.demain")
                                 : `${daysUntilDue} j.`}
                         </span>
                       )}
@@ -395,10 +396,10 @@ export default function StudentAssignmentsPage() {
                         <Button asChild variant="default" className="gap-1">
                           <Link href={`/student/assignments/${assignment.id}`}>
                             {assignment.status === 'pending'
-                              ? 'Commencer'
+                              ? tx("screens.common.commencer")
                               : assignment.status === 'submitted'
-                                ? 'Voir la soumission'
-                                : 'Voir les résultats'}
+                                ? tx("screens.student.assignments.page.voirLaSoumission")
+                                : tx("screens.student.assignments.page.voirLesResultats")}
                             <ChevronRight className="h-4 w-4" />
                           </Link>
                         </Button>
@@ -419,17 +420,17 @@ export default function StudentAssignmentsPage() {
               </div>
               <h3 className="mb-2 text-lg font-semibold text-foreground">
                 {filter === 'all'
-                  ? 'Aucun devoir'
+                  ? tx("screens.student.assignments.page.aucunDevoir")
                   : filter === 'pending'
-                    ? "Rien à faire pour l'instant"
+                    ? tx("screens.student.assignments.page.rienAFairePourLInstant")
                     : filter === 'submitted'
-                      ? 'Aucune soumission'
-                      : 'Aucune note pour l’instant'}
+                      ? tx("screens.common.aucuneSoumission")
+                      : tx("screens.student.assignments.page.aucuneNotePourLInstant")}
               </h3>
               <p className="mx-auto max-w-md text-sm text-muted-foreground">
                 {filter === 'all'
-                  ? "Vous n'avez actuellement aucun devoir assigné."
-                  : "Aucun devoir ne correspond à ce filtre. Essayez « Tous » ou un autre onglet."}
+                  ? tx("screens.student.assignments.page.vousNAvezActuellementAucunDevoir")
+                  : tx("screens.student.assignments.page.aucunDevoirNeCorrespondACe")}
               </p>
             </CardContent>
           </Card>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Label, Input, Textarea } from "@ecoledigitale/ui";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -108,7 +109,7 @@ export default function TakeEvaluationPage() {
         time_spent_seconds: 0
       });
     } catch (error) {
-      alert('Erreur lors du démarrage: ' + String(error));
+      alert(tx("screens.evaluations.pId.take.page.erreurLorsDuDemarrage", { error: String(error) }));
     }
   };
 
@@ -136,7 +137,7 @@ export default function TakeEvaluationPage() {
 
       router.push(`/evaluations/${assignmentId}/result`);
     } catch (error) {
-      alert('Erreur lors de la soumission: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaSoumission", { error: String(error) }));
       setIsSubmitting(false);
     }
   };
@@ -206,11 +207,11 @@ export default function TakeEvaluationPage() {
           >
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="true" id={`${question.id}-true`} />
-              <Label htmlFor={`${question.id}-true`} className="cursor-pointer">Vrai</Label>
+              <Label htmlFor={`${question.id}-true`} className="cursor-pointer">{tx("screens.common.vrai")}</Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="false" id={`${question.id}-false`} />
-              <Label htmlFor={`${question.id}-false`} className="cursor-pointer">Faux</Label>
+              <Label htmlFor={`${question.id}-false`} className="cursor-pointer">{tx("screens.common.faux")}</Label>
             </div>
           </RadioGroup>
         );
@@ -220,7 +221,7 @@ export default function TakeEvaluationPage() {
           <Input
             value={answer || ""}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder="Votre réponse..."
+            placeholder={tx("screens.common.votreReponse2")}
             className="w-full"
           />
         );
@@ -230,14 +231,14 @@ export default function TakeEvaluationPage() {
           <Textarea
             value={answer || ""}
             onChange={(e) => handleAnswerChange(question.id, e.target.value)}
-            placeholder="Complétez le texte..."
+            placeholder={tx("screens.evaluations.pId.take.page.completezLeTexte")}
             rows={3}
             className="w-full"
           />
         );
 
       default:
-        return <p>Type de question non supporté</p>;
+        return <p>{tx("screens.common.typeDeQuestionNonSupporte")}</p>;
     }
   };
 
@@ -245,8 +246,8 @@ export default function TakeEvaluationPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-2">Chargement...</h2>
-          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Préparation de l'évaluation</p>
+          <h2 className="text-2xl font-bold mb-2">{tx("screens.common.chargement2")}</h2>
+          <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.evaluations.pId.take.page.preparationDeLEvaluation")}</p>
         </div>
       </div>
     );
@@ -264,28 +265,27 @@ export default function TakeEvaluationPage() {
             <div className="text-center space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="font-medium">Durée</p>
-                  <p className="text-muted-foreground">{assignment.duration_minutes} minutes</p>
+                  <p className="font-medium">{tx("screens.common.duree")}</p>
+                  <p className="text-muted-foreground">{txn("screens.common.minutes", { duration_minutes: assignment.duration_minutes })}</p>
                 </div>
                 <div>
-                  <p className="font-medium">Questions</p>
-                  <p className="text-muted-foreground">{questions.length} questions</p>
+                  <p className="font-medium">{tx("screens.common.questions")}</p>
+                  <p className="text-muted-foreground">{txn("screens.evaluations.pId.take.page.questions", { questionsLength: questions.length })}</p>
                 </div>
                 <div>
-                  <p className="font-medium">Tentatives</p>
+                  <p className="font-medium">{tx("screens.common.tentatives2")}</p>
                   <p className="text-muted-foreground">{assignment.max_attempts}</p>
                 </div>
                 <div>
-                  <p className="font-medium">Questions mélangées</p>
-                  <p className="text-muted-foreground">{assignment.shuffle_questions ? 'Oui' : 'Non'}</p>
+                  <p className="font-medium">{tx("screens.common.questionsMelangees")}</p>
+                  <p className="text-muted-foreground">{assignment.shuffle_questions ? tx("screens.common.oui") : tx("screens.common.non")}</p>
                 </div>
               </div>
 
               <Alert>
                 <AlertTriangle className="h-4 w-4" />
                 <AlertDescription>
-                  Une fois commencée, l'évaluation ne peut pas être interrompue. 
-                  Assurez-vous d'avoir une connexion internet stable.
+                  {tx("screens.evaluations.pId.take.page.uneFoisCommenceeLEvaluationNe")}
                 </AlertDescription>
               </Alert>
 
@@ -294,7 +294,7 @@ export default function TakeEvaluationPage() {
                 disabled={createSubmissionMutation.isPending}
                 size="lg"
               >
-                {createSubmissionMutation.isPending ? 'Démarrage...' : 'Commencer l\'évaluation'}
+                {createSubmissionMutation.isPending ? tx("screens.common.demarrage") : tx("screens.common.commencerLEvaluation")}
               </Button>
             </div>
           </CardContent>
@@ -324,8 +324,8 @@ export default function TakeEvaluationPage() {
 
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span>Question {currentQuestionIndex + 1} sur {questions.length}</span>
-            <span>{Math.round(getProgress())}% complété</span>
+            <span>{txn("screens.evaluations.pId.take.page.questionSur", { value: currentQuestionIndex + 1, questionsLength: questions.length })}</span>
+            <span>{txn("screens.evaluations.pId.take.page.complete", { round: Math.round(getProgress()) })}</span>
           </div>
           <Progress value={getProgress()} className="w-full" />
         </div>
@@ -337,9 +337,9 @@ export default function TakeEvaluationPage() {
             {autoSaveStatus === 'saving' && <Clock className="h-4 w-4 text-blue-600" />}
             {autoSaveStatus === 'error' && <AlertTriangle className="h-4 w-4 text-red-600" />}
             <span className="text-muted-foreground">
-              {autoSaveStatus === 'saved' && 'Sauvegardé automatiquement'}
-              {autoSaveStatus === 'saving' && 'Sauvegarde en cours...'}
-              {autoSaveStatus === 'error' && 'Erreur de sauvegarde'}
+              {autoSaveStatus === 'saved' && tx("screens.evaluations.pId.take.page.sauvegardeAutomatiquement")}
+              {autoSaveStatus === 'saving' && tx("screens.evaluations.pId.take.page.sauvegardeEnCours")}
+              {autoSaveStatus === 'error' && tx("screens.evaluations.pId.take.page.erreurDeSauvegarde")}
             </span>
           </div>
         </div>
@@ -350,10 +350,10 @@ export default function TakeEvaluationPage() {
         <CardHeader>
           <div className="flex justify-between items-start">
             <CardTitle className="text-lg">
-              Question {currentQuestionIndex + 1}
+              {txn("screens.common.question", { value: currentQuestionIndex + 1 })}
             </CardTitle>
             <span className="text-sm text-muted-foreground">
-              {currentQuestion.points} point{currentQuestion.points > 1 ? 's' : ''}
+              {txn("screens.common.point", { points: currentQuestion.points, value: currentQuestion.points > 1 ? 's' : '' })}
             </span>
           </div>
         </CardHeader>
@@ -370,7 +370,7 @@ export default function TakeEvaluationPage() {
           onClick={() => setCurrentQuestionIndex(prev => Math.max(0, prev - 1))}
           disabled={currentQuestionIndex === 0}
         >
-          Question précédente
+          {tx("screens.evaluations.pId.take.page.questionPrecedente")}
         </Button>
 
         <div className="flex gap-2">
@@ -380,7 +380,7 @@ export default function TakeEvaluationPage() {
             disabled={autoSaveStatus === 'saving'}
           >
             <Save className="h-4 w-4 mr-2" />
-            Sauvegarder
+            {tx("screens.common.sauvegarder")}
           </Button>
 
           {isLastQuestion ? (
@@ -389,13 +389,13 @@ export default function TakeEvaluationPage() {
               disabled={isSubmitting}
             >
               <Send className="h-4 w-4 mr-2" />
-              {isSubmitting ? 'Soumission...' : 'Terminer l\'évaluation'}
+              {isSubmitting ? tx("screens.common.soumission") : tx("screens.evaluations.pId.take.page.terminerLEvaluation")}
             </Button>
           ) : (
             <Button
               onClick={() => setCurrentQuestionIndex(prev => Math.min(questions.length - 1, prev + 1))}
             >
-              Question suivante
+              {tx("screens.evaluations.pId.take.page.questionSuivante")}
             </Button>
           )}
         </div>
@@ -404,7 +404,7 @@ export default function TakeEvaluationPage() {
       {/* Question navigation */}
       <Card className="mt-6">
         <CardHeader>
-          <CardTitle className="text-sm">Navigation rapide</CardTitle>
+          <CardTitle className="text-sm">{tx("screens.evaluations.pId.take.page.navigationRapide")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-10 gap-2">

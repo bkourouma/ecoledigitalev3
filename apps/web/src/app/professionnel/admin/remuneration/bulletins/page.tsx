@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -65,9 +66,9 @@ type PeriodeCourante = NonNullable<
 /* ============================ Libellés ================================ */
 
 const TYPE_LABELS: Record<string, string> = {
-  salary: "Salaire fixe",
-  hourly: "Taux horaire",
-  mixed: "Mixte (salaire + horaire)",
+  get salary() { return tx("screens.common.salaireFixe"); },
+  get hourly() { return tx("screens.common.tauxHoraire"); },
+  get mixed() { return tx("screens.professionnel.admin.remuneration.bulletins.page.mixteSalaireHoraire"); },
 };
 
 /**
@@ -80,31 +81,31 @@ const ETATS: Record<
   { label: string; pastille: string; carte: string; aide: string; icone: React.ReactNode }
 > = {
   active: {
-    label: "Configuré",
+    get label() { return tx("screens.professionnel.admin.remuneration.bulletins.page.configure"); },
     pastille: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     carte: "border-border",
-    aide: "Prêt à être payé.",
+    get aide() { return tx("screens.professionnel.admin.remuneration.bulletins.page.pretAEtrePaye"); },
     icone: <CheckCircle2 className="h-4 w-4" />,
   },
   absente: {
-    label: "Non configuré",
+    get label() { return tx("screens.professionnel.admin.remuneration.bulletins.page.nonConfigure"); },
     pastille: "bg-red-500/15 text-red-400 border-red-500/30",
     carte: "border-red-500/40 bg-red-500/5",
-    aide: "Aucune configuration : cet enseignant sera ignoré par le calcul, sans message d'erreur.",
+    get aide() { return tx("screens.professionnel.admin.remuneration.bulletins.page.aucuneConfigurationCetEnseignantSeraIgnore"); },
     icone: <AlertCircle className="h-4 w-4" />,
   },
   expiree: {
-    label: "Configuration expirée",
+    get label() { return tx("screens.professionnel.admin.remuneration.bulletins.page.configurationExpiree"); },
     pastille: "bg-amber-500/15 text-amber-400 border-amber-500/30",
     carte: "border-amber-500/40 bg-amber-500/5",
-    aide: "La période de validité est passée : le calcul l'ignorera comme s'il n'y avait rien.",
+    get aide() { return tx("screens.professionnel.admin.remuneration.bulletins.page.laPeriodeDeValiditeEstPassee"); },
     icone: <AlertTriangle className="h-4 w-4" />,
   },
   future: {
-    label: "Configuration à venir",
+    get label() { return tx("screens.professionnel.admin.remuneration.bulletins.page.configurationAVenir"); },
     pastille: "bg-blue-500/15 text-blue-300 border-blue-500/30",
     carte: "border-blue-500/40 bg-blue-500/5",
-    aide: "Elle ne prend effet qu'à une date future : rien ne sera payé avant.",
+    get aide() { return tx("screens.professionnel.admin.remuneration.bulletins.page.elleNePrendEffetQuA"); },
     icone: <CalendarClock className="h-4 w-4" />,
   },
 };
@@ -193,8 +194,8 @@ export default function BulletinsPaiePage() {
         kind: r.calculated > 0 ? "ok" : "warn",
         text:
           r.calculated > 0
-            ? `${r.calculated} bulletin(s) généré(s). Consultez les PDF, puis archivez.`
-            : `Aucun bulletin généré (${r.skipped} ignoré(s)). Vérifiez les configurations et les heures à payer.`,
+            ? tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinSGenereSConsultezLes", { calculated: r.calculated })
+            : tx("screens.professionnel.admin.remuneration.bulletins.page.aucunBulletinGenereIgnoreSVerifiez", { skipped: r.skipped }),
       });
     } catch (error) {
       setAction({ kind: "warn", text: (error as Error).message });
@@ -210,8 +211,7 @@ export default function BulletinsPaiePage() {
       setAction({
         kind: "ok",
         text:
-          `${r.archives} bulletin(s) archivé(s), montant arrêté. Ils sont dans ` +
-          `l'historique au statut « Impayé » — enregistrez-y les versements.`,
+          tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinSArchiveSMontantArrete", { archives: r.archives }),
       });
     } catch (error) {
       setAction({ kind: "warn", text: (error as Error).message });
@@ -243,10 +243,10 @@ export default function BulletinsPaiePage() {
     () => ({
       enseignant: enseignantChoisi
         ? (tous.find((e) => e.id === enseignantChoisi)?.nom ?? enseignantChoisi)
-        : "Tous les enseignants",
+        : tx("screens.common.tousLesEnseignants"),
       filtre: seulementAProbleme
-        ? "Seulement les enseignants à configurer"
-        : "Tous les états de configuration",
+        ? tx("screens.professionnel.admin.remuneration.bulletins.page.seulementLesEnseignantsAConfigurer")
+        : tx("screens.professionnel.admin.remuneration.bulletins.page.tousLesEtatsDeConfiguration"),
       periode: periodeCourante?.nom ?? periodeEnAttente?.nom ?? null,
       stats: {
         total: stats.total,
@@ -273,12 +273,10 @@ export default function BulletinsPaiePage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <ScrollText className="h-7 w-7 text-indigo-500" />
-            Bulletins de paie
+            {tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinsDePaie")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Tous les enseignants de l'établissement et leur configuration de rémunération. Un
-            enseignant sans configuration valide ne produit aucun bulletin — et le calcul ne le
-            signale pas.
+            {tx("screens.professionnel.admin.remuneration.bulletins.page.tousLesEnseignantsDeLEtablissement")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -294,21 +292,21 @@ export default function BulletinsPaiePage() {
       {/* Indicateurs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Indicateur
-          label="Enseignants"
+          label={tx("screens.common.enseignants")}
           valeur={String(stats.total)}
-          hint={`${stats.configures} configuré(s)`}
+          hint={tx("screens.professionnel.admin.remuneration.bulletins.page.configureS", { configures: stats.configures })}
           icone={<Users className="h-5 w-5" />}
         />
         <Indicateur
-          label="Heures validées"
+          label={tx("screens.common.heuresValidees")}
           valeur={fmtHeures(query.data?.heures_validees ?? 0)}
-          hint={`${query.data?.seances_validees ?? 0} séance(s), tous enseignants`}
+          hint={tx("screens.professionnel.admin.remuneration.bulletins.page.seanceSTousEnseignants", { value: query.data?.seances_validees ?? 0 })}
           icone={<Clock className="h-5 w-5" />}
         />
         <Indicateur
-          label="À configurer"
+          label={tx("screens.professionnel.admin.remuneration.bulletins.page.aConfigurer")}
           valeur={String(stats.aTraiter)}
-          hint={stats.aTraiter > 0 ? "ignorés par le calcul en l'état" : "rien à faire"}
+          hint={stats.aTraiter > 0 ? tx("screens.professionnel.admin.remuneration.bulletins.page.ignoresParLeCalculEnL") : tx("screens.professionnel.admin.remuneration.bulletins.page.rienAFaire")}
           icone={<AlertCircle className="h-5 w-5" />}
           alerte={stats.aTraiter > 0}
         />
@@ -322,20 +320,18 @@ export default function BulletinsPaiePage() {
             <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
             <div className="text-sm text-amber-200">
               <p className="font-semibold">
-                {stats.aTraiter} enseignant(s) ne peuvent pas être payés en l'état
+                {txn("screens.professionnel.admin.remuneration.bulletins.page.enseignantSNePeuventPasEtre", { aTraiter: stats.aTraiter })}
               </p>
               <p className="mt-1">
                 {stats.absentes > 0 && (
                   <>
-                    {stats.absentes} sans aucune configuration
-                    {stats.aTraiter > stats.absentes && ", "}
+                    {txn("screens.professionnel.admin.remuneration.bulletins.page.sansAucuneConfiguration", { absentes: stats.absentes, value: stats.aTraiter > stats.absentes && ", " })}
                   </>
                 )}
                 {stats.aTraiter > stats.absentes && (
-                  <>{stats.aTraiter - stats.absentes} avec une configuration expirée ou à venir</>
+                  <>{txn("screens.professionnel.admin.remuneration.bulletins.page.avecUneConfigurationExpireeOuA", { value: stats.aTraiter - stats.absentes })}</>
                 )}
-                . Le calcul les écarte sans message d'erreur : leurs heures validées ne
-                produiront aucun montant.
+                {tx("screens.professionnel.admin.remuneration.bulletins.page.leCalculLesEcarteSansMessage")}
               </p>
             </div>
           </CardContent>
@@ -363,7 +359,7 @@ export default function BulletinsPaiePage() {
             className="inline-flex items-center gap-2 rounded-lg border border-input px-4 py-2 text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Archive className="h-4 w-4" />
-            Tout archiver ({aArchiver.total})
+            {txn("screens.professionnel.admin.remuneration.bulletins.page.toutArchiver", { aArchiver: aArchiver.total })}
           </button>
 
           {/* L'historique a sa propre entrée de menu : « Historique des
@@ -380,7 +376,7 @@ export default function BulletinsPaiePage() {
 
           {!periodeEnAttente && aArchiver.total === 0 && (
             <span className="text-sm text-muted-foreground">
-              Créez une période de paiement pour générer des bulletins.
+              {tx("screens.professionnel.admin.remuneration.bulletins.page.creezUnePeriodeDePaiementPour")}
             </span>
           )}
         </CardContent>
@@ -398,10 +394,10 @@ export default function BulletinsPaiePage() {
               value={enseignantChoisi}
               onChange={setEnseignantChoisi}
               icon={<UserRound className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les enseignants"
-              searchPlaceholder="Rechercher un enseignant…"
+              placeholder={tx("screens.common.tousLesEnseignants")}
+              searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
               options={[
-                { value: "", label: "Tous les enseignants" },
+                { value: "", label: tx("screens.common.tousLesEnseignants") },
                 ...tous.map((e) => ({
                   value: e.id,
                   // Le matricule lève l'ambiguïté entre deux homonymes.
@@ -417,7 +413,7 @@ export default function BulletinsPaiePage() {
               onChange={(e) => setSeulementAProbleme(e.target.checked)}
               className="h-4 w-4"
             />
-            <span className="text-muted-foreground">À configurer uniquement</span>
+            <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.bulletins.page.aConfigurerUniquement")}</span>
           </label>
         </CardContent>
       </Card>
@@ -431,17 +427,17 @@ export default function BulletinsPaiePage() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(query.error as Error)?.message ?? "Impossible de charger les enseignants."}</p>
+            <p>{(query.error as Error)?.message ?? tx("screens.professionnel.admin.remuneration.bulletins.page.impossibleDeChargerLesEnseignants")}</p>
           </CardContent>
         </Card>
       ) : enseignants.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
             {tous.length === 0
-              ? "Aucun enseignant enregistré dans l'établissement."
+              ? tx("screens.professionnel.admin.remuneration.bulletins.page.aucunEnseignantEnregistreDansLEtablissement")
               : seulementAProbleme
-                ? "Tous les enseignants sélectionnés sont configurés."
-                : "Aucun enseignant ne correspond à cette sélection."}
+                ? tx("screens.professionnel.admin.remuneration.bulletins.page.tousLesEnseignantsSelectionnesSontConfigures")
+                : tx("screens.professionnel.admin.remuneration.bulletins.page.aucunEnseignantNeCorrespondACette")}
           </CardContent>
         </Card>
       ) : (
@@ -454,8 +450,7 @@ export default function BulletinsPaiePage() {
 
       {enseignants.length > 0 && (
         <p className="text-sm text-muted-foreground text-center">
-          {enseignants.length} enseignant(s) affiché(s)
-          {enseignants.length !== tous.length && ` sur ${tous.length}`}.
+          {txn("screens.professionnel.admin.remuneration.bulletins.page.enseignantSAfficheS", { enseignantsLength: enseignants.length, value: enseignants.length !== tous.length && (" " + tx("screens.professionnel.admin.remuneration.bulletins.page.sur", { tousLength: tous.length })) })}
         </p>
       )}
 
@@ -466,15 +461,12 @@ export default function BulletinsPaiePage() {
       <ConfirmationDialog
         open={confirmation}
         onOpenChange={setConfirmation}
-        title="Arrêter et archiver les bulletins de la période ?"
+        title={tx("screens.professionnel.admin.remuneration.bulletins.page.arreterEtArchiverLesBulletinsDe")}
         description={
-          `${aArchiver.total} bulletin(s) vont être classés, leur montant arrêté. ` +
-          `Ils passeront dans l'historique au statut « Impayé » : la somme est due, ` +
-          `elle n'est pas encore versée. Le versement s'enregistre ensuite depuis ` +
-          `l'historique. La période sera close.`
+          tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinSVontEtreClassesLeur", { aArchiver: aArchiver.total })
         }
-        confirmText="Archiver"
-        cancelText="Annuler"
+        confirmText={tx("screens.professionnel.admin.remuneration.bulletins.page.archiver")}
+        cancelText={tx("screens.common.annuler")}
         onConfirm={lancerArchivage}
         loading={archiver.isPending}
       />
@@ -553,15 +545,15 @@ function CreationPeriode({
     if (!enAttente) return;
     setRetour(null);
     if (!editNom.trim()) {
-      setRetour({ kind: "warn", text: "Le nom de la période est requis." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.leNomDeLaPeriodeEst") });
       return;
     }
     if (!editDebut || !editFin) {
-      setRetour({ kind: "warn", text: "Les dates de début et de fin sont requises." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.lesDatesDeDebutEtDe") });
       return;
     }
     if (editDebut > editFin) {
-      setRetour({ kind: "warn", text: "La date de début doit précéder la date de fin." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.laDateDeDebutDoitPreceder") });
       return;
     }
     try {
@@ -572,7 +564,7 @@ function CreationPeriode({
         periodEnd: editFin,
       });
       setEdition(false);
-      setRetour({ kind: "ok", text: "Période modifiée." });
+      setRetour({ kind: "ok", text: tx("screens.professionnel.admin.remuneration.bulletins.page.periodeModifiee") });
     } catch (error) {
       setRetour({ kind: "warn", text: (error as Error).message });
     }
@@ -585,7 +577,7 @@ function CreationPeriode({
     try {
       await supprimer.mutateAsync(enAttente.id);
       setEdition(false);
-      setRetour({ kind: "ok", text: "Période supprimée. Vous pouvez en ouvrir une autre." });
+      setRetour({ kind: "ok", text: tx("screens.professionnel.admin.remuneration.bulletins.page.periodeSupprimeeVousPouvezEnOuvrir") });
     } catch (error) {
       setRetour({ kind: "warn", text: (error as Error).message });
     }
@@ -597,18 +589,18 @@ function CreationPeriode({
   const soumettre = async () => {
     setRetour(null);
     if (!nom.trim()) {
-      setRetour({ kind: "warn", text: "Le nom de la période est requis." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.leNomDeLaPeriodeEst") });
       return;
     }
     if (!debut || !fin) {
-      setRetour({ kind: "warn", text: "Les dates de début et de fin sont requises." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.lesDatesDeDebutEtDe") });
       return;
     }
     // Comparaison de chaînes : un `<input type="date"` rend toujours du
     // YYYY-MM-DD, dont l'ordre lexicographique est l'ordre chronologique. Le
     // serveur revérifie ; ce contrôle évite juste l'aller-retour.
     if (debut > fin) {
-      setRetour({ kind: "warn", text: "La date de début doit précéder la date de fin." });
+      setRetour({ kind: "warn", text: tx("screens.professionnel.admin.remuneration.bulletins.page.laDateDeDebutDoitPreceder") });
       return;
     }
     try {
@@ -624,7 +616,7 @@ function CreationPeriode({
       setFin("");
       setRetour({
         kind: "ok",
-        text: "Période créée. Lancez son calcul pour pouvoir en ouvrir une autre.",
+        text: tx("screens.professionnel.admin.remuneration.bulletins.page.periodeCreeeLancezSonCalculPour"),
       });
     } catch (error) {
       setRetour({ kind: "warn", text: (error as Error).message });
@@ -637,10 +629,9 @@ function CreationPeriode({
         <div className="flex items-start gap-2">
           <CalendarPlus className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
           <div>
-            <h2 className="font-semibold text-lg">Période de paiement</h2>
+            <h2 className="font-semibold text-lg">{tx("screens.common.periodeDePaiement")}</h2>
             <p className="text-muted-foreground mt-0.5 whitespace-nowrap text-sm md:text-base">
-              Ouvrez une période pour tous les enseignants, ou pour un seul — un rattrapage, un
-              vacataire oublié, un solde de tout compte.
+              {tx("screens.professionnel.admin.remuneration.bulletins.page.ouvrezUnePeriodePourTousLes")}
             </p>
           </div>
         </div>
@@ -650,25 +641,24 @@ function CreationPeriode({
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3">
             <p className="text-sm font-semibold text-amber-200 flex items-center gap-2">
               <Lock className="h-4 w-4 shrink-0" />
-              Une période attend son calcul
+              {tx("screens.professionnel.admin.remuneration.bulletins.page.unePeriodeAttendSonCalcul")}
             </p>
             <p className="text-sm text-amber-200 mt-1">
               <span className="font-medium">{enAttente.nom}</span>{" "}
               {enAttente.enseignants.length > 0 ? (
                 <>
-                  — {enAttente.enseignants.length} enseignant(s) :{" "}
+                  {txn("screens.professionnel.admin.remuneration.bulletins.page.enseignantS", { enseignantsLength: enAttente.enseignants.length })}{" "}
                   {enAttente.enseignants
                     .slice(0, 3)
                     .map((e) => e.nom)
                     .join(", ")}
                   {enAttente.enseignants.length > 3 &&
-                    ` et ${enAttente.enseignants.length - 3} autre(s)`}
+                    (" " + tx("screens.professionnel.admin.remuneration.bulletins.page.etAutreS", { value: enAttente.enseignants.length - 3 }))}
                 </>
               ) : (
-                <>— collective</>
+                <>{tx("screens.professionnel.admin.remuneration.bulletins.page.collective")}</>
               )}
-              , du {fmtDate(enAttente.periode_debut)} au {fmtDate(enAttente.periode_fin)}. Aucune
-              autre période ne peut être ouverte tant que celle-ci n'a pas servi au calcul.
+              {txn("screens.professionnel.admin.remuneration.bulletins.page.duAuAucuneAutrePeriodeNe", { periode_debut: fmtDate(enAttente.periode_debut), periode_fin: fmtDate(enAttente.periode_fin) })}
             </p>
             {/* Corriger avant de calculer. Une faute de nom ou de bornes ne se
                 rattrape plus une fois les bulletins générés : les heures
@@ -677,7 +667,7 @@ function CreationPeriode({
             {edition ? (
               <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2">
                 <label className="flex flex-col gap-1 text-xs md:col-span-3">
-                  <span className="text-amber-200">Nom de la période *</span>
+                  <span className="text-amber-200">{tx("screens.professionnel.admin.remuneration.bulletins.page.nomDeLaPeriode")}</span>
                   <input
                     type="text"
                     value={editNom}
@@ -686,7 +676,7 @@ function CreationPeriode({
                   />
                 </label>
                 <label className="flex flex-col gap-1 text-xs">
-                  <span className="text-amber-200">Du *</span>
+                  <span className="text-amber-200">{tx("screens.professionnel.admin.remuneration.bulletins.page.du")}</span>
                   <input
                     type="date"
                     value={editDebut}
@@ -695,7 +685,7 @@ function CreationPeriode({
                   />
                 </label>
                 <label className="flex flex-col gap-1 text-xs">
-                  <span className="text-amber-200">Au *</span>
+                  <span className="text-amber-200">{tx("screens.professionnel.admin.remuneration.bulletins.page.au")}</span>
                   <input
                     type="date"
                     value={editFin}
@@ -715,14 +705,14 @@ function CreationPeriode({
                     ) : (
                       <Check className="h-4 w-4" />
                     )}
-                    Enregistrer
+                    {tx("screens.common.enregistrer")}
                   </button>
                   <button
                     type="button"
                     onClick={() => setEdition(false)}
                     className="inline-flex items-center gap-2 rounded-lg border border-input px-3 py-2 text-sm font-medium"
                   >
-                    Annuler
+                    {tx("screens.common.annuler")}
                   </button>
                 </div>
               </div>
@@ -734,7 +724,7 @@ function CreationPeriode({
                   className="inline-flex items-center gap-1.5 font-medium text-amber-100 underline underline-offset-2"
                 >
                   <Pencil className="h-3.5 w-3.5" />
-                  Modifier
+                  {tx("screens.common.modifier")}
                 </button>
                 <button
                   type="button"
@@ -743,7 +733,7 @@ function CreationPeriode({
                   className="inline-flex items-center gap-1.5 font-medium text-red-300 underline underline-offset-2 disabled:opacity-40"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  Supprimer
+                  {tx("screens.common.supprimer")}
                 </button>
               </div>
             )}
@@ -765,7 +755,7 @@ function CreationPeriode({
               ) : (
                 <Calculator className="h-4 w-4" />
               )}
-              {calculEnCours ? "Calcul en cours…" : "Générer les bulletins de cette période"}
+              {calculEnCours ? tx("screens.common.calculEnCours") : tx("screens.professionnel.admin.remuneration.bulletins.page.genererLesBulletinsDeCettePeriode")}
             </button>
           </div>
         )}
@@ -782,11 +772,10 @@ function CreationPeriode({
           <div className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-3">
             <p className="text-sm font-semibold text-indigo-200 flex items-center gap-2">
               <Calculator className="h-4 w-4 shrink-0" />
-              {bulletinsGeneres} bulletin(s) générés sur « {periodeCourante.nom} »
+              {txn("screens.professionnel.admin.remuneration.bulletins.page.bulletinSGeneresSur", { bulletinsGeneres, periodeCouranteNom: periodeCourante.nom })}
             </p>
             <p className="text-sm text-indigo-200 mt-1">
-              Une séance validée après le calcul n&apos;y figure pas : relancez le calcul pour
-              l&apos;intégrer, puis archivez.
+              {tx("screens.professionnel.admin.remuneration.bulletins.page.uneSeanceValideeApresLeCalcul")}
             </p>
             <button
               type="button"
@@ -799,7 +788,7 @@ function CreationPeriode({
               ) : (
                 <Calculator className="h-4 w-4" />
               )}
-              {calculEnCours ? "Recalcul en cours…" : "Recalculer les bulletins"}
+              {calculEnCours ? tx("screens.professionnel.admin.remuneration.bulletins.page.recalculEnCours") : tx("screens.professionnel.admin.remuneration.bulletins.page.recalculerLesBulletins")}
             </button>
           </div>
         )}
@@ -808,13 +797,13 @@ function CreationPeriode({
             enseignants, il n'y a plus rien à choisir ni à signaler. */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <label className="flex flex-col gap-1 text-sm md:col-span-2">
-            <span className="text-muted-foreground">Nom de la période *</span>
+            <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.bulletins.page.nomDeLaPeriode")}</span>
             <input
               type="text"
               value={nom}
               onChange={(e) => setNom(e.target.value)}
               disabled={bloque}
-              placeholder="ex. Août 2026"
+              placeholder={tx("screens.professionnel.admin.remuneration.bulletins.page.exAout2026")}
               className={champ}
             />
           </label>
@@ -826,7 +815,7 @@ function CreationPeriode({
               heures tombent dans quel bulletin — cela se saisit, cela ne se
               devine pas. */}
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Du *</span>
+            <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.bulletins.page.du")}</span>
             <input
               type="date"
               value={debut}
@@ -837,7 +826,7 @@ function CreationPeriode({
             />
           </label>
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Au *</span>
+            <span className="text-muted-foreground">{tx("screens.professionnel.admin.remuneration.bulletins.page.au")}</span>
             <input
               type="date"
               value={fin}
@@ -850,8 +839,7 @@ function CreationPeriode({
         </div>
 
         <p className="text-xs text-muted-foreground">
-          Les heures validées entre ces deux dates alimenteront le bulletin — celles déjà payées
-          sur une autre période exclues.
+          {tx("screens.professionnel.admin.remuneration.bulletins.page.lesHeuresValideesEntreCesDeux")}
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -865,7 +853,7 @@ function CreationPeriode({
             ) : (
               <Plus className="h-4 w-4" />
             )}
-            Créer la période
+            {tx("screens.professionnel.admin.remuneration.bulletins.page.creerLaPeriode")}
           </button>
           {retour && (
             <span
@@ -890,17 +878,14 @@ function CreationPeriode({
       <ConfirmationDialog
         open={suppression}
         onOpenChange={setSuppression}
-        title="Supprimer cette période de paiement ?"
+        title={tx("screens.professionnel.admin.remuneration.bulletins.page.supprimerCettePeriodeDePaiement")}
         description={
           enAttente
-            ? `« ${enAttente.nom} » (du ${fmtDate(enAttente.periode_debut)} au ` +
-              `${fmtDate(enAttente.periode_fin)}) sera supprimée. Aucun bulletin n'a été ` +
-              `généré, aucune heure ne sera perdue : elles resteront disponibles pour ` +
-              `une prochaine période.`
+            ? tx("screens.professionnel.admin.remuneration.bulletins.page.duAuSeraSupprimeeAucunBulletin", { enAttenteNom: enAttente.nom, periode_debut: fmtDate(enAttente.periode_debut), periode_fin: fmtDate(enAttente.periode_fin) })
             : ""
         }
-        confirmText="Supprimer"
-        cancelText="Annuler"
+        confirmText={tx("screens.common.supprimer")}
+        cancelText={tx("screens.common.annuler")}
         onConfirm={lancerSuppression}
         loading={supprimer.isPending}
       />
@@ -991,14 +976,14 @@ function CarteEnseignant({
             {cfg ? (
               <>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3">
-                  <Donnee label="Type" valeur={TYPE_LABELS[cfg.config_type] ?? cfg.config_type} fort />
+                  <Donnee label={tx("screens.common.type2")} valeur={TYPE_LABELS[cfg.config_type] ?? cfg.config_type} fort />
 
                   {/* Seuls les champs QUI COMPTENT pour ce type sont montrés :
                       afficher « Taux horaire — » sur un salarié laisserait
                       croire à une donnée manquante. */}
                   {(cfg.config_type === "salary" || cfg.config_type === "mixed") && (
                     <Donnee
-                      label="Salaire mensuel"
+                      label={tx("screens.common.salaireMensuel2")}
                       valeur={
                         cfg.monthly_salary != null
                           ? fmtMontant(cfg.monthly_salary)
@@ -1009,14 +994,14 @@ function CarteEnseignant({
                     />
                   )}
                   {(cfg.config_type === "hourly" || cfg.config_type === "mixed") && (
-                    <Donnee label="Taux horaire" valeur={fmtMontant(cfg.default_hourly_rate)} />
+                    <Donnee label={tx("screens.common.tauxHoraire")} valeur={fmtMontant(cfg.default_hourly_rate)} />
                   )}
                   {cfg.config_type !== "salary" && (
                     <Donnee
-                      label="Heures sup."
+                      label={tx("screens.common.heuresSup")}
                       valeur={
                         cfg.overtime_threshold != null
-                          ? `au-delà de ${cfg.overtime_threshold} h/sem. × ${cfg.overtime_multiplier ?? 1.5}`
+                          ? tx("screens.professionnel.admin.remuneration.bulletins.page.auDelaDeHSem", { overtime_threshold: cfg.overtime_threshold, value: cfg.overtime_multiplier ?? 1.5 })
                           : "—"
                       }
                     />
@@ -1033,8 +1018,7 @@ function CarteEnseignant({
                 <div className="mt-3 pt-3 border-t border-border">
                   {!periode ? (
                     <p className="text-xs text-muted-foreground">
-                      Aucune période de paiement ouverte. Créez-en une pour voir les heures à
-                      rémunérer.
+                      {tx("screens.professionnel.admin.remuneration.bulletins.page.aucunePeriodeDePaiementOuverteCreez")}
                     </p>
                   ) : (
                     /* UNE SEULE LIGNE : la période et les heures qu'elle
@@ -1058,7 +1042,7 @@ function CarteEnseignant({
 
                       {e.heures.nb_seances === 0 ? (
                         <p className="text-xs text-muted-foreground">
-                          Aucune séance validée sur cette période.
+                          {tx("screens.professionnel.admin.remuneration.bulletins.page.aucuneSeanceValideeSurCettePeriode")}
                         </p>
                       ) : (
                         /* Un seul chiffre : le cumul validé, tel que l'écran de
@@ -1067,9 +1051,9 @@ function CarteEnseignant({
                            des séances planifiées à des dates futures, donc
                            annonçait une dette qui n'existait pas. */
                         <Heure
-                          label="Heures validées"
+                          label={tx("screens.common.heuresValidees")}
                           valeur={fmtHeures(e.heures.totales)}
-                          hint={`${e.heures.nb_seances} séance(s)`}
+                          hint={tx("screens.professionnel.admin.remuneration.bulletins.page.seanceS", { nb_seances: e.heures.nb_seances })}
                         />
                       )}
                     </div>
@@ -1083,16 +1067,14 @@ function CarteEnseignant({
                   {periode && e.seances_a_valider > 0 && (
                     <p className="text-xs text-amber-400 mt-2 flex items-start gap-1">
                       <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" />
-                      {e.seances_a_valider} séance(s) réalisée(s) non validée(s) sur cette
-                      période : elles ne seront pas payées tant qu&apos;elles ne sont pas validées.
+                      {txn("screens.professionnel.admin.remuneration.bulletins.page.seanceSRealiseeSNonValidee", { seances_a_valider: e.seances_a_valider })}
                     </p>
                   )}
 
                   {surSalaire(e) && e.heures.nb_seances > 0 && (
                     <p className="text-xs text-muted-foreground mt-2 flex items-start gap-1">
                       <Info className="h-3 w-3 shrink-0 mt-0.5" />
-                      Salaire fixe : ces heures sont constatées mais n'entrent pas dans le
-                      calcul du montant.
+                      {tx("screens.professionnel.admin.remuneration.bulletins.page.salaireFixeCesHeuresSontConstatees")}
                     </p>
                   )}
                 </div>
@@ -1124,8 +1106,8 @@ function CarteEnseignant({
                         }`}
                       >
                         {e.bulletin
-                          ? `Bulletin prêt — ${fmtMontant(e.bulletin.montant)}`
-                          : "Bulletin archivé"}
+                          ? tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinPret", { montant: fmtMontant(e.bulletin.montant) })
+                          : tx("screens.professionnel.admin.remuneration.bulletins.page.bulletinArchive")}
                       </span>
                       {/* Pas de seconde pastille : la période est déjà affichée
                           en tête de section, et la répéter ici n'apprendrait
@@ -1140,7 +1122,7 @@ function CarteEnseignant({
                         )
                       ) : (
                         <span className="text-xs text-muted-foreground">
-                          consultable dans l&apos;historique
+                          {tx("screens.professionnel.admin.remuneration.bulletins.page.consultableDansLHistorique")}
                         </span>
                       )}
                       {/* NI ARCHIVAGE NI PDF À LA CARTE.
@@ -1161,7 +1143,7 @@ function CarteEnseignant({
                 )}
                 {e.nb_configs > 1 && (
                   <p className="text-xs text-muted-foreground mt-2">
-                    {e.nb_configs} configurations enregistrées — la plus pertinente est affichée.
+                    {txn("screens.professionnel.admin.remuneration.bulletins.page.configurationsEnregistreesLaPlusPertinenteEs", { nb_configs: e.nb_configs })}
                   </p>
                 )}
               </>
@@ -1188,7 +1170,7 @@ function CarteEnseignant({
                 className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 whitespace-nowrap"
               >
                 <Plus className="h-4 w-4" />
-                Configurer
+                {tx("screens.professionnel.admin.remuneration.bulletins.page.configurer")}
               </Link>
             )}
           </div>
@@ -1211,7 +1193,7 @@ function CarteEnseignant({
 function NomPeriode({ nom }: { nom: string }) {
   return (
     <span
-      title={`Période de paiement : ${nom}`}
+      title={tx("screens.professionnel.admin.remuneration.bulletins.page.periodeDePaiement", { nom })}
       className="inline-flex items-center gap-1 rounded-md border border-indigo-500/30 bg-indigo-500/15 px-2 py-0.5 text-xs font-medium text-indigo-300 whitespace-nowrap"
     >
       <CalendarClock className="h-3 w-3 shrink-0" />

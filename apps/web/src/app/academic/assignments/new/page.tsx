@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft } from "lucide-react";
@@ -36,23 +37,23 @@ export default function NewTeacherAssignmentPage() {
           onClick={() => router.push("/academic/assignments")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-red-600 to-rose-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle affectation
+            {tx("screens.common.nouvelleAffectation")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une nouvelle affectation de cours à un enseignant avec toutes les informations nécessaires
+            {tx("screens.academic.assignments.new.page.creezUneNouvelleAffectationDeCours")}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de l'affectation</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLAffectation")}</CardTitle>
           <CardDescription>
-            Remplissez les informations pour créer une nouvelle affectation
+            {tx("screens.academic.assignments.new.page.remplissezLesInformationsPourCreerUne")}
           </CardDescription>
         </CardHeader>
         <CardContent>

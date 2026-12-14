@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -41,10 +42,10 @@ import {
 
 const ATTENDANCE = ["present", "absent", "retard", "excuse"];
 const ATTENDANCE_LABEL: Record<string, string> = {
-  present: "Présent",
-  absent: "Absent",
-  retard: "Retard",
-  excuse: "Excusé",
+  get present() { return tx("screens.common.present"); },
+  get absent() { return tx("screens.common.absent"); },
+  get retard() { return tx("screens.common.retard"); },
+  get excuse() { return tx("screens.common.excuse"); },
 };
 const ATTENDANCE_TONE: Record<string, string> = {
   present: "bg-green-50 text-green-700 border-green-200",
@@ -54,12 +55,12 @@ const ATTENDANCE_TONE: Record<string, string> = {
 };
 
 const STATUT_LABEL: Record<string, string> = {
-  ouvert: "Ouverte",
-  en_cours: "En cours",
-  termine: "Terminée",
-  complet: "Complète",
-  annule: "Annulée",
-  brouillon: "Brouillon",
+  get ouvert() { return tx("screens.common.ouverte"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.terminee"); },
+  get complet() { return tx("screens.common.complete2"); },
+  get annule() { return tx("screens.common.annulee"); },
+  get brouillon() { return tx("screens.common.brouillon"); },
 };
 
 function fmtDate(value?: string | null): string {
@@ -162,7 +163,7 @@ export default function TeacherSeanceDetailPage() {
       setInitial(statuts);
       setSaved(true);
     } catch (e) {
-      setError((e as Error)?.message ?? "L'enregistrement de l'appel a échoué.");
+      setError((e as Error)?.message ?? tx("screens.teacher.attendance.pSeanceId.page.lEnregistrementDeLAppelA"));
     }
   }
 
@@ -180,14 +181,14 @@ export default function TeacherSeanceDetailPage() {
       <div className="max-w-3xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push("/teacher/attendance")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux présences
+          {tx("screens.common.retourAuxPresences")}
         </Button>
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
               {loadError?.message ??
-                "Cette séance est introuvable ou ne vous est pas affectée."}
+                tx("screens.teacher.attendance.pSeanceId.page.cetteSeanceEstIntrouvableOuNe")}
             </p>
           </CardContent>
         </Card>
@@ -201,7 +202,7 @@ export default function TeacherSeanceDetailPage() {
       <div className="space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push("/teacher/attendance")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux présences
+          {tx("screens.common.retourAuxPresences")}
         </Button>
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
@@ -216,7 +217,7 @@ export default function TeacherSeanceDetailPage() {
           <div className="flex flex-col items-start gap-2 sm:items-end">
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="w-fit">
-                {seance.nb_marques > 0 ? "Appel effectué" : "Appel à faire"}
+                {seance.nb_marques > 0 ? tx("screens.common.appelEffectue") : tx("screens.common.appelAFaire")}
               </Badge>
               <Button
                 onClick={save}
@@ -228,7 +229,7 @@ export default function TeacherSeanceDetailPage() {
                 ) : (
                   <CheckCircle2 className="h-4 w-4 mr-2" />
                 )}
-                Enregistrer l'appel
+                {tx("screens.common.enregistrerLAppel")}
               </Button>
             </div>
             <div className="text-sm">
@@ -238,14 +239,14 @@ export default function TeacherSeanceDetailPage() {
                   {error}
                 </span>
               ) : dirty ? (
-                <span className="text-amber-700">Modifications non enregistrées.</span>
+                <span className="text-amber-700">{tx("screens.teacher.attendance.pSeanceId.page.modificationsNonEnregistrees")}</span>
               ) : saved ? (
                 <span className="text-green-700 flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4" />
-                  Appel enregistré.
+                  {tx("screens.teacher.attendance.pSeanceId.page.appelEnregistre")}
                 </span>
               ) : (
-                <span className="text-muted-foreground">Aucune modification en attente.</span>
+                <span className="text-muted-foreground">{tx("screens.teacher.attendance.pSeanceId.page.aucuneModificationEnAttente")}</span>
               )}
             </div>
           </div>
@@ -255,13 +256,13 @@ export default function TeacherSeanceDetailPage() {
       {/* Contexte de la séance */}
       <Card className="shadow-sm">
         <CardContent className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <InfoItem icon={<CalendarDays className="h-4 w-4" />} label="Date">
+          <InfoItem icon={<CalendarDays className="h-4 w-4" />} label={tx("screens.common.date")}>
             {fmtDate(seance.date)}
           </InfoItem>
-          <InfoItem icon={<Clock className="h-4 w-4" />} label="Horaire">
+          <InfoItem icon={<Clock className="h-4 w-4" />} label={tx("screens.common.horaire")}>
             {seance.heure_debut || seance.heure_fin
               ? `${fmtHeure(seance.heure_debut)} – ${fmtHeure(seance.heure_fin)}`
-              : "Non précisé"}
+              : tx("screens.teacher.attendance.pSeanceId.page.nonPrecise")}
           </InfoItem>
           <InfoItem icon={<BookOpen className="h-4 w-4" />} label="ECUE">
             <span className="font-mono text-sm">{seance.ecue_code}</span> {seance.ecue_libelle}
@@ -269,10 +270,10 @@ export default function TeacherSeanceDetailPage() {
           <InfoItem icon={<Layers className="h-4 w-4" />} label="UE">
             <span className="font-mono text-sm">{seance.ue_code}</span> {seance.ue_libelle}
           </InfoItem>
-          <InfoItem icon={<GraduationCap className="h-4 w-4" />} label="Filière">
+          <InfoItem icon={<GraduationCap className="h-4 w-4" />} label={tx("screens.common.filiere")}>
             {seance.filiere_nom ?? seance.filiere_code}
           </InfoItem>
-          <InfoItem icon={<UserCheck className="h-4 w-4" />} label="Session">
+          <InfoItem icon={<UserCheck className="h-4 w-4" />} label={tx("screens.common.session")}>
             <span className="block">{seance.session_libelle}</span>
             <span className="text-xs font-normal text-muted-foreground">
               {STATUT_LABEL[seance.session_statut] ?? seance.session_statut}
@@ -283,12 +284,12 @@ export default function TeacherSeanceDetailPage() {
 
       {/* Synthèse */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <StatTile label="Présents" value={counts.present} tone={ATTENDANCE_TONE.present} />
-        <StatTile label="Absents" value={counts.absent} tone={ATTENDANCE_TONE.absent} />
-        <StatTile label="Retards" value={counts.retard} tone={ATTENDANCE_TONE.retard} />
-        <StatTile label="Excusés" value={counts.excuse} tone={ATTENDANCE_TONE.excuse} />
+        <StatTile label={tx("screens.common.presents2")} value={counts.present} tone={ATTENDANCE_TONE.present} />
+        <StatTile label={tx("screens.common.absents2")} value={counts.absent} tone={ATTENDANCE_TONE.absent} />
+        <StatTile label={tx("screens.common.retards")} value={counts.retard} tone={ATTENDANCE_TONE.retard} />
+        <StatTile label={tx("screens.common.excuses")} value={counts.excuse} tone={ATTENDANCE_TONE.excuse} />
         <StatTile
-          label="Inscrits"
+          label={tx("screens.common.inscrits")}
           value={students.length}
           tone="bg-muted/40 text-foreground border-border"
         />
@@ -300,19 +301,19 @@ export default function TeacherSeanceDetailPage() {
           <div className="flex flex-col gap-3 border-b border-border bg-muted/30 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <UserCheck className="h-4 w-4 text-indigo-500" />
-              <span className="font-semibold">Liste de présence</span>
+              <span className="font-semibold">{tx("screens.teacher.attendance.pSeanceId.page.listeDePresence")}</span>
               <span className="text-sm text-muted-foreground">
-                · {students.length} inscrit{students.length > 1 ? "s" : ""}
-                {nonPointes > 0 ? ` · ${nonPointes} non pointé${nonPointes > 1 ? "s" : ""}` : ""}
+                {txn("screens.teacher.attendance.pSeanceId.page.inscrit", { studentsLength: students.length, value: students.length > 1 ? "s" : "" })}
+                {nonPointes > 0 ? (" " + tx("screens.teacher.attendance.pSeanceId.page.nonPointe", { nonPointes, value: nonPointes > 1 ? "s" : "" })) : ""}
               </span>
             </div>
             {students.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
                 <Button variant="outline" size="sm" className="h-8" onClick={() => setAll("present")}>
-                  Tout présent
+                  {tx("screens.teacher.attendance.pSeanceId.page.toutPresent")}
                 </Button>
                 <Button variant="outline" size="sm" className="h-8" onClick={() => setAll("absent")}>
-                  Tout absent
+                  {tx("screens.teacher.attendance.pSeanceId.page.toutAbsent")}
                 </Button>
                 <Button
                   variant="outline"
@@ -325,7 +326,7 @@ export default function TeacherSeanceDetailPage() {
                   }}
                 >
                   <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
               </div>
             )}
@@ -337,7 +338,7 @@ export default function TeacherSeanceDetailPage() {
                 <UserCheck className="h-8 w-8 text-indigo-500" />
               </div>
               <p className="text-muted-foreground mt-3 max-w-md mx-auto">
-                Aucun étudiant inscrit confirmé sur cette session : il n'y a pas d'appel à faire. Si des étudiants y sont pourtant inscrits, leurs frais d'inscription ne sont pas soldés — une inscription « en attente de paiement » n'ouvre pas la scolarité. Signalez-le à la scolarité.
+                {tx("screens.teacher.attendance.pSeanceId.page.aucunEtudiantInscritConfirmeSurCette")}
               </p>
             </div>
           ) : (
@@ -346,8 +347,8 @@ export default function TeacherSeanceDetailPage() {
                 <thead>
                   <tr className="text-left text-muted-foreground border-b border-border bg-muted/20">
                     <th className="px-4 py-2.5 font-medium w-12">#</th>
-                    <th className="px-4 py-2.5 font-medium">Étudiant</th>
-                    <th className="px-4 py-2.5 font-medium w-52">Présence</th>
+                    <th className="px-4 py-2.5 font-medium">{tx("screens.common.etudiant")}</th>
+                    <th className="px-4 py-2.5 font-medium w-52">{tx("screens.common.presence")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -363,7 +364,7 @@ export default function TeacherSeanceDetailPage() {
                         </span>
                         {!s.attendance_statut && (
                           <span className="ml-2 inline-block rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-xs font-medium">
-                            Non pointé
+                            {tx("screens.common.nonPointe")}
                           </span>
                         )}
                       </td>

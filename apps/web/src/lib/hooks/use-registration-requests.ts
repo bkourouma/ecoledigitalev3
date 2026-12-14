@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -103,7 +104,7 @@ export function useRegistrationRequests(query: {
       const response = await fetch(`${BASE}${qs ? `?${qs}` : ""}`, {
         headers: createApiHeaders(session),
       });
-      if (!response.ok) await parseError(response, "Échec du chargement des demandes");
+      if (!response.ok) await parseError(response, tx("screens.lib.hooks.useRegistrationRequests.echecDuChargementDesDemandes"));
       const json = await response.json();
       return json.data;
     },
@@ -132,7 +133,7 @@ export function useApproveRegistration() {
         headers: createApiHeaders(session),
         body: JSON.stringify({ currentYear, notes }),
       });
-      if (!response.ok) await parseError(response, "Échec de la validation");
+      if (!response.ok) await parseError(response, tx("screens.lib.hooks.useRegistrationRequests.echecDeLaValidation"));
       const json = await response.json();
       return json.data;
     },
@@ -154,7 +155,7 @@ export function useRejectRegistration() {
         headers: createApiHeaders(session),
         body: JSON.stringify({ rejectionReason }),
       });
-      if (!response.ok) await parseError(response, "Échec du rejet");
+      if (!response.ok) await parseError(response, tx("screens.lib.hooks.useRegistrationRequests.echecDuRejet"));
       return response.json();
     },
     onSuccess: () => {
@@ -173,7 +174,7 @@ export function useCredentialAccounts(search?: string) {
       const response = await fetch(`${BASE}/accounts${qs}`, {
         headers: createApiHeaders(session),
       });
-      if (!response.ok) await parseError(response, "Échec du chargement des comptes");
+      if (!response.ok) await parseError(response, tx("screens.lib.hooks.useRegistrationRequests.echecDuChargementDesComptes"));
       const json = await response.json();
       return json.data;
     },
@@ -192,7 +193,7 @@ export function useSendCredentials() {
         headers: createApiHeaders(session),
         body: JSON.stringify({ userIds }),
       });
-      if (!response.ok) await parseError(response, "Échec de l'envoi des identifiants");
+      if (!response.ok) await parseError(response, tx("screens.lib.hooks.useRegistrationRequests.echecDeLEnvoiDesIdentifiants"));
       const json = await response.json();
       return json.data;
     },

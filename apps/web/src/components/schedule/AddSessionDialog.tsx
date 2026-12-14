@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Input, Label } from "@ecoledigitale/ui";
@@ -164,7 +165,7 @@ export default function AddSessionDialog({
     const endDateTime = toIsoFromLocal(startDate, endTime);
 
     if (new Date(startDateTime) >= new Date(endDateTime)) {
-      alert("L'heure de fin doit être après l'heure de début le même jour.");
+      alert(tx("screens.components.schedule.addSessionDialog.lHeureDeFinDoitEtre"));
       return;
     }
 
@@ -190,7 +191,7 @@ export default function AddSessionDialog({
         errorMessage = String(json?.message || "");
       } catch {
         const text = await res.text().catch(() => "");
-        errorMessage = text || `Erreur HTTP ${res.status}`;
+        errorMessage = text || tx("screens.common.erreurHttp", { status: res.status });
       }
 
       const rawMessage = errorMessage.toLowerCase();
@@ -200,13 +201,13 @@ export default function AddSessionDialog({
         rawMessage.includes("teacher or class");
 
       if (isOverlapError) {
-        alert("Conflit d'horaire : cette session chevauche un autre cours déjà planifié pour vous ou pour la classe.");
+        alert(tx("screens.components.schedule.addSessionDialog.conflitDHoraireCetteSessionChevauche"));
       } else {
-        alert(errorMessage || "Erreur lors de la création de la session");
+        alert(errorMessage || tx("screens.components.schedule.addSessionDialog.erreurLorsDeLaCreationDe"));
       }
     } catch (err) {
       console.warn("Session creation failed:", err);
-      alert("Impossible de créer la session pour le moment. Vérifiez votre connexion puis réessayez.");
+      alert(tx("screens.components.schedule.addSessionDialog.impossibleDeCreerLaSessionPour"));
     }
   };
 
@@ -214,24 +215,24 @@ export default function AddSessionDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       {!hideTrigger && (
         <DialogTrigger asChild>
-          <Button size="sm">Ajouter une session</Button>
+          <Button size="sm">{tx("screens.components.schedule.addSessionDialog.ajouterUneSession")}</Button>
         </DialogTrigger>
       )}
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Nouvelle session</DialogTitle>
+          <DialogTitle>{tx("screens.common.nouvelleSession")}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
           <div>
-            <Label>Classe</Label>
+            <Label>{tx("screens.common.classe")}</Label>
             <Select value={classId} onValueChange={setClassId} disabled={isLoadingAssignments}>
               <SelectTrigger>
-                <SelectValue placeholder={isLoadingAssignments ? "Chargement..." : "Sélectionner une classe"} />
+                <SelectValue placeholder={isLoadingAssignments ? tx("screens.common.chargement2") : tx("screens.common.selectionnerUneClasse")} />
               </SelectTrigger>
               <SelectContent>
                 {classes.length === 0 && !isLoadingAssignments ? (
-                  <SelectItem value="no-classes" disabled>Aucune classe disponible</SelectItem>
+                  <SelectItem value="no-classes" disabled>{tx("screens.common.aucuneClasseDisponible")}</SelectItem>
                 ) : (
                   classes.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)
                 )}
@@ -239,14 +240,14 @@ export default function AddSessionDialog({
             </Select>
           </div>
           <div>
-            <Label>Cours</Label>
+            <Label>{tx("screens.common.cours")}</Label>
             <Select value={courseId} onValueChange={setCourseId} disabled={!classId || isLoadingAssignments}>
               <SelectTrigger>
-                <SelectValue placeholder={isLoadingAssignments ? "Chargement..." : !classId ? "Sélectionnez d'abord une classe" : "Sélectionner un cours"} />
+                <SelectValue placeholder={isLoadingAssignments ? tx("screens.common.chargement2") : !classId ? tx("screens.common.selectionnezDAbordUneClasse") : tx("screens.common.selectionnerUnCours")} />
               </SelectTrigger>
               <SelectContent>
                 {courses.length === 0 && !isLoadingAssignments ? (
-                  <SelectItem value="no-courses" disabled>Aucun cours disponible</SelectItem>
+                  <SelectItem value="no-courses" disabled>{tx("screens.common.aucunCoursDisponible")}</SelectItem>
                 ) : (
                   courses.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)
                 )}
@@ -255,22 +256,22 @@ export default function AddSessionDialog({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <Label>Date début</Label>
+              <Label>{tx("screens.common.dateDebut2")}</Label>
               <Input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} />
             </div>
             <div>
-              <Label>Heure début</Label>
+              <Label>{tx("screens.components.schedule.addSessionDialog.heureDebut")}</Label>
               <Input type="time" step={900} value={startTime} onChange={e => setStartTime(e.target.value)} />
             </div>
             <div>
-              <Label>Heure fin</Label>
+              <Label>{tx("screens.components.schedule.addSessionDialog.heureFin")}</Label>
               <Input type="time" step={900} value={endTime} onChange={e => setEndTime(e.target.value)} />
             </div>
           </div>
 
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setOpen(false)}>Annuler</Button>
-            <Button onClick={submit} disabled={!canSubmit}>Créer</Button>
+            <Button variant="secondary" onClick={() => setOpen(false)}>{tx("screens.common.annuler")}</Button>
+            <Button onClick={submit} disabled={!canSubmit}>{tx("screens.common.creer")}</Button>
           </div>
         </div>
       </DialogContent>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -35,10 +36,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 function statusBadge(statut: string | null, eligible: boolean) {
-  if (statut === "obtenu") return { label: "Obtenu", cls: "bg-green-100 text-green-700" };
-  if (statut === "revoque") return { label: "Révoqué", cls: "bg-red-100 text-red-700" };
-  if (eligible) return { label: "Éligible", cls: "bg-blue-100 text-blue-700" };
-  return { label: "En cours", cls: "bg-gray-100 text-gray-600" };
+  if (statut === "obtenu") return { label: tx("screens.common.obtenu"), cls: "bg-green-100 text-green-700" };
+  if (statut === "revoque") return { label: tx("screens.common.revoque"), cls: "bg-red-100 text-red-700" };
+  if (eligible) return { label: tx("screens.common.eligible"), cls: "bg-blue-100 text-blue-700" };
+  return { label: tx("screens.common.enCours"), cls: "bg-gray-100 text-gray-600" };
 }
 
 export default function DiplomaDetailPage() {
@@ -86,7 +87,7 @@ export default function DiplomaDetailPage() {
       candidatesQuery.refetch();
       awardedQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors du recalcul.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDuRecalcul"));
     }
   }
 
@@ -113,7 +114,7 @@ export default function DiplomaDetailPage() {
       candidatesQuery.refetch();
       awardedQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'octroi du diplôme.");
+      setError(err?.message ?? tx("screens.professionnel.admin.diplomes.pId.page.erreurLorsDeLOctroiDu"));
     }
   }
 
@@ -130,7 +131,7 @@ export default function DiplomaDetailPage() {
       candidatesQuery.refetch();
       awardedQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la révocation.");
+      setError(err?.message ?? tx("screens.professionnel.admin.diplomes.pId.page.erreurLorsDeLaRevocation"));
     }
   }
 
@@ -143,7 +144,7 @@ export default function DiplomaDetailPage() {
     const win = window.open("", "_blank");
     if (!win) {
       setError(
-        "Le navigateur a bloqué l'ouverture d'un nouvel onglet. Autorisez les pop-ups pour ce site, puis réessayez."
+        tx("screens.common.leNavigateurABloqueLOuverture")
       );
       setGenBusyId(null);
       return;
@@ -201,7 +202,7 @@ export default function DiplomaDetailPage() {
       }
     } catch (err: any) {
       if (win && !win.closed) win.close();
-      setError(err?.message ?? "Erreur lors de la génération du document.");
+      setError(err?.message ?? tx("screens.professionnel.admin.diplomes.pId.page.erreurLorsDeLaGenerationDu"));
     } finally {
       setGenBusyId(null);
     }
@@ -220,9 +221,9 @@ export default function DiplomaDetailPage() {
   }
 
   const TABS: Array<{ id: "etudiants" | "exigences" | "octroyes"; label: string; icon: React.ElementType }> = [
-    { id: "etudiants", label: "Étudiants & attestations", icon: Users },
-    { id: "exigences", label: "UE requises", icon: ListChecks },
-    { id: "octroyes", label: "Diplômes octroyés", icon: Award },
+    { id: "etudiants", label: tx("screens.professionnel.admin.diplomes.pId.page.etudiantsAttestations"), icon: Users },
+    { id: "exigences", label: tx("screens.common.ueRequises"), icon: ListChecks },
+    { id: "octroyes", label: tx("screens.professionnel.admin.diplomes.pId.page.diplomesOctroyes"), icon: Award },
   ];
 
   return (
@@ -232,9 +233,9 @@ export default function DiplomaDetailPage() {
         onOpenChange={(open) => {
           if (!open) setForcerOctroiPour(null);
         }}
-        title="Forcer l'octroi du diplôme ?"
-        description="Cet étudiant n'a pas encore validé toutes les UE requises. Forcer l'octroi du diplôme malgré tout ?"
-        confirmText="Forcer l'octroi"
+        title={tx("screens.professionnel.admin.diplomes.pId.page.forcerLOctroiDuDiplome")}
+        description={tx("screens.professionnel.admin.diplomes.pId.page.cetEtudiantNAPasEncore")}
+        confirmText={tx("screens.professionnel.admin.diplomes.pId.page.forcerLOctroi")}
         variant="destructive"
         onConfirm={() => {
           const studentId = forcerOctroiPour;
@@ -251,15 +252,14 @@ export default function DiplomaDetailPage() {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Révoquer ce diplôme ?</DialogTitle>
+            <DialogTitle>{tx("screens.professionnel.admin.diplomes.pId.page.revoquerCeDiplome")}</DialogTitle>
             <DialogDescription>
-              La révocation est définitive : le diplôme ne pourra plus être régénéré. Le motif est
-              obligatoire et reste consigné.
+              {tx("screens.professionnel.admin.diplomes.pId.page.laRevocationEstDefinitiveLeDiplome")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
             <label htmlFor="motif-revocation" className="text-sm font-medium">
-              Motif de la révocation (obligatoire)
+              {tx("screens.professionnel.admin.diplomes.pId.page.motifDeLaRevocationObligatoire")}
             </label>
             <Textarea
               id="motif-revocation"
@@ -275,14 +275,14 @@ export default function DiplomaDetailPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setRevoquerPour(null)}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button
               variant="destructive"
               disabled={revokeMut.isPending}
               onClick={() => {
                 if (!motifRevocation.trim()) {
-                  setMotifErreur("Le motif de révocation est requis.");
+                  setMotifErreur(tx("screens.professionnel.admin.diplomes.pId.page.leMotifDeRevocationEstRequis"));
                   return;
                 }
                 const studentId = revoquerPour;
@@ -290,7 +290,7 @@ export default function DiplomaDetailPage() {
                 if (studentId) void handleRevoke(studentId, motifRevocation);
               }}
             >
-              Révoquer
+              {tx("screens.common.revoquer")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -300,7 +300,7 @@ export default function DiplomaDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push("/professionnel/admin/diplomes")}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold flex items-center gap-2 leading-tight text-2xl md:text-3xl">
@@ -308,9 +308,7 @@ export default function DiplomaDetailPage() {
               {diploma?.libelle}
             </h1>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              <span className="font-mono">{diploma?.code}</span> · {diploma?.uv_required} UV requises (
-              {requirementsByFiliere.length} année{requirementsByFiliere.length > 1 ? "s" : ""}) ·{" "}
-              {diploma?.statut}
+              <span className="font-mono">{diploma?.code}</span> {txn("screens.professionnel.admin.diplomes.pId.page.uvRequisesAnnee", { uv_required: diploma?.uv_required, requirementsByFiliereLength: requirementsByFiliere.length, value: requirementsByFiliere.length > 1 ? "s" : "", statut: diploma?.statut })}
             </p>
           </div>
         </div>
@@ -321,11 +319,11 @@ export default function DiplomaDetailPage() {
             ) : (
               <RefreshCw className="h-4 w-4 mr-2" />
             )}
-            Recalculer l'éligibilité
+            {tx("screens.professionnel.admin.diplomes.pId.page.recalculerLEligibilite")}
           </Button>
           <Button variant="outline" onClick={() => router.push(`/professionnel/admin/diplomes/${id}/edit`)}>
             <Edit className="h-4 w-4 mr-2" />
-            Modifier
+            {tx("screens.common.modifier")}
           </Button>
         </div>
       </div>
@@ -336,15 +334,15 @@ export default function DiplomaDetailPage() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="rounded-xl p-4 text-white bg-gradient-to-br from-emerald-500 to-teal-600 shadow">
-          <p className="text-white/80 text-sm font-medium">Candidats</p>
+          <p className="text-white/80 text-sm font-medium">{tx("screens.common.candidats")}</p>
           <p className="text-3xl font-bold mt-1">{stats.total}</p>
         </div>
         <div className="rounded-xl p-4 text-white bg-gradient-to-br from-blue-500 to-indigo-600 shadow">
-          <p className="text-white/80 text-sm font-medium">Éligibles (non octroyés)</p>
+          <p className="text-white/80 text-sm font-medium">{tx("screens.common.eligiblesNonOctroyes")}</p>
           <p className="text-3xl font-bold mt-1">{stats.eligible}</p>
         </div>
         <div className="rounded-xl p-4 text-white bg-gradient-to-br from-amber-500 to-orange-600 shadow">
-          <p className="text-white/80 text-sm font-medium">Diplômes obtenus</p>
+          <p className="text-white/80 text-sm font-medium">{tx("screens.common.diplomesObtenus")}</p>
           <p className="text-3xl font-bold mt-1">{stats.obtenu}</p>
         </div>
       </div>
@@ -375,17 +373,15 @@ export default function DiplomaDetailPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ListChecks className="h-5 w-5 text-emerald-600" />
-              UE requises, par année du cycle
+              {tx("screens.professionnel.admin.diplomes.pId.page.ueRequisesParAnneeDuCycle")}
             </CardTitle>
             <CardDescription>
-              Dérivées automatiquement des semestres de chaque année du cycle — resynchronisées à
-              chaque « Recalculer l'éligibilité ». L'étudiant doit valider toutes ces UE pour obtenir
-              le diplôme.
+              {tx("screens.professionnel.admin.diplomes.pId.page.deriveesAutomatiquementDesSemestresDeChaque")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {requirementsByFiliere.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Aucune UE exigée pour l'instant.</p>
+              <p className="text-sm text-muted-foreground">{tx("screens.professionnel.admin.diplomes.pId.page.aucuneUeExigeePourLInstant")}</p>
             ) : (
               requirementsByFiliere.map(([filiereCode, reqs]) => (
                 <div key={filiereCode} className="space-y-2">
@@ -424,11 +420,10 @@ export default function DiplomaDetailPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5 text-emerald-600" />
-              Candidats & progression
+              {tx("screens.professionnel.admin.diplomes.pId.page.candidatsProgression")}
             </CardTitle>
             <CardDescription>
-              Étudiants inscrits dans l'une des années du cycle. Une attestation ou un diplôme ne
-              peuvent être générés qu'une fois le diplôme obtenu (toutes les UV requises validées).
+              {tx("screens.professionnel.admin.diplomes.pId.page.etudiantsInscritsDansLUneDes")}
             </CardDescription>
           </CardHeader>
           <CardContent className="p-0">
@@ -437,17 +432,17 @@ export default function DiplomaDetailPage() {
                 <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
               </div>
             ) : candidates.length === 0 ? (
-              <p className="text-sm text-muted-foreground p-6">Aucun étudiant inscrit dans ce cycle.</p>
+              <p className="text-sm text-muted-foreground p-6">{tx("screens.professionnel.admin.diplomes.pId.page.aucunEtudiantInscritDansCeCycle")}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-muted-foreground border-b bg-muted/30">
-                      <th className="px-4 py-3">Étudiant</th>
-                      <th className="px-4 py-3">Matricule</th>
-                      <th className="px-4 py-3 text-center">Progression</th>
-                      <th className="px-4 py-3 text-center">Statut</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
+                      <th className="px-4 py-3">{tx("screens.common.etudiant")}</th>
+                      <th className="px-4 py-3">{tx("screens.common.matricule2")}</th>
+                      <th className="px-4 py-3 text-center">{tx("screens.common.progression2")}</th>
+                      <th className="px-4 py-3 text-center">{tx("screens.common.statut")}</th>
+                      <th className="px-4 py-3 text-right">{tx("screens.common.actions")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -477,14 +472,14 @@ export default function DiplomaDetailPage() {
                             </span>
                             {c.statut_octroi === "revoque" && c.motif_revocation && (
                               <div className="mt-1 text-[11px] text-muted-foreground">
-                                Motif : {c.motif_revocation}
+                                {txn("screens.professionnel.admin.diplomes.pId.page.motif", { motif_revocation: c.motif_revocation })}
                               </div>
                             )}
                           </td>
                           <td className="px-4 py-2.5">
                             <div className="flex justify-end gap-1.5 flex-wrap">
                               {c.statut_octroi === "revoque" && (
-                                <span className="text-xs text-muted-foreground">Diplôme révoqué</span>
+                                <span className="text-xs text-muted-foreground">{tx("screens.professionnel.admin.diplomes.pId.page.diplomeRevoque")}</span>
                               )}
                               {!isObtenu && c.statut_octroi !== "revoque" && (
                                 <Button
@@ -494,7 +489,7 @@ export default function DiplomaDetailPage() {
                                   disabled={awardMut.isPending}
                                   onClick={() => demanderOctroi(c.student_id, !c.eligible)}
                                 >
-                                  {c.eligible ? "Octroyer" : "Forcer l'octroi"}
+                                  {c.eligible ? tx("screens.professionnel.admin.diplomes.pId.page.octroyer") : tx("screens.professionnel.admin.diplomes.pId.page.forcerLOctroi")}
                                 </Button>
                               )}
                               {isObtenu && (
@@ -511,7 +506,7 @@ export default function DiplomaDetailPage() {
                                     ) : (
                                       <FileText className="h-3.5 w-3.5 mr-1.5" />
                                     )}
-                                    Attestation
+                                    {tx("screens.common.attestation")}
                                   </Button>
                                   <Button
                                     size="sm"
@@ -524,7 +519,7 @@ export default function DiplomaDetailPage() {
                                     ) : (
                                       <Download className="h-3.5 w-3.5 mr-1.5" />
                                     )}
-                                    Diplôme
+                                    {tx("screens.common.diplome2")}
                                   </Button>
                                 </>
                               )}
@@ -546,7 +541,7 @@ export default function DiplomaDetailPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5 text-emerald-600" />
-              Diplômes octroyés
+              {tx("screens.professionnel.admin.diplomes.pId.page.diplomesOctroyes")}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
@@ -555,17 +550,17 @@ export default function DiplomaDetailPage() {
                 <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
               </div>
             ) : awarded.length === 0 ? (
-              <p className="text-sm text-muted-foreground p-6">Aucun diplôme octroyé pour l'instant.</p>
+              <p className="text-sm text-muted-foreground p-6">{tx("screens.professionnel.admin.diplomes.pId.page.aucunDiplomeOctroyePourLInstant")}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-muted-foreground border-b bg-muted/30">
-                      <th className="px-4 py-3">Étudiant</th>
-                      <th className="px-4 py-3">Référence</th>
-                      <th className="px-4 py-3 text-center">Statut</th>
-                      <th className="px-4 py-3 text-center">Date d'obtention</th>
-                      <th className="px-4 py-3 text-right">Actions</th>
+                      <th className="px-4 py-3">{tx("screens.common.etudiant")}</th>
+                      <th className="px-4 py-3">{tx("screens.common.reference")}</th>
+                      <th className="px-4 py-3 text-center">{tx("screens.common.statut")}</th>
+                      <th className="px-4 py-3 text-center">{tx("screens.professionnel.admin.diplomes.pId.page.dateDObtention")}</th>
+                      <th className="px-4 py-3 text-right">{tx("screens.common.actions")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -579,11 +574,11 @@ export default function DiplomaDetailPage() {
                               a.statut === "obtenu" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
                             }`}
                           >
-                            {a.statut === "obtenu" ? "Obtenu" : "Révoqué"}
+                            {a.statut === "obtenu" ? tx("screens.common.obtenu") : tx("screens.common.revoque")}
                           </span>
                           {a.statut !== "obtenu" && a.motif_revocation && (
                             <div className="mt-1 text-[11px] text-muted-foreground">
-                              Motif : {a.motif_revocation}
+                              {txn("screens.professionnel.admin.diplomes.pId.page.motif", { motif_revocation: a.motif_revocation })}
                             </div>
                           )}
                         </td>
@@ -599,7 +594,7 @@ export default function DiplomaDetailPage() {
                               disabled={revokeMut.isPending}
                               onClick={() => demanderRevocation(a.student_id)}
                             >
-                              Révoquer
+                              {tx("screens.common.revoquer")}
                             </Button>
                           )}
                         </td>

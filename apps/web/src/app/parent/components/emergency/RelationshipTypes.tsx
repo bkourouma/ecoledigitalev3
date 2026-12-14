@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,15 +15,15 @@ import {
 } from '@/lib/hooks/use-parent-emergency';
 
 const RELATIONSHIP_TYPE_LABELS: Record<string, string> = {
-  parent: 'Parent',
-  guardian: 'Tuteur',
-  emergency_contact: 'Contact d\'urgence',
+  get parent() { return tx("screens.common.parent"); },
+  get guardian() { return tx("screens.common.tuteur"); },
+  get emergency_contact() { return tx("screens.common.contactDUrgence"); },
 };
 
 const RELATIONSHIP_TYPE_OPTIONS = [
-  { value: 'parent', label: 'Parent' },
-  { value: 'guardian', label: 'Tuteur' },
-  { value: 'emergency_contact', label: 'Contact d\'urgence' },
+  { value: 'parent', get label() { return tx("screens.common.parent"); } },
+  { value: 'guardian', get label() { return tx("screens.common.tuteur"); } },
+  { value: 'emergency_contact', get label() { return tx("screens.common.contactDUrgence"); } },
 ];
 
 export function RelationshipTypesComponent() {
@@ -68,7 +69,7 @@ export function RelationshipTypesComponent() {
       }, 2000);
     } catch (error: any) {
       console.error('Error updating relationship type:', error);
-      setUpdateMessage(error.message || 'Une erreur est survenue lors de la mise à jour');
+      setUpdateMessage(error.message || tx("screens.common.uneErreurEstSurvenueLorsDe3"));
     }
   };
 
@@ -77,8 +78,8 @@ export function RelationshipTypesComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Types de relation</CardTitle>
-          <CardDescription>Gérez les types de relation pour vos enfants</CardDescription>
+          <CardTitle>{tx("screens.parent.components.emergency.relationshipTypes.typesDeRelation")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.emergency.relationshipTypes.gerezLesTypesDeRelationPour")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -95,13 +96,13 @@ export function RelationshipTypesComponent() {
     return (
       <Card role="alert" aria-live="polite">
         <CardHeader>
-          <CardTitle>Types de relation</CardTitle>
-          <CardDescription>Gérez les types de relation pour vos enfants</CardDescription>
+          <CardTitle>{tx("screens.parent.components.emergency.relationshipTypes.typesDeRelation")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.emergency.relationshipTypes.gerezLesTypesDeRelationPour")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -114,8 +115,8 @@ export function RelationshipTypesComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Types de relation</CardTitle>
-            <CardDescription>Gérez les types de relation pour vos enfants</CardDescription>
+            <CardTitle>{tx("screens.parent.components.emergency.relationshipTypes.typesDeRelation")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.emergency.relationshipTypes.gerezLesTypesDeRelationPour")}</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -124,9 +125,9 @@ export function RelationshipTypesComponent() {
         <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-start gap-3">
           <Info className="h-5 w-5 text-blue-600 mt-0.5" />
           <div className="flex-1">
-            <p className="text-sm text-blue-900 font-medium">Information</p>
+            <p className="text-sm text-blue-900 font-medium">{tx("screens.common.information")}</p>
             <p className="text-sm text-blue-700 mt-1">
-              Les modifications des types de relation peuvent nécessiter l'approbation de l'administration.
+              {tx("screens.parent.components.emergency.relationshipTypes.lesModificationsDesTypesDeRelation")}
             </p>
           </div>
         </div>
@@ -135,9 +136,9 @@ export function RelationshipTypesComponent() {
         {relationships.length === 0 ? (
           <div className="text-center py-12">
             <Users className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune relation</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucuneRelation")}</h3>
             <p className="text-gray-600 text-sm">
-              Vous n'avez pas encore de relations liées à votre compte.
+              {tx("screens.common.vousNAvezPasEncoreDe")}
             </p>
           </div>
         ) : (
@@ -169,7 +170,7 @@ export function RelationshipTypesComponent() {
                             <p className={`text-sm font-medium ${
                               updateHook?.isError ? 'text-red-900' : 'text-green-900'
                             }`}>
-                              {updateHook?.isError ? 'Erreur' : 'Information'}
+                              {updateHook?.isError ? tx("screens.common.erreur") : tx("screens.common.information")}
                             </p>
                             <p className={`text-sm mt-1 ${
                               updateHook?.isError ? 'text-red-700' : 'text-green-700'
@@ -188,7 +189,7 @@ export function RelationshipTypesComponent() {
                       <div className="space-y-4">
                         <div>
                           <label className="text-sm font-medium text-gray-700 mb-2 block">
-                            Type de relation
+                            {tx("screens.common.typeDeRelation2")}
                           </label>
                           <Select
                             value={selectedType}
@@ -196,7 +197,7 @@ export function RelationshipTypesComponent() {
                             disabled={isUpdating}
                           >
                             <SelectTrigger className="w-full">
-                              <SelectValue placeholder="Sélectionner un type de relation" />
+                              <SelectValue placeholder={tx("screens.parent.components.emergency.relationshipTypes.selectionnerUnTypeDeRelation")} />
                             </SelectTrigger>
                             <SelectContent>
                               {RELATIONSHIP_TYPE_OPTIONS.map((option) => (
@@ -215,7 +216,7 @@ export function RelationshipTypesComponent() {
                             disabled={isUpdating}
                           >
                             <X className="h-4 w-4 mr-2" />
-                            Annuler
+                            {tx("screens.common.annuler")}
                           </Button>
                           <Button
                             onClick={handleSave}
@@ -225,12 +226,12 @@ export function RelationshipTypesComponent() {
                             {isUpdating ? (
                               <>
                                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                                Enregistrement...
+                                {tx("screens.common.enregistrement")}
                               </>
                             ) : (
                               <>
                                 <Save className="h-4 w-4" />
-                                Enregistrer
+                                {tx("screens.common.enregistrer")}
                               </>
                             )}
                           </Button>
@@ -253,19 +254,19 @@ export function RelationshipTypesComponent() {
                             {relationship.isPrimaryContact && (
                               <div className="flex items-center gap-2">
                                 <Shield className="h-4 w-4 text-blue-600" />
-                                <span className="text-sm text-gray-600">Contact principal</span>
+                                <span className="text-sm text-gray-600">{tx("screens.common.contactPrincipal")}</span>
                               </div>
                             )}
                             {relationship.emergencyContact && (
                               <div className="flex items-center gap-2">
                                 <AlertTriangle className="h-4 w-4 text-orange-600" />
-                                <span className="text-sm text-gray-600">Contact d'urgence</span>
+                                <span className="text-sm text-gray-600">{tx("screens.common.contactDUrgence")}</span>
                               </div>
                             )}
                             {relationship.canPickup && (
                               <div className="flex items-center gap-2">
                                 <CheckCircle className="h-4 w-4 text-green-600" />
-                                <span className="text-sm text-gray-600">Autorisé à récupérer</span>
+                                <span className="text-sm text-gray-600">{tx("screens.common.autoriseARecuperer")}</span>
                               </div>
                             )}
                           </div>
@@ -276,10 +277,10 @@ export function RelationshipTypesComponent() {
                             size="sm"
                             onClick={() => handleEdit(relationship)}
                             className="flex items-center gap-2"
-                            aria-label={`Modifier le type de relation pour ${relationship.childName}`}
+                            aria-label={tx("screens.parent.components.emergency.relationshipTypes.modifierLeTypeDeRelationPour", { childName: relationship.childName })}
                           >
                             <Edit className="h-4 w-4" />
-                            Modifier
+                            {tx("screens.common.modifier")}
                           </Button>
                         </div>
                       </div>

@@ -2,6 +2,7 @@
  * Matrice de permissions : regroupement par module, état des cases, différences (fonctions pures, testées).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import type { RbacPermissionEntry } from "@ecoledigitale/contracts/v2/rbac";
 
 export interface PermissionGroup {
@@ -15,7 +16,7 @@ function fold(text: string): string {
 }
 
 /** Groupes par module (titre alphabétique, permissions par clé). `query` filtre sur clé, libellé et description. */
-export function groupPermissions(entries: readonly RbacPermissionEntry[], query = "", fallbackTitle = "Autres"): PermissionGroup[] {
+export function groupPermissions(entries: readonly RbacPermissionEntry[], query = "", fallbackTitle = tx("screens.common.autres")): PermissionGroup[] {
   const needle = fold(query.trim());
   const groups = new Map<string, PermissionGroup>();
   for (const entry of entries) {

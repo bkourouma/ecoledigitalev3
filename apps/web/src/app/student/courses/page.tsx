@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -29,10 +30,10 @@ import { SearchableSelect } from "@/components/SearchableSelect";
  */
 
 const STATUT_LABEL: Record<string, string> = {
-  en_attente_paiement: "En attente de paiement",
-  confirmee: "Confirmée",
-  terminee: "Terminée",
-  annulee: "Annulée",
+  get en_attente_paiement() { return tx("screens.common.enAttenteDePaiement"); },
+  get confirmee() { return tx("screens.common.confirmee"); },
+  get terminee() { return tx("screens.common.terminee"); },
+  get annulee() { return tx("screens.common.annulee"); },
 };
 
 const STATUT_GRADIENT: Record<string, string> = {
@@ -139,11 +140,10 @@ export default function StudentCoursesPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-500 to-blue-500 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Mes cours
+            {tx("screens.common.mesCours2")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Le contenu pédagogique est accessible une fois l'inscription
-            confirmée.
+            {tx("screens.student.courses.page.leContenuPedagogiqueEstAccessibleUne")}
           </p>
         </div>
         <Button
@@ -151,7 +151,7 @@ export default function StudentCoursesPage() {
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouvelle inscription
+          {tx("screens.common.nouvelleInscription")}
         </Button>
       </div>
 
@@ -162,7 +162,7 @@ export default function StudentCoursesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total cours
+                  {tx("screens.common.totalCours")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{enrollments.length}</p>
               </div>
@@ -174,7 +174,7 @@ export default function StudentCoursesPage() {
           <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Confirmées</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.common.confirmees")}</p>
                 <p className="text-3xl font-bold mt-1">{nbConfirmees}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -186,7 +186,7 @@ export default function StudentCoursesPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  En attente de paiement
+                  {tx("screens.common.enAttenteDePaiement")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{nbEnAttente}</p>
               </div>
@@ -205,7 +205,7 @@ export default function StudentCoursesPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* L'année ouvre la cascade : elle occupe sa propre ligne. */}
               <div className="md:col-span-3">
-                <label className="text-sm font-medium">Année scolaire</label>
+                <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={anneeFilter}
@@ -216,14 +216,14 @@ export default function StudentCoursesPage() {
                       setSemestreFilter("all");
                     }}
                     icon={<Calendar className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Toutes les années"
-                    searchPlaceholder="Rechercher une année…"
-                    options={[{ value: "all", label: "Toutes les années" }, ...anneeOptions]}
+                    placeholder={tx("screens.common.toutesLesAnnees")}
+                    searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+                    options={[{ value: "all", label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Nom de classe</label>
+                <label className="text-sm font-medium">{tx("screens.common.nomDeClasse")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={classeFilter}
@@ -232,42 +232,42 @@ export default function StudentCoursesPage() {
                       setSemestreFilter("all");
                     }}
                     icon={<GraduationCap className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Tous les noms de classe"
-                    searchPlaceholder="Rechercher un nom de classe…"
+                    placeholder={tx("screens.common.tousLesNomsDeClasse")}
+                    searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                     options={[
-                      { value: "all", label: "Tous les noms de classe" },
+                      { value: "all", label: tx("screens.common.tousLesNomsDeClasse") },
                       ...classeOptions,
                     ]}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Semestre</label>
+                <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={semestreFilter}
                     onChange={setSemestreFilter}
                     icon={<Calendar className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Tous les semestres"
-                    searchPlaceholder="Rechercher un semestre…"
+                    placeholder={tx("screens.common.tousLesSemestres")}
+                    searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
                     options={[
-                      { value: "all", label: "Tous les semestres" },
+                      { value: "all", label: tx("screens.common.tousLesSemestres") },
                       ...semestreOptions,
                     ]}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Statut</label>
+                <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
                 <div className="mt-1.5">
                   <SearchableSelect
                     value={statutFilter}
                     onChange={setStatutFilter}
                     icon={<ListFilter className="h-4 w-4 text-muted-foreground" />}
-                    placeholder="Tous les statuts"
-                    searchPlaceholder="Rechercher un statut…"
+                    placeholder={tx("screens.common.tousLesStatuts")}
+                    searchPlaceholder={tx("screens.student.courses.page.rechercherUnStatut")}
                     options={[
-                      { value: "all", label: "Tous les statuts" },
+                      { value: "all", label: tx("screens.common.tousLesStatuts") },
                       ...Object.entries(STATUT_LABEL).map(([value, label]) => ({
                         value,
                         label,
@@ -282,7 +282,7 @@ export default function StudentCoursesPage() {
                 {filtered.length}
               </span>
               <span className="ml-1">
-                {filtered.length === 1 ? "cours affiché" : "cours affichés"}
+                {filtered.length === 1 ? tx("screens.student.courses.page.coursAffiche") : tx("screens.student.courses.page.coursAffiches")}
               </span>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default function StudentCoursesPage() {
                 <Loader2 className="h-8 w-8 animate-spin text-green-400" />
               </div>
               <p className="text-muted-foreground text-lg">
-                Chargement des cours…
+                {tx("screens.student.courses.page.chargementDesCours")}
               </p>
             </div>
           </CardContent>
@@ -315,7 +315,7 @@ export default function StudentCoursesPage() {
               </div>
               <p className="text-muted-foreground">
                 {(query.error as Error)?.message ??
-                  "Impossible de charger les cours."}
+                  tx("screens.student.courses.page.impossibleDeChargerLesCours")}
               </p>
             </div>
           </CardContent>
@@ -372,7 +372,7 @@ export default function StudentCoursesPage() {
                       className="inline-flex items-center gap-2 bg-white/25 hover:bg-white/35 transition-colors px-3 py-1.5 rounded-md text-sm font-medium"
                     >
                       <FileText className="h-4 w-4" />
-                      Détails du cours
+                      {tx("screens.student.courses.page.detailsDuCours")}
                     </button>
                   </div>
                 </div>
@@ -394,15 +394,15 @@ export default function StudentCoursesPage() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-foreground mb-2">
-                  Aucun cours trouvé
+                  {tx("screens.common.aucunCoursTrouve")}
                 </h3>
                 <p className="text-muted-foreground text-lg">
                   {statutFilter === "all" &&
                   anneeFilter === "all" &&
                   classeFilter === "all" &&
                   semestreFilter === "all"
-                    ? "Vous n'avez pas encore de cours."
-                    : "Aucun cours pour les filtres sélectionnés."}
+                    ? tx("screens.student.courses.page.vousNAvezPasEncoreDe")
+                    : tx("screens.student.courses.page.aucunCoursPourLesFiltresSelectionnes")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -420,7 +420,7 @@ export default function StudentCoursesPage() {
                     }}
                   >
                     <X className="h-4 w-4 mr-2" />
-                    Effacer les filtres
+                    {tx("screens.common.effacerLesFiltres")}
                   </Button>
                 )}
                 <Button
@@ -428,7 +428,7 @@ export default function StudentCoursesPage() {
                   className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Découvrir le catalogue
+                  {tx("screens.student.courses.page.decouvrirLeCatalogue")}
                 </Button>
               </div>
             </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,18 +52,17 @@ export function EmailHistory() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <History className="h-4 w-4 text-primary" />
-            Emails envoyés
+            {tx("screens.gDashboard.admin.components.messages.emailHistory.emailsEnvoyes")}
           </CardTitle>
           <CardDescription>
-            Trace conservée dans l&apos;application de tout ce qui a été envoyé depuis cette page :
-            contenu, destinataires et résultat de chaque envoi.
+            {tx("screens.gDashboard.admin.components.messages.emailHistory.traceConserveeDansLApplicationDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
               <Loader2 className="h-5 w-5 animate-spin" />
-              Chargement de l&apos;historique…
+              {tx("screens.gDashboard.admin.components.messages.emailHistory.chargementDeLHistorique")}
             </div>
           ) : error ? (
             <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
@@ -72,9 +72,9 @@ export function EmailHistory() {
           ) : messages.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-12 text-center">
               <Mail className="h-10 w-10 text-muted-foreground/40" />
-              <p className="font-medium">Aucun email envoyé</p>
+              <p className="font-medium">{tx("screens.gDashboard.admin.components.messages.emailHistory.aucunEmailEnvoye")}</p>
               <p className="text-sm text-muted-foreground">
-                Les envois effectués depuis l&apos;onglet « Nouveau message » apparaîtront ici.
+                {tx("screens.gDashboard.admin.components.messages.emailHistory.lesEnvoisEffectuesDepuisLOnglet")}
               </p>
             </div>
           ) : (
@@ -96,7 +96,7 @@ export function EmailHistory() {
                         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <User className="h-3 w-3" />
-                            {message.senderName || 'Administration'}
+                            {message.senderName || tx("screens.common.administration")}
                           </span>
                           <span className="flex items-center gap-1">
                             <Clock className="h-3 w-3" />
@@ -105,18 +105,18 @@ export function EmailHistory() {
                           {message.attachments.length > 0 && (
                             <span className="flex items-center gap-1">
                               <Paperclip className="h-3 w-3" />
-                              {message.attachments.length} pièce(s) jointe(s)
+                              {txn("screens.gDashboard.admin.components.messages.emailHistory.pieceSJointeS", { attachmentsLength: message.attachments.length })}
                             </span>
                           )}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
                         <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
-                          {message.sentCount} envoyé(s)
+                          {txn("screens.gDashboard.admin.components.messages.emailHistory.envoyeS", { sentCount: message.sentCount })}
                         </Badge>
                         {message.failedCount > 0 && (
                           <Badge variant="outline" className="border-destructive/30 bg-destructive/15 text-destructive">
-                            {message.failedCount} échec(s)
+                            {txn("screens.gDashboard.admin.components.messages.emailHistory.echecS", { failedCount: message.failedCount })}
                           </Badge>
                         )}
                       </div>
@@ -138,10 +138,10 @@ export function EmailHistory() {
                 className="gap-1"
               >
                 <ChevronLeft className="h-4 w-4" />
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <span className="text-sm text-muted-foreground">
-                Page {pagination.page} sur {pagination.totalPages} · {pagination.total} envoi(s)
+                {txn("screens.gDashboard.admin.components.messages.emailHistory.pageSurEnvoiS", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
               </span>
               <Button
                 variant="outline"
@@ -150,7 +150,7 @@ export function EmailHistory() {
                 disabled={page >= pagination.totalPages}
                 className="gap-1"
               >
-                Suivant
+                {tx("screens.common.suivant")}
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
@@ -171,10 +171,10 @@ function EmailDetail({ messageId, onClose }: { messageId: string; onClose: () =>
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <CardTitle className="text-base">{data?.message.subject || 'Détail de l’envoi'}</CardTitle>
-            <CardDescription>Statut de chaque destinataire</CardDescription>
+            <CardTitle className="text-base">{data?.message.subject || tx("screens.gDashboard.admin.components.messages.emailHistory.detailDeLEnvoi")}</CardTitle>
+            <CardDescription>{tx("screens.gDashboard.admin.components.messages.emailHistory.statutDeChaqueDestinataire")}</CardDescription>
           </div>
-          <Button variant="ghost" size="sm" onClick={onClose} aria-label="Fermer le détail">
+          <Button variant="ghost" size="sm" onClick={onClose} aria-label={tx("screens.gDashboard.admin.components.messages.emailHistory.fermerLeDetail")}>
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -183,12 +183,12 @@ function EmailDetail({ messageId, onClose }: { messageId: string; onClose: () =>
         {isLoading ? (
           <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" />
-            Chargement…
+            {tx("screens.common.chargement")}
           </div>
         ) : error || !data ? (
           <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{(error as Error)?.message || 'Détail indisponible'}</span>
+            <span>{(error as Error)?.message || tx("screens.gDashboard.admin.components.messages.emailHistory.detailIndisponible")}</span>
           </div>
         ) : (
           <div className="space-y-5">
@@ -198,7 +198,7 @@ function EmailDetail({ messageId, onClose }: { messageId: string; onClose: () =>
 
             {data.message.attachments.length > 0 && (
               <div className="space-y-1">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">Pièces jointes</p>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">{tx("screens.common.piecesJointes")}</p>
                 <ul className="space-y-1">
                   {data.message.attachments.map((file, index) => (
                     <li
@@ -214,15 +214,14 @@ function EmailDetail({ messageId, onClose }: { messageId: string; onClose: () =>
                   ))}
                 </ul>
                 <p className="text-xs text-muted-foreground">
-                  Seules les métadonnées sont conservées : le fichier est parti avec l&apos;email, il
-                  n&apos;est pas archivé.
+                  {tx("screens.gDashboard.admin.components.messages.emailHistory.seulesLesMetadonneesSontConserveesLe")}
                 </p>
               </div>
             )}
 
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                Destinataires ({data.recipients.length})
+                {txn("screens.gDashboard.admin.components.messages.emailHistory.destinataires", { recipientsLength: data.recipients.length })}
               </p>
               <div className="max-h-96 space-y-1 overflow-y-auto rounded-lg border border-border p-1">
                 {data.recipients.map((recipient, index) => (

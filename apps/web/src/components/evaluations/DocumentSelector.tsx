@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Card, CardContent, Button, Input, Label } from "@ecoledigitale/ui";
@@ -53,7 +54,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
       const data = await response.json();
       setDocuments(data.documents || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error');
+      setError(err instanceof Error ? err.message : tx("screens.common.unknownError"));
     } finally {
       setLoading(false);
     }
@@ -77,14 +78,14 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
 
     // Validate file type
     if (file.type !== 'application/pdf') {
-      setUploadError('Seuls les fichiers PDF sont acceptés');
+      setUploadError(tx("screens.common.seulsLesFichiersPdfSontAcceptes"));
       return;
     }
 
     // Validate file size (50MB limit)
     const maxSize = 50 * 1024 * 1024; // 50MB
     if (file.size > maxSize) {
-      setUploadError('Le fichier est trop volumineux. Taille maximale: 50MB');
+      setUploadError(tx("screens.components.evaluations.documentSelector.leFichierEstTropVolumineuxTaille"));
       return;
     }
 
@@ -112,8 +113,8 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
       });
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Erreur lors de l\'upload' }));
-        throw new Error(errorData.error || 'Erreur lors de l\'upload');
+        const errorData = await response.json().catch(() => ({ error: tx("screens.components.evaluations.documentSelector.erreurLorsDeLUpload") }));
+        throw new Error(errorData.error || tx("screens.components.evaluations.documentSelector.erreurLorsDeLUpload"));
       }
 
       const result = await response.json();
@@ -138,7 +139,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
         setUploadProgress(0);
       }, 2000);
     } catch (err) {
-      setUploadError(err instanceof Error ? err.message : 'Erreur lors de l\'upload');
+      setUploadError(err instanceof Error ? err.message : tx("screens.components.evaluations.documentSelector.erreurLorsDeLUpload"));
     } finally {
       setUploading(false);
     }
@@ -157,7 +158,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
     return (
       <div className="flex items-center justify-center p-8">
         <Loader2 className="h-6 w-6 animate-spin mr-2" />
-        <span>Chargement des documents...</span>
+        <span>{tx("screens.components.evaluations.documentSelector.chargementDesDocuments")}</span>
       </div>
     );
   }
@@ -167,9 +168,9 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-md p-3">
           <div className="flex items-center justify-between">
-            <p className="text-red-600 text-sm">Erreur: {error}</p>
+            <p className="text-red-600 text-sm">{txn("screens.common.erreur2", { error })}</p>
             <Button onClick={fetchDocuments} variant="outline" size="sm">
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </div>
@@ -180,7 +181,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <Label htmlFor="file-upload" className="text-sm font-medium text-gray-700">
-              Télécharger un nouveau document PDF
+              {tx("screens.components.evaluations.documentSelector.telechargerUnNouveauDocumentPdf")}
             </Label>
             {selectedFile && (
               <Button
@@ -219,12 +220,12 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
                 {uploading ? (
                   <>
                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Téléchargement...
+                    {tx("screens.common.telechargement")}
                   </>
                 ) : (
                   <>
                     <Upload className="h-4 w-4 mr-2" />
-                    Télécharger
+                    {tx("screens.common.telecharger")}
                   </>
                 )}
               </Button>
@@ -261,7 +262,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
           {uploadProgress === 100 && !uploadError && (
             <div className="flex items-center gap-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-md p-2">
               <CheckCircle className="h-4 w-4" />
-              <span>Document téléchargé avec succès !</span>
+              <span>{tx("screens.components.evaluations.documentSelector.documentTelechargeAvecSucces")}</span>
             </div>
           )}
         </div>
@@ -271,7 +272,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
       {documents.length > 0 && (
         <>
           <div className="text-sm text-gray-600">
-            Sélectionnez les documents qui serviront de base pour générer les questions ({selectedDocuments.length} sélectionné{selectedDocuments.length !== 1 ? 's' : ''})
+            {txn("screens.components.evaluations.documentSelector.selectionnezLesDocumentsQuiServirontDe", { selectedDocumentsLength: selectedDocuments.length, value: selectedDocuments.length !== 1 ? 's' : '' })}
           </div>
           
           <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -307,7 +308,7 @@ export function DocumentSelector({ courseId, selectedDocuments, onSelectionChang
       {selectedDocuments.length > 0 && (
         <div className="bg-blue-50 border border-blue-200 rounded-md p-3">
           <p className="text-sm text-blue-800">
-            <strong>{selectedDocuments.length}</strong> document{selectedDocuments.length !== 1 ? 's' : ''} sélectionné{selectedDocuments.length !== 1 ? 's' : ''} pour la génération de questions.
+            <strong>{selectedDocuments.length}</strong> {txn("screens.components.evaluations.documentSelector.documentSelectionnePourLaGenerationDe", { value: selectedDocuments.length !== 1 ? 's' : '' })}
           </p>
         </div>
       )}

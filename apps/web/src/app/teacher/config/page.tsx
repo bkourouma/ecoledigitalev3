@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
@@ -105,16 +106,16 @@ export default function TeacherConfigPage() {
       } else {
         const error = await response.json().catch(() => ({}));
         toast({
-          title: "Erreur",
-          description: error.message || "Impossible de charger la configuration",
+          title: tx("screens.common.erreur"),
+          description: error.message || tx("screens.common.impossibleDeChargerLaConfiguration"),
           variant: "destructive",
         });
       }
     } catch (error) {
       console.error('Error fetching config:', error);
       toast({
-        title: "Erreur",
-        description: "Erreur de connexion",
+        title: tx("screens.common.erreur"),
+        description: tx("screens.common.erreurDeConnexion"),
         variant: "destructive",
       });
     } finally {
@@ -143,24 +144,24 @@ export default function TeacherConfigPage() {
         setConfig(updated.data || updated);
         setIsEditing(false);
         toast({
-          title: "Configuration mise à jour",
-          description: "Votre configuration de paiement a été mise à jour avec succès.",
+          title: tx("screens.teacher.config.page.configurationMiseAJour"),
+          description: tx("screens.teacher.config.page.votreConfigurationDePaiementAEte"),
           variant: "success",
         });
         fetchCurrentConfig(); // Refresh
       } else {
         const error = await response.json().catch(() => ({}));
         toast({
-          title: "Erreur",
-          description: error.message || "Impossible de mettre à jour la configuration",
+          title: tx("screens.common.erreur"),
+          description: error.message || tx("screens.common.impossibleDeMettreAJourLa"),
           variant: "destructive",
         });
       }
     } catch (error) {
       console.error('Error saving config:', error);
       toast({
-        title: "Erreur",
-        description: "Erreur de connexion",
+        title: tx("screens.common.erreur"),
+        description: tx("screens.common.erreurDeConnexion"),
         variant: "destructive",
       });
     } finally {
@@ -173,7 +174,7 @@ export default function TeacherConfigPage() {
   };
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return 'Non défini';
+    if (!dateString) return tx("screens.common.nonDefini");
     return new Date(dateString).toLocaleDateString(formatLocale(), {
       day: '2-digit',
       month: '2-digit',
@@ -184,11 +185,11 @@ export default function TeacherConfigPage() {
   const getConfigTypeLabel = (type: string) => {
     switch (type) {
       case 'salary':
-        return 'Salaire fixe';
+        return tx("screens.common.salaireFixe");
       case 'hourly':
-        return 'Taux horaire';
+        return tx("screens.common.tauxHoraire");
       case 'mixed':
-        return 'Mixte (Salaire + Horaire)';
+        return tx("screens.common.mixteSalaireHoraire");
       default:
         return type;
     }
@@ -199,7 +200,7 @@ export default function TeacherConfigPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="flex items-center space-x-2">
           <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
-          <span className="text-gray-600">Chargement...</span>
+          <span className="text-gray-600">{tx("screens.common.chargement2")}</span>
         </div>
       </div>
     );
@@ -225,10 +226,10 @@ export default function TeacherConfigPage() {
             <div>
               <h1 className="font-bold text-gray-900 flex items-center whitespace-nowrap text-2xl leading-tight md:text-3xl">
                 <Settings className="w-8 h-8 text-purple-600 mr-3" />
-                Configuration Personnelle
+                {tx("screens.teacher.config.page.configurationPersonnelle")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Gérez votre configuration de paiement et rémunération
+                {tx("screens.teacher.config.page.gerezVotreConfigurationDePaiementEt")}
               </p>
             </div>
           </div>
@@ -239,13 +240,13 @@ export default function TeacherConfigPage() {
             <CardContent className="text-center py-12">
               <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-900 mb-2">
-                Aucune configuration trouvée
+                {tx("screens.teacher.config.page.aucuneConfigurationTrouvee")}
               </h3>
               <p className="text-gray-500 mb-4">
-                Votre configuration de paiement n'a pas encore été définie par l'administration.
+                {tx("screens.teacher.config.page.votreConfigurationDePaiementNA")}
               </p>
               <p className="text-sm text-gray-400">
-                Contactez l'administration pour configurer votre rémunération.
+                {tx("screens.teacher.config.page.contactezLAdministrationPourConfigurerVotre")}
               </p>
             </CardContent>
           </Card>
@@ -255,10 +256,9 @@ export default function TeacherConfigPage() {
             <Alert>
               <Info className="w-4 h-4" />
               <div>
-                <h4 className="font-semibold">Information</h4>
+                <h4 className="font-semibold">{tx("screens.common.information")}</h4>
                 <p className="text-sm">
-                  Cette configuration détermine comment vos paiements sont calculés. 
-                  Contactez l'administration pour modifier les paramètres principaux.
+                  {tx("screens.teacher.config.page.cetteConfigurationDetermineCommentVosPaiemen")}
                 </p>
               </div>
             </Alert>
@@ -268,9 +268,9 @@ export default function TeacherConfigPage() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle>Configuration de Paiement</CardTitle>
+                    <CardTitle>{tx("screens.teacher.config.page.configurationDePaiement")}</CardTitle>
                     <CardDescription>
-                      Détails de votre configuration actuelle
+                      {tx("screens.teacher.config.page.detailsDeVotreConfigurationActuelle")}
                     </CardDescription>
                   </div>
                   {!isEditing && (
@@ -279,7 +279,7 @@ export default function TeacherConfigPage() {
                       onClick={() => setIsEditing(true)}
                     >
                       <Settings className="w-4 h-4 mr-2" />
-                      Modifier
+                      {tx("screens.common.modifier")}
                     </Button>
                   )}
                 </div>
@@ -289,21 +289,21 @@ export default function TeacherConfigPage() {
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <Label>Type de Configuration</Label>
+                        <Label>{tx("screens.teacher.config.page.typeDeConfiguration")}</Label>
                         <div className="mt-2">
                           <Badge variant="default">
                             {getConfigTypeLabel(formData.configType || config.configType)}
                           </Badge>
                         </div>
                         <p className="text-sm text-gray-500 mt-1">
-                          Le type de configuration ne peut pas être modifié
+                          {tx("screens.teacher.config.page.leTypeDeConfigurationNePeut")}
                         </p>
                       </div>
 
                       {(formData.configType === 'salary' || formData.configType === 'mixed') && (
                         <>
                           <div>
-                            <Label htmlFor="monthlySalary">Salaire Mensuel (FCFA)</Label>
+                            <Label htmlFor="monthlySalary">{tx("screens.teacher.config.page.salaireMensuelFcfa")}</Label>
                             <Input
                               id="monthlySalary"
                               type="number"
@@ -313,11 +313,11 @@ export default function TeacherConfigPage() {
                               disabled
                             />
                             <p className="text-sm text-gray-500 mt-1">
-                              Contactez l'administration pour modifier
+                              {tx("screens.teacher.config.page.contactezLAdministrationPourModifier")}
                             </p>
                           </div>
                           <div>
-                            <Label htmlFor="annualSalary">Salaire Annuel (FCFA)</Label>
+                            <Label htmlFor="annualSalary">{tx("screens.teacher.config.page.salaireAnnuelFcfa")}</Label>
                             <Input
                               id="annualSalary"
                               type="number"
@@ -332,7 +332,7 @@ export default function TeacherConfigPage() {
 
                       {(formData.configType === 'hourly' || formData.configType === 'mixed') && (
                         <div>
-                          <Label htmlFor="defaultHourlyRate">Taux Horaire par Défaut (FCFA)</Label>
+                          <Label htmlFor="defaultHourlyRate">{tx("screens.teacher.config.page.tauxHoraireParDefautFcfa")}</Label>
                           <Input
                             id="defaultHourlyRate"
                             type="number"
@@ -342,13 +342,13 @@ export default function TeacherConfigPage() {
                             disabled
                           />
                           <p className="text-sm text-gray-500 mt-1">
-                            Contactez l'administration pour modifier
+                            {tx("screens.teacher.config.page.contactezLAdministrationPourModifier")}
                           </p>
                         </div>
                       )}
 
                       <div>
-                        <Label htmlFor="overtimeThreshold">Seuil d'Heures Supplémentaires</Label>
+                        <Label htmlFor="overtimeThreshold">{tx("screens.teacher.config.page.seuilDHeuresSupplementaires")}</Label>
                         <Input
                           id="overtimeThreshold"
                           type="number"
@@ -358,12 +358,12 @@ export default function TeacherConfigPage() {
                           disabled
                         />
                         <p className="text-sm text-gray-500 mt-1">
-                          Nombre d'heures après lesquelles les heures supplémentaires s'appliquent
+                          {tx("screens.teacher.config.page.nombreDHeuresApresLesquellesLes")}
                         </p>
                       </div>
 
                       <div>
-                        <Label htmlFor="overtimeMultiplier">Multiplicateur d'Heures Supplémentaires</Label>
+                        <Label htmlFor="overtimeMultiplier">{tx("screens.teacher.config.page.multiplicateurDHeuresSupplementaires")}</Label>
                         <Input
                           id="overtimeMultiplier"
                           type="number"
@@ -374,12 +374,12 @@ export default function TeacherConfigPage() {
                           disabled
                         />
                         <p className="text-sm text-gray-500 mt-1">
-                          Multiplicateur appliqué au taux horaire pour les heures supplémentaires
+                          {tx("screens.teacher.config.page.multiplicateurAppliqueAuTauxHorairePour")}
                         </p>
                       </div>
 
                       <div>
-                        <Label htmlFor="effectiveFrom">Date d'Effet</Label>
+                        <Label htmlFor="effectiveFrom">{tx("screens.teacher.config.page.dateDEffet")}</Label>
                         <Input
                           id="effectiveFrom"
                           type="date"
@@ -391,7 +391,7 @@ export default function TeacherConfigPage() {
 
                       {formData.effectiveTo && (
                         <div>
-                          <Label htmlFor="effectiveTo">Date de Fin</Label>
+                          <Label htmlFor="effectiveTo">{tx("screens.teacher.config.page.dateDeFin")}</Label>
                           <Input
                             id="effectiveTo"
                             type="date"
@@ -404,13 +404,13 @@ export default function TeacherConfigPage() {
                     </div>
 
                     <div>
-                      <Label htmlFor="notes">Notes</Label>
+                      <Label htmlFor="notes">{tx("screens.common.notes")}</Label>
                       <Textarea
                         id="notes"
                         value={formData.notes || ''}
                         onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                         className="mt-2 min-h-[100px]"
-                        placeholder="Notes personnelles (optionnel)"
+                        placeholder={tx("screens.teacher.config.page.notesPersonnellesOptionnel")}
                       />
                     </div>
 
@@ -423,7 +423,7 @@ export default function TeacherConfigPage() {
                         }}
                         disabled={isSaving}
                       >
-                        Annuler
+                        {tx("screens.common.annuler")}
                       </Button>
                       <Button
                         onClick={handleSave}
@@ -432,12 +432,12 @@ export default function TeacherConfigPage() {
                         {isSaving ? (
                           <>
                             <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Enregistrement...
+                            {tx("screens.common.enregistrement")}
                           </>
                         ) : (
                           <>
                             <Save className="w-4 h-4 mr-2" />
-                            Enregistrer
+                            {tx("screens.common.enregistrer")}
                           </>
                         )}
                       </Button>
@@ -447,7 +447,7 @@ export default function TeacherConfigPage() {
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <Label className="text-gray-600">Type de Configuration</Label>
+                        <Label className="text-gray-600">{tx("screens.teacher.config.page.typeDeConfiguration")}</Label>
                         <div className="mt-2">
                           <Badge variant="default">
                             {getConfigTypeLabel(config.configType)}
@@ -456,13 +456,13 @@ export default function TeacherConfigPage() {
                       </div>
 
                       <div>
-                        <Label className="text-gray-600">Date d'Effet</Label>
+                        <Label className="text-gray-600">{tx("screens.teacher.config.page.dateDEffet")}</Label>
                         <p className="mt-2 text-gray-900">{formatDate(config.effectiveFrom)}</p>
                       </div>
 
                       {config.effectiveTo && (
                         <div>
-                          <Label className="text-gray-600">Date de Fin</Label>
+                          <Label className="text-gray-600">{tx("screens.teacher.config.page.dateDeFin")}</Label>
                           <p className="mt-2 text-gray-900">{formatDate(config.effectiveTo)}</p>
                         </div>
                       )}
@@ -471,7 +471,7 @@ export default function TeacherConfigPage() {
                         <>
                           {config.monthlySalary && (
                             <div>
-                              <Label className="text-gray-600">Salaire Mensuel</Label>
+                              <Label className="text-gray-600">{tx("screens.common.salaireMensuel")}</Label>
                               <p className="mt-2 text-lg font-semibold text-gray-900">
                                 {formatAmount(config.monthlySalary)}
                               </p>
@@ -479,7 +479,7 @@ export default function TeacherConfigPage() {
                           )}
                           {config.annualSalary && (
                             <div>
-                              <Label className="text-gray-600">Salaire Annuel</Label>
+                              <Label className="text-gray-600">{tx("screens.teacher.config.page.salaireAnnuel")}</Label>
                               <p className="mt-2 text-lg font-semibold text-gray-900">
                                 {formatAmount(config.annualSalary)}
                               </p>
@@ -490,7 +490,7 @@ export default function TeacherConfigPage() {
 
                       {(config.configType === 'hourly' || config.configType === 'mixed') && (
                         <div>
-                          <Label className="text-gray-600">Taux Horaire par Défaut</Label>
+                          <Label className="text-gray-600">{tx("screens.teacher.config.page.tauxHoraireParDefaut")}</Label>
                           <p className="mt-2 text-lg font-semibold text-gray-900">
                             {formatAmount(config.defaultHourlyRate || 0)}
                           </p>
@@ -498,19 +498,19 @@ export default function TeacherConfigPage() {
                       )}
 
                       <div>
-                        <Label className="text-gray-600">Seuil d'Heures Supplémentaires</Label>
-                        <p className="mt-2 text-gray-900">{config.overtimeThreshold} heures</p>
+                        <Label className="text-gray-600">{tx("screens.teacher.config.page.seuilDHeuresSupplementaires")}</Label>
+                        <p className="mt-2 text-gray-900">{txn("screens.teacher.config.page.heures", { overtimeThreshold: config.overtimeThreshold })}</p>
                       </div>
 
                       <div>
-                        <Label className="text-gray-600">Multiplicateur d'Heures Supplémentaires</Label>
+                        <Label className="text-gray-600">{tx("screens.teacher.config.page.multiplicateurDHeuresSupplementaires")}</Label>
                         <p className="mt-2 text-gray-900">{config.overtimeMultiplier}x</p>
                       </div>
                     </div>
 
                     {config.notes && (
                       <div>
-                        <Label className="text-gray-600">Notes</Label>
+                        <Label className="text-gray-600">{tx("screens.common.notes")}</Label>
                         <p className="mt-2 text-gray-900 bg-gray-50 p-4 rounded-lg">
                           {config.notes}
                         </p>
@@ -519,8 +519,8 @@ export default function TeacherConfigPage() {
 
                     <div className="pt-4 border-t">
                       <div className="flex items-center justify-between text-sm text-gray-500">
-                        <span>Créé le {formatDate(config.createdAt)}</span>
-                        <span>Mis à jour le {formatDate(config.updatedAt)}</span>
+                        <span>{txn("screens.teacher.config.page.creeLe", { createdAt: formatDate(config.createdAt) })}</span>
+                        <span>{txn("screens.teacher.config.page.misAJourLe", { updatedAt: formatDate(config.updatedAt) })}</span>
                       </div>
                     </div>
                   </div>

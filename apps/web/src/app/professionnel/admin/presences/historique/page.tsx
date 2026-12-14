@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Card, CardContent, Input, Button } from "@ecoledigitale/ui";
@@ -194,18 +195,17 @@ export default function AdminPresencesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <History className="h-7 w-7 text-indigo-500" />
-            Présences — historique
+            {tx("screens.professionnel.admin.presences.historique.page.presencesHistorique")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Les appels des classes terminées, en lecture seule. Les classes encore en cours
-            restent sur la page Présences.
+            {tx("screens.professionnel.admin.presences.historique.page.lesAppelsDesClassesTermineesEn")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
           <Link href="/professionnel/admin/presences">
-            <Button variant="outline" title="Revenir aux classes en cours">
+            <Button variant="outline" title={tx("screens.professionnel.admin.presences.historique.page.revenirAuxClassesEnCours")}>
               <ClipboardCheck className="h-4 w-4 mr-2" />
-              Classes en cours
+              {tx("screens.professionnel.admin.presences.historique.page.classesEnCours")}
             </Button>
           </Link>
           <ExportButtons
@@ -229,12 +229,12 @@ export default function AdminPresencesPage() {
             icon={<Calendar className="h-4 w-4 text-gray-400" />}
             placeholder={
               optionsQuery.isLoading
-                ? "Chargement…"
+                ? tx("screens.common.chargement")
                 : anneeOptions.length === 0
-                  ? "Aucune classe terminée"
-                  : "Sélectionner une année"
+                  ? tx("screens.common.aucuneClasseTerminee")
+                  : tx("screens.common.selectionnerUneAnnee")
             }
-            searchPlaceholder="Rechercher une année…"
+            searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
             options={anneeOptions}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -247,21 +247,21 @@ export default function AdminPresencesPage() {
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               placeholder={
                 !annee
-                  ? "Choisir d'abord une année"
+                  ? tx("screens.common.choisirDAbordUneAnnee")
                   : nomOptions.length === 0
-                    ? "Aucune classe cette année"
-                    : "Sélectionner un nom de classe"
+                    ? tx("screens.common.aucuneClasseCetteAnnee")
+                    : tx("screens.common.selectionnerUnNomDeClasse")
               }
-              searchPlaceholder="Rechercher un nom de classe…"
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
             <SearchableSelect
               value={semestreId}
               onChange={setSemestreId}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-              placeholder={!nomKey ? "Choisir un nom de classe" : "Tous les semestres"}
+              placeholder={!nomKey ? tx("screens.common.choisirUnNomDeClasse") : tx("screens.common.tousLesSemestres")}
               options={[
-                { value: "", label: "Tous les semestres" },
+                { value: "", label: tx("screens.common.tousLesSemestres") },
                 ...visibleSemestres.map((sm) => ({ value: sm.id, label: sm.libelle })),
               ]}
             />
@@ -277,8 +277,7 @@ export default function AdminPresencesPage() {
               <GraduationCap className="h-8 w-8 text-indigo-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une année puis un nom de classe pour consulter les présences
-              d'une classe terminée.
+              {tx("screens.professionnel.admin.presences.historique.page.choisissezUneAnneePuisUnNom")}
             </p>
           </CardContent>
         </Card>
@@ -291,7 +290,7 @@ export default function AdminPresencesPage() {
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
-              {(historyQuery.error as Error)?.message ?? "Impossible de charger les présences."}
+              {(historyQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerLesPresences")}
             </p>
           </CardContent>
         </Card>
@@ -300,27 +299,27 @@ export default function AdminPresencesPage() {
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              label="Appels effectués"
+              label={tx("screens.common.appelsEffectues")}
               value={`${stats.appels}/${stats.seances}`}
-              hint="séances pointées / planifiées"
+              hint={tx("screens.common.seancesPointeesPlanifiees")}
               color="from-indigo-500 to-blue-600"
             />
             <StatCard
-              label="Heures pointées"
+              label={tx("screens.common.heuresPointees")}
               value={fmtHeures(stats.heuresPointees)}
-              hint="volume de cours avec appel"
+              hint={tx("screens.common.volumeDeCoursAvecAppel")}
               color="from-emerald-500 to-green-600"
             />
             <StatCard
-              label="Heures d'absence"
+              label={tx("screens.common.heuresDAbsence")}
               value={fmtHeures(stats.heuresAbsence)}
-              hint="cumul de tous les étudiants"
+              hint={tx("screens.common.cumulDeTousLesEtudiants")}
               color="from-red-500 to-rose-600"
             />
             <StatCard
-              label="Taux de présence"
+              label={tx("screens.common.tauxDePresence")}
               value={stats.taux == null ? "—" : `${stats.taux}%`}
-              hint="présents / pointages"
+              hint={tx("screens.common.presentsPointages")}
               color="from-amber-500 to-orange-600"
             />
           </div>
@@ -331,7 +330,7 @@ export default function AdminPresencesPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un étudiant, une matière, un enseignant…"
+              placeholder={tx("screens.common.rechercherUnEtudiantUneMatiereUn")}
               className="pl-9"
             />
           </div>
@@ -340,36 +339,34 @@ export default function AdminPresencesPage() {
           <Card className="shadow-sm overflow-hidden">
             <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
               <UserRound className="h-4 w-4 text-indigo-500 shrink-0" />
-              <span className="font-semibold">Récapitulatif par étudiant</span>
+              <span className="font-semibold">{tx("screens.common.recapitulatifParEtudiant")}</span>
               <span className="text-xs text-muted-foreground">
-                · heures d'absence calculées sur la durée réelle des séances · « Détails » ouvre
-                toutes les séances de l'étudiant
-                {semestreLabel ? ` pour ${semestreLabel}` : ""}
+                {txn("screens.common.heuresDAbsenceCalculeesSurLa", { value: semestreLabel ? (" " + tx("screens.common.pour2", { semestreLabel })) : "" })}
               </span>
             </div>
             <CardContent className="p-0 overflow-auto max-h-[60vh]">
               {filteredStudents.length === 0 ? (
                 <p className="py-10 text-center text-muted-foreground text-sm">
-                  Aucun pointage enregistré pour cette sélection.
+                  {tx("screens.common.aucunPointageEnregistrePourCetteSelection")}
                 </p>
               ) : (
                 <table className="min-w-full text-sm border-collapse">
                   <thead>
                     <tr className="bg-muted/50 border-b border-border text-left text-muted-foreground">
-                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">Étudiant</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Pointages</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Présent</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Absent</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Retard</th>
-                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">Excusé</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium">{tx("screens.common.etudiant")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.pointages")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.present")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.absent")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.retard")}</th>
+                      <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">{tx("screens.common.excuse")}</th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">
-                        Heures d'absence
+                        {tx("screens.common.heuresDAbsence")}
                       </th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-3 py-3 font-medium text-center">
-                        Taux de présence
+                        {tx("screens.common.tauxDePresence")}
                       </th>
                       <th className="sticky top-0 z-10 bg-muted/50 px-4 py-3 font-medium text-right">
-                        Détails
+                        {tx("screens.common.details")}
                       </th>
                     </tr>
                   </thead>
@@ -416,7 +413,7 @@ export default function AdminPresencesPage() {
                               }`}
                               title={
                                 Number(s.heures_excusees) > 0
-                                  ? `+ ${fmtHeures(s.heures_excusees)} excusées`
+                                  ? tx("screens.common.excusees", { heures_excusees: fmtHeures(s.heures_excusees) })
                                   : undefined
                               }
                             >
@@ -447,7 +444,7 @@ export default function AdminPresencesPage() {
                               className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
                             >
                               <Eye className="h-3.5 w-3.5" />
-                              Détails
+                              {tx("screens.common.details")}
                             </Link>
                           </td>
                         </tr>

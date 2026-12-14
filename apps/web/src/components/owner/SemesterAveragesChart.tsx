@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import {
   Bar,
   BarChart,
@@ -35,7 +36,7 @@ export function SemesterAveragesChart({ rows }: { rows: Row[] }) {
   if (!rows.length) {
     return (
       <p className="text-sm text-muted-foreground py-6 text-center border rounded-lg bg-muted/30">
-        Aucune moyenne par période (semestre / trimestre) saisie pour le moment.
+        {tx("screens.components.owner.semesterAveragesChart.aucuneMoyenneParPeriodeSemestreTrimestre")}
       </p>
     );
   }
@@ -43,8 +44,7 @@ export function SemesterAveragesChart({ rows }: { rows: Row[] }) {
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground">
-        Comparaison des moyennes globales (toutes matières confondues) par période
-        académique enregistrée.
+        {tx("screens.components.owner.semesterAveragesChart.comparaisonDesMoyennesGlobalesToutesMatieres")}
       </p>
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={rows} margin={{ top: 4, right: 12, bottom: 4, left: 0 }}>
@@ -78,7 +78,7 @@ export function SemesterAveragesChart({ rows }: { rows: Row[] }) {
         </BarChart>
       </ResponsiveContainer>
       <p className="text-xs text-muted-foreground">
-        Repère tracé à 10 / 20. Vert : au moins 12. Ambre : au moins 10. Rouge : en dessous.
+        {tx("screens.components.owner.semesterAveragesChart.repereTraceA1020Vert")}
       </p>
     </div>
   );

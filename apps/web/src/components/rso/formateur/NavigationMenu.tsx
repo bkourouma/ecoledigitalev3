@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -22,27 +23,27 @@ export function FormateurNavigationMenu({ className }: NavigationMenuProps) {
 
   const menuItems = [
     {
-      label: "Dashboard",
+      label: tx("screens.components.rso.formateur.navigationMenu.dashboard"),
       href: "/rso/formateur/dashboard",
       icon: BarChart3,
     },
     {
-      label: "Installations",
+      label: tx("screens.components.rso.formateur.navigationMenu.installations"),
       href: "/rso/formateur/installations",
       icon: Building2,
     },
     {
-      label: "Activités",
+      label: tx("screens.common.activites"),
       href: "/rso/formateur/activities",
       icon: Calendar,
     },
     {
-      label: "Agents PFSO",
+      label: tx("screens.common.agentsPfso"),
       href: "/rso/formateur/users",
       icon: Users,
     },
     {
-      label: "Médias",
+      label: tx("screens.common.medias"),
       href: "/rso/formateur/media",
       icon: Image,
     },
@@ -52,12 +53,12 @@ export function FormateurNavigationMenu({ className }: NavigationMenuProps) {
       icon: MessageSquare,
     },
     {
-      label: "Statistiques",
+      label: tx("screens.common.statistiques"),
       href: "/rso/formateur/statistics",
       icon: BarChart3,
     },
     {
-      label: "Profil",
+      label: tx("screens.common.profil"),
       href: "/rso/formateur/profile",
       icon: User,
     },

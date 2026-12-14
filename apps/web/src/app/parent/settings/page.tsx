@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 // import { ParentProfileComponent } from '@/app/parent/components/settings/ParentProfile';
 // import { ContactInformationComponent } from '@/app/parent/components/settings/ContactInformation';
@@ -12,9 +13,9 @@ export default function ParentSettingsPage() {
   return (
     <div className="container mx-auto py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 max-w-4xl">
       <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Paramètres</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{tx("screens.common.parametres")}</h1>
         <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-          Cette page est temporairement désactivée.
+          {tx("screens.common.cettePageEstTemporairementDesactivee")}
         </p>
       </div>
     </div>

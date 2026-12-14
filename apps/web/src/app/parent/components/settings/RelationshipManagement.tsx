@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,9 +12,9 @@ import { ParentChildRelationship } from '@ecoledigitale/contracts';
 import { useRelationships } from '@/lib/hooks/use-parent-settings';
 
 const RELATIONSHIP_TYPE_LABELS: Record<string, string> = {
-  parent: 'Parent',
-  guardian: 'Tuteur',
-  emergency_contact: 'Contact d\'urgence',
+  get parent() { return tx("screens.common.parent"); },
+  get guardian() { return tx("screens.common.tuteur"); },
+  get emergency_contact() { return tx("screens.common.contactDUrgence"); },
 };
 
 export function RelationshipManagementComponent() {
@@ -24,10 +25,10 @@ export function RelationshipManagementComponent() {
   // Loading state
   if (isLoading) {
     return (
-      <Card role="region" aria-label="Chargement de la gestion des relations">
+      <Card role="region" aria-label={tx("screens.parent.components.settings.relationshipManagement.chargementDeLaGestionDesRelations")}>
         <CardHeader>
-          <CardTitle>Gestion des relations</CardTitle>
-          <CardDescription>Vos relations avec les enfants</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.relationshipManagement.gestionDesRelations")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.relationshipManagement.vosRelationsAvecLesEnfants")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -42,24 +43,24 @@ export function RelationshipManagementComponent() {
   // Error state
   if (error) {
     return (
-      <Card role="alert" aria-live="polite" aria-label="Erreur de chargement de la gestion des relations">
+      <Card role="alert" aria-live="polite" aria-label={tx("screens.parent.components.settings.relationshipManagement.erreurDeChargementDeLaGestion")}>
         <CardHeader>
-          <CardTitle>Gestion des relations</CardTitle>
-          <CardDescription>Vos relations avec les enfants</CardDescription>
+          <CardTitle>{tx("screens.parent.components.settings.relationshipManagement.gestionDesRelations")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.settings.relationshipManagement.vosRelationsAvecLesEnfants")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => window.location.reload()}
               className="mt-4"
-              aria-label="Réessayer de charger la gestion des relations"
+              aria-label={tx("screens.parent.components.settings.relationshipManagement.reessayerDeChargerLaGestionDes")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -72,8 +73,8 @@ export function RelationshipManagementComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Gestion des relations</CardTitle>
-            <CardDescription>Vos relations avec les enfants</CardDescription>
+            <CardTitle>{tx("screens.parent.components.settings.relationshipManagement.gestionDesRelations")}</CardTitle>
+            <CardDescription>{tx("screens.parent.components.settings.relationshipManagement.vosRelationsAvecLesEnfants")}</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -82,10 +83,9 @@ export function RelationshipManagementComponent() {
         <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-start gap-3">
           <Info className="h-5 w-5 text-blue-600 mt-0.5" />
           <div className="flex-1">
-            <p className="text-sm text-blue-900 font-medium">Information</p>
+            <p className="text-sm text-blue-900 font-medium">{tx("screens.common.information")}</p>
             <p className="text-sm text-blue-700 mt-1">
-              Les modifications des relations nécessitent l'approbation de l'administration. 
-              Contactez l'école pour toute modification.
+              {tx("screens.parent.components.settings.relationshipManagement.lesModificationsDesRelationsNecessitentL")}
             </p>
           </div>
         </div>
@@ -94,9 +94,9 @@ export function RelationshipManagementComponent() {
         {relationships.length === 0 ? (
           <div className="text-center py-12">
             <Users className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucune relation</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucuneRelation")}</h3>
             <p className="text-gray-600 text-sm">
-              Vous n'avez pas encore de relations liées à votre compte.
+              {tx("screens.common.vousNAvezPasEncoreDe")}
             </p>
           </div>
         ) : (
@@ -122,9 +122,9 @@ export function RelationshipManagementComponent() {
                     <div className="flex items-center gap-2">
                       <UserCheck className="h-4 w-4 text-gray-400" />
                       <span className="text-sm text-gray-600">
-                        Contact principal:{' '}
+                        {tx("screens.parent.components.settings.relationshipManagement.contactPrincipal")}{" "}
                         <span className="font-medium">
-                          {relationship.isPrimaryContact ? 'Oui' : 'Non'}
+                          {relationship.isPrimaryContact ? tx("screens.common.oui") : tx("screens.common.non")}
                         </span>
                       </span>
                     </div>
@@ -133,9 +133,9 @@ export function RelationshipManagementComponent() {
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="h-4 w-4 text-gray-400" />
                       <span className="text-sm text-gray-600">
-                        Contact d'urgence:{' '}
+                        {tx("screens.parent.components.settings.relationshipManagement.contactDUrgence")}{" "}
                         <span className="font-medium">
-                          {relationship.emergencyContact ? 'Oui' : 'Non'}
+                          {relationship.emergencyContact ? tx("screens.common.oui") : tx("screens.common.non")}
                         </span>
                       </span>
                     </div>
@@ -144,9 +144,9 @@ export function RelationshipManagementComponent() {
                     <div className="flex items-center gap-2">
                       <Shield className="h-4 w-4 text-gray-400" />
                       <span className="text-sm text-gray-600">
-                        Autorisation de récupération:{' '}
+                        {tx("screens.parent.components.settings.relationshipManagement.autorisationDeRecuperation")}{" "}
                         <span className="font-medium">
-                          {relationship.canPickup ? 'Oui' : 'Non'}
+                          {relationship.canPickup ? tx("screens.common.oui") : tx("screens.common.non")}
                         </span>
                       </span>
                     </div>
@@ -154,7 +154,7 @@ export function RelationshipManagementComponent() {
                     {/* Created Date */}
                     <div className="flex items-center gap-2">
                       <span className="text-sm text-gray-600">
-                        Créé le:{' '}
+                        {tx("screens.parent.components.settings.relationshipManagement.creeLe")}{" "}
                         <span className="font-medium">
                           {new Date(relationship.createdAt).toLocaleDateString(formatLocale(), {
                             year: 'numeric',
@@ -170,7 +170,7 @@ export function RelationshipManagementComponent() {
                   {relationship.notes && (
                     <div className="mt-4 p-3 bg-gray-50 rounded-lg">
                       <p className="text-sm text-gray-600">
-                        <span className="font-medium">Notes:</span> {relationship.notes}
+                        <span className="font-medium">{tx("screens.parent.components.settings.relationshipManagement.notes")}</span> {relationship.notes}
                       </p>
                     </div>
                   )}

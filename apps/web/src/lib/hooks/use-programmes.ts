@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 import { getToken, getUserFromToken } from "@/lib/jwt-storage";
@@ -145,7 +146,7 @@ async function createProgramme(data: CreateProgramme): Promise<Programme> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de creer le programme";
+    let errorMessage = tx("screens.lib.hooks.useProgrammes.impossibleDeCreerLeProgramme");
 
     try {
       const error = await response.json();
@@ -154,17 +155,17 @@ async function createProgramme(data: CreateProgramme): Promise<Programme> {
       if (response.status === 409) {
         if (backendMessage.includes("code and version") || backendMessage.includes("code et version")) {
           const version = data.version || "1.0";
-          errorMessage = `Un programme avec le code "${data.code}" et la version "${version}" existe deja.\n\nVeuillez utiliser un code different ou modifier la version du programme.`;
+          errorMessage = tx("screens.lib.hooks.useProgrammes.unProgrammeAvecLeCodeEt", { code: data.code, version });
         } else {
-          errorMessage = backendMessage || "Un programme similaire existe deja.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useProgrammes.unProgrammeSimilaireExisteDeja");
         }
       } else if (response.status === 404) {
-        errorMessage = backendMessage || "Le cycle selectionne n'existe pas ou n'est plus disponible.";
+        errorMessage = backendMessage || tx("screens.lib.hooks.useProgrammes.leCycleSelectionneNExistePas");
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
 
     throw new Error(errorMessage);
@@ -198,7 +199,7 @@ async function deleteProgramme(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de supprimer le programme";
+    let errorMessage = tx("screens.lib.hooks.useProgrammes.impossibleDeSupprimerLeProgramme");
 
     try {
       const error = await response.json();
@@ -206,15 +207,15 @@ async function deleteProgramme(id: string): Promise<void> {
 
       if (response.status === 409) {
         if (backendMessage.includes("courses") || backendMessage.includes("cours")) {
-          errorMessage = "Impossible de supprimer le programme car il contient des cours associes.\n\nVeuillez d'abord retirer ou supprimer tous les cours du programme avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useProgrammes.impossibleDeSupprimerLeProgrammeCar");
         } else {
-          errorMessage = backendMessage || "Le programme ne peut pas etre supprime car il contient des elements associes.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useProgrammes.leProgrammeNePeutPasEtre");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
 
     throw new Error(errorMessage);

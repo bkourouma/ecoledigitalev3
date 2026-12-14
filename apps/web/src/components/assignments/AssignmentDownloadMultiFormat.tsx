@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadMultiFormat({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -97,7 +98,7 @@ export default function AssignmentDownloadMultiFormat({
               window.URL.revokeObjectURL(url);
               
               success = true;
-              toast.success(`Téléchargement réussi avec le format ${i + 1} !`);
+              toast.success(tx("screens.components.assignments.assignmentDownloadMultiFormat.telechargementReussiAvecLeFormat", { value: i + 1 }));
               break;
             } else {
               const errorData = await response.json().catch(() => ({}));
@@ -105,12 +106,12 @@ export default function AssignmentDownloadMultiFormat({
             }
           } catch (error) {
             console.log(`Error with format ${i + 1}:`, error);
-            lastError = `Format ${i + 1}: ${error instanceof Error ? error.message : 'Erreur inconnue'}`;
+            lastError = `Format ${i + 1}: ${error instanceof Error ? error.message : tx("screens.common.erreurInconnue")}`;
           }
         }
         
         if (!success) {
-          throw new Error(`Tous les formats ont échoué. Dernière erreur: ${lastError}`);
+          throw new Error(tx("screens.components.assignments.assignmentDownloadMultiFormat.tousLesFormatsOntEchoueDerniere", { lastError }));
         }
         
       } else {
@@ -119,7 +120,7 @@ export default function AssignmentDownloadMultiFormat({
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.common.erreur9", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
     }
@@ -139,12 +140,12 @@ export default function AssignmentDownloadMultiFormat({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger (Multi-Format)'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadMultiFormat.telechargerMultiFormat")}
       </Button>
       
       {fileUrl && (
         <div className="text-xs text-gray-500 break-all bg-gray-50 p-2 rounded">
-          <strong>URL originale:</strong><br />
+          <strong>{tx("screens.common.urlOriginale")}</strong><br />
           {fileUrl}
         </div>
       )}

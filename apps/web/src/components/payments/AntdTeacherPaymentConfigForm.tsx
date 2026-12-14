@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { User } from "lucide-react";
@@ -30,17 +31,17 @@ import { SearchableSelect } from "@/components/SearchableSelect";
 import DatePickerFr from "@/components/DatePickerFr";
 
 const teacherPaymentConfigFormSchema = z.object({
-  teacherId: z.string().uuid("Veuillez sélectionner un enseignant"),
+  teacherId: z.string().uuid(tx("screens.components.payments.antdTeacherPaymentConfigForm.veuillezSelectionnerUnEnseignant")),
   configType: z.enum(["salary", "hourly", "mixed"], {
-    required_error: "Le type de configuration est requis",
+    required_error: tx("screens.components.payments.antdTeacherPaymentConfigForm.leTypeDeConfigurationEstRequis"),
   }),
-  monthlySalary: z.number().positive("Le salaire mensuel doit être positif").optional(),
-  annualSalary: z.number().positive("Le salaire annuel doit être positif").optional(),
-  defaultHourlyRate: z.number().positive("Le taux horaire doit être positif").optional(),
-  overtimeThreshold: z.number().int().positive("Le seuil doit être un nombre entier positif").default(40),
-  overtimeMultiplier: z.number().positive("Le multiplicateur doit être positif").default(1.5),
-  effectiveFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)"),
-  effectiveTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)").optional().or(z.literal("")),
+  monthlySalary: z.number().positive(tx("screens.components.payments.antdTeacherPaymentConfigForm.leSalaireMensuelDoitEtrePositif")).optional(),
+  annualSalary: z.number().positive(tx("screens.components.payments.antdTeacherPaymentConfigForm.leSalaireAnnuelDoitEtrePositif")).optional(),
+  defaultHourlyRate: z.number().positive(tx("screens.components.payments.antdTeacherPaymentConfigForm.leTauxHoraireDoitEtrePositif")).optional(),
+  overtimeThreshold: z.number().int().positive(tx("screens.components.payments.antdTeacherPaymentConfigForm.leSeuilDoitEtreUnNombre")).default(40),
+  overtimeMultiplier: z.number().positive(tx("screens.components.payments.antdTeacherPaymentConfigForm.leMultiplicateurDoitEtrePositif")).default(1.5),
+  effectiveFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")),
+  effectiveTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")).optional().or(z.literal("")),
 }).refine((data) => {
   // If configType is salary or mixed, monthlySalary or annualSalary must be provided
   if ((data.configType === "salary" || data.configType === "mixed") && !data.monthlySalary && !data.annualSalary) {
@@ -48,7 +49,7 @@ const teacherPaymentConfigFormSchema = z.object({
   }
   return true;
 }, {
-  message: "Le salaire mensuel ou annuel est requis pour ce type de configuration",
+  message: tx("screens.components.payments.antdTeacherPaymentConfigForm.leSalaireMensuelOuAnnuelEst"),
   path: ["monthlySalary"],
 }).refine((data) => {
   // If configType is hourly or mixed, defaultHourlyRate must be provided
@@ -57,7 +58,7 @@ const teacherPaymentConfigFormSchema = z.object({
   }
   return true;
 }, {
-  message: "Le taux horaire est requis pour ce type de configuration",
+  message: tx("screens.components.payments.antdTeacherPaymentConfigForm.leTauxHoraireEstRequisPour"),
   path: ["defaultHourlyRate"],
 }).refine((data) => {
   // If effectiveTo is provided, it must be after effectiveFrom
@@ -66,7 +67,7 @@ const teacherPaymentConfigFormSchema = z.object({
   }
   return true;
 }, {
-  message: "La date de fin doit être après la date de début",
+  message: tx("screens.components.payments.antdTeacherPaymentConfigForm.laDateDeFinDoitEtre"),
   path: ["effectiveTo"],
 });
 
@@ -80,9 +81,9 @@ interface AntdTeacherPaymentConfigFormProps {
 }
 
 const configTypes: { value: PaymentConfigType; label: string }[] = [
-  { value: "salary", label: "Salaire fixe" },
-  { value: "hourly", label: "Taux horaire" },
-  { value: "mixed", label: "Mixte (Salaire + Horaire)" },
+  { value: "salary", get label() { return tx("screens.common.salaireFixe"); } },
+  { value: "hourly", get label() { return tx("screens.common.tauxHoraire"); } },
+  { value: "mixed", get label() { return tx("screens.common.mixteSalaireHoraire"); } },
 ];
 
 export function AntdTeacherPaymentConfigForm({ 
@@ -137,7 +138,7 @@ export function AntdTeacherPaymentConfigForm({
       await onSubmit(dataToSubmit);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -149,7 +150,7 @@ export function AntdTeacherPaymentConfigForm({
           name="teacherId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Enseignant *</FormLabel>
+              <FormLabel>{tx("screens.common.enseignant3")}</FormLabel>
               <FormControl>
                 <SearchableSelect
                   value={field.value}
@@ -157,9 +158,9 @@ export function AntdTeacherPaymentConfigForm({
                   disabled={isLoadingTeachers}
                   icon={<User className="h-4 w-4 shrink-0 text-muted-foreground" />}
                   placeholder={
-                    isLoadingTeachers ? "Chargement des enseignants…" : "Sélectionnez un enseignant"
+                    isLoadingTeachers ? tx("screens.components.payments.antdTeacherPaymentConfigForm.chargementDesEnseignants") : tx("screens.components.payments.antdTeacherPaymentConfigForm.selectionnezUnEnseignant")
                   }
-                  searchPlaceholder="Rechercher un enseignant…"
+                  searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
                   options={teacherOptions}
                 />
               </FormControl>
@@ -173,11 +174,11 @@ export function AntdTeacherPaymentConfigForm({
           name="configType"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type de configuration *</FormLabel>
+              <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.typeDeConfiguration")}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionnez un type" />
+                    <SelectValue placeholder={tx("screens.common.selectionnezUnType")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -200,7 +201,7 @@ export function AntdTeacherPaymentConfigForm({
               name="monthlySalary"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Salaire mensuel {configType === "salary" ? "*" : ""}</FormLabel>
+                  <FormLabel>{txn("screens.components.payments.antdTeacherPaymentConfigForm.salaireMensuel", { value: configType === "salary" ? "*" : "" })}</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -221,7 +222,7 @@ export function AntdTeacherPaymentConfigForm({
               name="annualSalary"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Salaire annuel (optionnel)</FormLabel>
+                  <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.salaireAnnuelOptionnel")}</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -245,7 +246,7 @@ export function AntdTeacherPaymentConfigForm({
             name="defaultHourlyRate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Taux horaire par défaut *</FormLabel>
+                <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.tauxHoraireParDefaut")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -268,7 +269,7 @@ export function AntdTeacherPaymentConfigForm({
             name="overtimeThreshold"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Seuil heures supplémentaires</FormLabel>
+                <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.seuilHeuresSupplementaires")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -288,7 +289,7 @@ export function AntdTeacherPaymentConfigForm({
             name="overtimeMultiplier"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Multiplicateur heures sup.</FormLabel>
+                <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.multiplicateurHeuresSup")}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -311,7 +312,7 @@ export function AntdTeacherPaymentConfigForm({
             name="effectiveFrom"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date d'entrée en vigueur *</FormLabel>
+                <FormLabel>{tx("screens.components.payments.antdTeacherPaymentConfigForm.dateDEntreeEnVigueur")}</FormLabel>
                 <FormControl>
                   <DatePickerFr
                     value={field.value}
@@ -329,7 +330,7 @@ export function AntdTeacherPaymentConfigForm({
             name="effectiveTo"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date de fin (optionnel)</FormLabel>
+                <FormLabel>{tx("screens.common.dateDeFinOptionnel")}</FormLabel>
                 <FormControl>
                   <DatePickerFr
                     value={field.value || ""}
@@ -351,14 +352,14 @@ export function AntdTeacherPaymentConfigForm({
             className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
             className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-500 to-green-600 text-white rounded-md hover:from-blue-600 hover:to-green-700 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            {isLoading ? "Enregistrement..." : "Enregistrer"}
+            {isLoading ? tx("screens.common.enregistrement") : tx("screens.common.enregistrer")}
           </button>
         </div>
       </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -60,16 +61,16 @@ const attendanceData = {
       id: "1",
       date: "2024-08-19",
       time: "09:00",
-      course: "Mathématiques",
-      teacher: "Prof. Martin",
+      get course() { return tx("screens.common.mathematiques"); },
+      get teacher() { return tx("screens.gDashboard.attendance.student.page.profMartin"); },
       status: "present",
-      location: "Salle A101",
+      get location() { return tx("screens.gDashboard.attendance.student.page.salleA101"); },
     },
     {
       id: "2",
       date: "2024-08-18",
       time: "14:00",
-      course: "Physique",
+      get course() { return tx("screens.common.physique"); },
       teacher: "Prof. Durand",
       status: "late",
       location: "Laboratoire",
@@ -79,7 +80,7 @@ const attendanceData = {
       id: "3",
       date: "2024-08-17",
       time: "10:00",
-      course: "Chimie",
+      get course() { return tx("screens.gDashboard.attendance.student.page.chimie"); },
       teacher: "Prof. Bernard",
       status: "present",
       location: "Salle B203",
@@ -88,34 +89,34 @@ const attendanceData = {
       id: "4",
       date: "2024-08-16",
       time: "08:00",
-      course: "Anglais",
+      get course() { return tx("screens.gDashboard.attendance.student.page.anglais"); },
       teacher: "Prof. Smith",
       status: "absent",
       location: "Salle C105",
     },
   ],
   monthlyTrend: [
-    { month: "Jan", rate: 92 },
-    { month: "Fév", rate: 88 },
-    { month: "Mar", rate: 85 },
-    { month: "Avr", rate: 90 },
-    { month: "Mai", rate: 87 },
-    { month: "Jun", rate: 84 },
+    { get month() { return tx("screens.common.jan"); }, rate: 92 },
+    { get month() { return tx("screens.common.fev"); }, rate: 88 },
+    { get month() { return tx("screens.common.mar"); }, rate: 85 },
+    { get month() { return tx("screens.common.avr"); }, rate: 90 },
+    { get month() { return tx("screens.common.mai"); }, rate: 87 },
+    { get month() { return tx("screens.common.jun"); }, rate: 84 },
   ],
   weeklyPattern: [
-    { day: "Lun", rate: 95 },
-    { day: "Mar", rate: 88 },
-    { day: "Mer", rate: 82 },
-    { day: "Jeu", rate: 90 },
-    { day: "Ven", rate: 78 },
+    { get day() { return tx("screens.common.lun"); }, rate: 95 },
+    { get day() { return tx("screens.common.mar"); }, rate: 88 },
+    { get day() { return tx("screens.common.mer"); }, rate: 82 },
+    { get day() { return tx("screens.common.jeu"); }, rate: 90 },
+    { get day() { return tx("screens.common.ven"); }, rate: 78 },
   ],
 };
 
 const pieData = [
-  { name: "Présent", value: attendanceData.summary.presentCount, color: "#10b981" },
-  { name: "Absent", value: attendanceData.summary.absentCount, color: "#ef4444" },
-  { name: "Retard", value: attendanceData.summary.lateCount, color: "#f59e0b" },
-  { name: "Excusé", value: attendanceData.summary.excusedCount, color: "#3b82f6" },
+  { get name() { return tx("screens.common.present"); }, value: attendanceData.summary.presentCount, color: "#10b981" },
+  { get name() { return tx("screens.common.absent"); }, value: attendanceData.summary.absentCount, color: "#ef4444" },
+  { get name() { return tx("screens.common.retard"); }, value: attendanceData.summary.lateCount, color: "#f59e0b" },
+  { get name() { return tx("screens.common.excuse"); }, value: attendanceData.summary.excusedCount, color: "#3b82f6" },
 ];
 
 const StudentAttendancePage = () => {
@@ -143,10 +144,10 @@ const StudentAttendancePage = () => {
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case "present": return "Présent";
-      case "absent": return "Absent";
-      case "late": return "Retard";
-      case "excused": return "Excusé";
+      case "present": return tx("screens.common.present");
+      case "absent": return tx("screens.common.absent");
+      case "late": return tx("screens.common.retard");
+      case "excused": return tx("screens.common.excuse");
       default: return status;
     }
   };
@@ -163,10 +164,10 @@ const StudentAttendancePage = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="font-bold gradient-text mb-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
-              Mon Suivi de Présence
+              {tx("screens.gDashboard.attendance.student.page.monSuiviDePresence")}
             </h1>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Consultez votre historique de présence et vos statistiques
+              {tx("screens.gDashboard.attendance.student.page.consultezVotreHistoriqueDePresenceEt")}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -175,9 +176,9 @@ const StudentAttendancePage = () => {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="current">Période actuelle</SelectItem>
-                <SelectItem value="semester">Ce semestre</SelectItem>
-                <SelectItem value="year">Cette année</SelectItem>
+                <SelectItem value="current">{tx("screens.common.periodeActuelle")}</SelectItem>
+                <SelectItem value="semester">{tx("screens.common.ceSemestre")}</SelectItem>
+                <SelectItem value="year">{tx("screens.common.cetteAnnee")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -195,7 +196,7 @@ const StudentAttendancePage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Taux de Présence</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.attendance.student.page.tauxDePresence")}</p>
                 <p className="text-2xl font-bold text-green-600">
                   {attendanceData.summary.attendancePercentage}%
                 </p>
@@ -211,7 +212,7 @@ const StudentAttendancePage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Sessions Totales</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.gDashboard.attendance.student.page.sessionsTotales")}</p>
                 <p className="text-2xl font-bold text-blue-600">
                   {attendanceData.summary.totalSessions}
                 </p>
@@ -227,7 +228,7 @@ const StudentAttendancePage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Présences</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.presences")}</p>
                 <p className="text-2xl font-bold text-green-600">
                   {attendanceData.summary.presentCount}
                 </p>
@@ -243,7 +244,7 @@ const StudentAttendancePage = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Absences</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.absences")}</p>
                 <p className="text-2xl font-bold text-red-600">
                   {attendanceData.summary.absentCount}
                 </p>
@@ -268,9 +269,9 @@ const StudentAttendancePage = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
-                Évolution Mensuelle
+                {tx("screens.common.evolutionMensuelle")}
               </CardTitle>
-              <CardDescription>Taux de présence par mois</CardDescription>
+              <CardDescription>{tx("screens.gDashboard.attendance.student.page.tauxDePresenceParMois")}</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -292,7 +293,7 @@ const StudentAttendancePage = () => {
                       border: '1px solid hsl(var(--border))',
                       borderRadius: '8px',
                     }}
-                    formatter={(value) => [`${value}%`, 'Taux de présence']}
+                    formatter={(value) => [`${value}%`, tx("screens.common.tauxDePresence")]}
                   />
                   <Line 
                     type="monotone" 
@@ -317,9 +318,9 @@ const StudentAttendancePage = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <User className="h-5 w-5" />
-                Répartition des Présences
+                {tx("screens.gDashboard.attendance.student.page.repartitionDesPresences")}
               </CardTitle>
-              <CardDescription>Distribution par statut</CardDescription>
+              <CardDescription>{tx("screens.gDashboard.attendance.student.page.distributionParStatut")}</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -372,9 +373,9 @@ const StudentAttendancePage = () => {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CalendarDays className="h-5 w-5" />
-              Sessions Récentes
+              {tx("screens.common.sessionsRecentes")}
             </CardTitle>
-            <CardDescription>Historique de vos dernières sessions de cours</CardDescription>
+            <CardDescription>{tx("screens.gDashboard.attendance.student.page.historiqueDeVosDernieresSessionsDe")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -396,7 +397,7 @@ const StudentAttendancePage = () => {
                       </p>
                       {session.arrivalTime && (
                         <p className="text-xs text-yellow-600">
-                          Arrivé à {session.arrivalTime}
+                          {txn("screens.gDashboard.attendance.student.page.arriveA", { arrivalTime: session.arrivalTime })}
                         </p>
                       )}
                     </div>

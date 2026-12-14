@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
@@ -134,7 +135,7 @@ export default function PersonalStatsPage() {
 
   const paymentsChartData = useMemo(() => {
     return payments.slice(-6).map((p: any) => ({
-      period: p.periodName || 'Période',
+      period: p.periodName || tx("screens.common.periode"),
       amount: p.netAmount || 0,
       status: p.status
     }));
@@ -149,9 +150,9 @@ export default function PersonalStatsPage() {
 
   const assignmentsPieData = useMemo(() => {
     return [
-      { name: 'Complétés', value: stats.completedAssignments, color: '#10b981' },
-      { name: 'En attente', value: stats.pendingCorrections, color: '#f59e0b' },
-      { name: 'Autres', value: stats.totalAssignments - stats.completedAssignments - stats.pendingCorrections, color: '#6b7280' }
+      { name: tx("screens.teacher.reports.personal.page.completes"), value: stats.completedAssignments, color: '#10b981' },
+      { name: tx("screens.common.enAttente2"), value: stats.pendingCorrections, color: '#f59e0b' },
+      { name: tx("screens.common.autres"), value: stats.totalAssignments - stats.completedAssignments - stats.pendingCorrections, color: '#6b7280' }
     ].filter(item => item.value > 0);
   }, [stats]);
 
@@ -216,25 +217,25 @@ export default function PersonalStatsPage() {
         <div>
           <h1 className="font-bold text-gray-900 flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Award className="h-8 w-8 text-purple-600" />
-            Mes Statistiques
+            {tx("screens.teacher.reports.personal.page.mesStatistiques")}
           </h1>
-          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">Vue d'ensemble de votre activité d'enseignement</p>
+          <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">{tx("screens.teacher.reports.personal.page.vueDEnsembleDeVotreActivite")}</p>
         </div>
         <div className="flex gap-2">
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Période" />
+              <SelectValue placeholder={tx("screens.common.periode")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="current">Période actuelle</SelectItem>
-              <SelectItem value="last">Dernière période</SelectItem>
-              <SelectItem value="year">Cette année</SelectItem>
-              <SelectItem value="all">Toutes les périodes</SelectItem>
+              <SelectItem value="current">{tx("screens.common.periodeActuelle")}</SelectItem>
+              <SelectItem value="last">{tx("screens.teacher.reports.personal.page.dernierePeriode")}</SelectItem>
+              <SelectItem value="year">{tx("screens.common.cetteAnnee")}</SelectItem>
+              <SelectItem value="all">{tx("screens.common.toutesLesPeriodes")}</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" className="gap-2">
             <Download className="h-4 w-4" />
-            Exporter
+            {tx("screens.common.exporter")}
           </Button>
         </div>
       </div>
@@ -243,7 +244,7 @@ export default function PersonalStatsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Classes</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.classes")}</CardTitle>
             <div className="p-2 bg-blue-100 rounded-lg">
               <BookOpen className="h-6 w-6 text-blue-600" />
             </div>
@@ -251,27 +252,27 @@ export default function PersonalStatsPage() {
           <CardContent>
             <div className="text-3xl font-bold text-gray-900">{stats.totalClasses}</div>
             <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
-              {stats.totalCourses} cours différents
+              {txn("screens.teacher.reports.personal.page.coursDifferents", { totalCourses: stats.totalCourses })}
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-l-4 border-l-green-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Étudiants</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.etudiants")}</CardTitle>
             <div className="p-2 bg-green-100 rounded-lg">
               <Users className="h-6 w-6 text-green-600" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-gray-900">{stats.totalStudents}</div>
-            <p className="text-xs text-gray-500 mt-1">Étudiants suivis</p>
+            <p className="text-xs text-gray-500 mt-1">{tx("screens.common.etudiantsSuivis")}</p>
           </CardContent>
         </Card>
 
         <Card className="border-l-4 border-l-purple-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Heures Enseignées</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.heuresEnseignees")}</CardTitle>
             <div className="p-2 bg-purple-100 rounded-lg">
               <Clock className="h-6 w-6 text-purple-600" />
             </div>
@@ -279,14 +280,14 @@ export default function PersonalStatsPage() {
           <CardContent>
             <div className="text-3xl font-bold text-gray-900">{formatHours(stats.totalHours)}</div>
             <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
-              {formatHours(stats.validatedHours)} validées ({stats.validationRate.toFixed(0)}%)
+              {txn("screens.teacher.reports.personal.page.validees", { validatedHours: formatHours(stats.validatedHours), validationRate: stats.validationRate.toFixed(0) })}
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-l-4 border-l-yellow-500">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Revenus</CardTitle>
+            <CardTitle className="text-sm font-medium text-gray-600">{tx("screens.common.revenus")}</CardTitle>
             <div className="p-2 bg-yellow-100 rounded-lg">
               <DollarSign className="h-6 w-6 text-yellow-600" />
             </div>
@@ -294,7 +295,7 @@ export default function PersonalStatsPage() {
           <CardContent>
             <div className="text-3xl font-bold text-gray-900">{formatCurrency(stats.totalEarnings)}</div>
             <p className="text-xs text-gray-500 mt-1">
-              {formatCurrency(stats.pendingPayments)} en attente
+              {txn("screens.teacher.reports.personal.page.enAttente", { pendingPayments: formatCurrency(stats.pendingPayments) })}
             </p>
           </CardContent>
         </Card>
@@ -306,9 +307,9 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Évolution des Heures Enseignées
+              {tx("screens.teacher.reports.personal.page.evolutionDesHeuresEnseignees")}
             </CardTitle>
-            <CardDescription>Heures totales et validées par mois</CardDescription>
+            <CardDescription>{tx("screens.teacher.reports.personal.page.heuresTotalesEtValideesParMois")}</CardDescription>
           </CardHeader>
           <CardContent>
             {hoursChartData.length > 0 ? (
@@ -324,7 +325,7 @@ export default function PersonalStatsPage() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[300px] flex items-center justify-center text-gray-500">
-                Aucune donnée disponible
+                {tx("screens.common.aucuneDonneeDisponible")}
               </div>
             )}
           </CardContent>
@@ -334,9 +335,9 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <DollarSign className="h-5 w-5" />
-              Évolution des Revenus
+              {tx("screens.common.evolutionDesRevenus")}
             </CardTitle>
-            <CardDescription>Paiements par période</CardDescription>
+            <CardDescription>{tx("screens.teacher.reports.personal.page.paiementsParPeriode")}</CardDescription>
           </CardHeader>
           <CardContent>
             {paymentsChartData.length > 0 ? (
@@ -351,7 +352,7 @@ export default function PersonalStatsPage() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[300px] flex items-center justify-center text-gray-500">
-                Aucune donnée disponible
+                {tx("screens.common.aucuneDonneeDisponible")}
               </div>
             )}
           </CardContent>
@@ -364,7 +365,7 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <FileText className="h-5 w-5" />
-              Devoirs
+              {tx("screens.common.devoirs")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -372,27 +373,27 @@ export default function PersonalStatsPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-gray-500" />
-                  <span className="text-sm">Total</span>
+                  <span className="text-sm">{tx("screens.common.total")}</span>
                 </div>
                 <span className="font-bold text-lg">{stats.totalAssignments}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span className="text-sm">Complétés</span>
+                  <span className="text-sm">{tx("screens.teacher.reports.personal.page.completes")}</span>
                 </div>
                 <span className="font-bold text-green-600">{stats.completedAssignments}</span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 text-yellow-600" />
-                  <span className="text-sm">En attente</span>
+                  <span className="text-sm">{tx("screens.common.enAttente2")}</span>
                 </div>
                 <span className="font-bold text-yellow-600">{stats.pendingCorrections}</span>
               </div>
               <div className="pt-2 border-t">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium">Taux de complétion</span>
+                  <span className="text-sm font-medium">{tx("screens.common.tauxDeCompletion")}</span>
                   <span className="font-bold">{stats.completionRate.toFixed(1)}%</span>
                 </div>
                 <Progress value={stats.completionRate} className="h-2" />
@@ -405,31 +406,31 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Activity className="h-5 w-5" />
-              Activité Récente
+              {tx("screens.teacher.reports.personal.page.activiteRecente")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm">Heures totales</span>
+                <span className="text-sm">{tx("screens.common.heuresTotales")}</span>
                 <span className="font-bold text-lg">{formatHours(stats.totalHours)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">Heures validées</span>
+                <span className="text-sm">{tx("screens.common.heuresValidees")}</span>
                 <div className="flex items-center gap-1">
                   {getTrendIcon(stats.validationRate, 80)}
                   <span className="font-bold text-green-600">{formatHours(stats.validatedHours)}</span>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">Heures en attente</span>
+                <span className="text-sm">{tx("screens.teacher.reports.personal.page.heuresEnAttente")}</span>
                 <span className="font-bold text-yellow-600">
                   {formatHours(stats.totalHours - stats.validatedHours)}
                 </span>
               </div>
               <div className="pt-2 border-t">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium">Taux de validation</span>
+                  <span className="text-sm font-medium">{tx("screens.common.tauxDeValidation")}</span>
                   <span className="font-bold">{stats.validationRate.toFixed(1)}%</span>
                 </div>
                 <Progress value={stats.validationRate} className="h-2" />
@@ -442,29 +443,29 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Target className="h-5 w-5" />
-              Performance
+              {tx("screens.teacher.reports.personal.page.performance")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm">Paiements reçus</span>
+                <span className="text-sm">{tx("screens.common.paiementsRecus")}</span>
                 <div className="flex items-center gap-1">
                   {getTrendIcon(stats.paidPayments, 0)}
                   <span className="font-bold text-green-600">{formatCurrency(stats.paidPayments)}</span>
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">Paiements en attente</span>
+                <span className="text-sm">{tx("screens.common.paiementsEnAttente")}</span>
                 <span className="font-bold text-yellow-600">{formatCurrency(stats.pendingPayments)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm">Total des revenus</span>
+                <span className="text-sm">{tx("screens.teacher.reports.personal.page.totalDesRevenus")}</span>
                 <span className="font-bold text-lg">{formatCurrency(stats.totalEarnings)}</span>
               </div>
               <div className="pt-2 border-t">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium">Taux de paiement</span>
+                  <span className="text-sm font-medium">{tx("screens.teacher.reports.personal.page.tauxDePaiement")}</span>
                   <span className="font-bold">
                     {stats.totalEarnings > 0 
                       ? ((stats.paidPayments / stats.totalEarnings) * 100).toFixed(1) 
@@ -483,15 +484,15 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Users className="h-5 w-5" />
-              Répartition par Classe
+              {tx("screens.teacher.reports.personal.page.repartitionParClasse")}
             </CardTitle>
-            <CardDescription>Nombre d'étudiants par classe</CardDescription>
+            <CardDescription>{tx("screens.teacher.reports.personal.page.nombreDEtudiantsParClasse")}</CardDescription>
           </CardHeader>
           <CardContent>
             {classes.length === 0 ? (
               <div className="text-center py-8 text-gray-500">
                 <Users className="h-12 w-12 mx-auto mb-2 text-gray-400" />
-                <p>Aucune classe</p>
+                <p>{tx("screens.common.aucuneClasse")}</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -503,13 +504,13 @@ export default function PersonalStatsPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-bold text-lg text-gray-900">{classItem.studentCount || 0}</div>
-                      <div className="text-xs text-gray-500">étudiants</div>
+                      <div className="text-xs text-gray-500">{tx("screens.common.etudiants3")}</div>
                     </div>
                   </div>
                 ))}
                 {classes.length > 5 && (
                   <div className="text-center pt-2 text-sm text-gray-500">
-                    +{classes.length - 5} autre{classes.length - 5 > 1 ? 's' : ''} classe{classes.length - 5 > 1 ? 's' : ''}
+                    {txn("screens.teacher.reports.personal.page.autreClasse", { value: classes.length - 5, value2: classes.length - 5 > 1 ? 's' : '' })}
                   </div>
                 )}
               </div>
@@ -521,24 +522,24 @@ export default function PersonalStatsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <DollarSign className="h-5 w-5" />
-              Paiements
+              {tx("screens.common.paiements")}
             </CardTitle>
-            <CardDescription>Détails des paiements récents</CardDescription>
+            <CardDescription>{tx("screens.teacher.reports.personal.page.detailsDesPaiementsRecents")}</CardDescription>
           </CardHeader>
           <CardContent>
             {payments.length === 0 ? (
               <div className="text-center py-8 text-gray-500">
                 <DollarSign className="h-12 w-12 mx-auto mb-2 text-gray-400" />
-                <p>Aucun paiement</p>
+                <p>{tx("screens.common.aucunPaiement")}</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {payments.slice(0, 5).map((payment: any) => (
                   <div key={payment.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
                     <div>
-                      <div className="font-medium text-gray-900">{payment.periodName || 'Période'}</div>
+                      <div className="font-medium text-gray-900">{payment.periodName || tx("screens.common.periode")}</div>
                       <div className="text-sm text-gray-500">
-                        {payment.paymentDate ? new Date(payment.paymentDate).toLocaleDateString(formatLocale()) : 'En attente'}
+                        {payment.paymentDate ? new Date(payment.paymentDate).toLocaleDateString(formatLocale()) : tx("screens.common.enAttente2")}
                       </div>
                     </div>
                     <div className="text-right">
@@ -547,14 +548,14 @@ export default function PersonalStatsPage() {
                         variant={payment.status === 'paid' || payment.status === 'completed' ? 'default' : 'secondary'}
                         className={payment.status === 'paid' || payment.status === 'completed' ? 'bg-green-100 text-green-800' : ''}
                       >
-                        {payment.status === 'paid' || payment.status === 'completed' ? 'Payé' : 'En attente'}
+                        {payment.status === 'paid' || payment.status === 'completed' ? tx("screens.common.paye") : tx("screens.common.enAttente2")}
                       </Badge>
                     </div>
                   </div>
                 ))}
                 {payments.length > 5 && (
                   <div className="text-center pt-2 text-sm text-gray-500">
-                    +{payments.length - 5} autre{payments.length - 5 > 1 ? 's' : ''} paiement{payments.length - 5 > 1 ? 's' : ''}
+                    {txn("screens.teacher.reports.personal.page.autrePaiement", { value: payments.length - 5, value2: payments.length - 5 > 1 ? 's' : '' })}
                   </div>
                 )}
               </div>

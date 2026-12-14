@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -41,7 +42,7 @@ export default function EditClassroomPage() {
             <div className="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des informations de la salle...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.academic.classrooms.pId.edit.page.chargementDesInformationsDeLaSalle")}</p>
           </div>
         </div>
       </div>
@@ -58,13 +59,13 @@ export default function EditClassroomPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Salle introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.academic.classrooms.pId.edit.page.salleIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  La salle demandée n'existe pas ou vous n'avez pas les permissions pour la modifier.
+                  {tx("screens.academic.classrooms.pId.edit.page.laSalleDemandeeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/classrooms")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -83,23 +84,23 @@ export default function EditClassroomPage() {
           onClick={() => router.push("/academic/classrooms")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier la salle de classe
+            {tx("screens.academic.classrooms.pId.edit.page.modifierLaSalleDeClasse")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {classroom.name}
+            {txn("screens.academic.classrooms.pId.edit.page.modifiezLesInformationsDe", { classroomName: classroom.name })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de la salle</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLaSalle")}</CardTitle>
           <CardDescription>
-            Modifiez les informations de la salle de classe
+            {tx("screens.common.modifiezLesInformationsDeLaSalle")}
           </CardDescription>
         </CardHeader>
         <CardContent>

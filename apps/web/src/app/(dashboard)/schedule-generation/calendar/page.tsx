@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -105,7 +106,7 @@ export default function ScheduleCalendarPage() {
 "X-User-Id": "634a57fe-2007-4ecb-ae5b-f9e3152a24fb"
     },
       });
-      if (!response.ok) throw new Error("Failed to fetch classes");
+      if (!response.ok) throw new Error(tx("screens.common.failedToFetchClasses"));
       const result = await response.json();
       // Ensure we return an array
       const classesData = result.data || result || [];
@@ -225,8 +226,8 @@ export default function ScheduleCalendarPage() {
       >
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Calendrier des Cours</h1>
-            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Consultez les emplois du temps approuvés</p>
+            <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.scheduleGeneration.calendar.page.calendrierDesCours")}</h1>
+            <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.gDashboard.scheduleGeneration.calendar.page.consultezLesEmploisDuTempsApprouves")}</p>
           </div>
           <div className="flex items-center space-x-2">
             <Button
@@ -235,7 +236,7 @@ export default function ScheduleCalendarPage() {
               className="bg-background hover:bg-accent"
             >
               <BarChart3 className="h-4 w-4 mr-2" />
-              Statistiques
+              {tx("screens.common.statistiques")}
             </Button>
             <Button
               variant="outline"
@@ -243,7 +244,7 @@ export default function ScheduleCalendarPage() {
               className="bg-background hover:bg-accent"
             >
               <Eye className="h-4 w-4 mr-2" />
-              Génération
+              {tx("screens.common.generation2")}
             </Button>
           </div>
         </div>
@@ -263,7 +264,7 @@ export default function ScheduleCalendarPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-medium text-foreground flex items-center">
                 <Filter className="h-4 w-4 mr-2 text-muted-foreground" />
-                Mois
+                {tx("screens.common.mois")}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
@@ -272,8 +273,8 @@ export default function ScheduleCalendarPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="week">Semaine</SelectItem>
-                  <SelectItem value="month">Mois</SelectItem>
+                  <SelectItem value="week">{tx("screens.common.semaine")}</SelectItem>
+                  <SelectItem value="month">{tx("screens.common.mois")}</SelectItem>
                 </SelectContent>
               </Select>
             </CardContent>
@@ -296,7 +297,7 @@ export default function ScheduleCalendarPage() {
               <h2 className="text-xl font-semibold text-foreground">
                 {viewMode === "month" 
                   ? currentDate.toLocaleDateString(formatLocale(), { month: 'long', year: 'numeric' })
-                  : `Semaine du ${getViewStartDate(currentDate, "week")}`
+                  : tx("screens.gDashboard.scheduleGeneration.calendar.page.semaineDu", { currentDate: getViewStartDate(currentDate, "week") })
                 }
               </h2>
               <Button variant="outline" size="sm" onClick={() => navigateDate("next")}>
@@ -307,13 +308,13 @@ export default function ScheduleCalendarPage() {
             {calendarData?.stats && (
               <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                 <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
-                  {calendarData.stats.total_sessions} sessions
+                  {txn("screens.gDashboard.scheduleGeneration.calendar.page.sessions", { total_sessions: calendarData.stats.total_sessions })}
                 </Badge>
                 <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
-                  {calendarData.stats.total_courses} cours
+                  {txn("screens.gDashboard.scheduleGeneration.calendar.page.cours", { total_courses: calendarData.stats.total_courses })}
                 </Badge>
                 <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
-                  {Math.round(calendarData.stats.total_hours)} heures
+                  {txn("screens.gDashboard.scheduleGeneration.calendar.page.heures", { total_hours: Math.round(calendarData.stats.total_hours) })}
                 </Badge>
               </div>
             )}
@@ -324,7 +325,7 @@ export default function ScheduleCalendarPage() {
             <Card className="bg-card border-border">
               <CardContent className="p-8 text-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-                <p className="mt-2 text-muted-foreground">Chargement du calendrier...</p>
+                <p className="mt-2 text-muted-foreground">{tx("screens.common.chargementDuCalendrier")}</p>
               </CardContent>
             </Card>
           ) : calendarData?.sessions?.length ? (
@@ -341,12 +342,12 @@ export default function ScheduleCalendarPage() {
             <Card className="bg-card border-border">
               <CardContent className="p-8 text-center">
                 <CalendarIcon className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-foreground mb-2">Aucun cours programmé</h3>
+                <h3 className="text-lg font-medium text-foreground mb-2">{tx("screens.common.aucunCoursProgramme")}</h3>
                 <p className="text-muted-foreground mb-4">
-                  Il n'y a pas de cours programmés pour cette période.
+                  {tx("screens.common.ilNYAPasDe")}
                 </p>
                 <Button onClick={() => router.push("/schedule-generation")}>
-                  Générer un emploi du temps
+                  {tx("screens.common.genererUnEmploiDuTemps")}
                 </Button>
               </CardContent>
             </Card>
@@ -358,9 +359,9 @@ export default function ScheduleCalendarPage() {
         <Card className="bg-card border-border">
           <CardContent className="p-8 text-center">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-foreground mb-2">Sélectionnez une classe</h3>
+            <h3 className="text-lg font-medium text-foreground mb-2">{tx("screens.common.selectionnezUneClasse")}</h3>
             <p className="text-muted-foreground">
-              Choisissez une classe pour voir son calendrier de cours.
+              {tx("screens.gDashboard.scheduleGeneration.calendar.page.choisissezUneClassePourVoirSon")}
             </p>
           </CardContent>
         </Card>
@@ -370,10 +371,10 @@ export default function ScheduleCalendarPage() {
       <ConfirmationDialog
         open={showDeleteConfirm}
         onOpenChange={setShowDeleteConfirm}
-        title="Supprimer la session"
-        description={sessionToDelete ? `Êtes-vous sûr de vouloir supprimer la session "${sessionToDelete.course_name}" du ${new Date(sessionToDelete.session_date).toLocaleDateString(formatLocale())} ? Cette action est irréversible.` : ''}
-        confirmText="Supprimer"
-        cancelText="Annuler"
+        title={tx("screens.gDashboard.scheduleGeneration.calendar.page.supprimerLaSession")}
+        description={sessionToDelete ? tx("screens.gDashboard.scheduleGeneration.calendar.page.etesVousSurDeVouloirSupprimer", { course_name: sessionToDelete.course_name, value: new Date(sessionToDelete.session_date).toLocaleDateString(formatLocale()) }) : ''}
+        confirmText={tx("screens.common.supprimer")}
+        cancelText={tx("screens.common.annuler")}
         onConfirm={handleConfirmDelete}
         variant="destructive"
         loading={deleteSessionMutation.isPending}

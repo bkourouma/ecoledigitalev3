@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@ecoledigitale/ui';
 import { RefreshCw, AlertTriangle } from 'lucide-react';
@@ -100,12 +101,12 @@ class ChunkErrorBoundary extends Component<Props, State> {
             <div className="mb-4">
               <AlertTriangle className="h-12 w-12 text-yellow-500 mx-auto mb-2" />
               <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                {isChunkError ? 'Erreur de Chargement' : 'Une erreur est survenue'}
+                {isChunkError ? tx("screens.common.erreurDeChargement2") : tx("screens.common.uneErreurEstSurvenue")}
               </h2>
               <p className="text-gray-600 mb-4">
                 {isChunkError 
-                  ? 'Une erreur de chargement des ressources s\'est produite. Cela peut être dû à une mise à jour de l\'application.'
-                  : 'Une erreur inattendue s\'est produite.'
+                  ? tx("screens.components.chunkErrorBoundary.uneErreurDeChargementDesRessources")
+                  : tx("screens.components.chunkErrorBoundary.uneErreurInattendueSEstProduite")
                 }
               </p>
             </div>
@@ -113,12 +114,12 @@ class ChunkErrorBoundary extends Component<Props, State> {
             {process.env.NODE_ENV === 'development' && this.state.error && (
               <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded text-left">
                 <p className="text-xs text-red-800 font-mono">
-                  <strong>Erreur:</strong> {this.state.error.message}
+                  <strong>{tx("screens.common.erreur3")}</strong> {this.state.error.message}
                 </p>
                 {this.state.error.stack && (
                   <details className="mt-2">
                     <summary className="text-xs text-red-700 cursor-pointer">
-                      Stack trace
+                      {tx("screens.components.chunkErrorBoundary.stackTrace")}
                     </summary>
                     <pre className="text-xs text-red-600 mt-1 whitespace-pre-wrap">
                       {this.state.error.stack}
@@ -134,7 +135,7 @@ class ChunkErrorBoundary extends Component<Props, State> {
                 className="w-full bg-blue-600 hover:bg-blue-700"
               >
                 <RefreshCw className="h-4 w-4 mr-2" />
-                Recharger la page
+                {tx("screens.common.rechargerLaPage")}
               </Button>
               
               {!isChunkError && (
@@ -143,17 +144,17 @@ class ChunkErrorBoundary extends Component<Props, State> {
                   variant="outline"
                   className="w-full"
                 >
-                  Réessayer
+                  {tx("screens.common.reessayer")}
                 </Button>
               )}
             </div>
 
             <div className="mt-4 text-xs text-gray-500">
-              <p>Si le problème persiste, essayez de :</p>
+              <p>{tx("screens.components.chunkErrorBoundary.siLeProblemePersisteEssayezDe")}</p>
               <ul className="mt-1 text-left list-disc list-inside space-y-1">
-                <li>Vider le cache de votre navigateur</li>
-                <li>Utiliser un onglet de navigation privée</li>
-                <li>Contacter le support technique</li>
+                <li>{tx("screens.components.chunkErrorBoundary.viderLeCacheDeVotreNavigateur")}</li>
+                <li>{tx("screens.components.chunkErrorBoundary.utiliserUnOngletDeNavigationPrivee")}</li>
+                <li>{tx("screens.components.chunkErrorBoundary.contacterLeSupportTechnique")}</li>
               </ul>
             </div>
           </div>

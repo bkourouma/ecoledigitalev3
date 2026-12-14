@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import {
   AlertTriangle,
@@ -239,7 +240,7 @@ export default function OwnerProspectionPage() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de la prospection…
+        {tx("screens.owner.prospection.page.chargementDeLaProspection")}
       </div>
     );
   }
@@ -248,10 +249,10 @@ export default function OwnerProspectionPage() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-base text-red-800">Erreur</CardTitle>
+          <CardTitle className="text-base text-red-800">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -264,7 +265,7 @@ export default function OwnerProspectionPage() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Prospection & commissions"
+        title={tx("screens.common.prospectionCommissions")}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/prospection/export",
@@ -282,22 +283,15 @@ export default function OwnerProspectionPage() {
             />
             <div className="space-y-1">
               <p className="font-medium text-amber-900 dark:text-amber-200">
-                La provenance n&apos;est connue que pour {cov.renseignes} étudiant(s) sur{" "}
-                {cov.etudiants}.
+                {txn("screens.owner.prospection.page.laProvenanceNEstConnueQue", { renseignes: cov.renseignes, etudiants: cov.etudiants })}
               </p>
               <p className="text-amber-800 dark:text-amber-300">
-                Tout ce qui suit décrit cette part-là, pas l&apos;établissement. Les{" "}
-                {cov.nonRenseignes} fiches sans provenance pèsent{" "}
-                {formatFcfa(cov.scolariteNonRattachee)} de scolarité encaissée qu&apos;aucun
-                canal ne revendique.
+                {txn("screens.owner.prospection.page.toutCeQuiSuitDecritCette", { nonRenseignes: cov.nonRenseignes, scolariteNonRattachee: formatFcfa(cov.scolariteNonRattachee) })}
               </p>
               <p className="text-amber-800 dark:text-amber-300">
-                La provenance se renseigne <strong>à la création de la fiche</strong>,
-                dans le bloc « Provenance » de{" "}
-                <span className="font-medium">Scolarité › Nouvel étudiant</span> — et elle
-                y est facultative. Une fiche créée sans ce bloc reste sans provenance tant
-                que personne ne la rattrape, sur la fiche de l&apos;étudiant ou sur{" "}
-                <span className="font-medium">Prospection › Provenances</span>.
+                {tx("screens.owner.prospection.page.laProvenanceSeRenseigne")} <strong>{tx("screens.owner.prospection.page.aLaCreationDeLaFiche")}</strong>{tx("screens.owner.prospection.page.dansLeBlocProvenanceDe")}{" "}
+                <span className="font-medium">{tx("screens.owner.prospection.page.scolariteNouvelEtudiant")}</span> {tx("screens.owner.prospection.page.etElleYEstFacultativeUne")}{" "}
+                <span className="font-medium">{tx("screens.owner.prospection.page.prospectionProvenances")}</span>.
               </p>
             </div>
           </CardContent>
@@ -306,36 +300,36 @@ export default function OwnerProspectionPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Provenance connue"
+          label={tx("screens.owner.prospection.page.provenanceConnue")}
           value={formatPct(data.kpis.couverture)}
-          hint={`${cov.renseignes} sur ${cov.etudiants} étudiants`}
+          hint={tx("screens.owner.prospection.page.surEtudiants", { renseignes: cov.renseignes, etudiants: cov.etudiants })}
           icon={Users}
         />
         <StatCard
-          label="Amenés par un commercial"
+          label={tx("screens.common.amenesParUnCommercial")}
           value={String(data.kpis.viaCommercial)}
           hint={
             cov.renseignes > 0
-              ? `${formatPct(
+              ? tx("screens.owner.prospection.page.desProvenancesConnues", { formatPct: formatPct(
                   Math.round((data.kpis.viaCommercial * 1000) / cov.renseignes) / 10
-                )} des provenances connues`
-              : "Aucune provenance renseignée"
+                ) })
+              : tx("screens.owner.prospection.page.aucuneProvenanceRenseignee")
           }
           icon={UserCheck}
         />
         <StatCard
-          label="Scolarité encaissée"
+          label={tx("screens.common.scolariteEncaissee")}
           value={formatFcfa(data.kpis.scolariteEncaissee)}
-          hint="Ligne « Scolarité » du barème, paiements confirmés"
+          hint={tx("screens.owner.prospection.page.ligneScolariteDuBaremePaiementsConfirmes")}
           icon={Wallet}
         />
         <StatCard
-          label="Reste dû aux commerciaux"
+          label={tx("screens.owner.prospection.page.resteDuAuxCommerciaux")}
           value={formatFcfa(data.kpis.commissionDue)}
           hint={
             data.dette.lignes > 0
-              ? `${data.dette.lignes} ligne(s), ${data.dette.commerciaux} commercial(aux)`
-              : "Tout est réglé"
+              ? tx("screens.owner.prospection.page.ligneSCommercialAux", { lignes: data.dette.lignes, commerciaux: data.dette.commerciaux })
+              : tx("screens.common.toutEstRegle")
           }
           icon={BadgePercent}
           deltaPolarity="lower-is-better"
@@ -344,19 +338,19 @@ export default function OwnerProspectionPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <DonutChartCard
-          title="D'où viennent les étudiants"
+          title={tx("screens.owner.prospection.page.dOuViennentLesEtudiants")}
           slices={data.parCanal.map((c) => ({
             key: c.canal,
             label: canalLabel(c.canal),
             value: c.etudiants,
             color: CANAL_COLORS[c.canal],
           }))}
-          centerLabel="étudiants"
+          centerLabel={tx("screens.common.etudiants3")}
           centerValue={String(cov.etudiants)}
         />
 
         <BarChartCard
-          title="Ce que rapporte chaque canal"
+          title={tx("screens.common.ceQueRapporteChaqueCanal")}
           data={data.parCanal.map((c) => ({
             canal: canalLabel(c.canal),
             net: Math.round(c.net),
@@ -364,14 +358,14 @@ export default function OwnerProspectionPage() {
           categoryKey="canal"
           orientation="horizontal"
           height={Math.max(220, data.parCanal.length * 30 + 60)}
-          series={[{ key: "net", label: "Net encaissé", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "net", label: tx("screens.owner.prospection.page.netEncaisse"), color: VIZ_SEQUENTIAL[2] }]}
           valueFormatter={formatFcfa}
           axisFormatter={formatFcfaCompact}
         />
 
         <LineChartCard
           className="lg:col-span-2"
-          title="Arrivées par mois"
+          title={tx("screens.common.arriveesParMois")}
           data={data.parMois.map((m) => ({
             mois: m.mois,
             commercial: m.commercial,
@@ -382,14 +376,14 @@ export default function OwnerProspectionPage() {
           categoryKey="mois"
           height={260}
           series={[
-            { key: "commercial", label: "Commercial", color: VIZ_SERIES[0] },
-            { key: "medias", label: "Médias", color: VIZ_SERIES[1] },
-            { key: "bouche", label: "Bouche-à-oreille", color: VIZ_SERIES[2] },
-            { key: "autre", label: "Autre / inconnu", color: VIZ_STATUS.warning },
+            { key: "commercial", label: tx("screens.common.commercial"), color: VIZ_SERIES[0] },
+            { key: "medias", label: tx("screens.common.medias"), color: VIZ_SERIES[1] },
+            { key: "bouche", label: tx("screens.common.boucheAOreille"), color: VIZ_SERIES[2] },
+            { key: "autre", label: tx("screens.owner.prospection.page.autreInconnu"), color: VIZ_STATUS.warning },
           ]}
           footnote={
             data.etudiantsSansDate > 0
-              ? `${data.etudiantsSansDate} étudiant(s) manquent à cette courbe : aucune ouverture de classe ne les date. Ils restent comptés partout ailleurs.`
+              ? tx("screens.owner.prospection.page.etudiantSManquentACetteCourbe", { etudiantsSansDate: data.etudiantsSansDate })
               : undefined
           }
         />
@@ -404,26 +398,26 @@ export default function OwnerProspectionPage() {
       */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Rendement du canal commercial</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.prospection.page.rendementDuCanalCommercial")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Canal</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">Part</TableHead>
-                <TableHead className="text-right">Scolarité encaissée</TableHead>
-                <TableHead className="text-right">Par étudiant</TableHead>
-                <TableHead className="text-right">Commission</TableHead>
-                <TableHead className="text-right">Net pour l&apos;école</TableHead>
+                <TableHead>{tx("screens.common.canal")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.prospection.page.part")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.scolariteEncaissee")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.parEtudiant")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.commission")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.prospection.page.netPourLEcole")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {rendementCommercial === null ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    Aucun étudiant amené par un commercial dans ce périmètre.
+                    {tx("screens.owner.prospection.page.aucunEtudiantAmeneParUnCommercial")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -469,25 +463,25 @@ export default function OwnerProspectionPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <Megaphone className="h-4 w-4 opacity-70" aria-hidden />
-            Commerciaux
+            {tx("screens.common.commerciaux")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border p-3">
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Commission acquise
+                {tx("screens.common.commissionAcquise")}
               </div>
               <div className="mt-1 text-xl font-semibold tabular-nums">
                 {formatFcfa(data.kpis.commissionAcquise)}
               </div>
               <div className="mt-0.5 text-xs text-muted-foreground">
-                Taux effectif consenti : {formatPct(data.kpis.tauxEffectif)}
+                {txn("screens.owner.prospection.page.tauxEffectifConsenti", { tauxEffectif: formatPct(data.kpis.tauxEffectif) })}
               </div>
             </div>
             <div className="rounded-lg border p-3">
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Déjà versée
+                {tx("screens.owner.prospection.page.dejaVersee")}
               </div>
               <div className="mt-1 text-xl font-semibold tabular-nums">
                 {formatFcfa(data.kpis.commissionVersee)}
@@ -495,7 +489,7 @@ export default function OwnerProspectionPage() {
             </div>
             <div className="rounded-lg border p-3">
               <div className="text-xs uppercase tracking-wide text-muted-foreground">
-                Reste dû
+                {tx("screens.common.resteDu")}
               </div>
               <div
                 className="mt-1 text-xl font-semibold tabular-nums"
@@ -505,8 +499,8 @@ export default function OwnerProspectionPage() {
               </div>
               <div className="mt-0.5 text-xs text-muted-foreground">
                 {data.dette.plusAncienne
-                  ? `Plus ancien encaissement dû : ${jourFr(data.dette.plusAncienne)} (${data.dette.ageJours} j)`
-                  : "Aucune ligne en attente"}
+                  ? tx("screens.owner.prospection.page.plusAncienEncaissementDuJ", { plusAncienne: jourFr(data.dette.plusAncienne), ageJours: data.dette.ageJours })
+                  : tx("screens.owner.prospection.page.aucuneLigneEnAttente")}
               </div>
             </div>
           </div>
@@ -514,20 +508,20 @@ export default function OwnerProspectionPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Commercial</TableHead>
-                <TableHead className="text-right">Étudiants</TableHead>
-                <TableHead className="text-right">Scolarité encaissée</TableHead>
-                <TableHead className="text-right">Commission acquise</TableHead>
-                <TableHead className="text-right">Versée</TableHead>
-                <TableHead className="text-right">Reste dû</TableHead>
-                <TableHead className="text-right">Taux effectif</TableHead>
+                <TableHead>{tx("screens.common.commercial")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.etudiants")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.scolariteEncaissee")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.commissionAcquise")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.versee")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.resteDu")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.prospection.page.tauxEffectif")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.commerciaux.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="text-sm text-muted-foreground">
-                    Aucun commercial n&apos;a amené d&apos;étudiant dans ce périmètre.
+                    {tx("screens.owner.prospection.page.aucunCommercialNAAmeneD")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -536,7 +530,7 @@ export default function OwnerProspectionPage() {
                     <TableCell className="font-medium">
                       {c.nom}
                       {c.actif ? null : (
-                        <span className="ml-2 text-xs text-muted-foreground">inactif</span>
+                        <span className="ml-2 text-xs text-muted-foreground">{tx("screens.owner.prospection.page.inactif")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{c.etudiants}</TableCell>
@@ -569,9 +563,7 @@ export default function OwnerProspectionPage() {
             </TableBody>
           </Table>
           <p className="text-xs text-muted-foreground">
-            Entre parenthèses, le nombre d&apos;encaissements dont la commission n&apos;a
-            pas encore été réglée. Le règlement se fait sur la page Prospection de
-            l&apos;administration : cet écran ne touche à rien.
+            {tx("screens.owner.prospection.page.entreParenthesesLeNombreDEncaissements")}
           </p>
         </CardContent>
       </Card>

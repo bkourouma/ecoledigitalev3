@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -38,10 +39,10 @@ import { StudentAssignmentsPanel } from "@/components/professional/StudentAssign
 const LIST_URL = "/student/courses";
 
 const STATUT_LABEL: Record<string, string> = {
-  en_attente_paiement: "En attente de paiement",
-  confirmee: "Confirmée",
-  terminee: "Terminée",
-  annulee: "Annulée",
+  get en_attente_paiement() { return tx("screens.common.enAttenteDePaiement"); },
+  get confirmee() { return tx("screens.common.confirmee"); },
+  get terminee() { return tx("screens.common.terminee"); },
+  get annulee() { return tx("screens.common.annulee"); },
 };
 
 type Tab = "infos" | "supports" | "evaluations" | "visio";
@@ -107,12 +108,12 @@ export default function StudentCourseDetailPage() {
     return (
       <div className="max-w-6xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="h-8 w-8 text-red-600 mb-3" />
-            <p className="text-muted-foreground">Cours introuvable ou non accessible.</p>
+            <p className="text-muted-foreground">{tx("screens.student.courses.pId.page.coursIntrouvableOuNonAccessible")}</p>
           </CardContent>
         </Card>
       </div>
@@ -120,10 +121,10 @@ export default function StudentCourseDetailPage() {
   }
 
   const TABS: Array<{ id: Tab; label: string; icon: React.ElementType }> = [
-    { id: "infos", label: "Informations", icon: Info },
-    { id: "supports", label: "Supports de cours", icon: FileText },
-    { id: "evaluations", label: "Évaluations & notes", icon: ClipboardList },
-    { id: "visio", label: "Séances visio", icon: Video },
+    { id: "infos", label: tx("screens.common.informations"), icon: Info },
+    { id: "supports", label: tx("screens.common.supportsDeCours"), icon: FileText },
+    { id: "evaluations", label: tx("screens.common.evaluationsNotes"), icon: ClipboardList },
+    { id: "visio", label: tx("screens.student.courses.pId.page.seancesVisio"), icon: Video },
   ];
 
   const EcueSelector = () => (
@@ -131,7 +132,7 @@ export default function StudentCourseDetailPage() {
       <label className="text-sm font-medium mb-1.5 block">ECUE</label>
       <Select value={selectedEcueId} onValueChange={setSelectedEcueId}>
         <SelectTrigger>
-          <SelectValue placeholder="Choisir une ECUE" />
+          <SelectValue placeholder={tx("screens.common.choisirUneEcue")} />
         </SelectTrigger>
         <SelectContent>
           {ecueList.map((e) => (
@@ -150,7 +151,7 @@ export default function StudentCourseDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <p className="font-mono text-xs text-muted-foreground">{enrollment.ue_code}</p>
@@ -177,8 +178,7 @@ export default function StudentCourseDetailPage() {
 
       {!isActive && (
         <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          Votre inscription n'est pas encore active. Les supports, évaluations et séances visio ne
-          seront accessibles qu'une fois votre paiement validé.
+          {tx("screens.student.courses.pId.page.votreInscriptionNEstPasEncore")}
         </div>
       )}
 
@@ -208,8 +208,8 @@ export default function StudentCourseDetailPage() {
       {tab === "infos" && (
         <Card>
           <CardHeader>
-            <CardTitle>Informations du cours</CardTitle>
-            <CardDescription>Détails de la session d'UE à laquelle vous êtes inscrit.</CardDescription>
+            <CardTitle>{tx("screens.common.informationsDuCours")}</CardTitle>
+            <CardDescription>{tx("screens.student.courses.pId.page.detailsDeLaSessionDUe")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="flex items-center gap-2">
@@ -222,10 +222,10 @@ export default function StudentCourseDetailPage() {
             </div>
             <div className="flex items-center gap-2">
               <Receipt className="h-4 w-4 text-muted-foreground" />
-              Référence&nbsp;: <span className="font-mono">{enrollment.order_reference}</span>
+              {tx("screens.student.courses.pId.page.reference")} <span className="font-mono">{enrollment.order_reference}</span>
             </div>
             <div className="text-muted-foreground">
-              Inscrit le {new Date(enrollment.created_at).toLocaleString(formatLocale())}
+              {txn("screens.common.inscritLe", { value: new Date(enrollment.created_at).toLocaleString(formatLocale()) })}
             </div>
           </CardContent>
         </Card>
@@ -239,11 +239,11 @@ export default function StudentCourseDetailPage() {
               subjectId={selectedEcueId}
               canManage={false}
               canViewStats={false}
-              title="Supports de cours"
-              description="Lecture seule via le site — le téléchargement est désactivé. PDF, vidéo et images s'ouvrent directement dans le navigateur."
+              title={tx("screens.common.supportsDeCours")}
+              description={tx("screens.student.courses.pId.page.lectureSeuleViaLeSiteLe")}
             />
           ) : (
-            <p className="text-sm text-muted-foreground">Aucune ECUE disponible.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.student.courses.pId.page.aucuneEcueDisponible")}</p>
           )}
         </div>
       )}
@@ -255,7 +255,7 @@ export default function StudentCourseDetailPage() {
           {selectedEcueId ? (
             <StudentAssignmentsPanel subjectId={selectedEcueId} />
           ) : (
-            <p className="text-sm text-muted-foreground">Aucune ECUE disponible.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.student.courses.pId.page.aucuneEcueDisponible")}</p>
           )}
         </div>
       )}
@@ -266,8 +266,7 @@ export default function StudentCourseDetailPage() {
           <CardContent className="py-10 text-center space-y-2">
             <Video className="h-8 w-8 mx-auto text-blue-500" />
             <p className="text-sm text-muted-foreground">
-              Les séances visio sont rattachées aux séances planifiées de votre ECUE par
-              l'enseignant. Le lien de connexion vous sera communiqué pour chaque séance.
+              {tx("screens.student.courses.pId.page.lesSeancesVisioSontRattacheesAux")}
             </p>
           </CardContent>
         </Card>
@@ -283,7 +282,7 @@ function InactiveNotice() {
       <CardContent className="py-10 text-center">
         <AlertCircle className="h-8 w-8 mx-auto text-amber-500 mb-3" />
         <p className="text-sm text-muted-foreground">
-          Section disponible une fois votre inscription confirmée.
+          {tx("screens.student.courses.pId.page.sectionDisponibleUneFoisVotreInscription")}
         </p>
       </CardContent>
     </Card>

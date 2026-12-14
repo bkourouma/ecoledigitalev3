@@ -8,6 +8,7 @@
 import { isAdminRole } from "@/lib/role-landing";
 
 /** Libellés historiques acceptés pour chaque rôle (comparaison en minuscules). */
+// i18n-ignore — valeurs comparées aux rôles reçus, jamais affichées.
 export const ROLE_ALIASES: Readonly<Record<string, readonly string[]>> = Object.freeze({
   admin: ["admin", "super_admin", "administrateur"],
   owner: ["owner"],

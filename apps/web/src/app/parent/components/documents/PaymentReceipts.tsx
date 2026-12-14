@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -95,10 +96,10 @@ export function PaymentReceipts({
   // Get fee type badge
   const getFeeTypeBadge = (feeType: string) => {
     const feeTypeMap: Record<string, { label: string; className: string }> = {
-      tuition: { label: 'Scolarité', className: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
-      inscription: { label: 'Inscription', className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200' },
-      annexes: { label: 'Annexes', className: 'border-amber-500/40 bg-amber-500/15 text-amber-200' },
-      autres: { label: 'Autres', className: 'border-border bg-muted/60 text-muted-foreground' },
+      tuition: { label: tx("screens.common.scolarite"), className: 'border-sky-500/40 bg-sky-500/15 text-sky-200' },
+      inscription: { label: tx("screens.common.inscription"), className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200' },
+      annexes: { label: tx("screens.common.annexes"), className: 'border-amber-500/40 bg-amber-500/15 text-amber-200' },
+      autres: { label: tx("screens.common.autres"), className: 'border-border bg-muted/60 text-muted-foreground' },
     };
     const fee = feeTypeMap[feeType] || feeTypeMap.autres;
     return (
@@ -111,11 +112,11 @@ export function PaymentReceipts({
   // Get payment method label
   const getPaymentMethodLabel = (method: string) => {
     const methodMap: Record<string, string> = {
-      cash: 'Espèces',
-      card: 'Carte',
-      bank_transfer: 'Virement',
-      mobile_money: 'Mobile Money',
-      check: 'Chèque',
+      cash: tx("screens.common.especes"),
+      card: tx("screens.parent.components.documents.paymentReceipts.carte"),
+      bank_transfer: tx("screens.common.virement"),
+      mobile_money: tx("screens.common.mobileMoney"),
+      check: tx("screens.parent.components.documents.paymentReceipts.cheque"),
     };
     return methodMap[method] || method;
   };
@@ -141,10 +142,10 @@ export function PaymentReceipts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-emerald-400" />
-            Reçus de Paiement
+            {tx("screens.common.recusDePaiement")}
           </CardTitle>
           <CardDescription>
-            Liste des reçus de paiement de vos enfants
+            {tx("screens.parent.components.documents.paymentReceipts.listeDesRecusDePaiementDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -165,22 +166,22 @@ export function PaymentReceipts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-emerald-400" />
-            Reçus de Paiement
+            {tx("screens.common.recusDePaiement")}
           </CardTitle>
           <CardDescription>
-            Liste des reçus de paiement de vos enfants
+            {tx("screens.parent.components.documents.paymentReceipts.listeDesRecusDePaiementDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="mb-4 h-12 w-12 text-destructive" />
-            <h3 className="mb-2 text-lg font-semibold text-destructive">Erreur lors du chargement</h3>
+            <h3 className="mb-2 text-lg font-semibold text-destructive">{tx("screens.common.erreurLorsDuChargement2")}</h3>
             <p className="mb-4 text-sm text-muted-foreground">
-              {error instanceof Error ? error.message : 'Une erreur est survenue lors du chargement des reçus de paiement.'}
+              {error instanceof Error ? error.message : tx("screens.parent.components.documents.paymentReceipts.uneErreurEstSurvenueLorsDu")}
             </p>
             <Button onClick={() => refetch()} variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -195,10 +196,10 @@ export function PaymentReceipts({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Receipt className="h-5 w-5 text-emerald-400" />
-            Reçus de Paiement
+            {tx("screens.common.recusDePaiement")}
           </CardTitle>
           <CardDescription>
-            Liste des reçus de paiement de vos enfants
+            {tx("screens.parent.components.documents.paymentReceipts.listeDesRecusDePaiementDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -206,23 +207,23 @@ export function PaymentReceipts({
           <div className="mb-6 rounded-lg border border-border bg-muted/40 p-4">
             <div className="mb-4 flex items-center gap-2">
               <Filter className="h-4 w-4 text-muted-foreground" />
-              <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+              <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
             </div>
             <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               {/* Child filter */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-foreground">
-                  Enfant
+                  {tx("screens.common.enfant2")}
                 </label>
                 <Select
                   value={localFilters.childId || 'all'}
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.filter(child => child.id).map((child, index) => (
                       <SelectItem key={`payment-receipts-child-${index}`} value={child.id}>
                         {child.name}
@@ -235,17 +236,17 @@ export function PaymentReceipts({
               {/* Academic year filter */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-foreground">
-                  Année Académique
+                  {tx("screens.common.anneeAcademique")}
                 </label>
                 <Select
                   value={localFilters.academicYearId || 'all'}
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.filter(year => year.id).map((year, index) => (
                       <SelectItem key={year.id || `payment-receipts-year-empty-${index}`} value={year.id}>
                         {year.name}
@@ -259,7 +260,7 @@ export function PaymentReceipts({
             {/* Date range filters */}
             <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <Label htmlFor="startDate">Date de début</Label>
+                <Label htmlFor="startDate">{tx("screens.common.dateDeDebut2")}</Label>
                 <Input
                   id="startDate"
                   type="date"
@@ -269,7 +270,7 @@ export function PaymentReceipts({
                 />
               </div>
               <div>
-                <Label htmlFor="endDate">Date de fin</Label>
+                <Label htmlFor="endDate">{tx("screens.common.dateDeFin")}</Label>
                 <Input
                   id="endDate"
                   type="date"
@@ -283,7 +284,7 @@ export function PaymentReceipts({
             {(localFilters.childId || localFilters.academicYearId || localFilters.startDate || localFilters.endDate) && (
               <div className="mt-4">
                 <Button onClick={handleResetFilters} variant="outline" size="sm">
-                  Réinitialiser les filtres
+                  {tx("screens.common.reinitialiserLesFiltres")}
                 </Button>
               </div>
             )}
@@ -292,9 +293,9 @@ export function PaymentReceipts({
           {/* Empty state */}
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Receipt className="mb-4 h-12 w-12 text-muted-foreground/50" />
-            <h3 className="mb-2 text-lg font-semibold text-foreground">Aucun reçu de paiement disponible</h3>
+            <h3 className="mb-2 text-lg font-semibold text-foreground">{tx("screens.parent.components.documents.paymentReceipts.aucunRecuDePaiementDisponible")}</h3>
             <p className="text-sm text-muted-foreground">
-              Aucun reçu de paiement n'a été trouvé pour les critères sélectionnés.
+              {tx("screens.parent.components.documents.paymentReceipts.aucunRecuDePaiementNA")}
             </p>
           </div>
         </CardContent>
@@ -307,10 +308,10 @@ export function PaymentReceipts({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Receipt className="h-5 w-5 text-emerald-400" />
-          Reçus de Paiement
+          {tx("screens.common.recusDePaiement")}
         </CardTitle>
         <CardDescription>
-          Liste des reçus de paiement de vos enfants
+          {tx("screens.parent.components.documents.paymentReceipts.listeDesRecusDePaiementDe")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -318,23 +319,23 @@ export function PaymentReceipts({
         <div className="mb-6 rounded-lg border border-border bg-muted/40 p-4">
           <div className="mb-4 flex items-center gap-2">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+            <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
           </div>
           <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {/* Child filter */}
             <div>
               <label className="mb-2 block text-sm font-medium text-foreground">
-                Enfant
+                {tx("screens.common.enfant2")}
               </label>
               <Select
                 value={localFilters.childId || 'all'}
                 onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les enfants" />
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={child.id || `payment-receipts-child-${index}`} value={child.id}>
                       {child.name}
@@ -347,17 +348,17 @@ export function PaymentReceipts({
             {/* Academic year filter */}
             <div>
               <label className="mb-2 block text-sm font-medium text-foreground">
-                Année Académique
+                {tx("screens.common.anneeAcademique")}
               </label>
               <Select
                 value={localFilters.academicYearId || 'all'}
                 onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Toutes les années" />
+                  <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Toutes les années</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                   {academicYears.map((year, index) => (
                     <SelectItem key={year.id || `payment-receipts-year-${index}`} value={year.id}>
                       {year.name}
@@ -371,7 +372,7 @@ export function PaymentReceipts({
           {/* Date range filters */}
           <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <Label htmlFor="startDate">Date de début</Label>
+              <Label htmlFor="startDate">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="startDate"
                 type="date"
@@ -381,7 +382,7 @@ export function PaymentReceipts({
               />
             </div>
             <div>
-              <Label htmlFor="endDate">Date de fin</Label>
+              <Label htmlFor="endDate">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="endDate"
                 type="date"
@@ -395,7 +396,7 @@ export function PaymentReceipts({
           {(localFilters.childId || localFilters.academicYearId || localFilters.startDate || localFilters.endDate) && (
             <div className="mt-4">
               <Button onClick={handleResetFilters} variant="outline" size="sm">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           )}
@@ -445,7 +446,7 @@ export function PaymentReceipts({
                         size="sm"
                       >
                         <Download className="h-4 w-4 mr-2" />
-                        Télécharger
+                        {tx("screens.common.telecharger")}
                       </Button>
                     )}
                     {receipt.viewable && (
@@ -455,7 +456,7 @@ export function PaymentReceipts({
                         size="sm"
                       >
                         <Eye className="h-4 w-4 mr-2" />
-                        Voir
+                        {tx("screens.common.voir")}
                       </Button>
                     )}
                   </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Upload, Loader2, Bug, FileText } from 'lucide-react';
@@ -29,7 +30,7 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
 
   const runTest = async (testName: string, testFn: () => Promise<void>) => {
     if (!selectedFile) {
-      toast.error('Veuillez sélectionner un fichier d\'abord');
+      toast.error(tx("screens.components.assignments.uploadDebugger.veuillezSelectionnerUnFichierDAbord"));
       return;
     }
 
@@ -39,10 +40,10 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
     
     try {
       await testFn();
-      toast.success(`✅ ${testName} réussi`);
+      toast.success(tx("screens.components.assignments.uploadDebugger.reussi", { testName }));
     } catch (error) {
       console.error(`❌ ${testName} failed:`, error);
-      toast.error(`❌ ${testName} échoué: ${error.message}`);
+      toast.error(tx("screens.components.assignments.uploadDebugger.echoue", { testName, message: error.message }));
     } finally {
       setIsLoading(false);
       setActiveTest('');
@@ -129,7 +130,7 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
     <div className="p-4 border-2 border-orange-200 rounded-lg bg-orange-50">
       <div className="flex items-center gap-2 mb-4">
         <Bug className="w-5 h-5 text-orange-600" />
-        <h3 className="font-semibold text-orange-800">🔧 Debugger d'Upload</h3>
+        <h3 className="font-semibold text-orange-800">{tx("screens.components.assignments.uploadDebugger.debuggerDUpload")}</h3>
       </div>
       
       {/* File Selection */}
@@ -147,14 +148,14 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
           className="w-full mb-2"
         >
           <FileText className="w-4 h-4 mr-2" />
-          {selectedFile ? selectedFile.name : 'Sélectionner un fichier PDF'}
+          {selectedFile ? selectedFile.name : tx("screens.common.selectionnerUnFichierPdf")}
         </Button>
         
         {selectedFile && (
           <div className="text-xs text-gray-600 space-y-1">
-            <p><strong>Nom:</strong> {selectedFile.name}</p>
-            <p><strong>Taille:</strong> {(selectedFile.size / 1024 / 1024).toFixed(2)} MB</p>
-            <p><strong>Type:</strong> {selectedFile.type}</p>
+            <p><strong>{tx("screens.common.nom3")}</strong> {selectedFile.name}</p>
+            <p><strong>{tx("screens.common.taille")}</strong> {(selectedFile.size / 1024 / 1024).toFixed(2)} MB</p>
+            <p><strong>{tx("screens.common.type")}</strong> {selectedFile.type}</p>
           </div>
         )}
       </div>
@@ -173,7 +174,7 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
           ) : (
             <Upload className="w-4 h-4 mr-2" />
           )}
-          Original Upload
+          {tx("screens.components.assignments.uploadDebugger.originalUpload")}
         </Button>
 
         <Button
@@ -188,7 +189,7 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
           ) : (
             <Upload className="w-4 h-4 mr-2" />
           )}
-          Direct Upload
+          {tx("screens.components.assignments.uploadDebugger.directUpload")}
         </Button>
 
         <Button
@@ -203,12 +204,12 @@ export default function UploadDebugger({ assignmentId }: UploadDebuggerProps) {
           ) : (
             <Upload className="w-4 h-4 mr-2" />
           )}
-          Backend Direct
+          {tx("screens.components.assignments.uploadDebugger.backendDirect")}
         </Button>
       </div>
 
       <div className="text-xs text-gray-600">
-        <p><strong>Assignment ID:</strong> <code className="bg-gray-200 px-1 rounded">{assignmentId}</code></p>
+        <p><strong>{tx("screens.components.assignments.uploadDebugger.assignmentId")}</strong> <code className="bg-gray-200 px-1 rounded">{assignmentId}</code></p>
       </div>
     </div>
   );

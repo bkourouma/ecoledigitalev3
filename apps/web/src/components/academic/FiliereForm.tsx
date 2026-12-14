@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import {
   Button,
@@ -52,14 +53,14 @@ export function FiliereForm({
 
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError("Le nom de la filière est requis.");
+      setError(tx("screens.components.academic.filiereForm.leNomDeLaFiliereEst"));
       return;
     }
 
     try {
       await onSubmit({ name: trimmedName, domaine: domaine.trim() || null });
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement de la filière.");
+      setError(err?.message ?? tx("screens.components.academic.filiereForm.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -67,34 +68,33 @@ export function FiliereForm({
     <Card className="shadow-lg max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle>
-          {filiere ? "Modifier la filière" : "Informations de la filière"}
+          {filiere ? tx("screens.common.modifierLaFiliere") : tx("screens.common.informationsDeLaFiliere")}
         </CardTitle>
         <CardDescription>
-          Le domaine d&apos;étude, indépendant du cycle. Les classes qui la
-          déclinent se créent depuis le menu Classes.
+          {tx("screens.components.academic.filiereForm.leDomaineDEtudeIndependantDu")}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1.5">
-            <Label htmlFor="filiere-name">Nom de la filière *</Label>
+            <Label htmlFor="filiere-name">{tx("screens.components.academic.filiereForm.nomDeLaFiliere")}</Label>
             <Input
               id="filiere-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ex. : AUDIT ET CONTROLE DE GESTION"
+              placeholder={tx("screens.components.academic.filiereForm.exAuditEtControleDeGestion")}
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="filiere-domaine">Domaine (optionnel)</Label>
+            <Label htmlFor="filiere-domaine">{tx("screens.common.domaineOptionnel")}</Label>
             <Input
               id="filiere-domaine"
               list="domaines-existants"
               value={domaine}
               onChange={(e) => setDomaine(e.target.value)}
-              placeholder="Ex. : Sciences de Gestion des entreprises"
+              placeholder={tx("screens.common.exSciencesDeGestionDesEntreprises")}
             />
             <datalist id="domaines-existants">
               {domaines.map((d) => (
@@ -110,7 +110,7 @@ export function FiliereForm({
           <div className="flex justify-end gap-3 pt-2">
             <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
               <X className="h-4 w-4 mr-2" />
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
@@ -118,7 +118,7 @@ export function FiliereForm({
               ) : (
                 <Save className="h-4 w-4 mr-2" />
               )}
-              Enregistrer
+              {tx("screens.common.enregistrer")}
             </Button>
           </div>
         </form>

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,12 +27,12 @@ export function StudentWriteToSchoolPanel() {
     if (!subject.trim() || !content.trim()) return;
     try {
       await mut.mutateAsync({ subject: subject.trim(), content: content.trim(), sendWhatsapp: channels.whatsapp, sendEmail: channels.email });
-      toast.success('Message envoyé à l’établissement');
+      toast.success(tx("screens.student.components.studentOutgoingPanels.messageEnvoyeALEtablissement"));
       setSubject('');
       setContent('');
       setChannels({ whatsapp: false, email: false });
     } catch (err: any) {
-      toast.error(err?.message || 'Erreur');
+      toast.error(err?.message || tx("screens.common.erreur"));
     }
   };
   return (
@@ -39,18 +40,18 @@ export function StudentWriteToSchoolPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Building2 className="h-4 w-4" />
-          Écrire à l’établissement
+          {tx("screens.common.ecrireALEtablissement")}
         </CardTitle>
-        <CardDescription>Votre message est enregistré et transmis à l’administration.</CardDescription>
+        <CardDescription>{tx("screens.student.components.studentOutgoingPanels.votreMessageEstEnregistreEtTransmis")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="space-y-3">
           <div>
-            <Label>Sujet</Label>
+            <Label>{tx("screens.common.sujet2")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={mut.isPending} />
           </div>
           <div>
-            <Label>Message</Label>
+            <Label>{tx("screens.common.message")}</Label>
             <Textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)} disabled={mut.isPending} />
           </div>
           <MessageChannelsField
@@ -62,7 +63,7 @@ export function StudentWriteToSchoolPanel() {
           />
           <Button type="submit" disabled={mut.isPending} size="sm" className="gap-2">
             {mut.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            Envoyer
+            {tx("screens.common.envoyer")}
           </Button>
         </form>
       </CardContent>
@@ -82,7 +83,7 @@ export function StudentWriteToTeacherPanel() {
     e.preventDefault();
     const row = teachers.find((t: any) => t.classCourseId === classCourseId);
     if (!row?.teacherUserId || !subject.trim() || !content.trim()) {
-      toast.error('Complétez tous les champs');
+      toast.error(tx("screens.student.components.studentOutgoingPanels.completezTousLesChamps"));
       return;
     }
     try {
@@ -94,13 +95,13 @@ export function StudentWriteToTeacherPanel() {
         sendWhatsapp: channels.whatsapp,
         sendEmail: channels.email,
       });
-      toast.success('Message envoyé à l’enseignant');
+      toast.success(tx("screens.student.components.studentOutgoingPanels.messageEnvoyeALEnseignant"));
       setSubject('');
       setContent('');
       setChannels({ whatsapp: false, email: false });
       setClassCourseId('');
     } catch (err: any) {
-      toast.error(err?.message || 'Erreur');
+      toast.error(err?.message || tx("screens.common.erreur"));
     }
   };
   return (
@@ -108,20 +109,20 @@ export function StudentWriteToTeacherPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <User className="h-4 w-4" />
-          Écrire à un enseignant
+          {tx("screens.student.components.studentOutgoingPanels.ecrireAUnEnseignant")}
         </CardTitle>
-        <CardDescription>Enseignants de vos classes (par matière).</CardDescription>
+        <CardDescription>{tx("screens.student.components.studentOutgoingPanels.enseignantsDeVosClassesParMatiere")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="space-y-3">
           <div>
-            <Label>Enseignant</Label>
+            <Label>{tx("screens.common.enseignant")}</Label>
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <Select value={classCourseId} onValueChange={setClassCourseId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choisir" />
+                  <SelectValue placeholder={tx("screens.common.choisir")} />
                 </SelectTrigger>
                 <SelectContent className="max-h-72">
                   {teachers.map((t: any) => (
@@ -134,11 +135,11 @@ export function StudentWriteToTeacherPanel() {
             )}
           </div>
           <div>
-            <Label>Sujet</Label>
+            <Label>{tx("screens.common.sujet2")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={mut.isPending} />
           </div>
           <div>
-            <Label>Message</Label>
+            <Label>{tx("screens.common.message")}</Label>
             <Textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)} disabled={mut.isPending} />
           </div>
           <MessageChannelsField
@@ -150,7 +151,7 @@ export function StudentWriteToTeacherPanel() {
           />
           <Button type="submit" disabled={mut.isPending} size="sm" className="gap-2">
             {mut.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            Envoyer
+            {tx("screens.common.envoyer")}
           </Button>
         </form>
       </CardContent>

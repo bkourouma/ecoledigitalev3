@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,22 +19,22 @@ import DatePickerFr from "@/components/DatePickerFr";
 import { PaymentPeriod } from "@/lib/hooks/use-payment-periods";
 
 const paymentPeriodFormSchema = z.object({
-  name: z.string().min(1, "Le nom est requis").max(100, "Le nom est trop long"),
+  name: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomEstTropLong")),
   description: z.string().optional(),
   // Dates OBLIGATOIRES. Elles étaient facultatives, le serveur retenant le
   // mois en cours à défaut. Ce repli n'est plus tenable : depuis que deux
   // périodes peuvent couvrir les mêmes dates, les bornes décident seules
   // quelles heures tombent dans quel bulletin. Une valeur devinée y répondrait
   // à la place du gestionnaire.
-  periodStart: z.string().min(1, "La date de début est requise"),
-  periodEnd: z.string().min(1, "La date de fin est requise"),
+  periodStart: z.string().min(1, tx("screens.components.payments.paymentPeriodForm.laDateDeDebutEstRequise")),
+  periodEnd: z.string().min(1, tx("screens.components.payments.paymentPeriodForm.laDateDeFinEstRequise")),
 }).refine((data) => {
   if (data.periodStart && data.periodEnd) {
     return new Date(data.periodStart) <= new Date(data.periodEnd);
   }
   return true;
 }, {
-  message: "La date de fin doit être postérieure à la date de début",
+  message: tx("screens.common.laDateDeFinDoitEtre"),
   path: ["periodEnd"],
 });
 
@@ -77,7 +78,7 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
       await onSubmit(data);
     } catch (error) {
       console.error("Error submitting form:", error);
-      const errorMsg = error instanceof Error ? error.message : "Erreur lors de l'enregistrement";
+      const errorMsg = error instanceof Error ? error.message : tx("screens.common.erreurLorsDeLEnregistrement");
       
       // Traduire les messages d'erreur en français.
       //
@@ -88,11 +89,11 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
       // qui n'existe plus.
       let displayMessage = errorMsg;
       if (errorMsg.includes("must match format") || (errorMsg.includes("format") && errorMsg.includes("date"))) {
-        displayMessage = "Le format de date est invalide. Veuillez sélectionner une date valide.";
+        displayMessage = tx("screens.components.payments.paymentPeriodForm.leFormatDeDateEstInvalide");
       } else if (errorMsg.includes("Period start date must be before end date")) {
-        displayMessage = "La date de début doit être antérieure à la date de fin.";
+        displayMessage = tx("screens.components.payments.paymentPeriodForm.laDateDeDebutDoitEtre");
       } else if (errorMsg.includes("Failed to create") || errorMsg.includes("Failed to update")) {
-        displayMessage = "Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.";
+        displayMessage = tx("screens.common.erreurLorsDeLEnregistrementVerifiez");
       }
       
       setErrorMessage(displayMessage);
@@ -112,7 +113,7 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
           >
             <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
-              <p className="text-sm font-semibold text-red-800 dark:text-red-200">Erreur</p>
+              <p className="text-sm font-semibold text-red-800 dark:text-red-200">{tx("screens.common.erreur")}</p>
               <p className="text-sm text-red-700 dark:text-red-300 mt-1">{errorMessage}</p>
             </div>
           </div>
@@ -124,10 +125,10 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Nom de la période</FormLabel>
+              <FormLabel>{tx("screens.components.payments.paymentPeriodForm.nomDeLaPeriode")}</FormLabel>
               <FormControl>
                 <Input 
-                  placeholder="ex: Janvier 2024" 
+                  placeholder={tx("screens.components.payments.paymentPeriodForm.exJanvier2024")} 
                   className="bg-background border-border text-foreground"
                   {...field} 
                 />
@@ -149,7 +150,7 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
             name="periodStart"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date de début *</FormLabel>
+                <FormLabel>{tx("screens.common.dateDeDebut")}</FormLabel>
                 <FormControl>
                   <DatePickerFr
                     value={field.value}
@@ -169,7 +170,7 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
             name="periodEnd"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date de fin *</FormLabel>
+                <FormLabel>{tx("screens.components.payments.paymentPeriodForm.dateDeFin")}</FormLabel>
                 <FormControl>
                   <DatePickerFr
                     value={field.value}
@@ -193,7 +194,7 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
             className="flex-1 px-6 py-3 border border-border rounded-lg text-foreground hover:bg-accent transition-all duration-200 font-medium bg-background"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -203,10 +204,10 @@ export function PaymentPeriodForm({ period, onSubmit, onCancel, isLoading = fals
             {isLoading ? (
               <span className="flex items-center justify-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement...
+                {tx("screens.common.enregistrement")}
               </span>
             ) : (
-              "Enregistrer"
+              tx("screens.common.enregistrer")
             )}
           </button>
         </div>

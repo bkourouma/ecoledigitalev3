@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -68,11 +69,11 @@ export function ExamSchedules({
   // Get exam type badge
   const getExamTypeBadge = (type: string) => {
     const types: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-      midterm: { label: 'Contrôle Intermédiaire', variant: 'default' },
-      final: { label: 'Examen Final', variant: 'destructive' },
-      quiz: { label: 'Quiz', variant: 'secondary' },
-      assignment: { label: 'Devoir', variant: 'outline' },
-      other: { label: 'Autre', variant: 'outline' },
+      midterm: { label: tx("screens.common.controleIntermediaire"), variant: 'default' },
+      final: { label: tx("screens.common.examenFinal"), variant: 'destructive' },
+      quiz: { label: tx("screens.common.quiz"), variant: 'secondary' },
+      assignment: { label: tx("screens.common.devoir"), variant: 'outline' },
+      other: { label: tx("screens.common.autre"), variant: 'outline' },
     };
     return types[type] || types.other;
   };
@@ -92,7 +93,7 @@ export function ExamSchedules({
 
   // Format duration
   const formatDuration = (minutes: number | null): string => {
-    if (!minutes) return 'Durée non spécifiée';
+    if (!minutes) return tx("screens.parent.components.academic.examSchedules.dureeNonSpecifiee");
     if (minutes < 60) return `${minutes} min`;
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -106,17 +107,17 @@ export function ExamSchedules({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Horaires d'Examens
+            {tx("screens.parent.components.academic.examSchedules.horairesDExamens")}
           </CardTitle>
           <CardDescription>
-            Consultez les horaires d'examens de vos enfants
+            {tx("screens.parent.components.academic.examSchedules.consultezLesHorairesDExamensDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mx-auto mb-4"></div>
-              <p className="text-gray-500">Chargement des horaires d'examens...</p>
+              <p className="text-gray-500">{tx("screens.parent.components.academic.examSchedules.chargementDesHorairesDExamens")}</p>
             </div>
           </div>
         </CardContent>
@@ -131,18 +132,18 @@ export function ExamSchedules({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Horaires d'Examens
+            {tx("screens.parent.components.academic.examSchedules.horairesDExamens")}
           </CardTitle>
           <CardDescription>
-            Consultez les horaires d'examens de vos enfants
+            {tx("screens.parent.components.academic.examSchedules.consultezLesHorairesDExamensDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-              <p className="text-gray-700 font-medium mb-2">Erreur lors du chargement</p>
-              <p className="text-gray-500 text-sm">{error.message || 'Une erreur est survenue'}</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.common.erreurLorsDuChargement2")}</p>
+              <p className="text-gray-500 text-sm">{error.message || tx("screens.common.uneErreurEstSurvenue")}</p>
             </div>
           </div>
         </CardContent>
@@ -157,18 +158,18 @@ export function ExamSchedules({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Horaires d'Examens
+            {tx("screens.parent.components.academic.examSchedules.horairesDExamens")}
           </CardTitle>
           <CardDescription>
-            Consultez les horaires d'examens de vos enfants
+            {tx("screens.parent.components.academic.examSchedules.consultezLesHorairesDExamensDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-700 font-medium mb-2">Aucun examen programmé</p>
-              <p className="text-gray-500 text-sm">Aucun horaire d'examen n'est actuellement disponible pour vos enfants.</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.parent.components.academic.examSchedules.aucunExamenProgramme")}</p>
+              <p className="text-gray-500 text-sm">{tx("screens.parent.components.academic.examSchedules.aucunHoraireDExamenNEst")}</p>
             </div>
           </div>
         </CardContent>
@@ -182,10 +183,10 @@ export function ExamSchedules({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Horaires d'Examens
+            {tx("screens.parent.components.academic.examSchedules.horairesDExamens")}
           </CardTitle>
           <CardDescription>
-            Consultez les horaires d'examens de vos enfants
+            {tx("screens.parent.components.academic.examSchedules.consultezLesHorairesDExamensDe")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -193,7 +194,7 @@ export function ExamSchedules({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
               {children.length > 0 && (
@@ -202,10 +203,10 @@ export function ExamSchedules({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`exam-schedules-child-${index}`} value={child.id}>
                         {child.name}
@@ -221,10 +222,10 @@ export function ExamSchedules({
                   onValueChange={(value) => handleFilterChange('courseId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Tous les cours" />
+                    <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les cours</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                     {courses.map((course) => (
                       <SelectItem key={course.id} value={course.id}>
                         {course.name}
@@ -239,15 +240,15 @@ export function ExamSchedules({
                 onValueChange={(value) => handleFilterChange('examType', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les types" />
+                  <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les types</SelectItem>
-                  <SelectItem value="midterm">Contrôle Intermédiaire</SelectItem>
-                  <SelectItem value="final">Examen Final</SelectItem>
-                  <SelectItem value="quiz">Quiz</SelectItem>
-                  <SelectItem value="assignment">Devoir</SelectItem>
-                  <SelectItem value="other">Autre</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                  <SelectItem value="midterm">{tx("screens.common.controleIntermediaire")}</SelectItem>
+                  <SelectItem value="final">{tx("screens.common.examenFinal")}</SelectItem>
+                  <SelectItem value="quiz">{tx("screens.common.quiz")}</SelectItem>
+                  <SelectItem value="assignment">{tx("screens.common.devoir")}</SelectItem>
+                  <SelectItem value="other">{tx("screens.common.autre")}</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -257,10 +258,10 @@ export function ExamSchedules({
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -271,7 +272,7 @@ export function ExamSchedules({
               )}
 
               <div>
-                <Label htmlFor="start-date">Date début</Label>
+                <Label htmlFor="start-date">{tx("screens.common.dateDebut2")}</Label>
                 <Input
                   id="start-date"
                   type="date"
@@ -284,7 +285,7 @@ export function ExamSchedules({
               </div>
 
               <div>
-                <Label htmlFor="end-date">Date fin</Label>
+                <Label htmlFor="end-date">{tx("screens.common.dateFin2")}</Label>
                 <Input
                   id="end-date"
                   type="date"
@@ -319,33 +320,33 @@ export function ExamSchedules({
                           <h3 className="text-lg font-semibold text-gray-900">{exam.examName}</h3>
                           <Badge variant={examType.variant}>{examType.label}</Badge>
                           {status === 'today' && (
-                            <Badge variant="default" className="bg-emerald-600">Aujourd'hui</Badge>
+                            <Badge variant="default" className="bg-emerald-600">{tx("screens.common.aujourdHui")}</Badge>
                           )}
                           {status === 'upcoming' && (
-                            <Badge variant="outline" className="border-blue-500 text-blue-600">À venir</Badge>
+                            <Badge variant="outline" className="border-blue-500 text-blue-600">{tx("screens.common.aVenir")}</Badge>
                           )}
                           {status === 'past' && (
-                            <Badge variant="outline" className="border-gray-400 text-gray-500">Passé</Badge>
+                            <Badge variant="outline" className="border-gray-400 text-gray-500">{tx("screens.parent.components.academic.examSchedules.passe")}</Badge>
                           )}
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                           <div className="flex items-center gap-2 text-sm text-gray-600">
                             <BookOpen className="h-4 w-4 text-gray-400" />
-                            <span className="font-medium">Cours:</span>
+                            <span className="font-medium">{tx("screens.common.cours2")}</span>
                             <span>{exam.courseName}</span>
                           </div>
 
                           <div className="flex items-center gap-2 text-sm text-gray-600">
                             <User className="h-4 w-4 text-gray-400" />
-                            <span className="font-medium">Enfant:</span>
+                            <span className="font-medium">{tx("screens.common.enfant")}</span>
                             <span>{exam.childName}</span>
                           </div>
 
                           {exam.examDate && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <Calendar className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Date:</span>
+                              <span className="font-medium">{tx("screens.common.date2")}</span>
                               <span>{format(examDate, 'EEEE d MMMM yyyy', { locale: fr })}</span>
                             </div>
                           )}
@@ -353,7 +354,7 @@ export function ExamSchedules({
                           {exam.examTime && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <Clock className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Heure:</span>
+                              <span className="font-medium">{tx("screens.common.heure")}</span>
                               <span>{exam.examTime}</span>
                             </div>
                           )}
@@ -361,7 +362,7 @@ export function ExamSchedules({
                           {exam.duration && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <Clock className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Durée:</span>
+                              <span className="font-medium">{tx("screens.common.duree2")}</span>
                               <span>{formatDuration(exam.duration)}</span>
                             </div>
                           )}
@@ -369,7 +370,7 @@ export function ExamSchedules({
                           {exam.location && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <MapPin className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Lieu:</span>
+                              <span className="font-medium">{tx("screens.parent.components.academic.examSchedules.lieu")}</span>
                               <span>{exam.location}</span>
                             </div>
                           )}
@@ -377,7 +378,7 @@ export function ExamSchedules({
                           {exam.academicYearName && (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                               <GraduationCap className="h-4 w-4 text-gray-400" />
-                              <span className="font-medium">Année académique:</span>
+                              <span className="font-medium">{tx("screens.parent.components.academic.examSchedules.anneeAcademique")}</span>
                               <span>{exam.academicYearName}</span>
                             </div>
                           )}

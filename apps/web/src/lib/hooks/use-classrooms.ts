@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from '@/lib/api-utils';
@@ -71,7 +72,7 @@ export function useClassrooms(params: ClassroomsQueryParams = {}) {
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des salles de classe");
+        throw new Error(tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();
@@ -102,7 +103,7 @@ export function useClassroom(id: string, includeReservations = false) {
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération de la salle de classe");
+        throw new Error(tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaRecuperationDe"));
       }
 
       return response.json();
@@ -127,7 +128,7 @@ export function useCreateClassroom() {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || "Erreur lors de la création de la salle de classe");
+        throw new Error(error.message || tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaCreationDe"));
       }
 
       return response.json();
@@ -154,14 +155,14 @@ export function useUpdateClassroom() {
     }): Promise<ClassroomResponse> => {
       // Ensure data is not empty and is a valid object
       if (!data || (typeof data === 'object' && Object.keys(data).length === 0)) {
-        throw new Error("Aucune donnée à mettre à jour");
+        throw new Error(tx("screens.lib.hooks.useClassrooms.aucuneDonneeAMettreAJour"));
       }
 
       const body = JSON.stringify(data);
 
       // Ensure body is not empty
       if (!body || body === '{}' || body === 'null' || body === 'undefined') {
-        throw new Error("Le corps de la requête ne peut pas être vide");
+        throw new Error(tx("screens.lib.hooks.useClassrooms.leCorpsDeLaRequeteNe"));
       }
 
       const response = await fetch(`/api/v1/classrooms/${id}`, {
@@ -172,13 +173,13 @@ export function useUpdateClassroom() {
       });
 
       if (!response.ok) {
-        let errorMessage = "Erreur lors de la mise à jour de la salle de classe";
+        let errorMessage = tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaMiseA");
         try {
         const error = await response.json();
           errorMessage = error.message || error.error || errorMessage;
         } catch {
           // If response is not JSON, use status text
-          errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -207,13 +208,13 @@ export function useDeleteClassroom() {
       });
 
       if (!response.ok) {
-        let errorMessage = "Erreur lors de la suppression de la salle de classe";
+        let errorMessage = tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaSuppressionDe");
         try {
         const error = await response.json();
           errorMessage = error.message || error.error || errorMessage;
         } catch {
           // If response is not JSON, use status text
-          errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+          errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
         }
         throw new Error(errorMessage);
       }
@@ -251,7 +252,7 @@ export function useAvailableClassrooms(startDatetime?: Date, endDatetime?: Date)
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des salles disponibles");
+        throw new Error(tx("screens.lib.hooks.useClassrooms.erreurLorsDeLaRecuperationDes2"));
       }
 
       return response.json();
@@ -277,7 +278,7 @@ export function useClassroomStats() {
       );
 
       if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des statistiques");
+        throw new Error(tx("screens.common.erreurLorsDeLaRecuperationDes2"));
       }
 
       const data: ClassroomsResponse = await response.json();

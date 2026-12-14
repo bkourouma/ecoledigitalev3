@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -90,10 +91,10 @@ const AttendancePage = () => {
 
   const getStatusLabel = (status: string) => {
     const statuses: Record<string, string> = {
-      scheduled: 'Programmé',
-      in_progress: 'En cours',
-      completed: 'Terminé',
-      cancelled: 'Annulé',
+      scheduled: tx("screens.common.programme"),
+      in_progress: tx("screens.common.enCours"),
+      completed: tx("screens.common.termine"),
+      cancelled: tx("screens.common.annule"),
     };
     return statuses[status] || status;
   };
@@ -200,10 +201,10 @@ const AttendancePage = () => {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div className="flex-1 min-w-0">
           <h1 className="font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Gestion des Présences
+            {tx("screens.gDashboard.attendance.page.gestionDesPresences")}
           </h1>
           <p className="text-muted-foreground sm:mt-2 whitespace-nowrap text-sm md:text-base">
-            Gérez les sessions de cours et enregistrez les présences des étudiants
+            {tx("screens.gDashboard.attendance.page.gerezLesSessionsDeCoursEt")}
           </p>
         </div>
         <Button
@@ -211,7 +212,7 @@ const AttendancePage = () => {
           className="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouvelle Session
+          {tx("screens.gDashboard.attendance.page.nouvelleSession")}
         </Button>
       </div>
 
@@ -222,7 +223,7 @@ const AttendancePage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total sessions
+                  {tx("screens.gDashboard.attendance.page.totalSessions")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{sessions.length}</p>
               </div>
@@ -236,7 +237,7 @@ const AttendancePage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Sessions terminées
+                  {tx("screens.gDashboard.attendance.page.sessionsTerminees")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {sessions.filter((s: any) => s.status === 'completed').length}
@@ -252,7 +253,7 @@ const AttendancePage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  En cours
+                  {tx("screens.common.enCours")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {sessions.filter((s: any) => s.status === 'in_progress').length}
@@ -268,7 +269,7 @@ const AttendancePage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Programmées
+                  {tx("screens.common.programmees")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {sessions.filter((s: any) => s.status === 'scheduled').length}
@@ -290,7 +291,7 @@ const AttendancePage = () => {
             <div className="relative flex-1 min-w-0">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par classe, cours ou enseignant..."
+                placeholder={tx("screens.gDashboard.attendance.page.rechercherParClasseCoursOuEnseignant")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 pr-10 h-11 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 w-full"
@@ -312,14 +313,14 @@ const AttendancePage = () => {
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger className="h-11 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 w-full">
                     <Filter className="h-4 w-4 mr-2 text-gray-400 flex-shrink-0" />
-                    <SelectValue placeholder="Filtrer par statut" />
+                    <SelectValue placeholder={tx("screens.common.filtrerParStatut")} />
                   </SelectTrigger>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="all">Tous les statuts</SelectItem>
-                    <SelectItem value="scheduled">Programmé</SelectItem>
-                    <SelectItem value="in_progress">En cours</SelectItem>
-                    <SelectItem value="completed">Terminé</SelectItem>
-                    <SelectItem value="cancelled">Annulé</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                    <SelectItem value="scheduled">{tx("screens.common.programme")}</SelectItem>
+                    <SelectItem value="in_progress">{tx("screens.common.enCours")}</SelectItem>
+                    <SelectItem value="completed">{tx("screens.common.termine")}</SelectItem>
+                    <SelectItem value="cancelled">{tx("screens.common.annule")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -329,10 +330,10 @@ const AttendancePage = () => {
                 <Select value={classFilter} onValueChange={setClassFilter}>
                   <SelectTrigger className="h-11 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 w-full">
                     <BookOpen className="h-4 w-4 mr-2 text-gray-400 flex-shrink-0" />
-                    <SelectValue placeholder="Filtrer par classe" />
+                    <SelectValue placeholder={tx("screens.common.filtrerParClasse")} />
                   </SelectTrigger>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="all">Toutes les classes</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                     {classes.map((cls: any) => (
                       <SelectItem key={cls.id} value={cls.id}>
                         <span className="truncate block">{cls.name} ({cls.code})</span>
@@ -347,10 +348,10 @@ const AttendancePage = () => {
                 <Select value={teacherFilter} onValueChange={setTeacherFilter}>
                   <SelectTrigger className="h-11 border-gray-200 focus:border-emerald-500 focus:ring-emerald-500 w-full">
                     <User className="h-4 w-4 mr-2 text-gray-400 flex-shrink-0" />
-                    <SelectValue placeholder="Filtrer par enseignant" />
+                    <SelectValue placeholder={tx("screens.common.filtrerParEnseignant")} />
                   </SelectTrigger>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                    <SelectItem value="all">Tous les enseignants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnseignants")}</SelectItem>
                     {teachers.map((teacher: any) => (
                       <SelectItem key={teacher.id} value={teacher.id}>
                         <span className="truncate block">{teacher.firstName} {teacher.lastName}</span>
@@ -365,7 +366,7 @@ const AttendancePage = () => {
             <div className="flex items-center justify-center lg:justify-start text-sm text-foreground/80 whitespace-nowrap">
               <span className="font-medium">{filteredSessions.length}</span>
               <span className="ml-1">
-                {filteredSessions.length === 1 ? 'session trouvée' : 'sessions trouvées'}
+                {filteredSessions.length === 1 ? tx("screens.gDashboard.attendance.page.sessionTrouvee") : tx("screens.gDashboard.attendance.page.sessionsTrouvees")}
               </span>
             </div>
           </div>
@@ -381,13 +382,13 @@ const AttendancePage = () => {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-sm sm:text-base text-muted-foreground mt-2 break-words">
-                  Impossible de charger les sessions. Vérifiez votre connexion.
+                  {tx("screens.gDashboard.attendance.page.impossibleDeChargerLesSessionsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()} className="w-full sm:w-auto">
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -402,7 +403,7 @@ const AttendancePage = () => {
               <div className="bg-gradient-to-br from-emerald-100 to-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
               </div>
-              <p className="text-foreground/80 text-base sm:text-lg px-4">Chargement des sessions...</p>
+              <p className="text-foreground/80 text-base sm:text-lg px-4">{tx("screens.gDashboard.attendance.page.chargementDesSessions")}</p>
             </div>
           </CardContent>
         </Card>
@@ -423,16 +424,16 @@ const AttendancePage = () => {
                       {session.className}
                     </h3>
                     <p className="text-white/90 text-sm mt-1 break-words">
-                      {session.courseName || 'Cours non défini'}
+                      {session.courseName || tx("screens.common.coursNonDefini")}
                     </p>
                   </div>
 
                   <div className="space-y-2 mb-4">
                     <p className="text-white/90 text-sm break-words">
-                      <span className="font-medium">Enseignant:</span> {session.teacherName || 'Non défini'}
+                      <span className="font-medium">{tx("screens.common.enseignant2")}</span> {session.teacherName || tx("screens.common.nonDefini")}
                     </p>
                     <p className="text-white/90 text-sm break-words">
-                      <span className="font-medium">Statut:</span> {getStatusLabel(session.status)}
+                      <span className="font-medium">{tx("screens.common.statut2")}</span> {getStatusLabel(session.status)}
                     </p>
                     <p className="text-white/90 text-sm flex items-center flex-wrap">
                       <Calendar className="w-4 h-4 mr-1 flex-shrink-0" />
@@ -440,7 +441,7 @@ const AttendancePage = () => {
                     </p>
                     <p className="text-white/90 text-sm flex items-center flex-wrap">
                       <Clock className="w-4 h-4 mr-1 flex-shrink-0" />
-                      <span className="break-words">{session.sessionTime || 'Heure non définie'} ({session.durationMinutes || 0} min)</span>
+                      <span className="break-words">{txn("screens.gDashboard.attendance.page.min", { value: session.sessionTime || tx("screens.gDashboard.attendance.page.heureNonDefinie"), value2: session.durationMinutes || 0 })}</span>
                     </p>
                     {session.classroom && (
                       <p className="text-white/90 text-sm flex items-center flex-wrap">
@@ -449,7 +450,7 @@ const AttendancePage = () => {
                       </p>
                     )}
                     <p className="text-white/90 text-sm break-words">
-                      <span className="font-medium">Présences prises:</span> {session.attendanceTaken ? 'Oui' : 'Non'}
+                      <span className="font-medium">{tx("screens.gDashboard.attendance.page.presencesPrises")}</span> {session.attendanceTaken ? tx("screens.common.oui") : tx("screens.common.non")}
                     </p>
                   </div>
 
@@ -462,10 +463,10 @@ const AttendancePage = () => {
                         e.stopPropagation();
                         handleViewSession(session);
                       }}
-                      title="Voir les détails"
+                      title={tx("screens.common.voirLesDetails")}
                     >
                       <Eye className="w-4 h-4 mr-1" />
-                      Voir
+                      {tx("screens.common.voir")}
                     </Button>
                     <Button
                       variant="secondary"
@@ -476,7 +477,7 @@ const AttendancePage = () => {
                         handleExportIndividualSession(session, 'pdf');
                       }}
                       disabled={exportingSession === session.id}
-                      title="Exporter en PDF"
+                      title={tx("screens.common.exporterEnPdf")}
                     >
                       {exportingSession === session.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -493,7 +494,7 @@ const AttendancePage = () => {
                         handleExportIndividualSession(session, 'excel');
                       }}
                       disabled={exportingSession === session.id}
-                      title="Exporter en Excel"
+                      title={tx("screens.common.exporterEnExcel")}
                     >
                       {exportingSession === session.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -522,9 +523,9 @@ const AttendancePage = () => {
                 <Calendar className="h-8 w-8 sm:h-10 sm:w-10 text-emerald-600" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">Aucune session trouvée</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">{tx("screens.gDashboard.attendance.page.aucuneSessionTrouvee")}</h3>
                 <p className="text-sm sm:text-base text-foreground/80 break-words">
-                  Commencez par créer votre première session de présence
+                  {tx("screens.gDashboard.attendance.page.commencezParCreerVotrePremiereSession")}
                 </p>
               </div>
               <Button
@@ -532,7 +533,7 @@ const AttendancePage = () => {
                 className="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer une session
+                {tx("screens.gDashboard.attendance.page.creerUneSession")}
               </Button>
             </div>
           </CardContent>
@@ -548,9 +549,9 @@ const AttendancePage = () => {
                 <Search className="h-8 w-8 sm:h-10 sm:w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-sm sm:text-base text-foreground/80 break-words">
-                  Aucune session ne correspond à vos critères de recherche
+                  {tx("screens.gDashboard.attendance.page.aucuneSessionNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -565,14 +566,14 @@ const AttendancePage = () => {
                   className="border-gray-300 hover:bg-gray-50 w-full sm:w-auto"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer les filtres
+                  {tx("screens.common.effacerLesFiltres")}
                 </Button>
                 <Button
                   onClick={handleCreateNew}
                   className="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white w-full sm:w-auto"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle session
+                  {tx("screens.common.nouvelleSession")}
                 </Button>
               </div>
             </div>

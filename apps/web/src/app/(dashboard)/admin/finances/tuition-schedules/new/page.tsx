@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft } from "lucide-react";
@@ -26,23 +27,23 @@ export default function NewTuitionSchedulePage() {
           onClick={() => router.push("/admin/finances/tuition-schedules")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvel Échéancier
+            {tx("screens.gDashboard.admin.finances.tuitionSchedules.new.page.nouvelEcheancier")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez un nouvel échéancier de paiement pour les frais de scolarité
+            {tx("screens.gDashboard.admin.finances.tuitionSchedules.new.page.creezUnNouvelEcheancierDePaiement")}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de l'échéancier</CardTitle>
+          <CardTitle>{tx("screens.gDashboard.admin.finances.tuitionSchedules.new.page.informationsDeLEcheancier")}</CardTitle>
           <CardDescription>
-            Remplissez les informations pour créer un nouvel échéancier de paiement
+            {tx("screens.gDashboard.admin.finances.tuitionSchedules.new.page.remplissezLesInformationsPourCreerUn")}
           </CardDescription>
         </CardHeader>
         <CardContent>

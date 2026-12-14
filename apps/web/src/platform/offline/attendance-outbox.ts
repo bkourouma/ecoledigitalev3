@@ -17,6 +17,7 @@
  * Aucune règle métier ici : le serveur décide (appartenance au roster, statuts valides, fenêtre de correction, conflits).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { attendanceSyncBatchSchema, type AttendanceSyncBatch, type AttendanceSyncResultDto } from "@ecoledigitale/contracts/v2/attendance";
 import type { ObjectStore, OfflineDb } from "./idb";
 
@@ -115,7 +116,7 @@ const MAX_CLOCK_OFFSET_MS = 86_400_000;
 
 export class OutboxUnavailableError extends Error {
   constructor() {
-    super("Aucun utilisateur identifié : la file hors ligne est indisponible.");
+    super(tx("screens.platform.offline.attendanceOutbox.aucunUtilisateurIdentifieLaFileHors"));
     this.name = "OutboxUnavailableError";
   }
 }

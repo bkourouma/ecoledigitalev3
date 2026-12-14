@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -84,8 +85,8 @@ export default function EditProfessionalSemestrePage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!libelle.trim()) return setError("Le libellé est requis.");
-    if (selectedIds.length === 0) return setError("Sélectionnez au moins une UE.");
+    if (!libelle.trim()) return setError(tx("screens.professionnel.admin.semestres.pId.edit.page.leLibelleEstRequis"));
+    if (selectedIds.length === 0) return setError(tx("screens.professionnel.admin.semestres.pId.edit.page.selectionnezAuMoinsUneUe"));
 
     try {
       await updateMut.mutateAsync({
@@ -94,7 +95,7 @@ export default function EditProfessionalSemestrePage() {
       });
       router.push(LIST_URL);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la mise à jour du semestre.");
+      setError(err?.message ?? tx("screens.professionnel.admin.semestres.pId.edit.page.erreurLorsDeLaMiseA"));
     }
   }
 
@@ -104,7 +105,7 @@ export default function EditProfessionalSemestrePage() {
     return (
       <div className="max-w-4xl mx-auto p-6">
         <div className="flex items-center gap-2 text-muted-foreground py-16 justify-center">
-          <Loader2 className="h-5 w-5 animate-spin" /> Chargement du semestre…
+          <Loader2 className="h-5 w-5 animate-spin" /> {tx("screens.common.chargementDuSemestre")}
         </div>
       </div>
     );
@@ -115,11 +116,11 @@ export default function EditProfessionalSemestrePage() {
       <div className="max-w-4xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex items-center gap-2 text-red-600">
           <AlertCircle className="h-5 w-5" />
-          {(semestreQuery.error as Error)?.message ?? "Semestre introuvable."}
+          {(semestreQuery.error as Error)?.message ?? tx("screens.common.semestreIntrouvable")}
         </div>
       </div>
     );
@@ -131,15 +132,14 @@ export default function EditProfessionalSemestrePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier le semestre
+            {tx("screens.professionnel.admin.semestres.pId.edit.page.modifierLeSemestre")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Classe : <span className="font-medium">{detail.filiere_nom ?? "—"}</span> (non
-            modifiable)
+            {tx("screens.common.classe4")} <span className="font-medium">{detail.filiere_nom ?? "—"}</span> {tx("screens.professionnel.admin.semestres.pId.edit.page.nonModifiable")}
           </p>
         </div>
       </div>
@@ -153,15 +153,15 @@ export default function EditProfessionalSemestrePage() {
       <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl mx-auto w-full">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations du semestre</CardTitle>
+            <CardTitle>{tx("screens.professionnel.admin.semestres.pId.edit.page.informationsDuSemestre")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="space-y-1.5 md:max-w-sm">
-              <label className="text-sm font-medium">Libellé</label>
+              <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
               <Input
                 value={libelle}
                 onChange={(e) => setLibelle(e.target.value)}
-                placeholder="Ex. : Semestre 1"
+                placeholder={tx("screens.common.exSemestre1")}
               />
             </div>
           </CardContent>
@@ -170,11 +170,10 @@ export default function EditProfessionalSemestrePage() {
         <Card className="shadow-lg">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle>UE du semestre</CardTitle>
+              <CardTitle>{tx("screens.professionnel.admin.semestres.pId.edit.page.ueDuSemestre")}</CardTitle>
               {ues.length > 0 && (
                 <span className="text-sm text-muted-foreground">
-                  {selectedIds.length} / {ues.length} UE · {totalUv} crédit
-                  {totalUv > 1 ? "s" : ""}
+                  {txn("screens.professionnel.admin.semestres.pId.edit.page.ueCredit", { selectedIdsLength: selectedIds.length, uesLength: ues.length, totalUv, value: totalUv > 1 ? "s" : "" })}
                 </span>
               )}
             </div>
@@ -182,11 +181,11 @@ export default function EditProfessionalSemestrePage() {
           <CardContent>
             {ueQuery.isLoading ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
-                <Loader2 className="h-4 w-4 animate-spin" /> Chargement des UE…
+                <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargementDesUe")}
               </div>
             ) : ues.length === 0 ? (
               <p className="text-sm text-muted-foreground py-4">
-                Aucune UE disponible pour cette classe.
+                {tx("screens.professionnel.admin.semestres.pId.edit.page.aucuneUeDisponiblePourCetteClasse")}
               </p>
             ) : (
               <div className="overflow-x-auto">
@@ -199,12 +198,12 @@ export default function EditProfessionalSemestrePage() {
                           className="h-4 w-4 accent-indigo-600 cursor-pointer"
                           checked={allChecked}
                           onChange={toggleAll}
-                          aria-label="Tout sélectionner"
+                          aria-label={tx("screens.common.toutSelectionner")}
                         />
                       </th>
-                      <th className="py-2 pr-3">Code</th>
+                      <th className="py-2 pr-3">{tx("screens.common.code")}</th>
                       <th className="py-2 pr-3">UE</th>
-                      <th className="py-2 pr-3">Crédits</th>
+                      <th className="py-2 pr-3">{tx("screens.common.credits2")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -221,7 +220,7 @@ export default function EditProfessionalSemestrePage() {
                             checked={!!selected[u.id]}
                             onChange={() => toggle(u.id)}
                             onClick={(e) => e.stopPropagation()}
-                            aria-label={`Sélectionner ${u.libelle}`}
+                            aria-label={tx("screens.common.selectionner2", { libelle: u.libelle })}
                           />
                         </td>
                         <td className="py-2 pr-3 font-mono text-xs">{u.code}</td>
@@ -243,16 +242,16 @@ export default function EditProfessionalSemestrePage() {
             onClick={() => router.push(LIST_URL)}
             disabled={saving}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button type="submit" disabled={saving}>
             {saving ? (
               <span className="flex items-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement…
+                {tx("screens.common.enregistrement2")}
               </span>
             ) : (
-              "Enregistrer"
+              tx("screens.common.enregistrer")
             )}
           </Button>
         </div>

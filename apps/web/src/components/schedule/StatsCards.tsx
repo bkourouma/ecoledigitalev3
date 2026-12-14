@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -51,7 +52,7 @@ export function StatsCards({ stats }: StatsCardsProps) {
   };
 
   const formatDate = (dateString: string): string => {
-    if (!dateString) return "Non défini";
+    if (!dateString) return tx("screens.common.nonDefini");
     return new Date(dateString).toLocaleDateString(formatLocale(), {
       year: 'numeric',
       month: 'long',
@@ -90,13 +91,13 @@ export function StatsCards({ stats }: StatsCardsProps) {
         >
           <Card className="bg-card border-border">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Total Sessions</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.common.totalSessions")}</CardTitle>
               <CalendarIcon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{stats.total_sessions}</div>
               <p className="text-xs text-muted-foreground">
-                Sessions programmées
+                {tx("screens.components.schedule.statsCards.sessionsProgrammees")}
               </p>
             </CardContent>
           </Card>
@@ -110,13 +111,13 @@ export function StatsCards({ stats }: StatsCardsProps) {
         >
           <Card className="bg-card border-border">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Total Cours</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.components.schedule.statsCards.totalCours")}</CardTitle>
               <BookOpen className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{stats.total_courses}</div>
               <p className="text-xs text-muted-foreground">
-                Matières différentes
+                {tx("screens.components.schedule.statsCards.matieresDifferentes")}
               </p>
             </CardContent>
           </Card>
@@ -130,13 +131,13 @@ export function StatsCards({ stats }: StatsCardsProps) {
         >
           <Card className="bg-card border-border">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Total Heures</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.common.totalHeures")}</CardTitle>
               <Clock className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-foreground">{Math.round(stats.total_hours)}</div>
               <p className="text-xs text-muted-foreground">
-                Heures de cours
+                {tx("screens.components.schedule.statsCards.heuresDeCours")}
               </p>
             </CardContent>
           </Card>
@@ -150,7 +151,7 @@ export function StatsCards({ stats }: StatsCardsProps) {
         >
           <Card className="bg-card border-border">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-foreground">Taux de Réalisation</CardTitle>
+              <CardTitle className="text-sm font-medium text-foreground">{tx("screens.components.schedule.statsCards.tauxDeRealisation")}</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -173,23 +174,23 @@ export function StatsCards({ stats }: StatsCardsProps) {
             <CardHeader>
               <CardTitle className="flex items-center text-foreground">
                 <CalendarIcon className="h-5 w-5 mr-2 text-foreground" />
-                Période Académique
+                {tx("screens.components.schedule.statsCards.periodeAcademique")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-foreground">Début:</span>
+                <span className="text-sm font-medium text-foreground">{tx("screens.common.debut2")}</span>
                 <span className="text-sm text-muted-foreground">{formatDate(stats.first_session)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-foreground">Fin:</span>
+                <span className="text-sm font-medium text-foreground">{tx("screens.common.fin")}</span>
                 <span className="text-sm text-muted-foreground">{formatDate(stats.last_session)}</span>
               </div>
               <div className="border-t border-border pt-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-foreground">Durée:</span>
+                  <span className="text-sm font-medium text-foreground">{tx("screens.common.duree2")}</span>
                   <span className="text-sm text-muted-foreground">
-                    {getWeeksDuration()} semaine{getWeeksDuration() > 1 ? 's' : ''}
+                    {txn("screens.components.schedule.statsCards.semaine", { getWeeksDuration: getWeeksDuration(), value: getWeeksDuration() > 1 ? 's' : '' })}
                   </span>
                 </div>
               </div>
@@ -207,35 +208,35 @@ export function StatsCards({ stats }: StatsCardsProps) {
             <CardHeader>
               <CardTitle className="flex items-center text-foreground">
                 <TrendingUp className="h-5 w-5 mr-2 text-foreground" />
-                État des Sessions
+                {tx("screens.components.schedule.statsCards.etatDesSessions")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex justify-between items-center">
                 <div className="flex items-center space-x-2">
                   <CheckCircle2 className="h-4 w-4 text-primary" />
-                  <span className="text-sm text-foreground">Terminées</span>
+                  <span className="text-sm text-foreground">{tx("screens.common.terminees")}</span>
                 </div>
                 <Badge variant="success">{stats.completed_sessions}</Badge>
               </div>
               <div className="flex justify-between items-center">
                 <div className="flex items-center space-x-2">
                   <XCircle className="h-4 w-4 text-destructive" />
-                  <span className="text-sm text-foreground">Annulées</span>
+                  <span className="text-sm text-foreground">{tx("screens.common.annulees")}</span>
                 </div>
                 <Badge variant="destructive">{stats.cancelled_sessions}</Badge>
               </div>
               <div className="flex justify-between items-center">
                 <div className="flex items-center space-x-2">
                   <AlertTriangle className="h-4 w-4 text-primary" />
-                  <span className="text-sm text-foreground">Programmées</span>
+                  <span className="text-sm text-foreground">{tx("screens.common.programmees")}</span>
                 </div>
                 <Badge variant="default">{getScheduledSessions()}</Badge>
               </div>
               {getCancellationRate() > 0 && (
                 <div className="border-t border-border pt-4">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-foreground">Taux d'annulation:</span>
+                    <span className="text-foreground">{tx("screens.components.schedule.statsCards.tauxDAnnulation")}</span>
                     <span className="font-medium text-destructive">{getCancellationRate()}%</span>
                   </div>
                 </div>

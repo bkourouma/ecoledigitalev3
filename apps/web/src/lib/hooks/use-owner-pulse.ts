@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -29,7 +30,7 @@ export function useOwnerPulse(anneeScolaire?: string) {
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "Impossible de charger les indicateurs"
+          (err as { message?: string }).message || tx("screens.lib.hooks.useOwnerPulse.impossibleDeChargerLesIndicateurs")
         );
       }
       return res.json();

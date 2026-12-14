@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -78,13 +79,13 @@ export default function CommissionsAPayerPage() {
   const reste = useMemo(() => lignes.reduce((s, l) => s + l.commission, 0), [lignes]);
 
   const commercialOptions = [
-    { value: TOUS, label: "Tous les commerciaux" },
+    { value: TOUS, label: tx("screens.common.tousLesCommerciaux") },
     ...(commerciauxQuery.data ?? []).map((c) => ({ value: c.id, label: c.nom })),
   ];
 
   const nomCommercial =
     commercialId === TOUS
-      ? "Tous les commerciaux"
+      ? tx("screens.common.tousLesCommerciaux")
       : ((commerciauxQuery.data ?? []).find((c) => c.id === commercialId)?.nom ?? "—");
 
   // Pagination côté client : la liste est déjà chargée en entier.
@@ -130,8 +131,7 @@ export default function CommissionsAPayerPage() {
       setRetour({
         kind: "ok",
         text:
-          `${r.reglees} ligne(s) marquée(s) payée(s) — ${fcfa(r.montant)}.` +
-          (r.ignorees > 0 ? ` ${r.ignorees} déjà réglée(s), ignorée(s).` : ""),
+          tx("screens.professionnel.admin.prospection.commissions.historique.page.ligneSMarqueeSPayeeS", { reglees: r.reglees, montant: fcfa(r.montant), value: (r.ignorees > 0 ? (" " + tx("screens.professionnel.admin.prospection.commissions.historique.page.dejaRegleeSIgnoreeS", { ignorees: r.ignorees })) : "") }),
       });
     } catch (error) {
       setRetour({ kind: "warn", text: (error as Error).message });
@@ -147,10 +147,10 @@ export default function CommissionsAPayerPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <History className="h-7 w-7 text-indigo-500" />
-            Commissions à payer
+            {tx("screens.common.commissionsAPayer")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Une ligne par commission restant à payer. Cochez celles que vous réglez, puis validez.
+            {tx("screens.professionnel.admin.prospection.commissions.historique.page.uneLigneParCommissionRestantA")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -169,7 +169,7 @@ export default function CommissionsAPayerPage() {
           <Link href="/professionnel/admin/prospection/commissions/historique/payees">
             <Button variant="outline">
               <History className="h-4 w-4 mr-2" />
-              Historique
+              {tx("screens.common.historique")}
             </Button>
           </Link>
         </div>
@@ -178,13 +178,13 @@ export default function CommissionsAPayerPage() {
       <Card className="shadow-sm">
         <CardContent className="p-4">
           <label className="flex flex-col gap-1 text-sm max-w-md">
-            <span className="text-muted-foreground">Commercial</span>
+            <span className="text-muted-foreground">{tx("screens.common.commercial")}</span>
             <SearchableSelect
               value={commercialId}
               onChange={changeFiltre(setCommercialId)}
               icon={<UserRound className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les commerciaux"
-              searchPlaceholder="Rechercher un commercial…"
+              placeholder={tx("screens.common.tousLesCommerciaux")}
+              searchPlaceholder={tx("screens.common.rechercherUnCommercial")}
               options={commercialOptions}
             />
           </label>
@@ -195,14 +195,14 @@ export default function CommissionsAPayerPage() {
           impayées, donc « acquis » et « reste à payer » diraient le même chiffre. */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Carte
-          label="Reste à payer"
+          label={tx("screens.common.resteAPayer")}
           valeur={fcfa(reste)}
-          hint={`${lignes.length} commission(s) en attente`}
+          hint={tx("screens.professionnel.admin.prospection.commissions.historique.page.commissionSEnAttente", { lignesLength: lignes.length })}
           icone={<AlertCircle className="h-5 w-5" />}
           alerte={reste > 0}
         />
         <Carte
-          label="Commerciaux concernés"
+          label={tx("screens.professionnel.admin.prospection.commissions.historique.page.commerciauxConcernes")}
           valeur={String(new Set(lignes.map((l) => l.commercial_id)).size)}
           icone={<UserRound className="h-5 w-5" />}
         />
@@ -216,9 +216,9 @@ export default function CommissionsAPayerPage() {
             <BadgeCheck className="h-5 w-5 shrink-0 text-amber-500" />
             <p className="text-sm">
               <span className="font-semibold text-amber-600">
-                {lignes.length} commission(s) en attente
+                {txn("screens.professionnel.admin.prospection.commissions.historique.page.commissionSEnAttente", { lignesLength: lignes.length })}
               </span>{" "}
-              <span className="text-muted-foreground">— {fcfa(reste)} à régler</span>
+              <span className="text-muted-foreground">{txn("screens.professionnel.admin.prospection.commissions.historique.page.aRegler", { reste: fcfa(reste) })}</span>
             </p>
             <Button
               className="ml-auto"
@@ -230,7 +230,7 @@ export default function CommissionsAPayerPage() {
               ) : (
                 <BadgeCheck className="h-4 w-4 mr-2" />
               )}
-              Tout marquer payé ({lignes.length})
+              {txn("screens.professionnel.admin.prospection.commissions.historique.page.toutMarquerPaye", { lignesLength: lignes.length })}
             </Button>
           </CardContent>
         </Card>
@@ -250,15 +250,15 @@ export default function CommissionsAPayerPage() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-500">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{erreur.message ?? "Impossible de charger les commissions."}</p>
+            <p>{erreur.message ?? tx("screens.professionnel.admin.prospection.commissions.historique.page.impossibleDeChargerLesCommissions")}</p>
           </CardContent>
         </Card>
       ) : (
         <Card>
           <CardContent className="pt-6 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-semibold">Commissions en attente</span>
-              <span className="text-xs text-muted-foreground">{lignes.length} ligne(s)</span>
+              <span className="font-semibold">{tx("screens.professionnel.admin.prospection.commissions.historique.page.commissionsEnAttente")}</span>
+              <span className="text-xs text-muted-foreground">{txn("screens.professionnel.admin.prospection.commissions.historique.page.ligneS", { lignesLength: lignes.length })}</span>
               {selection.length > 0 && (
                 <Button
                   size="sm"
@@ -271,14 +271,14 @@ export default function CommissionsAPayerPage() {
                   ) : (
                     <BadgeCheck className="h-4 w-4 mr-2" />
                   )}
-                  Marquer payé — {selection.length} ligne(s), {fcfa(montantSelection)}
+                  {txn("screens.professionnel.admin.prospection.commissions.historique.page.marquerPayeLigneS", { selectionLength: selection.length, montantSelection: fcfa(montantSelection) })}
                 </Button>
               )}
             </div>
 
             {lignes.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
-                Aucune commission en attente — tout est réglé.
+                {tx("screens.professionnel.admin.prospection.commissions.historique.page.aucuneCommissionEnAttenteToutEst")}
               </p>
             ) : (
               <>
@@ -292,13 +292,13 @@ export default function CommissionsAPayerPage() {
                             checked={toutesCochees}
                             disabled={pageItems.length === 0}
                             onChange={basculeTout}
-                            title="Tout cocher sur cette page"
+                            title={tx("screens.professionnel.admin.prospection.commissions.historique.page.toutCocherSurCettePage")}
                           />
                         </th>
-                        <th className="py-2 pr-3">Date</th>
-                        <th className="py-2 pr-3">Commercial</th>
-                        <th className="py-2 pr-3">Au titre de</th>
-                        <th className="py-2 pr-3 text-right">Commission</th>
+                        <th className="py-2 pr-3">{tx("screens.common.date")}</th>
+                        <th className="py-2 pr-3">{tx("screens.common.commercial")}</th>
+                        <th className="py-2 pr-3">{tx("screens.common.auTitreDe")}</th>
+                        <th className="py-2 pr-3 text-right">{tx("screens.common.commission")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -316,7 +316,7 @@ export default function CommissionsAPayerPage() {
                               type="checkbox"
                               checked={selection.includes(l.payment_id)}
                               onChange={() => bascule(l.payment_id)}
-                              title="Sélectionner"
+                              title={tx("screens.common.selectionner")}
                             />
                           </td>
                           <td className="py-2 pr-3 whitespace-nowrap">{fmtDate(l.paiement_le)}</td>
@@ -335,7 +335,7 @@ export default function CommissionsAPayerPage() {
 
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <span>Lignes par page</span>
+                    <span>{tx("screens.common.lignesParPage")}</span>
                     <Select
                       value={String(pageSize)}
                       onValueChange={(v) => changeFiltre(setPageSize)(Number(v))}
@@ -352,7 +352,7 @@ export default function CommissionsAPayerPage() {
                       </SelectContent>
                     </Select>
                     <span>
-                      {firstIndex + 1}–{firstIndex + pageItems.length} sur {lignes.length}
+                      {txn("screens.common.sur", { value: firstIndex + 1, value2: firstIndex + pageItems.length, lignesLength: lignes.length })}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -364,10 +364,10 @@ export default function CommissionsAPayerPage() {
                       onClick={() => setPage(currentPage - 1)}
                     >
                       <ChevronLeft className="h-4 w-4 mr-1" />
-                      Précédent
+                      {tx("screens.common.precedent")}
                     </Button>
                     <span className="text-sm text-muted-foreground whitespace-nowrap">
-                      Page {currentPage} / {totalPages}
+                      {txn("screens.common.page2", { currentPage, totalPages })}
                     </span>
                     <Button
                       variant="outline"
@@ -376,7 +376,7 @@ export default function CommissionsAPayerPage() {
                       disabled={currentPage >= totalPages}
                       onClick={() => setPage(currentPage + 1)}
                     >
-                      Suivant
+                      {tx("screens.common.suivant")}
                       <ChevronRight className="h-4 w-4 ml-1" />
                     </Button>
                   </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import {
   LayoutDashboard,
@@ -73,7 +74,7 @@ import { isAdminRole } from '@/lib/role-landing';
 // « Home » (/) a été retiré du menu : la page d'accueil communautaire faisait
 // doublon avec le tableau de bord, qui est désormais le point d'entrée unique.
 const navigationItems = [
-  { icon: LayoutDashboard, label: 'Tableau de bord', href: '/tableau-de-bord' as const },
+  { icon: LayoutDashboard, get label() { return tx("screens.common.tableauDeBord2"); }, href: '/tableau-de-bord' as const },
 ];
 
 type OwnerMenuLink = { icon: LucideIcon; label: string; href: string };
@@ -153,20 +154,20 @@ const ownerMenuSections: OwnerMenuSection[] = [
   {
     // Porte d'entrée de l'espace : pas d'intertitre, elle se suffit.
     label: null,
-    items: [{ icon: BarChart3, label: 'Tableau de bord', href: '/owner/dashboard' }],
+    items: [{ icon: BarChart3, get label() { return tx("screens.common.tableauDeBord2"); }, href: '/owner/dashboard' }],
   },
   {
-    label: 'Structure académique',
+    get label() { return tx("screens.common.structureAcademique"); },
     items: [
       // Une seule entrée pour « Cycles », « Filières » et « Classes » : l'écran
       // les traite ensemble. Son libellé nomme les trois, pour qu'on le trouve
       // en cherchant n'importe lequel des trois mots.
-      { icon: Layers, label: 'Cycles, filières & classes', href: '/owner/structure' },
-      { icon: Users, label: 'Personnes', href: '/owner/personnes' },
+      { icon: Layers, get label() { return tx("screens.common.cyclesFilieresClasses"); }, href: '/owner/structure' },
+      { icon: Users, get label() { return tx("screens.common.personnes"); }, href: '/owner/personnes' },
     ],
   },
   {
-    label: 'Module professionnel',
+    get label() { return tx("screens.common.moduleProfessionnel"); },
     items: [
       // « Ouvertures » et non « Remplissage » : le propriétaire et son
       // gestionnaire de scolarité doivent désigner la même chose du même mot.
@@ -175,63 +176,63 @@ const ownerMenuSections: OwnerMenuSection[] = [
       // pour qu'on le trouve en cherchant n'importe laquelle.
       {
         icon: BookOpen,
-        label: 'Programme (UE · ECUE · Semestres)',
+        get label() { return tx("screens.common.programmeUeEcueSemestres"); },
         href: '/owner/programme',
       },
-      { icon: Calendar, label: 'Ouvertures, salles & planning', href: '/owner/ouvertures' },
+      { icon: Calendar, get label() { return tx("screens.common.ouverturesSallesPlanning"); }, href: '/owner/ouvertures' },
     ],
   },
   {
-    label: 'Scolarité',
+    get label() { return tx("screens.common.scolarite"); },
     items: [
       {
         icon: ClipboardList,
-        label: 'Inscriptions & effectifs inscrits',
+        get label() { return tx("screens.common.inscriptionsEffectifsInscrits"); },
         href: '/owner/scolarite',
       },
-      { icon: Wallet, label: 'Paiements', href: '/owner/finances' },
-      { icon: DollarSign, label: 'Impayés', href: '/owner/finances/tresorerie' },
+      { icon: Wallet, get label() { return tx("screens.common.paiements"); }, href: '/owner/finances' },
+      { icon: DollarSign, get label() { return tx("screens.common.impayes"); }, href: '/owner/finances/tresorerie' },
     ],
   },
   {
-    label: 'Prospection',
+    get label() { return tx("screens.common.prospection"); },
     items: [
-      { icon: Radar, label: 'Prospection & commissions', href: '/owner/prospection' },
+      { icon: Radar, get label() { return tx("screens.common.prospectionCommissions"); }, href: '/owner/prospection' },
     ],
   },
   {
-    label: 'Suivi & évaluation',
+    get label() { return tx("screens.components.layout.sidebar.suiviEvaluation"); },
     items: [
-      { icon: ClipboardCheck, label: 'Présences', href: '/owner/assiduite' },
-      { icon: FileSpreadsheet, label: 'Notes & bulletins', href: '/owner/pedagogie' },
+      { icon: ClipboardCheck, get label() { return tx("screens.common.presences"); }, href: '/owner/assiduite' },
+      { icon: FileSpreadsheet, get label() { return tx("screens.components.layout.sidebar.notesBulletins"); }, href: '/owner/pedagogie' },
     ],
   },
   {
-    label: 'Documents officiels',
+    get label() { return tx("screens.common.documentsOfficiels"); },
     items: [
       {
         icon: Award,
-        label: 'Attestations, diplômes & signataires',
+        get label() { return tx("screens.common.attestationsDiplomesSignataires"); },
         href: '/owner/documents',
       },
     ],
   },
   {
-    label: 'Rémunération',
+    get label() { return tx("screens.common.remuneration"); },
     items: [
-      { icon: Banknote, label: 'Séances, bulletins & masse salariale', href: '/owner/remuneration' },
+      { icon: Banknote, get label() { return tx("screens.components.layout.sidebar.seancesBulletinsMasseSalariale"); }, href: '/owner/remuneration' },
     ],
   },
   {
     // Le seul bloc sans équivalent administrateur, et il vient en dernier :
     // ce sont des écrans de décision, pas de consultation quotidienne.
-    label: 'Pilotage',
+    get label() { return tx("screens.components.layout.sidebar.pilotage"); },
     items: [
-      { icon: TrendingUp, label: 'Rentabilité', href: '/owner/economie' },
-      { icon: ShieldAlert, label: 'Points de vigilance', href: '/owner/risque' },
-      { icon: UserPlus, label: 'Recrutement', href: '/owner/recrutement' },
-      { icon: FileText, label: 'Rapports', href: '/owner/finances/rapport' },
-      { icon: Shield, label: 'Accès', href: '/owner/acces' },
+      { icon: TrendingUp, get label() { return tx("screens.common.rentabilite"); }, href: '/owner/economie' },
+      { icon: ShieldAlert, get label() { return tx("screens.common.pointsDeVigilance"); }, href: '/owner/risque' },
+      { icon: UserPlus, get label() { return tx("screens.common.recrutement"); }, href: '/owner/recrutement' },
+      { icon: FileText, get label() { return tx("screens.common.rapports"); }, href: '/owner/finances/rapport' },
+      { icon: Shield, get label() { return tx("screens.components.layout.sidebar.acces"); }, href: '/owner/acces' },
     ],
   },
 ];
@@ -256,9 +257,9 @@ function isOwnerLinkActive(pathname: string, href: string): boolean {
 }
 
 const adminQuickMenuItems = [
-  { icon: Shield, label: 'Accès', href: '/owner/acces' as const },
-  { icon: List, label: 'Rôles', href: '/admin/roles' as const },
-  { icon: Users, label: 'Utilisateurs', href: '/admin/utilisateurs' as const },
+  { icon: Shield, get label() { return tx("screens.components.layout.sidebar.acces"); }, href: '/owner/acces' as const },
+  { icon: List, get label() { return tx("screens.common.roles"); }, href: '/admin/roles' as const },
+  { icon: Users, get label() { return tx("screens.common.utilisateurs"); }, href: '/admin/utilisateurs' as const },
 ];
 
 // Core Academic Structure Management
@@ -267,9 +268,9 @@ const adminQuickMenuItems = [
 // « Types de Bilan » et « Matières » sont sortis du menu (les pages restent
 // atteignables par URL) — cf. migration 0095.
 const academicStructureMenuItems = [
-  { icon: GraduationCap, label: 'Cycles', href: '/academic/cycles' as const },
-  { icon: BookOpen, label: 'Filières', href: '/academic/programmes' as const },
-  { icon: Layers, label: 'Classes', href: '/academic/classes' as const },
+  { icon: GraduationCap, get label() { return tx("screens.common.cycles"); }, href: '/academic/cycles' as const },
+  { icon: BookOpen, get label() { return tx("screens.common.filieres"); }, href: '/academic/programmes' as const },
+  { icon: Layers, get label() { return tx("screens.common.classes"); }, href: '/academic/classes' as const },
 ];
 
 // Module Professionnel (Filière → UE → ECUE), découpé en sous-menus dépliants.
@@ -279,13 +280,13 @@ const academicStructureMenuItems = [
 const professionalProgrammeMenuItems = [
   { icon: Layers, label: 'UE', href: '/professionnel/admin/ue' as const },
   { icon: BookOpen, label: 'ECUE', href: '/professionnel/admin/matieres' as const },
-  { icon: CalendarRange, label: 'Semestres', href: '/professionnel/admin/semestres' as const },
+  { icon: CalendarRange, get label() { return tx("screens.common.semestres"); }, href: '/professionnel/admin/semestres' as const },
 ];
 
 const professionalSessionsMenuItems = [
-  { icon: Calendar, label: 'Ouvertures de classe', href: '/professionnel/admin/sessions' as const },
-  { icon: DoorOpen, label: 'Salles de classe', href: '/academic/classrooms' as const },
-  { icon: CalendarClock, label: 'Planning des cours', href: '/professionnel/admin/planning' as const },
+  { icon: Calendar, get label() { return tx("screens.common.ouverturesDeClasse"); }, href: '/professionnel/admin/sessions' as const },
+  { icon: DoorOpen, get label() { return tx("screens.common.sallesDeClasse"); }, href: '/academic/classrooms' as const },
+  { icon: CalendarClock, get label() { return tx("screens.common.planningDesCours"); }, href: '/professionnel/admin/planning' as const },
 ];
 
 // L'argent de l'étudiant se règle ici, au plus près de son inscription :
@@ -294,83 +295,83 @@ const professionalSessionsMenuItems = [
 // L'ancienne page /professionnel/admin/paiements, qui ne facturait que les UE,
 // a été supprimée — elle ignorait inscription, frais annexes et autres frais.
 const professionalStudentsMenuItems = [
-  { icon: Calendar, label: 'Scolarité', href: '/admin/finances/scolarite' as const },
-  { icon: UserPlus, label: 'Inscriptions', href: '/professionnel/admin/inscriptions' as const },
-  { icon: Users, label: 'Étudiants inscrits', href: '/professionnel/admin/inscrits' as const },
-  { icon: Wallet, label: 'Paiements', href: '/admin/finances/student-payments' as const },
+  { icon: Calendar, get label() { return tx("screens.common.scolarite"); }, href: '/admin/finances/scolarite' as const },
+  { icon: UserPlus, get label() { return tx("screens.common.inscriptions"); }, href: '/professionnel/admin/inscriptions' as const },
+  { icon: Users, get label() { return tx("screens.common.etudiantsInscrits"); }, href: '/professionnel/admin/inscrits' as const },
+  { icon: Wallet, get label() { return tx("screens.common.paiements"); }, href: '/admin/finances/student-payments' as const },
 ];
 
 // Prospection : d'où viennent les étudiants et ce qui est dû aux commerciaux.
 // Rangée juste après « Étudiants » : c'est au moment d'inscrire que la
 // provenance se saisit.
 const professionalProspectionMenuItems = [
-  { icon: Radar, label: 'Tableau de bord', href: '/professionnel/admin/prospection' as const },
+  { icon: Radar, get label() { return tx("screens.common.tableauDeBord2"); }, href: '/professionnel/admin/prospection' as const },
   {
     icon: Compass,
-    label: 'Amenés par un commercial',
+    get label() { return tx("screens.common.amenesParUnCommercial"); },
     href: '/professionnel/admin/prospection/provenances' as const,
   },
   {
     icon: Briefcase,
-    label: 'Commerciaux',
+    get label() { return tx("screens.common.commerciaux"); },
     href: '/professionnel/admin/prospection/commerciaux' as const,
   },
   {
     icon: Coins,
-    label: 'Commissions à payer',
+    get label() { return tx("screens.common.commissionsAPayer"); },
     href: '/professionnel/admin/prospection/commissions/historique' as const,
   },
   {
     icon: History,
-    label: 'Commissions payées',
+    get label() { return tx("screens.components.layout.sidebar.commissionsPayees"); },
     href: '/professionnel/admin/prospection/commissions/historique/payees' as const,
   },
 ];
 
 const professionalTrackingMenuItems = [
-  { icon: ClipboardCheck, label: 'Présences', href: '/professionnel/admin/presences' as const },
-  { icon: Star, label: 'Conduite', href: '/professionnel/admin/conduite' as const },
-  { icon: ClipboardList, label: 'Notes', href: '/professionnel/admin/notes' as const },
-  { icon: RotateCcw, label: 'Rattrapages', href: '/professionnel/admin/notes/rattrapages' as const },
-  { icon: FileSpreadsheet, label: 'Bulletins', href: '/professionnel/admin/bulletins' as const },
+  { icon: ClipboardCheck, get label() { return tx("screens.common.presences"); }, href: '/professionnel/admin/presences' as const },
+  { icon: Star, get label() { return tx("screens.common.conduite"); }, href: '/professionnel/admin/conduite' as const },
+  { icon: ClipboardList, get label() { return tx("screens.common.notes"); }, href: '/professionnel/admin/notes' as const },
+  { icon: RotateCcw, get label() { return tx("screens.common.rattrapages"); }, href: '/professionnel/admin/notes/rattrapages' as const },
+  { icon: FileSpreadsheet, get label() { return tx("screens.common.bulletins"); }, href: '/professionnel/admin/bulletins' as const },
 ];
 
 const professionalDocumentsMenuItems = [
-  { icon: Award, label: 'Attestations de réussite', href: '/professionnel/admin/attestations' as const },
-  { icon: GraduationCap, label: 'Diplômes', href: '/professionnel/admin/diplomes' as const },
-  { icon: PenLine, label: 'Signataires', href: '/professionnel/admin/signataires' as const },
+  { icon: Award, get label() { return tx("screens.common.attestationsDeReussite"); }, href: '/professionnel/admin/attestations' as const },
+  { icon: GraduationCap, get label() { return tx("screens.common.diplomes"); }, href: '/professionnel/admin/diplomes' as const },
+  { icon: PenLine, get label() { return tx("screens.common.signataires"); }, href: '/professionnel/admin/signataires' as const },
 ];
 
 // People Management
 // « Inscriptions en ligne » est sortie du menu (page toujours atteignable par
 // URL) — cf. migration 0095.
 const peopleMenuItems = [
-  { icon: Users, label: 'Enseignants', href: '/academic/teachers' as const },
-  { icon: Users, label: 'Étudiants', href: '/academic/students' as const },
-  { icon: Users, label: 'Parents', href: '/academic/parents' as const },
+  { icon: Users, get label() { return tx("screens.common.enseignants"); }, href: '/academic/teachers' as const },
+  { icon: Users, get label() { return tx("screens.common.etudiants"); }, href: '/academic/students' as const },
+  { icon: Users, get label() { return tx("screens.common.parents"); }, href: '/academic/parents' as const },
 ];
 
 // Academic Year Operations
 const academicOperationsMenuItems = [
-  { icon: Calendar, label: 'Démarrer Année', href: '/annee-academique/demarrer' as const },
-  { icon: BookOpen, label: 'Classes', href: '/annee-academique/ajouter-classe' as const },
-  { icon: Settings, label: 'Affectations Cours', href: '/academic/assignments' as const },
-  { icon: Users, label: 'Inscriptions', href: '/annee-academique/inscription' as const },
+  { icon: Calendar, get label() { return tx("screens.components.layout.sidebar.demarrerAnnee"); }, href: '/annee-academique/demarrer' as const },
+  { icon: BookOpen, get label() { return tx("screens.common.classes"); }, href: '/annee-academique/ajouter-classe' as const },
+  { icon: Settings, get label() { return tx("screens.components.layout.sidebar.affectationsCours"); }, href: '/academic/assignments' as const },
+  { icon: Users, get label() { return tx("screens.common.inscriptions"); }, href: '/annee-academique/inscription' as const },
   // { icon: GraduationCap, label: 'Relevés de Notes', href: '/annee-academique/releves-de-notes' as const },
   // { icon: ClipboardCheck, label: 'Rapports de Présence', href: '/annee-academique/rapports-de-presence' as const },
 ];
 
 // BTS submenu in Academic Operations
 const btsMenuItems = [
-  { icon: Award, label: 'Moyennes semestre', href: '/annee-academique/moyennes-semestre' as const },
+  { icon: Award, get label() { return tx("screens.components.layout.sidebar.moyennesSemestre"); }, href: '/annee-academique/moyennes-semestre' as const },
 ];
 
 // Daily Operations
 const dailyOperationsMenuItems = [
   // { icon: ClipboardCheck, label: 'Présences', href: '/attendance' as const },
-  { icon: Clock, label: 'Génération Planning', href: '/simple-schedule' as const },
-  { icon: Calendar, label: 'Calendrier Cours', href: '/schedule-generation/calendar' as const },
-  { icon: BarChart3, label: 'Statistiques Planning', href: '/schedule-generation/stats' as const },
+  { icon: Clock, get label() { return tx("screens.components.layout.sidebar.generationPlanning"); }, href: '/simple-schedule' as const },
+  { icon: Calendar, get label() { return tx("screens.components.layout.sidebar.calendrierCours"); }, href: '/schedule-generation/calendar' as const },
+  { icon: BarChart3, get label() { return tx("screens.components.layout.sidebar.statistiquesPlanning"); }, href: '/schedule-generation/stats' as const },
 ];
 
 // Teacher Payment Management
@@ -384,22 +385,22 @@ const teacherPaymentMenuItems = [
   // deux endroits où chercher le même bulletin. L'ordre suit le parcours :
   // configurer qui est payable, valider les séances qui donnent les heures,
   // puis générer les bulletins qui les consomment.
-  { icon: Settings, label: 'Configuration', href: '/payments/teacher-configs' as const },
-  { icon: CalendarCheck, label: 'Validation des séances', href: '/professionnel/admin/remuneration/seances' as const },
+  { icon: Settings, get label() { return tx("screens.components.layout.sidebar.configuration"); }, href: '/payments/teacher-configs' as const },
+  { icon: CalendarCheck, get label() { return tx("screens.common.validationDesSeances"); }, href: '/professionnel/admin/remuneration/seances' as const },
   // Masqués du menu, comme « Périodes de Paiement » : ces trois écrans sont
   // l'ancien parcours de paie académique, doublonné par « Bulletin de paiement »
   // qui génère et archive en un endroit. Les pages restent atteignables par URL.
   // { icon: Clock, label: 'Validation des Heures', href: '/payments/teaching-hours' as const },
   // { icon: Calculator, label: 'Calcul des Paiements', href: '/payments/calculate' as const },
   // { icon: DollarSign, label: 'Gestion des Paiements', href: '/payments/manage' as const },
-  { icon: ScrollText, label: 'Bulletin de paiement', href: '/professionnel/admin/remuneration/bulletins' as const },
+  { icon: ScrollText, get label() { return tx("screens.components.layout.sidebar.bulletinDePaiement"); }, href: '/professionnel/admin/remuneration/bulletins' as const },
   // Consultation, pas une étape du parcours : dernière de la liste.
-  { icon: History, label: 'Historique des paiements', href: '/professionnel/admin/remuneration/historique' as const },
+  { icon: History, get label() { return tx("screens.common.historiqueDesPaiements2"); }, href: '/professionnel/admin/remuneration/historique' as const },
 ];
 
 // Student Finance (for students)
 const studentFinanceMenuItems = [
-  { icon: Wallet, label: 'Mes Paiements', href: '/student-payments' as const },
+  { icon: Wallet, get label() { return tx("screens.common.mesPaiements"); }, href: '/student-payments' as const },
 ];
 
 // Student Finance Management (for admins)
@@ -407,78 +408,78 @@ const studentFinanceAdminMenuItems = [
   // { icon: PieChart, label: 'Tableau de Bord', href: '/admin/finances' as const }, // Masqu?
   // « Scolarité » et « Paiements Étudiants » sont passés dans le bloc Étudiants
   // du module professionnel : c'est là qu'on inscrit, donc là qu'on encaisse.
-  { icon: Calendar, label: 'Échéanciers', href: '/admin/finances/tuition-schedules' as const },
+  { icon: Calendar, get label() { return tx("screens.common.echeanciers"); }, href: '/admin/finances/tuition-schedules' as const },
   // { icon: TrendingUp, label: 'Analyses Financi?res', href: '/admin/finances/analytics' as const }, // Masqu?
-  { icon: FileText, label: 'Rapports Financiers', href: '/admin/finances/reports' as const },
+  { icon: FileText, get label() { return tx("screens.common.rapportsFinanciers"); }, href: '/admin/finances/reports' as const },
 ];
 
 // Student Academic Menu Items
 const studentAcademicMenuItems = [
-  { icon: BookOpen, label: 'Mes Cours', href: '/student/courses' as const },
-  { icon: Calendar, label: 'Emploi du Temps', href: '/student/schedule' as const },
-  { icon: FileText, label: 'Devoirs', href: '/student/assignments' as const },
-  { icon: Award, label: 'Mes Notes', href: '/student/grades' as const },
+  { icon: BookOpen, get label() { return tx("screens.common.mesCours"); }, href: '/student/courses' as const },
+  { icon: Calendar, get label() { return tx("screens.common.emploiDuTemps2"); }, href: '/student/schedule' as const },
+  { icon: FileText, get label() { return tx("screens.common.devoirs"); }, href: '/student/assignments' as const },
+  { icon: Award, get label() { return tx("screens.components.layout.sidebar.mesNotes"); }, href: '/student/grades' as const },
   // « Mon Bulletin » (/student/bulletin) est retiré du menu : son contenu est
   // repris par l'onglet Bulletins de « Bulletins & Reçus ». La page reste
   // accessible par lien direct (Mes Notes, Mes Rattrapages).
-  { icon: FileText, label: 'Bulletins & Reçus', href: '/student/documents' as const },
-  { icon: TrendingUp, label: 'Ma progression', href: '/student/progression' as const },
-  { icon: Award, label: 'Mes diplômes', href: '/student/diplomes' as const },
-  { icon: CalendarCheck, label: 'Présences & absences', href: '/professionnel/etudiant/presences' as const },
-  { icon: RotateCcw, label: 'Mes Rattrapages', href: '/professionnel/etudiant/rattrapages' as const },
-  { icon: BookOpen, label: 'Module Professionnel', href: '/professionnel/etudiant' as const },
+  { icon: FileText, get label() { return tx("screens.common.bulletinsRecus"); }, href: '/student/documents' as const },
+  { icon: TrendingUp, get label() { return tx("screens.common.maProgression"); }, href: '/student/progression' as const },
+  { icon: Award, get label() { return tx("screens.common.mesDiplomes"); }, href: '/student/diplomes' as const },
+  { icon: CalendarCheck, get label() { return tx("screens.common.presencesAbsences"); }, href: '/professionnel/etudiant/presences' as const },
+  { icon: RotateCcw, get label() { return tx("screens.components.layout.sidebar.mesRattrapages"); }, href: '/professionnel/etudiant/rattrapages' as const },
+  { icon: BookOpen, get label() { return tx("screens.components.layout.sidebar.moduleProfessionnel"); }, href: '/professionnel/etudiant' as const },
 ];
 
 // Student E-Learning Menu Items
 const studentELearningMenuItems = [
-  { icon: FolderOpen, label: 'Contenu Récent', href: '/student/content' as const },
-  { icon: TrendingUp, label: 'Progression', href: '/student/progress' as const },
+  { icon: FolderOpen, get label() { return tx("screens.common.contenuRecent"); }, href: '/student/content' as const },
+  { icon: TrendingUp, get label() { return tx("screens.common.progression2"); }, href: '/student/progress' as const },
 ];
 
 // Student Assistance Menu Items
 const studentAssistanceMenuItems = [
-  { icon: Bot, label: 'Tuteur IA', href: '/student/ai-tutor' as const },
-  { icon: HelpCircle, label: 'Support', href: '/student/support' as const },
+  { icon: Bot, get label() { return tx("screens.common.tuteurIa"); }, href: '/student/ai-tutor' as const },
+  { icon: HelpCircle, get label() { return tx("screens.common.support"); }, href: '/student/support' as const },
 ];
 
 // Student Profile Menu Items
 const studentProfileMenuItems = [
-  { icon: User, label: 'Mon Profil', href: '/student/profile' as const },
+  { icon: User, get label() { return tx("screens.common.monProfil"); }, href: '/student/profile' as const },
   // { icon: Settings, label: 'Paramètres', href: '/student/settings' as const }, // Masqué
 ];
 
 // Teacher Navigation Menu Items
 const teacherMenuItems = [
-  { icon: BarChart3, label: 'Tableau de Bord', href: '/teacher/dashboard' as const },
+  { icon: BarChart3, get label() { return tx("screens.common.tableauDeBord"); }, href: '/teacher/dashboard' as const },
 ];
 
 // Teacher Courses Menu Items
 const teacherCoursesMenuItems = [
-  { icon: BookOpen, label: 'Mes Cours', href: '/teacher/courses' as const },
-  { icon: Calendar, label: 'Planning des Cours', href: '/teacher/schedule' as const },
-  { icon: Users, label: 'Présences', href: '/teacher/attendance' as const },
-  { icon: ClipboardList, label: 'Notes', href: '/professionnel/admin/notes' as const },
+  { icon: BookOpen, get label() { return tx("screens.common.mesCours"); }, href: '/teacher/courses' as const },
+  { icon: Calendar, get label() { return tx("screens.components.layout.sidebar.planningDesCours"); }, href: '/teacher/schedule' as const },
+  { icon: Users, get label() { return tx("screens.common.presences"); }, href: '/teacher/attendance' as const },
+  { icon: ClipboardList, get label() { return tx("screens.common.notes"); }, href: '/professionnel/admin/notes' as const },
 ];
 
 // Teacher Students Menu Items
 const teacherStudentsMenuItems = [
-  { icon: Users, label: 'Liste des Étudiants', href: '/teacher/students' as const },
+  { icon: Users, get label() { return tx("screens.components.layout.sidebar.listeDesEtudiants"); }, href: '/teacher/students' as const },
   // { icon: TrendingUp, label: 'Suivi Individuel', href: '/teacher/student-tracking' as const },
-  { icon: MessageSquare, label: 'Communications', href: '/teacher/communications' as const },
+  { icon: MessageSquare, get label() { return tx("screens.common.communications"); }, href: '/teacher/communications' as const },
 ];
 
 // Teacher Evaluations Menu Items
 const teacherEvaluationsMenuItems = [
-  { icon: FileText, label: 'Mes évaluations', href: '/teacher/assignments/create' as const },
+  { icon: FileText, get label() { return tx("screens.common.mesEvaluations"); }, href: '/teacher/assignments/create' as const },
   // { icon: List, label: 'Liste des Devoirs', href: '/teacher/assignments/list' as const },
-  { icon: Users, label: 'Assigner un devoir', href: '/academic/assignments/assign' as const },
-  { icon: Edit, label: 'Corrections en Attente', href: '/teacher/corrections' as const },
+  { icon: Users, get label() { return tx("screens.components.layout.sidebar.assignerUnDevoir"); }, href: '/academic/assignments/assign' as const },
+  { icon: Edit, get label() { return tx("screens.components.layout.sidebar.correctionsEnAttente"); }, href: '/teacher/corrections' as const },
 ];
 
 // Teacher Remuneration Menu Items
 const teacherRemunerationMenuItems = [
-  { icon: Clock, label: 'Heures Enseignées', href: '/teacher/hours' as const },
-  { icon: DollarSign, label: 'Mes Paiements', href: '/teacher/payments' as const },
+  { icon: Clock, get label() { return tx("screens.common.heuresEnseignees"); }, href: '/teacher/hours' as const },
+  { icon: DollarSign, get label() { return tx("screens.common.mesPaiements"); }, href: '/teacher/payments' as const },
   // Masquée du menu, comme leurs équivalents côté administration : la page
   // reste atteignable par URL.
   // { icon: CalendarCheck, label: 'Séances Professionnelles', href: '/teacher/professional-seances' as const },
@@ -486,21 +487,21 @@ const teacherRemunerationMenuItems = [
   // libellés, périmètre réduit à l'enseignant connecté. « Validation des
   // séances » et « Bulletin de paiement » n'ont pas d'équivalent ici — ce sont
   // des actes de gestion, pas des consultations.
-  { icon: Settings, label: 'Configuration', href: '/teacher/remuneration/configuration' as const },
-  { icon: History, label: 'Historique des paiements', href: '/teacher/remuneration/historique' as const },
+  { icon: Settings, get label() { return tx("screens.components.layout.sidebar.configuration"); }, href: '/teacher/remuneration/configuration' as const },
+  { icon: History, get label() { return tx("screens.common.historiqueDesPaiements2"); }, href: '/teacher/remuneration/historique' as const },
   // { icon: FileText, label: 'Relevés de Paie', href: '/teacher/payslips' as const },
   // { icon: Settings, label: 'Configuration Personnelle', href: '/teacher/config' as const },
 ];
 
 // Teacher Reports Menu Items
 const teacherReportsMenuItems = [
-  { icon: BarChart3, label: 'Dashboard Analytique', href: '/teacher/reports' as const },
+  { icon: BarChart3, get label() { return tx("screens.components.layout.sidebar.dashboardAnalytique"); }, href: '/teacher/reports' as const },
   // { icon: Award, label: 'Mes Statistiques', href: '/teacher/reports/personal' as const },
 ];
 
 // Teacher Profile Menu Items
 const teacherProfileMenuItems = [
-  { icon: User, label: 'Informations Personnelles', href: '/teacher/profile' as const },
+  { icon: User, get label() { return tx("screens.common.informationsPersonnelles2"); }, href: '/teacher/profile' as const },
   // { icon: Award, label: 'Mes Spécialités', href: '/teacher/specialties' as const },
   // { icon: Settings, label: 'Paramètres', href: '/teacher/settings' as const },
   // { icon: Shield, label: 'Sécurité', href: '/teacher/security' as const },
@@ -508,15 +509,15 @@ const teacherProfileMenuItems = [
 
 // Parent Navigation Menu Items (for submenu under "Mes Enfants")
 const parentMenuItems = [
-  { icon: Users, label: 'Mes Enfants', href: '/parent/children' as const },
-  { icon: CalendarClock, label: 'Emploi du temps', href: '/parent/schedule' as const },
-  { icon: BookOpen, label: 'Cours & Devoirs', href: '/parent/homework' as const },
-  { icon: FileText, label: 'Bulletins & Reçus', href: '/parent/documents' as const },
-  { icon: TrendingUp, label: 'Progression de mon enfant', href: '/parent/progression' as const },
-  { icon: CalendarCheck, label: 'Présences & absences', href: '/parent/presences' as const },
-  { icon: RotateCcw, label: 'Rattrapages de mon enfant', href: '/parent/rattrapages' as const },
-  { icon: MessageSquare, label: 'Messages', href: '/parent/messages' as const },
-  { icon: Award, label: 'Diplômes de mon enfant', href: '/parent/professionnel/diplomes' as const },
+  { icon: Users, get label() { return tx("screens.common.mesEnfants"); }, href: '/parent/children' as const },
+  { icon: CalendarClock, get label() { return tx("screens.common.emploiDuTemps"); }, href: '/parent/schedule' as const },
+  { icon: BookOpen, get label() { return tx("screens.components.layout.sidebar.coursDevoirs"); }, href: '/parent/homework' as const },
+  { icon: FileText, get label() { return tx("screens.common.bulletinsRecus"); }, href: '/parent/documents' as const },
+  { icon: TrendingUp, get label() { return tx("screens.common.progressionDeMonEnfant"); }, href: '/parent/progression' as const },
+  { icon: CalendarCheck, get label() { return tx("screens.common.presencesAbsences"); }, href: '/parent/presences' as const },
+  { icon: RotateCcw, get label() { return tx("screens.common.rattrapagesDeMonEnfant"); }, href: '/parent/rattrapages' as const },
+  { icon: MessageSquare, get label() { return tx("screens.common.messages"); }, href: '/parent/messages' as const },
+  { icon: Award, get label() { return tx("screens.common.diplomesDeMonEnfant"); }, href: '/parent/professionnel/diplomes' as const },
   // { icon: Phone, label: 'Contacts d\'Urgence', href: '/parent/emergency' as const },
 ];
 
@@ -885,14 +886,14 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
           <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
             <span className="text-white font-normal text-xs">ED</span>
           </div>
-          <span className="text-white font-normal text-xs tracking-wide">Explore</span>
+          <span className="text-white font-normal text-xs tracking-wide">{tx("screens.components.layout.sidebar.explore")}</span>
         </div>
         {/* Mobile close button */}
         {onCloseMobileMenu && (
           <button
             onClick={onCloseMobileMenu}
             className="md:hidden p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-md transition-colors"
-            aria-label="Close menu"
+            aria-label={tx("screens.common.closeMenu")}
           >
             <X className="h-5 w-5 shrink-0" />
           </button>
@@ -928,7 +929,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             <div className="pt-3">
               <div className="px-3 mb-2">
                 <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                  Propriétaire
+                  {tx("screens.components.layout.sidebar.proprietaire")}
                 </h3>
               </div>
               {ownerMenuSections.map((section) => (
@@ -974,7 +975,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
 <div className="pt-4">
                 <div className="px-3 mb-2">
                   <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                    Académique
+                    {tx("screens.common.academique")}
                   </h3>
                 </div>
 
@@ -985,7 +986,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <BookOpen className="w-5 h-5 shrink-0" />
-                    <span>Mes Études</span>
+                    <span>{tx("screens.components.layout.sidebar.mesEtudes")}</span>
                   </div>
                   {isStudentAcademicExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1068,7 +1069,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
 <div className="pt-2">
                 <div className="px-3 mb-2">
                   <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                    Communication
+                    {tx("screens.components.layout.sidebar.communication")}
                   </h3>
                 </div>
 
@@ -1082,7 +1083,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                   }`}
                 >
                   <MessageSquare className="w-5 h-5 shrink-0" />
-                  <span>Messages</span>
+                  <span>{tx("screens.common.messages")}</span>
                 </NavLink>
               </div>
 )}
@@ -1092,7 +1093,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
 <div className="pt-2">
                 <div className="px-3 mb-2">
                   <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                    Assistance
+                    {tx("screens.common.assistance")}
                   </h3>
                 </div>
 
@@ -1103,7 +1104,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <Bot className="w-5 h-5 shrink-0" />
-                    <span>Aide & Support</span>
+                    <span>{tx("screens.components.layout.sidebar.aideSupport")}</span>
                   </div>
                   {isStudentAssistanceExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1167,7 +1168,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
 <div className="pt-4">
                 <div className="px-3 mb-2">
                   <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                    Suivi des Enfants
+                    {tx("screens.components.layout.sidebar.suiviDesEnfants")}
                   </h3>
                 </div>
 
@@ -1178,7 +1179,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <Baby className="w-5 h-5 shrink-0" />
-                    <span>Mes Enfants</span>
+                    <span>{tx("screens.common.mesEnfants")}</span>
                   </div>
                   {isParentChildrenExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1255,7 +1256,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
 <div className="pt-4">
                 <div className="px-3 mb-2">
                   <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                    Mes Cours
+                    {tx("screens.common.mesCours")}
                   </h3>
                 </div>
 
@@ -1265,7 +1266,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <BookOpen className="w-5 h-5 shrink-0" />
-                    <span>Gestion des Cours</span>
+                    <span>{tx("screens.common.gestionDesCours")}</span>
                   </div>
                   {isTeacherCoursesExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1306,7 +1307,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <Users className="w-5 h-5 shrink-0" />
-                    <span>Mes Étudiants</span>
+                    <span>{tx("screens.common.mesEtudiants")}</span>
                   </div>
                   {isTeacherStudentsExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1347,7 +1348,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <Award className="w-5 h-5 shrink-0" />
-                    <span>Évaluations</span>
+                    <span>{tx("screens.common.evaluations")}</span>
                   </div>
                   {isTeacherEvaluationsExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1388,7 +1389,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <DollarSign className="w-5 h-5 shrink-0" />
-                    <span>Mes Rémunérations</span>
+                    <span>{tx("screens.components.layout.sidebar.mesRemunerations")}</span>
                   </div>
                   {isTeacherRemunerationExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1429,7 +1430,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 >
                   <div className="flex items-center space-x-3">
                     <BarChart3 className="w-5 h-5 shrink-0" />
-                    <span>Rapports & Analyses</span>
+                    <span>{tx("screens.components.layout.sidebar.rapportsAnalyses")}</span>
                   </div>
                   {isTeacherReportsExpanded ? (
                     <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1490,7 +1491,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     <div className="pt-4">
             <div className="px-3 mb-2">
               <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                Structure Académique
+                {tx("screens.components.layout.sidebar.structureAcademique")}
               </h3>
             </div>
 
@@ -1503,7 +1504,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             >
               <div className="flex items-center space-x-3">
                 <GraduationCap className="w-5 h-5 shrink-0" />
-                <span>Cycles & Programmes</span>
+                <span>{tx("screens.common.cyclesProgrammes")}</span>
               </div>
               {isAcademicStructureExpanded ? (
                 <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1545,7 +1546,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             >
               <div className="flex items-center space-x-3">
                 <Users className="w-5 h-5 shrink-0" />
-                <span>Personnes</span>
+                <span>{tx("screens.common.personnes")}</span>
               </div>
               {isPeopleExpanded ? (
                 <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1585,19 +1586,19 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 <div className="pt-4">
                   <div className="px-3 mb-2">
                     <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                      Module Professionnel
+                      {tx("screens.components.layout.sidebar.moduleProfessionnel")}
                     </h3>
                   </div>
 
                   <ProfessionalModuleGroup
-                    label="Programme"
+                    label={tx("screens.common.programme3")}
                     icon={Layers}
                     items={visibleProfessionalProgrammeItems}
                     pathname={pathname}
                     onCloseMobileMenu={onCloseMobileMenu}
                   />
                   <ProfessionalModuleGroup
-                    label="Classe & Planning"
+                    label={tx("screens.common.classePlanning")}
                     icon={CalendarClock}
                     items={visibleProfessionalSessionsItems}
                     pathname={pathname}
@@ -1605,7 +1606,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     className="mt-2"
                   />
                   <ProfessionalModuleGroup
-                    label="Étudiants"
+                    label={tx("screens.common.etudiants")}
                     icon={Users}
                     items={visibleProfessionalStudentsItems}
                     pathname={pathname}
@@ -1613,7 +1614,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     className="mt-2"
                   />
                   <ProfessionalModuleGroup
-                    label="Prospection"
+                    label={tx("screens.common.prospection")}
                     icon={Radar}
                     items={visibleProfessionalProspectionItems}
                     pathname={pathname}
@@ -1621,7 +1622,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     className="mt-2"
                   />
                   <ProfessionalModuleGroup
-                    label="Suivi & Évaluation"
+                    label={tx("screens.common.suiviEvaluation")}
                     icon={ClipboardCheck}
                     items={visibleProfessionalTrackingItems}
                     pathname={pathname}
@@ -1629,7 +1630,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     className="mt-2"
                   />
                   <ProfessionalModuleGroup
-                    label="Documents officiels"
+                    label={tx("screens.common.documentsOfficiels")}
                     icon={Award}
                     items={visibleProfessionalDocumentsItems}
                     pathname={pathname}
@@ -1644,7 +1645,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     <div className="pt-2">
             <div className="px-3 mb-2">
               <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                Opérations Académiques
+                {tx("screens.components.layout.sidebar.operationsAcademiques")}
               </h3>
             </div>
 
@@ -1657,7 +1658,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             >
               <div className="flex items-center space-x-3">
                 <Calendar className="w-5 h-5 shrink-0" />
-                <span>Année Académique</span>
+                <span>{tx("screens.common.anneeAcademique")}</span>
               </div>
               {isAcademicOperationsExpanded ? (
                 <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1743,7 +1744,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             >
               <div className="flex items-center space-x-3">
                 <ClipboardCheck className="w-5 h-5 shrink-0" />
-                <span>Post BTS</span>
+                <span>{tx("screens.components.layout.sidebar.postBts")}</span>
               </div>
               {isDailyOperationsExpanded ? (
                 <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1788,7 +1789,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     <div className="pt-4">
             <div className="px-3 mb-2">
               <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                Rémunération
+                {tx("screens.common.remuneration")}
               </h3>
             </div>
 
@@ -1799,7 +1800,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             >
               <div className="flex items-center space-x-2">
                 <DollarSign className="w-5 h-5 shrink-0" />
-                <span className="whitespace-nowrap">Rémunération</span>
+                <span className="whitespace-nowrap">{tx("screens.common.remuneration")}</span>
               </div>
               {isTeacherPaymentExpanded ? (
                 <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1839,7 +1840,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             <div className="pt-4">
               <div className="px-3 mb-2">
                 <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                  Mes Finances
+                  {tx("screens.components.layout.sidebar.mesFinances")}
                 </h3>
               </div>
 
@@ -1850,7 +1851,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
               >
                 <div className="flex items-center space-x-3">
                   <Wallet className="w-5 h-5 shrink-0" />
-                  <span>Paiements & Reçus</span>
+                  <span>{tx("screens.components.layout.sidebar.paiementsRecus")}</span>
                 </div>
                 {isStudentFinanceExpanded ? (
                   <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1888,7 +1889,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             <div className="pt-4">
               <div className="px-3 mb-2">
                 <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                  Finances Étudiantes
+                  {tx("screens.components.layout.sidebar.financesEtudiantes")}
                 </h3>
               </div>
 
@@ -1899,7 +1900,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
               >
                 <div className="flex items-center space-x-3">
                   <PieChart className="w-5 h-5 shrink-0" />
-                  <span>Gestion Financière</span>
+                  <span>{tx("screens.common.gestionFinanciere")}</span>
                 </div>
                 {isStudentFinanceAdminExpanded ? (
                   <ChevronDown className="w-5 h-5 shrink-0" />
@@ -1937,7 +1938,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     <div className="pt-4">
                       <div className="px-3 mb-2">
                 <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                  Communication
+                  {tx("screens.components.layout.sidebar.communication")}
                 </h3>
               </div>
 
@@ -1951,7 +1952,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 }`}
               >
                 <MessageSquare className="w-5 h-5 shrink-0" />
-                <span>Messages</span>
+                <span>{tx("screens.common.messages")}</span>
               </NavLink>
             </div>
           )}
@@ -1959,7 +1960,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                     <div className="pt-4">
                       <div className="px-3 mb-2">
                 <h3 className="text-[11px] font-normal text-gray-400 uppercase tracking-wider">
-                  Administration
+                  {tx("screens.common.administration")}
                 </h3>
               </div>
               {visibleAdminQuickItems.map((item) => {
@@ -1998,7 +1999,7 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
                 <p className="text-white text-xs font-normal truncate">
                   {(session.user as any).firstName && (session.user as any).lastName
                     ? `${(session.user as any).firstName} ${(session.user as any).lastName}`
-                    : (session.user as any).firstName || 'User'}
+                    : (session.user as any).firstName || tx("screens.components.layout.sidebar.user")}
                 </p>
                 <p className="text-gray-400 text-xs truncate">
                   {session.user.email}
@@ -2010,14 +2011,14 @@ export function Sidebar({ onCloseMobileMenu }: SidebarProps) {
             <div className="flex space-x-2">
               <button className="flex items-center justify-center space-x-2 px-3 py-2 rounded-lg text-[16px] font-normal text-gray-300 hover:bg-gray-800 hover:text-white transition-colors flex-1">
                 <Settings className="w-5 h-5 shrink-0" />
-                <span>Settings</span>
+                <span>{tx("screens.components.layout.sidebar.settings")}</span>
               </button>
               <button
                 onClick={handleLogout}
                 className="flex items-center justify-center space-x-2 px-3 py-2 rounded-lg text-[16px] font-normal text-gray-300 hover:bg-red-600 hover:text-white transition-colors flex-1"
               >
                 <LogOut className="w-5 h-5 shrink-0" />
-                <span>Logout</span>
+                <span>{tx("screens.components.layout.sidebar.logout")}</span>
               </button>
             </div>
           </div>

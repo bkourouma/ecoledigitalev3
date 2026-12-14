@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -58,17 +59,17 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 // Helper to format month names in French
 const formatMonth = (monthStr: string): string => {
   const [year, month] = monthStr.split('-');
-  const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+  const monthNames = [tx("screens.common.jan"), tx("screens.common.fev"), tx("screens.common.mar"), tx("screens.common.avr"), tx("screens.common.mai"), tx("screens.common.juin"), tx("screens.common.juil"), tx("screens.common.aou"), tx("screens.common.sep"), tx("screens.common.oct"), tx("screens.common.nov"), tx("screens.common.dec")];
   return `${monthNames[parseInt(month) - 1] || month} ${year}`;
 };
 
 // Helper to format fee type names in French
 const formatFeeType = (feeType: string): string => {
   const feeTypeNames: Record<string, string> = {
-    inscription: "Inscription",
-    scolarite: "Scolarité",
-    annexes: "Frais Annexes",
-    autres: "Autres",
+    inscription: tx("screens.common.inscription"),
+    scolarite: tx("screens.common.scolarite"),
+    annexes: tx("screens.common.fraisAnnexes2"),
+    autres: tx("screens.common.autres"),
   };
   return feeTypeNames[feeType] || feeType;
 };
@@ -158,12 +159,12 @@ export default function RevenueReportPage() {
   const paymentMethodData = useMemo(() => {
     const methods = Object.entries(byPaymentMethod).map(([method, amount]: [string, any]) => {
       const methodNames: Record<string, string> = {
-        orange_money: "Orange Money",
-        mtn_money: "MTN Money",
-        card: "Carte Bancaire",
-        bank_transfer: "Virement",
-        moov_money: "Moov Money",
-        cash: "Espèces",
+        orange_money: tx("screens.common.orangeMoney"),
+        mtn_money: tx("screens.common.mtnMoney"),
+        card: tx("screens.common.carteBancaire"),
+        bank_transfer: tx("screens.common.virement"),
+        moov_money: tx("screens.common.moovMoney"),
+        cash: tx("screens.common.especes"),
       };
       
       return {
@@ -274,7 +275,7 @@ export default function RevenueReportPage() {
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Export error:", error);
-      alert("Erreur lors de l'export du rapport");
+      alert(tx("screens.gDashboard.admin.finances.reports.revenue.page.erreurLorsDeLExportDu"));
     }
   };
 
@@ -284,7 +285,7 @@ export default function RevenueReportPage() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Erreur lors du chargement du rapport: {error instanceof Error ? error.message : "Erreur inconnue"}
+            {txn("screens.common.erreurLorsDuChargementDuRapport", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") })}
           </AlertDescription>
         </Alert>
       </div>
@@ -301,20 +302,20 @@ export default function RevenueReportPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Rapport de Revenus</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.common.rapportDeRevenus")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Analyse détaillée des revenus par type de frais
+            {tx("screens.common.analyseDetailleeDesRevenusParType")}
           </p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
-            Exporter
+            {tx("screens.common.exporter")}
           </Button>
           <Link href="/admin/finances/reports">
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour
+              {tx("screens.common.retour")}
             </Button>
           </Link>
         </div>
@@ -330,26 +331,26 @@ export default function RevenueReportPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Filter className="h-5 w-5" />
-              Filtres
+              {tx("screens.common.filtres")}
             </CardTitle>
             <CardDescription>
-              Filtrez les données du rapport selon vos besoins
+              {tx("screens.common.filtrezLesDonneesDuRapportSelon")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               {/* Academic Year Filter */}
               <div>
-                <Label htmlFor="academicYear">Année Académique</Label>
+                <Label htmlFor="academicYear">{tx("screens.common.anneeAcademique")}</Label>
                 <Select
                   value={filters.academicYearId || "all"}
                   onValueChange={(value) => handleFilterChange("academicYearId", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="academicYear">
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -361,17 +362,17 @@ export default function RevenueReportPage() {
 
               {/* Class Filter */}
               <div>
-                <Label htmlFor="class">Classe</Label>
+                <Label htmlFor="class">{tx("screens.common.classe")}</Label>
                 <Select
                   value={filters.classId || "all"}
                   onValueChange={(value) => handleFilterChange("classId", value === "all" ? "" : value)}
                   disabled={!filters.academicYearId}
                 >
                   <SelectTrigger id="class">
-                    <SelectValue placeholder="Toutes les classes" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesClasses")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les classes</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                     {classes.map((cls) => (
                       <SelectItem key={cls.id} value={cls.id}>
                         {cls.name}
@@ -383,27 +384,27 @@ export default function RevenueReportPage() {
 
               {/* Fee Type Filter */}
               <div>
-                <Label htmlFor="feeType">Type de Frais</Label>
+                <Label htmlFor="feeType">{tx("screens.common.typeDeFrais")}</Label>
                 <Select
                   value={filters.feeType || "all"}
                   onValueChange={(value) => handleFilterChange("feeType", value === "all" ? "" : value)}
                 >
                   <SelectTrigger id="feeType">
-                    <SelectValue placeholder="Tous les types" />
+                    <SelectValue placeholder={tx("screens.common.tousLesTypes")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les types</SelectItem>
-                    <SelectItem value="inscription">Inscription</SelectItem>
-                    <SelectItem value="scolarite">Scolarité</SelectItem>
-                    <SelectItem value="annexes">Frais Annexes</SelectItem>
-                    <SelectItem value="autres">Autres</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesTypes")}</SelectItem>
+                    <SelectItem value="inscription">{tx("screens.common.inscription")}</SelectItem>
+                    <SelectItem value="scolarite">{tx("screens.common.scolarite")}</SelectItem>
+                    <SelectItem value="annexes">{tx("screens.common.fraisAnnexes2")}</SelectItem>
+                    <SelectItem value="autres">{tx("screens.common.autres")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {/* From Date Filter */}
               <div>
-                <Label htmlFor="fromDate">Date Début</Label>
+                <Label htmlFor="fromDate">{tx("screens.common.dateDebut")}</Label>
                 <Input
                   id="fromDate"
                   type="date"
@@ -414,7 +415,7 @@ export default function RevenueReportPage() {
 
               {/* To Date Filter */}
               <div>
-                <Label htmlFor="toDate">Date Fin</Label>
+                <Label htmlFor="toDate">{tx("screens.common.dateFin")}</Label>
                 <Input
                   id="toDate"
                   type="date"
@@ -425,7 +426,7 @@ export default function RevenueReportPage() {
             </div>
             <div className="mt-4">
               <Button variant="outline" size="sm" onClick={handleResetFilters}>
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             </div>
           </CardContent>
@@ -435,7 +436,7 @@ export default function RevenueReportPage() {
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
-          <span className="ml-2 text-gray-600">Chargement du rapport...</span>
+          <span className="ml-2 text-gray-600">{tx("screens.common.chargementDuRapport")}</span>
         </div>
       ) : (
         <>
@@ -450,12 +451,12 @@ export default function RevenueReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Revenus Totaux</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.revenusTotaux")}</p>
                     <p className="text-2xl font-bold text-green-600">
                       {formatCurrency(totalRevenue)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Paiements complétés
+                      {tx("screens.gDashboard.admin.finances.reports.revenue.page.paiementsCompletes")}
                     </p>
                   </div>
                   <div className="p-3 bg-green-100 rounded-full">
@@ -469,12 +470,12 @@ export default function RevenueReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">En Attente</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.enAttente")}</p>
                     <p className="text-2xl font-bold text-orange-600">
                       {formatCurrency(totalOutstanding)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Paiements en attente
+                      {tx("screens.common.paiementsEnAttente")}
                     </p>
                   </div>
                   <div className="p-3 bg-orange-100 rounded-full">
@@ -488,12 +489,12 @@ export default function RevenueReportPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground">Taux de Collecte</p>
+                    <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.tauxDeCollecte")}</p>
                     <p className="text-2xl font-bold text-blue-600">
                       {collectionRate.toFixed(1)}%
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      Taux de recouvrement
+                      {tx("screens.common.tauxDeRecouvrement")}
                     </p>
                   </div>
                   <div className="p-3 bg-blue-100 rounded-full">
@@ -516,10 +517,10 @@ export default function RevenueReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
-                    Revenus par Type de Frais
+                    {tx("screens.common.revenusParTypeDeFrais")}
                   </CardTitle>
                   <CardDescription>
-                    Répartition des revenus collectés, en attente et en retard
+                    {tx("screens.gDashboard.admin.finances.reports.revenue.page.repartitionDesRevenusCollectesEnAttente")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -537,7 +538,7 @@ export default function RevenueReportPage() {
                     </ResponsiveContainer>
                   ) : (
                     <div className="flex items-center justify-center h-[300px] text-gray-500">
-                      Aucune donnée disponible
+                      {tx("screens.common.aucuneDonneeDisponible")}
                     </div>
                   )}
                 </CardContent>
@@ -554,10 +555,10 @@ export default function RevenueReportPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <PieChart className="h-5 w-5" />
-                    Méthodes de Paiement
+                    {tx("screens.common.methodesDePaiement")}
                   </CardTitle>
                   <CardDescription>
-                    Répartition des revenus par méthode de paiement
+                    {tx("screens.gDashboard.admin.finances.reports.revenue.page.repartitionDesRevenusParMethodeDe")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -583,7 +584,7 @@ export default function RevenueReportPage() {
                     </ResponsiveContainer>
                   ) : (
                     <div className="flex items-center justify-center h-[300px] text-gray-500">
-                      Aucune donnée disponible
+                      {tx("screens.common.aucuneDonneeDisponible")}
                     </div>
                   )}
                 </CardContent>
@@ -601,10 +602,10 @@ export default function RevenueReportPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BarChart3 className="h-5 w-5" />
-                  Évolution Mensuelle
+                  {tx("screens.common.evolutionMensuelle")}
                 </CardTitle>
                 <CardDescription>
-                  Tendances des revenus et transactions sur les 12 derniers mois
+                  {tx("screens.gDashboard.admin.finances.reports.revenue.page.tendancesDesRevenusEtTransactionsSur")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -626,7 +627,7 @@ export default function RevenueReportPage() {
                   </ResponsiveContainer>
                 ) : (
                   <div className="flex items-center justify-center h-[300px] text-gray-500">
-                    Aucune donnée disponible
+                    {tx("screens.common.aucuneDonneeDisponible")}
                   </div>
                 )}
               </CardContent>

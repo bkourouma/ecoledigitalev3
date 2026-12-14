@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
 import { CalendarRange, Layers } from "lucide-react";
@@ -127,41 +128,41 @@ function FiltresScolaires({
       <CardContent className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
         {/* L'année ouvre la cascade : elle occupe sa propre ligne. */}
         <div className="md:col-span-2">
-          <label className="text-sm font-medium">Année scolaire</label>
+          <label className="text-sm font-medium">{tx("screens.common.anneeScolaire")}</label>
           <div className="mt-1.5">
             <SearchableSelect
               value={annee}
               onChange={onAnnee}
               icon={<CalendarRange className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Toutes les années"
-              searchPlaceholder="Rechercher une année…"
-              options={[{ value: TOUS, label: "Toutes les années" }, ...anneeOptions]}
+              placeholder={tx("screens.common.toutesLesAnnees")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
+              options={[{ value: TOUS, label: tx("screens.common.toutesLesAnnees") }, ...anneeOptions]}
             />
           </div>
         </div>
         <div>
-          <label className="text-sm font-medium">Nom de classe</label>
+          <label className="text-sm font-medium">{tx("screens.common.nomDeClasse")}</label>
           <div className="mt-1.5">
             <SearchableSelect
               value={classe}
               onChange={onClasse}
               icon={<Layers className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les noms de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
-              options={[{ value: TOUS, label: "Tous les noms de classe" }, ...classeOptions]}
+              placeholder={tx("screens.common.tousLesNomsDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
+              options={[{ value: TOUS, label: tx("screens.common.tousLesNomsDeClasse") }, ...classeOptions]}
             />
           </div>
         </div>
         <div>
-          <label className="text-sm font-medium">Semestre</label>
+          <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
           <div className="mt-1.5">
             <SearchableSelect
               value={semestre}
               onChange={onSemestre}
               icon={<CalendarRange className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les semestres"
-              searchPlaceholder="Rechercher un semestre…"
-              options={[{ value: TOUS, label: "Tous les semestres" }, ...semestreOptions]}
+              placeholder={tx("screens.common.tousLesSemestres")}
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
+              options={[{ value: TOUS, label: tx("screens.common.tousLesSemestres") }, ...semestreOptions]}
             />
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -44,8 +45,8 @@ export default function StudentDetailPage() {
   };
 
   const genderLabel = (value?: string | null) => {
-    if (value === "masculin") return "Masculin";
-    if (value === "feminin") return "Féminin";
+    if (value === "masculin") return tx("screens.common.masculin");
+    if (value === "feminin") return tx("screens.common.feminin");
     return "—";
   };
 
@@ -55,13 +56,13 @@ export default function StudentDetailPage() {
       delete (headers as any)["Content-Type"];
       delete (headers as any)["content-type"];
       const res = await fetch(`${API_BASE_URL}${url}`, { headers });
-      if (!res.ok) throw new Error(`Erreur HTTP ${res.status}`);
+      if (!res.ok) throw new Error(tx("screens.common.erreurHttp", { status: res.status }));
       const blob = await res.blob();
       const blobUrl = URL.createObjectURL(blob);
       window.open(blobUrl, "_blank");
       setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
     } catch (e) {
-      alert("Impossible d'ouvrir le fichier du diplôme.");
+      alert(tx("screens.academic.students.pId.page.impossibleDOuvrirLeFichierDu"));
     }
   };
 
@@ -81,7 +82,7 @@ export default function StudentDetailPage() {
         <Card>
           <CardContent className="pt-6">
             <p className="text-red-600">
-              {error ? `Erreur: ${error.message}` : "Étudiant non trouvé"}
+              {error ? tx("screens.common.erreur5", { message: error.message }) : tx("screens.common.etudiantNonTrouve")}
             </p>
           </CardContent>
         </Card>
@@ -101,7 +102,7 @@ export default function StudentDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.back()}>
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text font-bold text-transparent leading-tight text-2xl md:text-3xl">
@@ -109,12 +110,12 @@ export default function StudentDetailPage() {
             </h1>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
               {(student as any).studentMatricule && (
-                <>Matricule DESPS: {(student as any).studentMatricule} · </>
+                <>{txn("screens.academic.students.pId.page.matriculeDesps", { studentMatricule: (student as any).studentMatricule })} </>
               )}
               {/* Numéro d'ordre figé de l'étudiant, sur 4 chiffres — même valeur
                   que sur les cartes de la liste. Remplace l'ancien n° séquentiel
                   d'établissement (10076), qui est réécrit à chaque listing. */}
-              Matricule IPAM: {sequenceNumber ?? "—"}
+              {txn("screens.academic.students.pId.page.matriculeIpam", { value: sequenceNumber ?? "—" })}
             </p>
           </div>
         </div>
@@ -123,7 +124,7 @@ export default function StudentDetailPage() {
           className="bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700"
         >
           <Edit className="mr-2 h-4 w-4" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
@@ -131,7 +132,7 @@ export default function StudentDetailPage() {
           echoue, c'est le seul moyen de rendre le compte utilisable. */}
       <ResetPasswordAction
         className="mb-6"
-        personLabel={`${student.user?.firstName ?? ""} ${student.user?.lastName ?? ""}`.trim() || "cet étudiant"}
+        personLabel={`${student.user?.firstName ?? ""} ${student.user?.lastName ?? ""}`.trim() || tx("screens.common.cetEtudiant")}
         onReset={async () => (await resetPassword.mutateAsync(studentId)).initialPassword}
       />
 
@@ -141,17 +142,17 @@ export default function StudentDetailPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-5 w-5" />
-              Informations personnelles
+              {tx("screens.common.informationsPersonnelles")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Prénom</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.prenom2")}</p>
                 <p>{textOrFallback(student.user?.firstName)}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Nom</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.nom2")}</p>
                 <p>{textOrFallback(student.user?.lastName)}</p>
               </div>
             </div>
@@ -161,19 +162,19 @@ export default function StudentDetailPage() {
                 <p>{textOrFallback(student.user?.email)}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Sexe</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.sexe2")}</p>
                 <p>{genderLabel(student.gender)}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Nationalité</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.common.nationalite")}</p>
                 <p>{textOrFallback(student.nationality)}</p>
               </div>
               <div>
                 <p className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
                   <Phone className="h-4 w-4" />
-                  Téléphone
+                  {tx("screens.common.telephone")}
                 </p>
                 <p className="font-mono text-xs">{textOrFallback(student.phone)}</p>
               </div>
@@ -181,7 +182,7 @@ export default function StudentDetailPage() {
             <div>
               <p className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
                 <Calendar className="h-4 w-4" />
-                Date de naissance
+                {tx("screens.common.dateDeNaissance")}
               </p>
               <p>{formatDateOrFallback(student.dateOfBirth)}</p>
             </div>
@@ -193,7 +194,7 @@ export default function StudentDetailPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <GraduationCap className="h-5 w-5" />
-              Informations complémentaires
+              {tx("screens.common.informationsComplementaires")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -201,27 +202,27 @@ export default function StudentDetailPage() {
               <div>
                 <p className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
                   <MapPin className="h-4 w-4" />
-                  Lieu de naissance
+                  {tx("screens.common.lieuDeNaissance")}
                 </p>
                 <p>{textOrFallback(student.placeOfBirth)}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Résidence</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.academic.students.pId.page.residence")}</p>
                 <p>{textOrFallback(student.residence)}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Date d'obtention du BAC</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.academic.students.pId.page.dateDObtentionDuBac")}</p>
                 <p>{formatDateOrFallback((student as any).bacObtentionDate)}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Série du BAC</p>
+                <p className="text-sm font-medium text-muted-foreground">{tx("screens.academic.students.pId.page.serieDuBac")}</p>
                 <p>{textOrFallback((student as any).bacSeries)}</p>
               </div>
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Dernier diplôme obtenu</p>
+              <p className="text-sm font-medium text-muted-foreground">{tx("screens.academic.students.pId.page.dernierDiplomeObtenu")}</p>
               {diplomaUrl ? (
                 <Button
                   variant="outline"
@@ -230,7 +231,7 @@ export default function StudentDetailPage() {
                   onClick={() => openDiploma(diplomaUrl)}
                 >
                   <FileText className="mr-2 h-4 w-4" />
-                  Voir le fichier
+                  {tx("screens.academic.students.pId.page.voirLeFichier")}
                 </Button>
               ) : (
                 <p>—</p>

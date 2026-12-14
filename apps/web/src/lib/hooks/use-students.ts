@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import {
@@ -136,7 +137,7 @@ export async function uploadStudentDiploma(studentId: string, file: File): Promi
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || "Échec de l'upload du diplôme");
+    throw new Error(error.message || tx("screens.lib.hooks.useStudents.echecDeLUploadDuDiplome"));
   }
 
   const json = await response.json();
@@ -168,7 +169,7 @@ async function deleteStudent(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de supprimer l'étudiant";
+    let errorMessage = tx("screens.lib.hooks.useStudents.impossibleDeSupprimerLEtudiant");
     try {
       const error = await response.json();
       const backendMessage = error.message || error.error || "";
@@ -176,18 +177,18 @@ async function deleteStudent(id: string): Promise<void> {
       // Provide user-friendly messages for specific errors
       if (response.status === 409) {
         if (backendMessage.includes("enrollments") || backendMessage.includes("inscriptions")) {
-          errorMessage = "Impossible de supprimer l'étudiant car il est inscrit à des cours.\n\nVeuillez d'abord retirer l'étudiant de tous les cours avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useStudents.impossibleDeSupprimerLEtudiantCar");
         } else if (backendMessage.includes("assignments") || backendMessage.includes("devoirs")) {
-          errorMessage = "Impossible de supprimer l'étudiant car il contient des devoirs associés.\n\nVeuillez d'abord supprimer tous les devoirs de l'étudiant avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useStudents.impossibleDeSupprimerLEtudiantCar2");
         } else {
-          errorMessage = backendMessage || "L'étudiant ne peut pas être supprimé car il contient des éléments associés.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useStudents.lEtudiantNePeutPasEtre");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
       // If response is not JSON, use status text
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
     throw new Error(errorMessage);
   }
@@ -202,7 +203,7 @@ async function resetStudentPassword(id: string): Promise<{ studentId: string; in
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.message || "Impossible de réinitialiser le mot de passe");
+    throw new Error(error.message || tx("screens.common.impossibleDeReinitialiserLeMotDe"));
   }
 
   return response.json();

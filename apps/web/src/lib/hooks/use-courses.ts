@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 import { getToken, getUserFromToken } from "@/lib/jwt-storage";
@@ -203,26 +204,26 @@ async function deleteCourse(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de supprimer le cours";
+    let errorMessage = tx("screens.lib.hooks.useCourses.impossibleDeSupprimerLeCours");
     try {
       const error = await response.json();
       const backendMessage = error.message || error.error || "";
 
       if (response.status === 409) {
         if (backendMessage.includes("materials")) {
-          errorMessage = "Impossible de supprimer le cours car il contient des materiaux associes.\n\nVeuillez d'abord supprimer tous les materiaux du cours avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useCourses.impossibleDeSupprimerLeCoursCar");
         } else if (backendMessage.includes("assignments")) {
-          errorMessage = "Impossible de supprimer le cours car il contient des devoirs associes.\n\nVeuillez d'abord supprimer tous les devoirs du cours avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useCourses.impossibleDeSupprimerLeCoursCar2");
         } else if (backendMessage.includes("class")) {
-          errorMessage = "Impossible de supprimer le cours car il est associe a des classes.\n\nVeuillez d'abord retirer le cours de toutes les classes avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useCourses.impossibleDeSupprimerLeCoursCar3");
         } else {
-          errorMessage = backendMessage || "Le cours ne peut pas etre supprime car il contient des elements associes.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useCourses.leCoursNePeutPasEtre");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
 
     throw new Error(errorMessage);

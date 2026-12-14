@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { OwnerTabs } from "@/components/owner/OwnerTabs";
 import { MasseSalariale } from "./MasseSalariale";
 import { Configuration } from "./Configuration";
@@ -27,10 +28,10 @@ export default function OwnerRemunerationPage() {
   return (
     <OwnerTabs
       tabs={[
-        { value: "masse", label: "Masse salariale", content: <MasseSalariale /> },
+        { value: "masse", label: tx("screens.common.masseSalariale"), content: <MasseSalariale /> },
         {
           value: "configuration",
-          label: "Configuration & séances",
+          label: tx("screens.owner.remuneration.page.configurationSeances"),
           content: <Configuration />,
         },
       ]}

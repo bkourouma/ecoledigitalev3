@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -67,14 +68,14 @@ export function AcademicCalendar({
   // Get event type badge
   const getEventTypeBadge = (type: string) => {
     const types: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
-      semester_start: { label: 'Début de Semestre', variant: 'default' },
-      semester_end: { label: 'Fin de Semestre', variant: 'secondary' },
-      holiday: { label: 'Vacances', variant: 'outline' },
-      break: { label: 'Pause', variant: 'outline' },
-      special_event: { label: 'Événement Spécial', variant: 'default' },
-      academic_milestone: { label: 'Étape Académique', variant: 'secondary' },
+      semester_start: { label: tx("screens.common.debutDeSemestre"), variant: 'default' },
+      semester_end: { label: tx("screens.common.finDeSemestre"), variant: 'secondary' },
+      holiday: { label: tx("screens.common.vacances"), variant: 'outline' },
+      break: { label: tx("screens.common.pause"), variant: 'outline' },
+      special_event: { label: tx("screens.common.evenementSpecial"), variant: 'default' },
+      academic_milestone: { label: tx("screens.common.etapeAcademique"), variant: 'secondary' },
     };
-    return types[type] || { label: 'Autre', variant: 'outline' };
+    return types[type] || { label: tx("screens.common.autre"), variant: 'outline' };
   };
 
   // Get events for a specific date
@@ -109,17 +110,17 @@ export function AcademicCalendar({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-emerald-600" />
-            Calendrier Académique
+            {tx("screens.parent.components.academic.academicCalendar.calendrierAcademique")}
           </CardTitle>
           <CardDescription>
-            Dates importantes de l'année académique
+            {tx("screens.parent.components.academic.academicCalendar.datesImportantesDeLAnneeAcademique")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mx-auto mb-4"></div>
-              <p className="text-gray-500">Chargement du calendrier...</p>
+              <p className="text-gray-500">{tx("screens.common.chargementDuCalendrier")}</p>
             </div>
           </div>
         </CardContent>
@@ -134,18 +135,18 @@ export function AcademicCalendar({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-emerald-600" />
-            Calendrier Académique
+            {tx("screens.parent.components.academic.academicCalendar.calendrierAcademique")}
           </CardTitle>
           <CardDescription>
-            Dates importantes de l'année académique
+            {tx("screens.parent.components.academic.academicCalendar.datesImportantesDeLAnneeAcademique")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-              <p className="text-gray-700 font-medium mb-2">Erreur lors du chargement</p>
-              <p className="text-gray-500 text-sm">{error.message || 'Une erreur est survenue'}</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.common.erreurLorsDuChargement2")}</p>
+              <p className="text-gray-500 text-sm">{error.message || tx("screens.common.uneErreurEstSurvenue")}</p>
             </div>
           </div>
         </CardContent>
@@ -160,18 +161,18 @@ export function AcademicCalendar({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-emerald-600" />
-            Calendrier Académique
+            {tx("screens.parent.components.academic.academicCalendar.calendrierAcademique")}
           </CardTitle>
           <CardDescription>
-            Dates importantes de l'année académique
+            {tx("screens.parent.components.academic.academicCalendar.datesImportantesDeLAnneeAcademique")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-center py-12">
             <div className="text-center">
               <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-700 font-medium mb-2">Aucun événement disponible</p>
-              <p className="text-gray-500 text-sm">Aucun événement du calendrier académique n'est actuellement disponible.</p>
+              <p className="text-gray-700 font-medium mb-2">{tx("screens.parent.components.academic.academicCalendar.aucunEvenementDisponible")}</p>
+              <p className="text-gray-500 text-sm">{tx("screens.parent.components.academic.academicCalendar.aucunEvenementDuCalendrierAcademiqueN")}</p>
             </div>
           </div>
         </CardContent>
@@ -187,10 +188,10 @@ export function AcademicCalendar({
             <div>
               <CardTitle className="flex items-center gap-2">
                 <CalendarIcon className="h-5 w-5 text-emerald-600" />
-                Calendrier Académique
+                {tx("screens.parent.components.academic.academicCalendar.calendrierAcademique")}
               </CardTitle>
               <CardDescription>
-                Dates importantes de l'année académique
+                {tx("screens.parent.components.academic.academicCalendar.datesImportantesDeLAnneeAcademique")}
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
@@ -201,7 +202,7 @@ export function AcademicCalendar({
                 className="flex items-center gap-2"
               >
                 <List className="h-4 w-4" />
-                Liste
+                {tx("screens.common.liste")}
               </Button>
               <Button
                 variant={viewMode === 'calendar' ? 'default' : 'outline'}
@@ -210,7 +211,7 @@ export function AcademicCalendar({
                 className="flex items-center gap-2"
               >
                 <CalendarDays className="h-4 w-4" />
-                Calendrier
+                {tx("screens.common.calendrier")}
               </Button>
             </div>
           </div>
@@ -220,7 +221,7 @@ export function AcademicCalendar({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               {academicYears.length > 0 && (
@@ -229,10 +230,10 @@ export function AcademicCalendar({
                   onValueChange={(value) => handleFilterChange('academicYearId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Toutes les années" />
+                    <SelectValue placeholder={tx("screens.common.toutesLesAnnees")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes les années</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutesLesAnnees")}</SelectItem>
                     {academicYears.map((year) => (
                       <SelectItem key={year.id} value={year.id}>
                         {year.name}
@@ -247,17 +248,17 @@ export function AcademicCalendar({
                 onValueChange={(value) => handleFilterChange('semester', value === 'all' ? undefined : parseInt(value, 10))}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les semestres" />
+                  <SelectValue placeholder={tx("screens.common.tousLesSemestres")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les semestres</SelectItem>
-                  <SelectItem value="1">Semestre 1</SelectItem>
-                  <SelectItem value="2">Semestre 2</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesSemestres")}</SelectItem>
+                  <SelectItem value="1">{tx("screens.common.semestre1")}</SelectItem>
+                  <SelectItem value="2">{tx("screens.common.semestre2")}</SelectItem>
                 </SelectContent>
               </Select>
 
               <div>
-                <Label htmlFor="start-date">Date début</Label>
+                <Label htmlFor="start-date">{tx("screens.common.dateDebut2")}</Label>
                 <Input
                   id="start-date"
                   type="date"
@@ -270,7 +271,7 @@ export function AcademicCalendar({
               </div>
 
               <div>
-                <Label htmlFor="end-date">Date fin</Label>
+                <Label htmlFor="end-date">{tx("screens.common.dateFin2")}</Label>
                 <Input
                   id="end-date"
                   type="date"
@@ -319,7 +320,7 @@ export function AcademicCalendar({
                                     </div>
                                   )}
                                   {event.semester && (
-                                    <span>Semestre {event.semester}</span>
+                                    <span>{txn("screens.common.semestre3", { semester: event.semester })}</span>
                                   )}
                                 </div>
                               </div>
@@ -343,7 +344,7 @@ export function AcademicCalendar({
                   size="sm"
                   onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1))}
                 >
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <h3 className="text-lg font-semibold">
                   {format(currentMonth, 'MMMM yyyy', { locale: fr })}
@@ -353,14 +354,14 @@ export function AcademicCalendar({
                   size="sm"
                   onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1))}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                 </Button>
               </div>
 
               {/* Calendar Grid */}
               <div className="grid grid-cols-7 gap-2">
                 {/* Day headers */}
-                {['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'].map((day) => (
+                {[tx("screens.parent.components.academic.academicCalendar.dim"), tx("screens.common.lun"), tx("screens.common.mar"), tx("screens.common.mer"), tx("screens.common.jeu"), tx("screens.common.ven"), tx("screens.common.sam")].map((day) => (
                   <div key={day} className="text-center font-medium text-gray-700 py-2">
                     {day}
                   </div>
@@ -398,7 +399,7 @@ export function AcademicCalendar({
                           );
                         })}
                         {dayEvents.length > 2 && (
-                          <div className="text-xs text-gray-500">+{dayEvents.length - 2} autres</div>
+                          <div className="text-xs text-gray-500">{txn("screens.parent.components.academic.academicCalendar.autres", { value: dayEvents.length - 2 })}</div>
                         )}
                       </div>
                     </div>

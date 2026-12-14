@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -88,13 +89,13 @@ interface GenerationRequest {
 }
 
 const dayNames = {
-  monday: "Lundi",
-  tuesday: "Mardi", 
-  wednesday: "Mercredi",
-  thursday: "Jeudi",
-  friday: "Vendredi",
-  saturday: "Samedi",
-  sunday: "Dimanche",
+  get monday() { return tx("screens.common.lundi"); },
+  get tuesday() { return tx("screens.common.mardi"); }, 
+  get wednesday() { return tx("screens.common.mercredi"); },
+  get thursday() { return tx("screens.common.jeudi"); },
+  get friday() { return tx("screens.common.vendredi"); },
+  get saturday() { return tx("screens.common.samedi"); },
+  get sunday() { return tx("screens.common.dimanche"); },
 };
 
 const timeSlots = [
@@ -185,7 +186,7 @@ export default function ScheduleResultPage() {
       <div className="overflow-x-auto">
         <div className="min-w-[800px] grid grid-cols-7 gap-1 bg-gray-100 p-4 rounded-lg">
           {/* Header */}
-          <div className="font-semibold text-center p-2 text-gray-900">Horaires</div>
+          <div className="font-semibold text-center p-2 text-gray-900">{tx("screens.common.horaires")}</div>
           {days.map(day => (
             <div key={day} className="font-semibold text-center p-2 text-gray-900">
               {dayNames[day as keyof typeof dayNames]}
@@ -261,12 +262,12 @@ export default function ScheduleResultPage() {
             className="flex items-center gap-2"
           >
             <ArrowLeft className="h-4 w-4" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
-            <h1 className="whitespace-nowrap font-bold text-gray-900 text-2xl leading-tight md:text-3xl">Résultat de Génération</h1>
+            <h1 className="whitespace-nowrap font-bold text-gray-900 text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.scheduleGeneration.pRequestId.page.resultatDeGeneration")}</h1>
             <p className="whitespace-nowrap text-gray-600 text-sm text-muted-foreground md:text-base">
-              Visualisez et approuvez votre planning généré
+              {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.visualisezEtApprouvezVotrePlanningGenere")}
             </p>
           </div>
         </div>
@@ -275,25 +276,25 @@ export default function ScheduleResultPage() {
           <div className="flex gap-3">
             <Button variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
-              Régénérer
+              {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.regenerer")}
             </Button>
             <Dialog open={showApprovalDialog} onOpenChange={setShowApprovalDialog}>
               <DialogTrigger asChild>
                 <Button className="bg-green-600 hover:bg-green-700">
                   <CheckCircle2 className="h-4 w-4 mr-2" />
-                  Approuver le Planning
+                  {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.approuverLePlanning")}
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Approuver le Planning</DialogTitle>
+                  <DialogTitle>{tx("screens.gDashboard.scheduleGeneration.pRequestId.page.approuverLePlanning")}</DialogTitle>
                   <DialogDescription>
-                    Définissez les dates d'application de ce planning
+                    {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.definissezLesDatesDApplicationDe")}
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="start-date">Date de début *</Label>
+                    <Label htmlFor="start-date">{tx("screens.common.dateDeDebut")}</Label>
                     <Input
                       id="start-date"
                       type="date"
@@ -303,7 +304,7 @@ export default function ScheduleResultPage() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="end-date">Date de fin (optionnel)</Label>
+                    <Label htmlFor="end-date">{tx("screens.common.dateDeFinOptionnel")}</Label>
                     <Input
                       id="end-date"
                       type="date"
@@ -316,7 +317,7 @@ export default function ScheduleResultPage() {
                       variant="outline"
                       onClick={() => setShowApprovalDialog(false)}
                     >
-                      Annuler
+                      {tx("screens.common.annuler")}
                     </Button>
                     <Button
                       onClick={handleApprove}
@@ -327,7 +328,7 @@ export default function ScheduleResultPage() {
                       ) : (
                         <CheckCircle2 className="h-4 w-4 mr-2" />
                       )}
-                      Approuver
+                      {tx("screens.common.approuver")}
                     </Button>
                   </div>
                 </div>
@@ -351,35 +352,35 @@ export default function ScheduleResultPage() {
               {status?.status === "completed" && <CheckCircle2 className="h-5 w-5 text-green-500" />}
               {status?.status === "failed" && <AlertTriangle className="h-5 w-5 text-red-500" />}
               
-              Statut de la Génération
+              {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.statutDeLaGeneration")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span>Statut:</span>
+                <span>{tx("screens.common.statut2")}</span>
                 <Badge variant={
                   status?.status === "completed" ? "default" :
                   status?.status === "failed" ? "destructive" :
                   "secondary"
                 }>
-                  {status?.status === "pending" && "En attente"}
-                  {status?.status === "processing" && "En cours"}
-                  {status?.status === "completed" && "Terminé"}
-                  {status?.status === "failed" && "Échec"}
+                  {status?.status === "pending" && tx("screens.common.enAttente2")}
+                  {status?.status === "processing" && tx("screens.common.enCours")}
+                  {status?.status === "completed" && tx("screens.common.termine")}
+                  {status?.status === "failed" && tx("screens.common.echec")}
                 </Badge>
               </div>
 
               {status?.status === "processing" && status.progress && (
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span>Progression:</span>
+                    <span>{tx("screens.common.progression")}</span>
                     <span>{status.progress}%</span>
                   </div>
                   <Progress value={status.progress} />
                   {status.estimatedTimeRemaining && (
                     <p className="text-sm text-gray-600">
-                      Temps estimé restant: {status.estimatedTimeRemaining}s
+                      {txn("screens.gDashboard.scheduleGeneration.pRequestId.page.tempsEstimeRestantS", { estimatedTimeRemaining: status.estimatedTimeRemaining })}
                     </p>
                   )}
                 </div>
@@ -411,7 +412,7 @@ export default function ScheduleResultPage() {
                   <div className="flex items-center gap-2">
                     <Star className="h-5 w-5 text-yellow-500" />
                     <div>
-                      <p className="text-sm text-gray-600">Score d'optimisation</p>
+                      <p className="text-sm text-gray-600">{tx("screens.gDashboard.scheduleGeneration.pRequestId.page.scoreDOptimisation")}</p>
                       <p className="text-2xl font-bold">
                         {result.metadata?.optimizationScore?.toFixed(1) || "N/A"}%
                       </p>
@@ -425,7 +426,7 @@ export default function ScheduleResultPage() {
                   <div className="flex items-center gap-2">
                     <Clock className="h-5 w-5 text-blue-500" />
                     <div>
-                      <p className="text-sm text-gray-600">Heures totales</p>
+                      <p className="text-sm text-gray-600">{tx("screens.common.heuresTotales")}</p>
                       <p className="text-2xl font-bold">
                         {result.metadata?.totalHours || 0}h
                       </p>
@@ -439,7 +440,7 @@ export default function ScheduleResultPage() {
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-5 w-5 text-green-500" />
                     <div>
-                      <p className="text-sm text-gray-600">Sessions</p>
+                      <p className="text-sm text-gray-600">{tx("screens.common.sessions")}</p>
                       <p className="text-2xl font-bold">
                         {result.schedule?.sessions?.length || 0}
                       </p>
@@ -453,7 +454,7 @@ export default function ScheduleResultPage() {
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-red-500" />
                     <div>
-                      <p className="text-sm text-gray-600">Conflits</p>
+                      <p className="text-sm text-gray-600">{tx("screens.gDashboard.scheduleGeneration.pRequestId.page.conflits")}</p>
                       <p className="text-2xl font-bold">
                         {result.metadata?.conflictsResolved || 0}
                       </p>
@@ -472,9 +473,9 @@ export default function ScheduleResultPage() {
           >
             <Card>
               <CardHeader>
-                <CardTitle>Planning Hebdomadaire</CardTitle>
+                <CardTitle>{tx("screens.gDashboard.scheduleGeneration.pRequestId.page.planningHebdomadaire")}</CardTitle>
                 <CardDescription>
-                  Visualisation du planning généré pour la semaine
+                  {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.visualisationDuPlanningGenerePourLa")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -494,7 +495,7 @@ export default function ScheduleResultPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-red-500" />
-                    Conflits Détectés
+                    {tx("screens.gDashboard.scheduleGeneration.pRequestId.page.conflitsDetectes")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>

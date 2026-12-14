@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { cn } from "@ecoledigitale/ui";
@@ -39,10 +40,10 @@ export function SearchableSelect({
   value,
   onChange,
   options,
-  placeholder = "Sélectionner",
+  placeholder = tx("screens.common.selectionner"),
   icon,
   className,
-  searchPlaceholder = "Rechercher…",
+  searchPlaceholder = tx("screens.common.rechercher3"),
   disabled = false,
 }: SearchableSelectProps) {
   const [open, setOpen] = useState(false);
@@ -145,7 +146,7 @@ export function SearchableSelect({
           </div>
           <div className="overflow-y-auto p-1" style={{ maxHeight: maxListHeight }}>
             {filtered.length === 0 ? (
-              <p className="px-2 py-2 text-sm text-muted-foreground">Aucun résultat.</p>
+              <p className="px-2 py-2 text-sm text-muted-foreground">{tx("screens.components.searchableSelect.aucunResultat")}</p>
             ) : (
               filtered.map((o) => {
                 const isSelected = o.value === value;

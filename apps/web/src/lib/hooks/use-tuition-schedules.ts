@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
@@ -84,7 +85,7 @@ async function createTuitionSchedule(data: CreateTuitionScheduleData): Promise<T
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     // Create an error object with additional details for duplicate schedules
     const errorObj: any = new Error(error.message || `HTTP ${response.status}`);
     if (error.existingScheduleId) {
@@ -104,7 +105,7 @@ async function fetchTuitionScheduleById(id: string): Promise<TuitionSchedule> {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     throw new Error(error.message || `HTTP ${response.status}`);
   }
 
@@ -120,7 +121,7 @@ async function updateTuitionSchedule(id: string, data: UpdateTuitionScheduleData
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     throw new Error(error.message || `HTTP ${response.status}`);
   }
 
@@ -138,7 +139,7 @@ async function deleteTuitionSchedule(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     throw new Error(error.message || `HTTP ${response.status}`);
   }
 }
@@ -151,7 +152,7 @@ export async function generateInstallments(params: { scheduleId: string; enrollm
     body: JSON.stringify(params),
   });
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: "Network error" }));
+    const error = await response.json().catch(() => ({ message: tx("screens.common.networkError") }));
     throw new Error(error.message || error.error || `HTTP ${response.status}`);
   }
   return response.json();
@@ -172,7 +173,7 @@ export function useTuitionSchedules(query: TuitionScheduleQuery = {}) {
       setSchedules(result.data);
       setPagination(result.pagination);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load tuition schedules");
+      setError(err instanceof Error ? err.message : tx("screens.lib.hooks.useTuitionSchedules.failedToLoadTuitionSchedules"));
       setSchedules([]);
     } finally {
       setLoading(false);
@@ -235,7 +236,7 @@ export function useCreateTuitionSchedule() {
       const result = await createTuitionSchedule(data);
       return result;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Failed to create tuition schedule";
+      const errorMessage = err instanceof Error ? err.message : tx("screens.lib.hooks.useTuitionSchedules.failedToCreateTuitionSchedule");
       setError(errorMessage);
       throw err;
     } finally {
@@ -261,7 +262,7 @@ export function useUpdateTuitionSchedule() {
       const result = await updateTuitionSchedule(id, data);
       return result;
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Failed to update tuition schedule";
+      const errorMessage = err instanceof Error ? err.message : tx("screens.lib.hooks.useTuitionSchedules.failedToUpdateTuitionSchedule");
       setError(errorMessage);
       throw err;
     } finally {

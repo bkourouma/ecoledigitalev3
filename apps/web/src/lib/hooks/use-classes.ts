@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import { useSession } from "next-auth/react";
@@ -101,7 +102,7 @@ async function fetchClasses(query: ClassQuery = {}): Promise<{ data: ClassWithDe
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch classes: ${response.statusText}`);
+    throw new Error(tx("screens.lib.hooks.useClasses.failedToFetchClasses", { statusText: response.statusText }));
   }
 
   return response.json();
@@ -320,7 +321,7 @@ export function useTeacherClasses() {
       });
 
       if (!classesResponse.ok) {
-        throw new Error(`Failed to fetch teacher classes: ${classesResponse.statusText}`);
+        throw new Error(tx("screens.lib.hooks.useClasses.failedToFetchTeacherClasses", { statusText: classesResponse.statusText }));
       }
 
       const classesData = await classesResponse.json();

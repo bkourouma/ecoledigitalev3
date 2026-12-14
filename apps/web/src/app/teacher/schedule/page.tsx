@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -76,7 +77,7 @@ export default function TeacherSchedulePage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Impossible de charger votre emploi du temps."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.common.impossibleDeChargerVotreEmploiDu")}</p>
           </CardContent>
         </Card>
       </div>
@@ -90,10 +91,10 @@ export default function TeacherSchedulePage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <CalendarClock className="h-7 w-7 text-indigo-500" />
-            Mon emploi du temps
+            {tx("screens.common.monEmploiDuTemps")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Vos cours de la semaine, d'après le planning configuré par l'administration.
+            {tx("screens.common.vosCoursDeLaSemaineD")}
           </p>
         </div>
       </div>
@@ -104,7 +105,7 @@ export default function TeacherSchedulePage() {
             value={selectedFiliere ?? ""}
             onChange={setFiliere}
             icon={<Layers className="h-4 w-4 text-gray-400" />}
-            placeholder="Filtrer par filière"
+            placeholder={tx("screens.common.filtrerParFiliere")}
             options={filiereOptions}
           />
         </div>
@@ -116,10 +117,9 @@ export default function TeacherSchedulePage() {
             <div className="rounded-full bg-indigo-50 p-4">
               <CalendarClock className="h-8 w-8 text-indigo-500" />
             </div>
-            <h3 className="text-lg font-semibold">Aucun cours planifié</h3>
+            <h3 className="text-lg font-semibold">{tx("screens.common.aucunCoursPlanifie")}</h3>
             <p className="text-muted-foreground max-w-md">
-              Aucun créneau ne vous est encore attribué dans l'emploi du temps. Il apparaîtra ici dès
-              que l'administration l'aura configuré.
+              {tx("screens.teacher.schedule.page.aucunCreneauNeVousEstEncore")}
             </p>
           </CardContent>
         </Card>
@@ -128,9 +128,9 @@ export default function TeacherSchedulePage() {
           {(period.debut || period.fin) && (
             <div className="flex items-center gap-2 text-sm">
               <CalendarRange className="h-4 w-4 text-indigo-500" />
-              <span className="text-muted-foreground">Période :</span>
+              <span className="text-muted-foreground">{tx("screens.common.periode2")}</span>
               <span className="font-medium text-foreground">
-                Du {fmtDate(period.debut)} au {fmtDate(period.fin)}
+                {txn("screens.common.duAu", { debut: fmtDate(period.debut), fin: fmtDate(period.fin) })}
               </span>
             </div>
           )}

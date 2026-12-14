@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,12 +30,12 @@ export function TeacherEstablishmentForm() {
     if (!subject.trim() || !content.trim()) return;
     try {
       await mut.mutateAsync({ subject: subject.trim(), content: content.trim(), sendWhatsapp: channels.whatsapp, sendEmail: channels.email });
-      toast.success('Message transmis à l’établissement');
+      toast.success(tx("screens.teacher.components.communications.teacherExtraMessagingPanels.messageTransmisALEtablissement"));
       setSubject('');
       setContent('');
       setChannels({ whatsapp: false, email: false });
     } catch (err: any) {
-      toast.error(err?.message || 'Erreur');
+      toast.error(err?.message || tx("screens.common.erreur"));
     }
   };
 
@@ -43,18 +44,18 @@ export function TeacherEstablishmentForm() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <Building2 className="h-5 w-5 text-indigo-600" />
-          Écrire à l’établissement
+          {tx("screens.common.ecrireALEtablissement")}
         </CardTitle>
-        <CardDescription>Message adressé à l’administration (boîte interne + option WhatsApp pour les admins).</CardDescription>
+        <CardDescription>{tx("screens.teacher.components.communications.teacherExtraMessagingPanels.messageAdresseALAdministrationBoite")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="space-y-3">
           <div>
-            <Label>Sujet</Label>
+            <Label>{tx("screens.common.sujet2")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={mut.isPending} />
           </div>
           <div>
-            <Label>Message</Label>
+            <Label>{tx("screens.common.message")}</Label>
             <Textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)} disabled={mut.isPending} />
           </div>
           <MessageChannelsField
@@ -66,7 +67,7 @@ export function TeacherEstablishmentForm() {
           />
           <Button type="submit" disabled={mut.isPending} className="gap-2">
             {mut.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            Envoyer
+            {tx("screens.common.envoyer")}
           </Button>
         </form>
       </CardContent>
@@ -95,13 +96,13 @@ export function TeacherStudentBroadcastForm() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !content.trim()) {
-      toast.error('Sujet et message requis');
+      toast.error(tx("screens.common.sujetEtMessageRequis"));
       return;
     }
     try {
       if (mode === 'class') {
         if (!classId) {
-          toast.error('Choisissez une classe');
+          toast.error(tx("screens.common.choisissezUneClasse"));
           return;
         }
         await mut.mutateAsync({
@@ -113,7 +114,7 @@ export function TeacherStudentBroadcastForm() {
         });
       } else {
         if (selectedIds.length === 0) {
-          toast.error('Sélectionnez au moins un élève');
+          toast.error(tx("screens.common.selectionnezAuMoinsUnEleve"));
           return;
         }
         await mut.mutateAsync({
@@ -124,13 +125,13 @@ export function TeacherStudentBroadcastForm() {
           sendEmail: channels.email,
         });
       }
-      toast.success('Messages élèves envoyés');
+      toast.success(tx("screens.teacher.components.communications.teacherExtraMessagingPanels.messagesElevesEnvoyes"));
       setSubject('');
       setContent('');
       setSelectedIds([]);
       setChannels({ whatsapp: false, email: false });
     } catch (err: any) {
-      toast.error(err?.message || 'Erreur');
+      toast.error(err?.message || tx("screens.common.erreur"));
     }
   };
 
@@ -142,9 +143,9 @@ export function TeacherStudentBroadcastForm() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <GraduationCap className="h-5 w-5 text-purple-600" />
-          Messages aux élèves
+          {tx("screens.common.messagesAuxEleves")}
         </CardTitle>
-        <CardDescription>Classe entière ou plusieurs élèves (vos affectations uniquement).</CardDescription>
+        <CardDescription>{tx("screens.teacher.components.communications.teacherExtraMessagingPanels.classeEntiereOuPlusieursElevesVos")}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="space-y-4">
@@ -152,23 +153,23 @@ export function TeacherStudentBroadcastForm() {
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="class" id="ts1" />
               <Label htmlFor="ts1" className="cursor-pointer font-normal">
-                Toute une classe
+                {tx("screens.common.touteUneClasse")}
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="multi" id="ts2" />
               <Label htmlFor="ts2" className="cursor-pointer font-normal">
-                Plusieurs élèves
+                {tx("screens.common.plusieursEleves")}
               </Label>
             </div>
           </RadioGroup>
 
           {mode === 'class' ? (
             <div>
-              <Label>Classe</Label>
+              <Label>{tx("screens.common.classe")}</Label>
               <Select value={classId} onValueChange={setClassId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Classe" />
+                  <SelectValue placeholder={tx("screens.common.classe")} />
                 </SelectTrigger>
                 <SelectContent>
                   {classes.map((c: { id: string; name: string }) => (
@@ -182,13 +183,13 @@ export function TeacherStudentBroadcastForm() {
           ) : (
             <>
               <div>
-                <Label>Filtrer par classe</Label>
+                <Label>{tx("screens.common.filtrerParClasse")}</Label>
                 <Select value={selectedClassFilter} onValueChange={(v) => { setSelectedClassFilter(v); setSelectedIds([]); }}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Toutes</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.toutes")}</SelectItem>
                     {classes.map((c: { id: string; name: string }) => (
                       <SelectItem key={c.id} value={c.id}>
                         {c.name}
@@ -198,9 +199,9 @@ export function TeacherStudentBroadcastForm() {
                 </Select>
               </div>
               <div className="flex justify-between items-center">
-                <Label>Élèves</Label>
+                <Label>{tx("screens.common.eleves")}</Label>
                 <Button type="button" variant="outline" size="sm" onClick={() => setSelectedIds(list.map((s: { id: string }) => s.id))}>
-                  Tout sélectionner (filtre)
+                  {tx("screens.teacher.components.communications.teacherExtraMessagingPanels.toutSelectionnerFiltre")}
                 </Button>
               </div>
               <div className="max-h-48 overflow-y-auto border rounded-md p-2 space-y-2">
@@ -219,11 +220,11 @@ export function TeacherStudentBroadcastForm() {
           )}
 
           <div>
-            <Label>Sujet</Label>
+            <Label>{tx("screens.common.sujet2")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} disabled={mut.isPending} />
           </div>
           <div>
-            <Label>Message</Label>
+            <Label>{tx("screens.common.message")}</Label>
             <Textarea rows={5} value={content} onChange={(e) => setContent(e.target.value)} disabled={mut.isPending} />
           </div>
           <MessageChannelsField
@@ -235,7 +236,7 @@ export function TeacherStudentBroadcastForm() {
           />
           <Button type="submit" disabled={mut.isPending} className="gap-2">
             {mut.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            Envoyer aux élèves
+            {tx("screens.teacher.components.communications.teacherExtraMessagingPanels.envoyerAuxEleves")}
           </Button>
         </form>
       </CardContent>

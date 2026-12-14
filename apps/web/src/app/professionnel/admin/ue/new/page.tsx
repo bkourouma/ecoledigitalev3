@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -41,11 +42,11 @@ export default function NewProfessionalUePage() {
     e.preventDefault();
     setError(null);
     if (!filiereId) {
-      setError("Veuillez sélectionner une classe.");
+      setError(tx("screens.common.veuillezSelectionnerUneClasse"));
       return;
     }
     if (!code.trim() || !libelle.trim()) {
-      setError("Le code et le libellé sont requis.");
+      setError(tx("screens.common.leCodeEtLeLibelleSont"));
       return;
     }
     try {
@@ -59,7 +60,7 @@ export default function NewProfessionalUePage() {
       });
       router.push(`${LIST_URL}/${ue.id}`);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaCreation"));
     }
   }
 
@@ -68,14 +69,14 @@ export default function NewProfessionalUePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle UE
+            {tx("screens.common.nouvelleUe")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Rattachez l'UE à une classe et définissez son prix.
+            {tx("screens.professionnel.admin.ue.new.page.rattachezLUeAUneClasse")}
           </p>
         </div>
       </div>
@@ -89,20 +90,20 @@ export default function NewProfessionalUePage() {
       <div className="max-w-3xl mx-auto w-full">
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de l'UE</CardTitle>
+            <CardTitle>{tx("screens.common.informationsDeLUe")}</CardTitle>
             <CardDescription>
-              La composition en ECUE se gère depuis l'ECUE (choix de l'UE) ou depuis le détail de l'UE.
+              {tx("screens.professionnel.admin.ue.new.page.laCompositionEnEcueSeGere")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Classe</label>
+                <label className="text-sm font-medium">{tx("screens.common.classe")}</label>
                 <SearchableSelect
                   value={filiereId}
                   onChange={setFiliereId}
-                  placeholder={programmesQuery.isLoading ? "Chargement…" : "Sélectionner une classe"}
-                  searchPlaceholder="Rechercher une classe…"
+                  placeholder={programmesQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.selectionnerUneClasse")}
+                  searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
                   options={filieres.map((p) => ({
                     value: p.id,
                     label: `${p.name}${p.code ? ` (${p.code})` : ""}`,
@@ -112,25 +113,25 @@ export default function NewProfessionalUePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Code</label>
+                  <label className="text-sm font-medium">{tx("screens.common.code")}</label>
                   <Input
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    placeholder="Ex. : UE-COMPTA-1"
+                    placeholder={tx("screens.professionnel.admin.ue.new.page.exUeCompta1")}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-sm font-medium">Libellé</label>
+                  <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                   <Input
                     value={libelle}
                     onChange={(e) => setLibelle(e.target.value)}
-                    placeholder="Ex. : Comptabilité et gestion"
+                    placeholder={tx("screens.professionnel.admin.ue.new.page.exComptabiliteEtGestion")}
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Prix</label>
+                <label className="text-sm font-medium">{tx("screens.common.prix")}</label>
                 <Input
                   type="number"
                   min={0}
@@ -147,16 +148,16 @@ export default function NewProfessionalUePage() {
                   onClick={() => router.push(LIST_URL)}
                   disabled={saving}
                 >
-                  Annuler
+                  {tx("screens.common.annuler")}
                 </Button>
                 <Button type="submit" disabled={saving}>
                   {saving ? (
                     <span className="flex items-center">
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Enregistrement…
+                      {tx("screens.common.enregistrement2")}
                     </span>
                   ) : (
-                    "Créer l'UE"
+                    tx("screens.professionnel.admin.ue.new.page.creerLUe")
                   )}
                 </Button>
               </div>

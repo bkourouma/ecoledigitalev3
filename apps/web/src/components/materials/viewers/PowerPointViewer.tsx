@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -65,24 +66,24 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 truncate">
             <FileText className="h-5 w-5 text-orange-500" />
-            {title || 'PowerPoint Presentation'}
+            {title || tx("screens.components.materials.viewers.powerPointViewer.powerpointPresentation")}
           </CardTitle>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={openInNewTab}
-              title="Open in new tab"
+              title={tx("screens.components.materials.viewers.powerPointViewer.openInNewTab")}
             >
               <ExternalLink className="h-4 w-4 mr-2" />
-              Open
+              {tx("screens.components.materials.viewers.powerPointViewer.open")}
             </Button>
             
             <Button
               variant="outline"
               size="sm"
               onClick={toggleFullscreen}
-              title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              title={isFullscreen ? tx("screens.common.exitFullscreen") : tx("screens.common.enterFullscreen")}
             >
               <Maximize2 className="h-4 w-4" />
             </Button>
@@ -90,7 +91,7 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
             {onDownload && (
               <Button variant="outline" size="sm" onClick={onDownload}>
                 <Download className="h-4 w-4 mr-2" />
-                Download
+                {tx("screens.common.download")}
               </Button>
             )}
 
@@ -114,31 +115,31 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
                 {isLocalUrl
-                  ? "PowerPoint presentations cannot be displayed in the browser during local development. External viewers like Microsoft Office Online require publicly accessible URLs."
-                  : "Unable to display the PowerPoint presentation in the browser. This might be due to file format restrictions or network issues."
+                  ? tx("screens.components.materials.viewers.powerPointViewer.powerpointPresentationsCannotBeDisplayedIn")
+                  : tx("screens.components.materials.viewers.powerPointViewer.unableToDisplayThePowerpointPresentation")
                 }
               </AlertDescription>
             </Alert>
 
             <div className="text-center space-y-4 py-8">
               <div className="text-6xl mb-4">📊</div>
-              <h3 className="text-lg font-medium">PowerPoint Presentation</h3>
+              <h3 className="text-lg font-medium">{tx("screens.components.materials.viewers.powerPointViewer.powerpointPresentation")}</h3>
               <p className="text-gray-600 max-w-md mx-auto">
                 {isLocalUrl
-                  ? "During local development, download the file to view it in PowerPoint or a compatible application."
-                  : "To view this presentation, you can download it or open it in a new tab where your browser might be able to display it directly."
+                  ? tx("screens.components.materials.viewers.powerPointViewer.duringLocalDevelopmentDownloadTheFile")
+                  : tx("screens.components.materials.viewers.powerPointViewer.toViewThisPresentationYouCan")
                 }
               </p>
               
               <div className="flex justify-center gap-4">
                 <Button onClick={openInNewTab} variant="outline">
                   <ExternalLink className="h-4 w-4 mr-2" />
-                  Open in New Tab
+                  {tx("screens.components.materials.viewers.powerPointViewer.openInNewTab2")}
                 </Button>
                 {onDownload && (
                   <Button onClick={onDownload}>
                     <Download className="h-4 w-4 mr-2" />
-                    Download File
+                    {tx("screens.components.materials.viewers.powerPointViewer.downloadFile")}
                   </Button>
                 )}
               </div>
@@ -152,7 +153,7 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
               width="100%"
               height="100%"
               frameBorder="0"
-              title={title || 'PowerPoint Presentation'}
+              title={title || tx("screens.components.materials.viewers.powerPointViewer.powerpointPresentation")}
               onError={handleIframeError}
               className="border-0"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
@@ -162,7 +163,7 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
             <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
               <div className="text-center space-y-2">
                 <p className="text-sm text-gray-600">
-                  If the presentation doesn't load, try opening it in a new tab
+                  {tx("screens.components.materials.viewers.powerPointViewer.ifThePresentationDoesnTLoad")}
                 </p>
                 <Button 
                   onClick={openInNewTab} 
@@ -171,7 +172,7 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
                   className="pointer-events-auto"
                 >
                   <ExternalLink className="h-4 w-4 mr-2" />
-                  Open in New Tab
+                  {tx("screens.components.materials.viewers.powerPointViewer.openInNewTab2")}
                 </Button>
               </div>
             </div>
@@ -181,32 +182,32 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
         {/* Alternative viewers section */}
         {!isFullscreen && (
           <div className="border-t pt-4">
-            <h4 className="text-sm font-medium mb-2">Alternative Viewers</h4>
+            <h4 className="text-sm font-medium mb-2">{tx("screens.components.materials.viewers.powerPointViewer.alternativeViewers")}</h4>
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => window.open(getOfficeViewerUrl(url), '_blank')}
               >
-                Microsoft Office Online
+                {tx("screens.components.materials.viewers.powerPointViewer.microsoftOfficeOnline")}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => window.open(getGoogleViewerUrl(url), '_blank')}
               >
-                Google Docs Viewer
+                {tx("screens.components.materials.viewers.powerPointViewer.googleDocsViewer")}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={openInNewTab}
               >
-                Direct Link
+                {tx("screens.components.materials.viewers.powerPointViewer.directLink")}
               </Button>
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              Different viewers may have varying compatibility with PowerPoint features.
+              {tx("screens.components.materials.viewers.powerPointViewer.differentViewersMayHaveVaryingCompatibility")}
             </p>
           </div>
         )}
@@ -215,8 +216,7 @@ export function PowerPointViewer({ url, title, onDownload }: PowerPointViewerPro
         {!isFullscreen && (
           <div className="text-sm text-gray-500 text-center border-t pt-4">
             <p>
-              PowerPoint presentations are best viewed in Microsoft PowerPoint or compatible applications.
-              Some advanced features may not display correctly in web viewers.
+              {tx("screens.components.materials.viewers.powerPointViewer.powerpointPresentationsAreBestViewedIn")}
             </p>
           </div>
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -39,11 +40,11 @@ import {
 } from "@/lib/hooks/use-professional-bulletins";
 
 const ECUE_STATUT: Record<string, { label: string; cls: string }> = {
-  valide: { label: "Validé", cls: "bg-green-100 text-green-700" },
-  compense: { label: "Compensé", cls: "bg-blue-100 text-blue-700" },
-  insuffisant: { label: "Insuffisant", cls: "bg-amber-100 text-amber-700" },
-  eliminatoire: { label: "Éliminatoire", cls: "bg-red-100 text-red-700" },
-  en_cours: { label: "En attente", cls: "bg-gray-100 text-gray-600" },
+  valide: { get label() { return tx("screens.common.valide"); }, cls: "bg-green-100 text-green-700" },
+  compense: { get label() { return tx("screens.common.compense"); }, cls: "bg-blue-100 text-blue-700" },
+  insuffisant: { get label() { return tx("screens.common.insuffisant"); }, cls: "bg-amber-100 text-amber-700" },
+  eliminatoire: { get label() { return tx("screens.common.eliminatoire"); }, cls: "bg-red-100 text-red-700" },
+  en_cours: { get label() { return tx("screens.common.enAttente2"); }, cls: "bg-gray-100 text-gray-600" },
 };
 
 function fmt(x: number | null | undefined): string {
@@ -218,7 +219,7 @@ export default function NotesPage() {
    * irréversible depuis l'interface — d'où la confirmation.
    */
   const libelleSemestreCloture =
-    visibleSemestres.find((s) => s.id === semestreId)?.libelle ?? "ce semestre";
+    visibleSemestres.find((s) => s.id === semestreId)?.libelle ?? tx("screens.common.ceSemestre2");
 
   async function handleCloturer() {
     setConfirmerCloture(false);
@@ -229,7 +230,7 @@ export default function NotesPage() {
       setSemestreId("");
       setSessionId("");
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la clôture du semestre.");
+      setError(err?.message ?? tx("screens.professionnel.admin.notes.page.erreurLorsDeLaClotureDu"));
     }
   }
 
@@ -254,10 +255,9 @@ export default function NotesPage() {
       .slice(0, 10)
       .map((s) => `${s.first_name} ${s.last_name}`)
       .join(", ");
-    const reste = missingConduite.length > 10 ? `, et ${missingConduite.length - 10} autre(s)` : "";
+    const reste = missingConduite.length > 10 ? tx("screens.professionnel.admin.notes.page.etAutreS", { value: missingConduite.length - 10 }) : "";
     setError(
-      `Calcul impossible : ${missingConduite.length} étudiant(s) n'ont pas de note de conduite ` +
-        `(${noms}${reste}). Saisissez-les sur la page « Conduite », puis relancez le calcul.`
+      tx("screens.professionnel.admin.notes.page.calculImpossibleEtudiantSNOnt", { missingConduiteLength: missingConduite.length, noms, reste })
     );
     return true;
   }
@@ -269,7 +269,7 @@ export default function NotesPage() {
     try {
       await recomputeMut.mutateAsync(sessionId);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors du recalcul.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDuRecalcul"));
     }
   }
 
@@ -298,7 +298,7 @@ export default function NotesPage() {
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement / du calcul.");
+      setError(err?.message ?? tx("screens.professionnel.admin.notes.page.erreurLorsDeLEnregistrementDu"));
     } finally {
       setSavingAll(false);
     }
@@ -309,12 +309,11 @@ export default function NotesPage() {
       <ConfirmationDialog
         open={confirmerCloture}
         onOpenChange={setConfirmerCloture}
-        title={`Clôturer les notes de « ${libelleSemestreCloture} » ?`}
+        title={tx("screens.professionnel.admin.notes.page.cloturerLesNotesDe", { libelleSemestreCloture })}
         description={
-          `Ses ${sessions.length} UE passeront en « Terminé » : la saisie ne sera plus possible ` +
-          `et le semestre basculera dans l'Historique des notes.`
+          tx("screens.professionnel.admin.notes.page.sesUePasserontEnTermineLa", { sessionsLength: sessions.length })
         }
-        confirmText="Clôturer"
+        confirmText={tx("screens.common.cloturer")}
         variant="destructive"
         loading={cloturerMut.isPending}
         onConfirm={() => void handleCloturer()}
@@ -324,34 +323,33 @@ export default function NotesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <GraduationCap className="h-7 w-7 text-indigo-500" />
-            Saisie des notes
+            {tx("screens.common.saisieDesNotes")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Saisissez les notes de devoirs et d'examen par ECUE. Les notes des évaluations sont
-            reprises automatiquement.
+            {tx("screens.professionnel.admin.notes.page.saisissezLesNotesDeDevoirsEt")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/professionnel/admin/notes/rattrapages">
             <Button
               variant="outline"
-              title="Saisir les examens de Session 2 des étudiants non validés"
+              title={tx("screens.common.saisirLesExamensDeSession2")}
             >
               <RotateCcw className="h-4 w-4 mr-2" />
-              Rattrapages
+              {tx("screens.common.rattrapages")}
             </Button>
           </Link>
           <Link href="/professionnel/admin/notes/historique">
-            <Button variant="outline" title="Consulter les notes des sessions terminées">
+            <Button variant="outline" title={tx("screens.professionnel.admin.notes.page.consulterLesNotesDesSessionsTerminees")}>
               <History className="h-4 w-4 mr-2" />
-              Historique
+              {tx("screens.common.historique")}
             </Button>
           </Link>
           {isAdmin && (
             <Link href="/professionnel/admin/bulletins">
               <Button variant="outline">
                 <FileSpreadsheet className="h-4 w-4 mr-2" />
-                Bulletins
+                {tx("screens.common.bulletins")}
               </Button>
             </Link>
           )}
@@ -370,10 +368,10 @@ export default function NotesPage() {
               }
               title={
                 !semestreId
-                  ? "Choisissez une classe et un semestre"
+                  ? tx("screens.professionnel.admin.notes.page.choisissezUneClasseEtUnSemestre")
                   : missingConduite.length > 0
-                    ? `Clôture bloquée : ${missingConduite.length} étudiant(s) sans note de conduite.`
-                    : "Clôturer les notes du semestre et le basculer dans l'Historique"
+                    ? tx("screens.professionnel.admin.notes.page.clotureBloqueeEtudiantSSansNote", { missingConduiteLength: missingConduite.length })
+                    : tx("screens.professionnel.admin.notes.page.cloturerLesNotesDuSemestreEt")
               }
               className="bg-amber-50 border-amber-200 hover:bg-amber-100 text-amber-700 hover:text-amber-800"
             >
@@ -382,7 +380,7 @@ export default function NotesPage() {
               ) : (
                 <Lock className="h-4 w-4 mr-2" />
               )}
-              Clôturer le semestre
+              {tx("screens.professionnel.admin.notes.page.cloturerLeSemestre")}
             </Button>
           )}
           <Button
@@ -395,9 +393,9 @@ export default function NotesPage() {
             }
             title={
               semestreClotureLe
-                ? "Semestre clôturé : les notes ne sont plus modifiables."
+                ? tx("screens.professionnel.admin.notes.page.semestreClotureLesNotesNeSont")
                 : missingConduite.length > 0
-                  ? `Calcul bloqué : ${missingConduite.length} étudiant(s) sans note de conduite.`
+                  ? tx("screens.professionnel.admin.notes.page.calculBloqueEtudiantSSansNote", { missingConduiteLength: missingConduite.length })
                   : undefined
             }
             className="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white"
@@ -407,7 +405,7 @@ export default function NotesPage() {
             ) : (
               <RefreshCw className="h-4 w-4 mr-2" />
             )}
-            Recalculer
+            {tx("screens.common.recalculer")}
           </Button>
         </div>
       </div>
@@ -416,10 +414,7 @@ export default function NotesPage() {
         <div className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 flex items-start gap-2">
           <Lock className="h-4 w-4 mt-0.5 shrink-0" />
           <span>
-            <strong>Semestre clôturé</strong> le{" "}
-            {new Date(semestreClotureLe).toLocaleDateString(formatLocale())}. Les bulletins sont
-            arrêtés : les notes ne sont plus modifiables et le calcul ne peut plus être relancé.
-            La saisie reste visible en lecture.
+            <strong>{tx("screens.professionnel.admin.notes.page.semestreCloture")}</strong> {txn("screens.professionnel.admin.notes.page.leLesBulletinsSontArretesLes", { value: new Date(semestreClotureLe).toLocaleDateString(formatLocale()) })}
           </span>
         </div>
       )}
@@ -444,8 +439,8 @@ export default function NotesPage() {
                 setSessionId("");
               }}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-              placeholder={nomsQuery.isLoading ? "Chargement…" : "Année scolaire"}
-              searchPlaceholder="Rechercher une année…"
+              placeholder={nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.anneeScolaire")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
               options={anneeOptions}
             />
             <SearchableSelect
@@ -457,8 +452,8 @@ export default function NotesPage() {
               }}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
               disabled={!annee}
-              placeholder="Nom de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.nomDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={nomOptions}
             />
             <SearchableSelect
@@ -469,8 +464,8 @@ export default function NotesPage() {
               }}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
               disabled={!nomKey}
-              placeholder="Semestre"
-              searchPlaceholder="Rechercher un semestre…"
+              placeholder={tx("screens.common.semestre")}
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={visibleSemestres.map((s) => ({ value: s.id, label: s.libelle }))}
             />
             <SearchableSelect
@@ -478,8 +473,8 @@ export default function NotesPage() {
               onChange={setSessionId}
               icon={<BookOpen className="h-4 w-4 text-gray-400" />}
               disabled={!semestreId}
-              placeholder={sessionsQuery.isLoading ? "Chargement…" : "UE"}
-              searchPlaceholder="Rechercher une UE…"
+              placeholder={sessionsQuery.isLoading ? tx("screens.common.chargement") : "UE"}
+              searchPlaceholder={tx("screens.common.rechercherUneUe")}
               options={sessions.map((s) => ({
                 value: s.id,
                 label: `${s.ue_libelle ?? ""}${s.ue_code ? ` (${s.ue_code})` : ""}`.trim(),
@@ -489,14 +484,13 @@ export default function NotesPage() {
           {/* La Session 2 (rattrapage) se saisit sur sa propre page : elle ne
               concerne que les étudiants non validés, examens uniquement. */}
           <p className="pt-1 text-xs text-muted-foreground">
-            Saisie de la <span className="font-medium">Session 1 (normale)</span>. Les examens de{" "}
+            {tx("screens.professionnel.admin.notes.page.saisieDeLa")} <span className="font-medium">{tx("screens.professionnel.admin.notes.page.session1Normale")}</span>{tx("screens.professionnel.admin.notes.page.lesExamensDe")}{" "}
             <Link
               href="/professionnel/admin/notes/rattrapages"
               className="font-medium underline underline-offset-2"
             >
-              Session 2 (rattrapage)
-            </Link>{" "}
-            se saisissent sur la page dédiée, qui ne liste que les étudiants non validés.
+              {tx("screens.professionnel.admin.notes.page.session2Rattrapage")}
+            </Link>{" "}{tx("screens.professionnel.admin.notes.page.seSaisissentSurLaPageDediee")}
           </p>
         </CardContent>
       </Card>
@@ -509,7 +503,7 @@ export default function NotesPage() {
               <GraduationCap className="h-8 w-8 text-indigo-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une classe, un semestre puis une UE pour saisir les notes.
+              {tx("screens.professionnel.admin.notes.page.choisissezUneClasseUnSemestrePuis")}
             </p>
           </CardContent>
         </Card>
@@ -520,13 +514,13 @@ export default function NotesPage() {
       ) : students.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Aucun étudiant inscrit (confirmé) dans cette UE.
+            {tx("screens.professionnel.admin.notes.page.aucunEtudiantInscritConfirmeDansCette")}
           </CardContent>
         </Card>
       ) : ecues.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Cette UE n'a pas d'ECUE (hors Conduite).
+            {tx("screens.professionnel.admin.notes.page.cetteUeNAPasD")}
           </CardContent>
         </Card>
       ) : (
@@ -536,16 +530,14 @@ export default function NotesPage() {
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
-                <span className="font-medium">Calcul bloqué</span> —{" "}
-                <span className="font-medium">{missingConduite.length}</span> étudiant
-                {missingConduite.length > 1 ? "s" : ""} sans note de conduite, alors qu'elle entre
-                dans les moyennes du semestre.
+                <span className="font-medium">{tx("screens.professionnel.admin.notes.page.calculBloque")}</span> —{" "}
+                <span className="font-medium">{missingConduite.length}</span> {txn("screens.professionnel.admin.notes.page.etudiantSansNoteDeConduiteAlors", { value: missingConduite.length > 1 ? "s" : "" })}
               </span>
               <Link
                 href="/professionnel/admin/conduite"
                 className="font-medium underline underline-offset-2"
               >
-                Saisir les conduites
+                {tx("screens.professionnel.admin.notes.page.saisirLesConduites")}
               </Link>
             </div>
           )}
@@ -555,7 +547,7 @@ export default function NotesPage() {
             {saved && (
               <span className="flex items-center gap-1.5 text-sm font-medium text-green-600">
                 <CheckCircle2 className="h-4 w-4" />
-                Enregistré et calculé
+                {tx("screens.professionnel.admin.notes.page.enregistreEtCalcule")}
               </span>
             )}
             <Button
@@ -563,7 +555,7 @@ export default function NotesPage() {
               disabled={savingAll || recomputeMut.isPending || missingConduite.length > 0}
               title={
                 missingConduite.length > 0
-                  ? `Calcul bloqué : ${missingConduite.length} étudiant(s) sans note de conduite.`
+                  ? tx("screens.professionnel.admin.notes.page.calculBloqueEtudiantSSansNote", { missingConduiteLength: missingConduite.length })
                   : undefined
               }
               className="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white"
@@ -573,17 +565,16 @@ export default function NotesPage() {
               ) : (
                 <Save className="h-4 w-4 mr-2" />
               )}
-              Enregistrer et calculer
+              {tx("screens.professionnel.admin.notes.page.enregistrerEtCalculer")}
             </Button>
           </div>
 
         <Card className="shadow-sm">
           <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
             <BookOpen className="h-4 w-4 text-indigo-500 shrink-0" />
-            <span className="font-semibold">{grid?.session?.ue_libelle ?? "Unité d'enseignement"}</span>
+            <span className="font-semibold">{grid?.session?.ue_libelle ?? tx("screens.common.uniteDEnseignement")}</span>
             <span className="text-xs text-muted-foreground whitespace-nowrap">
-              · {ecues.length} ECUE · {students.length} étudiant{students.length > 1 ? "s" : ""}
-              {showConduite ? " · conduite incluse" : ""}
+              {txn("screens.professionnel.admin.notes.page.ecueEtudiant", { ecuesLength: ecues.length, studentsLength: students.length, value: students.length > 1 ? "s" : "", value2: showConduite ? (" " + tx("screens.common.conduiteIncluse")) : "" })}
             </span>
           </div>
           <CardContent className="p-0 overflow-x-auto">
@@ -604,7 +595,7 @@ export default function NotesPage() {
                     rowSpan={2}
                     className="md:sticky md:left-0 sticky top-0 z-30 bg-muted/60 px-5 py-3 text-left font-medium border-r border-border whitespace-nowrap"
                   >
-                    Étudiant
+                    {tx("screens.common.etudiant")}
                   </th>
                   {ecues.map((e) => (
                     <th
@@ -613,7 +604,7 @@ export default function NotesPage() {
                       className="sticky top-0 z-20 h-14 bg-muted/60 px-4 py-3 text-center font-semibold border-r border-border whitespace-nowrap"
                     >
                       <span className="font-mono text-xs opacity-70">{e.code}</span> {e.libelle}
-                      {e.credits != null && <span className="opacity-70"> · {e.credits} cr.</span>}
+                      {e.credits != null && <span className="opacity-70"> {txn("screens.common.cr", { credits: e.credits })}</span>}
                     </th>
                   ))}
                   {showConduite && (
@@ -622,14 +613,14 @@ export default function NotesPage() {
                       className="sticky top-0 z-20 px-4 py-3 text-center font-semibold bg-amber-500/20 border-l border-border align-middle whitespace-nowrap"
                     >
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                        <Star className="h-4 w-4 text-amber-500" /> Conduite (/20)
+                        <Star className="h-4 w-4 text-amber-500" /> {tx("screens.common.conduite20")}
                       </span>
                       <Link
                         href="/professionnel/admin/conduite"
                         className="mt-0.5 block text-[10px] font-normal text-muted-foreground underline"
-                        title="La note de conduite se saisit sur la page Conduite"
+                        title={tx("screens.professionnel.admin.notes.page.laNoteDeConduiteSeSaisit")}
                       >
-                        saisie sur la page Conduite
+                        {tx("screens.professionnel.admin.notes.page.saisieSurLaPageConduite")}
                       </Link>
                     </th>
                   )}
@@ -638,13 +629,13 @@ export default function NotesPage() {
                   {ecues.map((e) => (
                     <Fragment key={e.ecue_id}>
                       <th className="sticky top-14 z-20 bg-muted/40 px-4 py-2.5 font-medium whitespace-nowrap">
-                        Devoirs (/20)
+                        {tx("screens.common.devoirs20")}
                       </th>
                       <th className="sticky top-14 z-20 bg-muted/40 px-4 py-2.5 font-medium whitespace-nowrap">
-                        Examen (/20)
+                        {tx("screens.common.examen20")}
                       </th>
                       <th className="sticky top-14 z-20 bg-muted/40 px-4 py-2.5 font-medium text-center border-r border-border whitespace-nowrap">
-                        Note
+                        {tx("screens.common.note3")}
                       </th>
                     </Fragment>
                   ))}
@@ -717,15 +708,14 @@ export default function NotesPage() {
 
           <div className="text-xs text-muted-foreground space-y-1">
             <p>
-              Chaque ECUE : <span className="font-medium">Devoirs</span> (multiples) ·{" "}
-              <span className="font-medium">Examen</span> (unique) ·{" "}
-              <span className="font-medium">Note</span> = moyenne devoirs × 0,4 + examen × 0,6
+              {tx("screens.professionnel.admin.notes.page.chaqueEcue")} <span className="font-medium">{tx("screens.common.devoirs")}</span> {tx("screens.professionnel.admin.notes.page.multiples")}{" "}
+              <span className="font-medium">{tx("screens.common.examen")}</span> {tx("screens.professionnel.admin.notes.page.unique")}{" "}
+              <span className="font-medium">{tx("screens.common.note3")}</span> {tx("screens.professionnel.admin.notes.page.moyenneDevoirs04Examen0")}
               {showConduite && (
                 <>
-                  {" "}· <span className="font-medium">Conduite</span> = note unique /20 du semestre,
-                  en lecture seule ici (saisie sur la page{" "}
+                  {" "}· <span className="font-medium">{tx("screens.common.conduite")}</span> {tx("screens.professionnel.admin.notes.page.noteUnique20DuSemestreEn")}{" "}
                   <Link href="/professionnel/admin/conduite" className="underline">
-                    Conduite
+                    {tx("screens.common.conduite")}
                   </Link>
                   )
                 </>
@@ -733,10 +723,8 @@ export default function NotesPage() {
               .
             </p>
             <p>
-              Repères : <span className="font-mono">m</span> = note saisie manuellement ·{" "}
-              <span className="font-mono">éval</span> = note issue d'une évaluation (copie notée,
-              reprise automatiquement). La couleur de la Note indique le statut (validé / insuffisant /
-              éliminatoire).
+              {tx("screens.professionnel.admin.notes.page.reperes")} <span className="font-mono">m</span> {tx("screens.professionnel.admin.notes.page.noteSaisieManuellement")}{" "}
+              <span className="font-mono">{tx("screens.professionnel.admin.notes.page.eval")}</span> {tx("screens.professionnel.admin.notes.page.noteIssueDUneEvaluationCopie")}
             </p>
           </div>
         </>
@@ -746,8 +734,8 @@ export default function NotesPage() {
 }
 
 const EVAL_FMT: Record<string, string> = {
-  online: "en ligne",
-  pdf: "sujet unique",
+  get online() { return tx("screens.professionnel.admin.notes.page.enLigne"); },
+  get pdf() { return tx("screens.professionnel.admin.notes.page.sujetUnique"); },
   ai_generated: "IA",
 };
 
@@ -786,7 +774,7 @@ function DevoirsCell({
       });
       setNewDevoir("");
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de l'ajout du devoir.");
+      onError(e?.message ?? tx("screens.professionnel.admin.notes.page.erreurLorsDeLAjoutDu"));
     }
   }
 
@@ -795,7 +783,7 @@ function DevoirsCell({
     try {
       await del.mutateAsync(id);
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de la suppression.");
+      onError(e?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -805,7 +793,7 @@ function DevoirsCell({
         <span
           key={d.assignment_id}
           className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-700 px-2.5 py-1 text-[13px] font-mono"
-          title={`${d.titre} — évaluation ${EVAL_FMT[d.evaluation_type] ?? d.evaluation_type}`}
+          title={tx("screens.professionnel.admin.notes.page.evaluation", { titre: d.titre, value: EVAL_FMT[d.evaluation_type] ?? d.evaluation_type })}
         >
           <BookOpen className="h-3.5 w-3.5 opacity-70" />
           {fmt(d.note)}
@@ -815,14 +803,14 @@ function DevoirsCell({
         <span
           key={d.id}
           className="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 text-[13px] font-mono"
-          title="Note saisie manuellement"
+          title={tx("screens.professionnel.admin.notes.page.noteSaisieManuellement2")}
         >
           {fmt(d.note)}
           <button
             type="button"
             onClick={() => removeNote(d.id)}
             className="text-indigo-400 hover:text-red-600"
-            title="Supprimer ce devoir"
+            title={tx("screens.professionnel.admin.notes.page.supprimerCeDevoir")}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -837,7 +825,7 @@ function DevoirsCell({
           value={newDevoir}
           onChange={(e) => setNewDevoir(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && addDevoir()}
-          placeholder="+ note"
+          placeholder={tx("screens.professionnel.admin.notes.page.note")}
           className="h-9 w-20"
         />
         <button
@@ -845,7 +833,7 @@ function DevoirsCell({
           onClick={addDevoir}
           disabled={upsert.isPending}
           className="text-indigo-600 hover:text-indigo-800"
-          title="Ajouter un devoir"
+          title={tx("screens.professionnel.admin.notes.page.ajouterUnDevoir")}
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -903,7 +891,7 @@ function ExamenCell({
         session: 1,
       });
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de l'enregistrement de l'examen.");
+      onError(e?.message ?? tx("screens.professionnel.admin.notes.page.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -913,7 +901,7 @@ function ExamenCell({
     try {
       await del.mutateAsync(examen.id);
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de la suppression.");
+      onError(e?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -934,23 +922,23 @@ function ExamenCell({
       {rattrapage && (
         <span
           className="rounded bg-amber-100 px-1 text-[10px] font-semibold text-amber-700"
-          title={`Rattrapage saisi (Session 2) : ${fmt(
+          title={tx("screens.professionnel.admin.notes.page.rattrapageSaisiSession220C", { note: fmt(
             rattrapage.note
-          )}/20 — c'est cette note qui est retenue dans le calcul. Modification sur la page Rattrapages.`}
+          ) })}
         >
           S2 {fmt(rattrapage.note)}
         </span>
       )}
       {examen ? (
         <>
-          <span className="text-[11px] text-indigo-600" title="Note saisie manuellement">
+          <span className="text-[11px] text-indigo-600" title={tx("screens.professionnel.admin.notes.page.noteSaisieManuellement2")}>
             m
           </span>
           <button
             type="button"
             onClick={removeExamen}
             className="text-gray-400 hover:text-red-600"
-            title="Supprimer la note d'examen manuelle"
+            title={tx("screens.professionnel.admin.notes.page.supprimerLaNoteDExamenManuelle")}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -958,9 +946,9 @@ function ExamenCell({
       ) : evalExamen ? (
         <span
           className="text-[11px] text-slate-500"
-          title={`${evalExamen.titre} — évaluation ${EVAL_FMT[evalExamen.evaluation_type] ?? evalExamen.evaluation_type}`}
+          title={tx("screens.professionnel.admin.notes.page.evaluation", { titre: evalExamen.titre, value: EVAL_FMT[evalExamen.evaluation_type] ?? evalExamen.evaluation_type })}
         >
-          éval
+          {tx("screens.professionnel.admin.notes.page.eval")}
         </span>
       ) : null}
     </div>
@@ -1000,17 +988,17 @@ function ConduiteCell({ student }: { student: any }) {
     return (
       <span
         className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium bg-amber-100 text-amber-700"
-        title="Aucune note de conduite — à saisir sur la page Conduite."
+        title={tx("screens.professionnel.admin.notes.page.aucuneNoteDeConduiteASaisir")}
       >
         <AlertTriangle className="h-3.5 w-3.5" />
-        Non saisie
+        {tx("screens.professionnel.admin.notes.page.nonSaisie")}
       </span>
     );
   }
   return (
     <span
       className="inline-block rounded bg-amber-100 px-2.5 py-1 text-sm font-mono font-semibold text-amber-800"
-      title="Note de conduite du semestre — saisie sur la page Conduite."
+      title={tx("screens.professionnel.admin.notes.page.noteDeConduiteDuSemestreSaisie")}
     >
       {fmt(student.note)}
     </span>

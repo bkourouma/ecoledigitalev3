@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { X, Upload, File, AlertCircle, CheckCircle } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
@@ -134,7 +135,7 @@ export default function UploadMaterialModal({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <h2 className="text-xl font-semibold text-gray-900">
-            Ajouter un support de cours
+            {tx("screens.components.uploadMaterialModal.ajouterUnSupportDeCours")}
           </h2>
           <button
             onClick={onClose}
@@ -149,7 +150,7 @@ export default function UploadMaterialModal({
           {/* Course Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Cours *
+              {tx("screens.common.cours3")}
             </label>
             <AntSelect
               value={selectedCourse}
@@ -159,7 +160,7 @@ export default function UploadMaterialModal({
               disabled={coursesLoading}
             >
               <option value="">
-                {coursesLoading ? 'Chargement des cours...' : 'Sélectionnez un cours'}
+                {coursesLoading ? tx("screens.common.chargementDesCours") : tx("screens.common.selectionnezUnCours")}
               </option>
               {courses.map((course: any) => (
                 <option key={course.assignmentId || course.id} value={course.courseId || course.id}>
@@ -170,12 +171,12 @@ export default function UploadMaterialModal({
             </AntSelect>
             {coursesError && (
               <p className="mt-1 text-sm text-red-600">
-                Erreur lors du chargement des cours
+                {tx("screens.components.uploadMaterialModal.erreurLorsDuChargementDesCours")}
               </p>
             )}
             {!coursesLoading && courses.length === 0 && (
               <p className="mt-1 text-sm text-gray-500">
-                Aucun cours assigné trouvé
+                {tx("screens.components.uploadMaterialModal.aucunCoursAssigneTrouve")}
               </p>
             )}
           </div>
@@ -183,7 +184,7 @@ export default function UploadMaterialModal({
           {/* File Upload */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Fichier *
+              {tx("screens.components.uploadMaterialModal.fichier")}
             </label>
             <div
               className={`border-2 border-dashed rounded-lg p-6 text-center ${
@@ -217,10 +218,10 @@ export default function UploadMaterialModal({
                 <div>
                   <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-600 mb-2">
-                    Glissez-déposez votre fichier ici ou
+                    {tx("screens.components.uploadMaterialModal.glissezDeposezVotreFichierIciOu")}
                   </p>
                   <label className="inline-block px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 cursor-pointer">
-                    Parcourir les fichiers
+                    {tx("screens.components.uploadMaterialModal.parcourirLesFichiers")}
                     <input
                       type="file"
                       onChange={handleFileChange}
@@ -229,7 +230,7 @@ export default function UploadMaterialModal({
                     />
                   </label>
                   <p className="text-xs text-gray-500 mt-2">
-                    PDF, Word, PowerPoint, Excel, Images, Vidéos (max 100MB)
+                    {tx("screens.components.uploadMaterialModal.pdfWordPowerpointExcelImagesVideos")}
                   </p>
                 </div>
               )}
@@ -239,13 +240,13 @@ export default function UploadMaterialModal({
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Titre
+              {tx("screens.common.titre2")}
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Titre du support (optionnel, nom du fichier par défaut)"
+              placeholder={tx("screens.components.uploadMaterialModal.titreDuSupportOptionnelNomDu")}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 bg-white placeholder-gray-500"
             />
           </div>
@@ -253,12 +254,12 @@ export default function UploadMaterialModal({
           {/* Description */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Description
+              {tx("screens.common.description")}
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Description du support (optionnel)"
+              placeholder={tx("screens.components.uploadMaterialModal.descriptionDuSupportOptionnel")}
               rows={3}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 bg-white placeholder-gray-500"
             />
@@ -269,7 +270,7 @@ export default function UploadMaterialModal({
             <div className="flex items-center space-x-2 text-red-600 bg-red-50 p-3 rounded-lg">
               <AlertCircle className="w-5 h-5" />
               <span className="text-sm">
-                Erreur lors de l'upload: {uploadMutation.error?.message || 'Erreur inconnue'}
+                {txn("screens.components.uploadMaterialModal.erreurLorsDeLUpload", { value: uploadMutation.error?.message || tx("screens.common.erreurInconnue") })}
               </span>
             </div>
           )}
@@ -277,7 +278,7 @@ export default function UploadMaterialModal({
           {uploadMutation.isSuccess && (
             <div className="flex items-center space-x-2 text-green-600 bg-green-50 p-3 rounded-lg">
               <CheckCircle className="w-5 h-5" />
-              <span className="text-sm">Fichier uploadé avec succès !</span>
+              <span className="text-sm">{tx("screens.components.uploadMaterialModal.fichierUploadeAvecSucces")}</span>
             </div>
           )}
 
@@ -289,7 +290,7 @@ export default function UploadMaterialModal({
               className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
               disabled={uploadMutation.isPending}
             >
-              Annuler
+              {tx("screens.common.annuler")}
             </button>
             <button
               type="submit"
@@ -299,12 +300,12 @@ export default function UploadMaterialModal({
               {uploadMutation.isPending ? (
                 <>
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                  <span>Upload en cours...</span>
+                  <span>{tx("screens.components.uploadMaterialModal.uploadEnCours")}</span>
                 </>
               ) : (
                 <>
                   <Upload className="w-4 h-4" />
-                  <span>Uploader</span>
+                  <span>{tx("screens.components.uploadMaterialModal.uploader")}</span>
                 </>
               )}
             </button>

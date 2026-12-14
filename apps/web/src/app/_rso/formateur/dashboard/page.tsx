@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
@@ -78,52 +79,52 @@ export default function RSOFormateurDashboardPage() {
   return (
     <div className="container mx-auto py-8 space-y-8">
       <div>
-        <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Dashboard Formateur RSO</h1>
+        <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.rso.formateur.dashboard.page.dashboardFormateurRso")}</h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Vue d'ensemble de vos agents PFSO
+          {tx("screens.rso.formateur.dashboard.page.vueDEnsembleDeVosAgents")}
         </p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Agents PFSO</CardTitle>
+            <CardTitle>{tx("screens.common.agentsPfso")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">{stats.totalPFSOAgents}</div>
-            <p className="text-sm text-muted-foreground">Total des agents PFSO créés</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.rso.formateur.dashboard.page.totalDesAgentsPfsoCrees")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Agents Actifs</CardTitle>
+            <CardTitle>{tx("screens.rso.formateur.dashboard.page.agentsActifs")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold text-green-600">{stats.activePFSOAgents}</div>
-            <p className="text-sm text-muted-foreground">Agents PFSO actifs</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.rso.formateur.dashboard.page.agentsPfsoActifs")}</p>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Actions Rapides</CardTitle>
+          <CardTitle>{tx("screens.common.actionsRapides")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           <button
             onClick={() => router.push("/rso/formateur/users")}
             className="w-full text-left p-3 rounded-lg border hover:bg-accent transition-colors"
           >
-            <div className="font-medium">Gérer les Agents PFSO</div>
-            <div className="text-sm text-muted-foreground">Créer et gérer les comptes agents PFSO</div>
+            <div className="font-medium">{tx("screens.rso.formateur.dashboard.page.gererLesAgentsPfso")}</div>
+            <div className="text-sm text-muted-foreground">{tx("screens.rso.formateur.dashboard.page.creerEtGererLesComptesAgents")}</div>
           </button>
           <button
             onClick={() => router.push("/rso/formateur/activities")}
             className="w-full text-left p-3 rounded-lg border hover:bg-accent transition-colors"
           >
-            <div className="font-medium">Gérer les Activités</div>
-            <div className="text-sm text-muted-foreground">Créer et gérer les activités de sûreté portuaire</div>
+            <div className="font-medium">{tx("screens.rso.formateur.dashboard.page.gererLesActivites")}</div>
+            <div className="text-sm text-muted-foreground">{tx("screens.rso.formateur.dashboard.page.creerEtGererLesActivitesDe")}</div>
           </button>
         </CardContent>
       </Card>

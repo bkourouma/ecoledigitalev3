@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -70,7 +71,7 @@ export function useAdminMessagesForStudent(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch admin messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchAdminMessages") }));
         throw new Error(error.message || 'Failed to fetch admin messages');
       }
 
@@ -146,7 +147,7 @@ export function useTeacherMessagesForStudent(
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch teacher messages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchTeacherMessages") }));
         throw new Error(error.message || 'Failed to fetch teacher messages');
       }
 
@@ -166,7 +167,7 @@ export function useStudentMyTeachers() {
       const headers = createApiHeaders(session);
       headers['X-User-Id'] = userId!;
       const res = await fetch(`${API_BASE_URL}/api/v1/student/messages/my-teachers`, { headers });
-      if (!res.ok) throw new Error('Impossible de charger les enseignants');
+      if (!res.ok) throw new Error(tx("screens.common.impossibleDeChargerLesEnseignants"));
       return res.json();
     },
     enabled: !!session && !!userId,
@@ -188,7 +189,7 @@ export function useStudentMessageToSchool() {
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        throw new Error(e.message || 'Échec envoi');
+        throw new Error(e.message || tx("screens.common.echecEnvoi"));
       }
       return res.json();
     },
@@ -218,7 +219,7 @@ export function useStudentMessageToTeacher() {
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        throw new Error(e.message || 'Échec envoi');
+        throw new Error(e.message || tx("screens.common.echecEnvoi"));
       }
       return res.json();
     },

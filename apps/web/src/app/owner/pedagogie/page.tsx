@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { OwnerTabs } from "@/components/owner/OwnerTabs";
 import { ResultatsScolaire } from "./ResultatsScolaire";
 import { ResultatsProfessionnel } from "./ResultatsProfessionnel";
@@ -23,10 +24,10 @@ export default function OwnerResultatsPage() {
   return (
     <OwnerTabs
       tabs={[
-        { value: "scolaire", label: "Scolaire", content: <ResultatsScolaire /> },
+        { value: "scolaire", label: tx("screens.owner.pedagogie.page.scolaire"), content: <ResultatsScolaire /> },
         {
           value: "professionnel",
-          label: "Professionnel",
+          label: tx("screens.common.professionnel"),
           content: <ResultatsProfessionnel />,
         },
         /*
@@ -35,8 +36,8 @@ export default function OwnerResultatsPage() {
           même question que « quels sont les résultats ? ». Les mêler obligerait
           à faire défiler une page de moyennes pour trouver un blocage.
         */
-        { value: "rattrapages", label: "Rattrapages", content: <Rattrapages /> },
-        { value: "bulletins", label: "Bulletins", content: <Bulletins /> },
+        { value: "rattrapages", label: tx("screens.common.rattrapages"), content: <Rattrapages /> },
+        { value: "bulletins", label: tx("screens.common.bulletins"), content: <Bulletins /> },
       ]}
     />
   );

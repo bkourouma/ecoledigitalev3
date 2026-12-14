@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useRef } from 'react';
 import ReactPlayer from 'react-player';
 import { Button } from '@/components/ui/button';
@@ -134,7 +135,7 @@ export function VideoPlayer({ url, title, onDownload }: VideoPlayerProps) {
   };
 
   const handleError = (error: any) => {
-    setError('Failed to load video. Please check the video format and try again.');
+    setError(tx("screens.components.materials.viewers.videoPlayer.failedToLoadVideoPleaseCheck"));
     console.error('Video player error:', error);
   };
 
@@ -156,7 +157,7 @@ export function VideoPlayer({ url, title, onDownload }: VideoPlayerProps) {
       <CardHeader className={isFullscreen && !showControls ? "hidden" : ""}>
         <div className="flex items-center justify-between">
           <CardTitle className={`truncate ${isFullscreen ? "text-white" : ""}`}>
-            {title || 'Video'}
+            {title || tx("screens.components.materials.viewers.videoPlayer.video")}
           </CardTitle>
           <div className="flex items-center gap-2">
             {onDownload && (
@@ -166,7 +167,7 @@ export function VideoPlayer({ url, title, onDownload }: VideoPlayerProps) {
                 onClick={onDownload}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Download
+                {tx("screens.common.download")}
               </Button>
             )}
           </div>
@@ -335,9 +336,7 @@ export function VideoPlayer({ url, title, onDownload }: VideoPlayerProps) {
         {/* Video Info */}
         {!isFullscreen && !error && (
           <div className="text-sm text-gray-500 text-center">
-            Duration: {formatTime(duration)} • 
-            Playback Rate: {playbackRate}x • 
-            Volume: {Math.round((muted ? 0 : volume) * 100)}%
+            {txn("screens.components.materials.viewers.videoPlayer.durationPlaybackRateXVolume", { duration: formatTime(duration), playbackRate, round: Math.round((muted ? 0 : volume) * 100) })}
           </div>
         )}
       </CardContent>

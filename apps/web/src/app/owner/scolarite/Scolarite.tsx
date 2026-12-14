@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { AlertTriangle, FileWarning, Receipt } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -132,9 +133,9 @@ export function Scolarite() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Inscriptions & effectifs inscrits"
-        question="Chaque classe facture-t-elle bien ce que son barème prévoit ?"
-        precision="L'unité est le lot (étudiant × classe) : c'est la seule qui porte une dette. Une classe sans grille tarifaire ne doit rien de mesurable — et surtout pas zéro."
+        title={tx("screens.common.inscriptionsEffectifsInscrits")}
+        question={tx("screens.owner.scolarite.scolarite.chaqueClasseFactureTElleBien")}
+        precision={tx("screens.owner.scolarite.scolarite.lUniteEstLeLotEtudiant")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/scolarite",
@@ -150,21 +151,19 @@ export function Scolarite() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-base">
               <FileWarning className="h-4 w-4" style={{ color: VIZ_STATUS.critical }} />
-              Classes sans grille tarifaire
+              {tx("screens.owner.scolarite.scolarite.classesSansGrilleTarifaire")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              Aucune ligne de barème n&apos;existe pour ces classes : chaque inscrit y est
-              facturé 0 sans que rien ne le signale. Tant qu&apos;elles sont dans le périmètre,
-              le dû total n&apos;est pas mesurable et la colonne « écart » reste vide.
+              {tx("screens.owner.scolarite.scolarite.aucuneLigneDeBaremeNExiste")}
             </p>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Classe</TableHead>
-                  <TableHead className="text-right">Inscrits</TableHead>
-                  <TableHead className="text-right">Commandé malgré tout</TableHead>
+                  <TableHead>{tx("screens.common.classe")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.inscrits")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.scolarite.scolarite.commandeMalgreTout")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -186,32 +185,32 @@ export function Scolarite() {
       {/* Indicateurs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
-          label={mesurable ? "Dû au barème" : "Dû au barème (partiel)"}
+          label={mesurable ? tx("screens.owner.scolarite.scolarite.duAuBareme") : tx("screens.owner.scolarite.scolarite.duAuBaremePartiel")}
           value={isLoading && !data ? "…" : fcfaOrDash(k?.duBareme)}
           hint={
             mesurable
-              ? `${k?.lots ?? 0} lot(s) tarifé(s)`
-              : `Sur ${k?.lotsAvecBareme ?? 0} lot(s) tarifé(s) sur ${k?.lots ?? 0}`
+              ? tx("screens.owner.scolarite.scolarite.lotSTarifeS", { value: k?.lots ?? 0 })
+              : tx("screens.owner.scolarite.scolarite.surLotSTarifeSSur", { value: k?.lotsAvecBareme ?? 0, value2: k?.lots ?? 0 })
           }
         />
         <Stat
-          label="Commandé"
+          label={tx("screens.owner.scolarite.scolarite.commande")}
           value={isLoading && !data ? "…" : formatFcfa(k?.commande ?? 0)}
-          hint="Toutes natures facturables"
+          hint={tx("screens.owner.scolarite.scolarite.toutesNaturesFacturables")}
         />
         <Stat
-          label="Encaissé"
+          label={tx("screens.common.encaisse")}
           value={isLoading && !data ? "…" : formatFcfa(k?.encaisse ?? 0)}
-          hint={`Reste à recouvrer : ${formatFcfa(k?.resteDu ?? 0)}`}
+          hint={tx("screens.owner.scolarite.scolarite.resteARecouvrer", { formatFcfa: formatFcfa(k?.resteDu ?? 0) })}
           tone={(k?.resteDu ?? 0) > 0 ? VIZ_STATUS.warning : VIZ_STATUS.good}
         />
         <Stat
-          label="Écart barème / commandé"
+          label={tx("screens.owner.scolarite.scolarite.ecartBaremeCommande")}
           value={isLoading && !data ? "…" : fcfaOrDash(k?.ecartBaremeCommande)}
           hint={
             k?.ecartBaremeCommande === null || k?.ecartBaremeCommande === undefined
-              ? "Non mesurable : aucune classe tarifée ici"
-              : "Sur le seul périmètre tarifé"
+              ? tx("screens.owner.scolarite.scolarite.nonMesurableAucuneClasseTarifeeIci")
+              : tx("screens.owner.scolarite.scolarite.surLeSeulPerimetreTarife")
           }
           tone={
             k?.ecartBaremeCommande === null || k?.ecartBaremeCommande === undefined
@@ -226,7 +225,7 @@ export function Scolarite() {
       {/* Entonnoir */}
       <Card>
         <CardHeader className="pb-2">
-          <CardTitle className="text-base">De l&apos;inscription au paiement</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.scolarite.scolarite.deLInscriptionAuPaiement")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -238,7 +237,7 @@ export function Scolarite() {
                 ) : (
                   /* Ni chiffre ni zéro : la source n'existe pas dans cet
                      environnement, et un zéro se lirait « aucune demande ». */
-                  <div className="mt-1 text-sm italic text-muted-foreground">Non mesuré</div>
+                  <div className="mt-1 text-sm italic text-muted-foreground">{tx("screens.common.nonMesure2")}</div>
                 )}
               </div>
             ))}
@@ -251,20 +250,20 @@ export function Scolarite() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Receipt className="h-4 w-4" />
-            Barème et facturation, par classe
+            {tx("screens.owner.scolarite.scolarite.baremeEtFacturationParClasse")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Classe</TableHead>
-                <TableHead className="text-right">Inscrits</TableHead>
-                <TableHead className="text-right">Barème / lot</TableHead>
-                <TableHead className="text-right">Dû</TableHead>
-                <TableHead className="text-right">Commandé</TableHead>
-                <TableHead className="text-right">Encaissé</TableHead>
-                <TableHead className="text-right">Écart</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.inscrits")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.scolarite.scolarite.baremeLot")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.du")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.scolarite.scolarite.commande")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.scolarite.scolarite.ecart")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -278,7 +277,7 @@ export function Scolarite() {
                         style={{ color: VIZ_STATUS.critical }}
                       >
                         <AlertTriangle className="h-3 w-3" />
-                        non tarifée
+                        {tx("screens.common.nonTarifee")}
                       </span>
                     )}
                   </TableCell>
@@ -310,7 +309,7 @@ export function Scolarite() {
               {(data?.parClasse.length ?? 0) === 0 && !isLoading && (
                 <TableRow>
                   <TableCell colSpan={7} className="text-center text-sm text-muted-foreground">
-                    Aucune classe dans ce périmètre.
+                    {tx("screens.owner.scolarite.scolarite.aucuneClasseDansCePerimetre")}
                   </TableCell>
                 </TableRow>
               )}
@@ -323,16 +322,16 @@ export function Scolarite() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">Ce qui est facturé, par nature</CardTitle>
+            <CardTitle className="text-base">{tx("screens.owner.scolarite.scolarite.ceQuiEstFactureParNature")}</CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Nature</TableHead>
-                  <TableHead className="text-right">Commandes</TableHead>
-                  <TableHead className="text-right">Montant</TableHead>
-                  <TableHead className="text-right">Encaissé</TableHead>
+                  <TableHead>{tx("screens.common.nature")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.owner.scolarite.scolarite.commandes")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.encaisse")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -351,7 +350,7 @@ export function Scolarite() {
                 {(data?.parNature.length ?? 0) === 0 && !isLoading && (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center text-sm text-muted-foreground">
-                      Aucune commande dans ce périmètre.
+                      {tx("screens.owner.scolarite.scolarite.aucuneCommandeDansCePerimetre")}
                     </TableCell>
                   </TableRow>
                 )}
@@ -362,16 +361,14 @@ export function Scolarite() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">Points à vérifier</CardTitle>
+            <CardTitle className="text-base">{tx("screens.owner.scolarite.scolarite.pointsAVerifier")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-medium">Commandes sans inscription d&apos;UE</div>
+                <div className="font-medium">{tx("screens.owner.scolarite.scolarite.commandesSansInscriptionDUe")}</div>
                 <div className="text-xs text-muted-foreground">
-                  Normalement les frais — inscription, scolarité, annexes. Leur montant doit
-                  rester visible : deux jointures internes le faisaient disparaître des écrans
-                  d&apos;argent.
+                  {tx("screens.owner.scolarite.scolarite.normalementLesFraisInscriptionScolariteAnnex")}
                 </div>
               </div>
               <div className="shrink-0 text-right tabular-nums">
@@ -383,9 +380,9 @@ export function Scolarite() {
             </div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-medium">Inscriptions sans commande</div>
+                <div className="font-medium">{tx("screens.owner.scolarite.scolarite.inscriptionsSansCommande")}</div>
                 <div className="text-xs text-muted-foreground">
-                  Un étudiant inscrit que rien ne facture.
+                  {tx("screens.owner.scolarite.scolarite.unEtudiantInscritQueRienNe")}
                 </div>
               </div>
               <div className="shrink-0 font-semibold tabular-nums">
@@ -394,9 +391,9 @@ export function Scolarite() {
             </div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-medium">Lots sans grille tarifaire</div>
+                <div className="font-medium">{tx("screens.owner.scolarite.scolarite.lotsSansGrilleTarifaire")}</div>
                 <div className="text-xs text-muted-foreground">
-                  Couverture du barème :{" "}
+                  {tx("screens.owner.scolarite.scolarite.couvertureDuBareme")}{" "}
                   {data?.couverture.partTarifee === null ||
                   data?.couverture.partTarifee === undefined
                     ? "—"

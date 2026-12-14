@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,10 +20,10 @@ import { formatFcfa, formatPct, VIZ_STATUS } from "@/components/owner/charts/pal
  */
 
 const STATUS_LABEL: Record<OwnerPulseKpi["status"], string> = {
-  good: "Dans la cible",
-  warning: "À surveiller",
-  critical: "À traiter",
-  neutral: "Sans seuil",
+  get good() { return tx("screens.components.owner.ownerPulse.dansLaCible"); },
+  get warning() { return tx("screens.common.aSurveiller"); },
+  get critical() { return tx("screens.common.aTraiter"); },
+  get neutral() { return tx("screens.components.owner.ownerPulse.sansSeuil"); },
 };
 
 const STATUS_COLOR: Record<OwnerPulseKpi["status"], string> = {
@@ -52,7 +53,7 @@ function deltaText(kpi: OwnerPulseKpi): { text: string; direction: "up" | "down"
     return { text: `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)} pt`, direction };
   }
   if (kpi.previousValue === 0) {
-    return { text: diff > 0 ? "nouveau" : "en baisse", direction };
+    return { text: diff > 0 ? "nouveau" : tx("screens.components.owner.ownerPulse.enBaisse"), direction };
   }
   const pct = (100 * diff) / Math.abs(kpi.previousValue);
   return { text: `${diff > 0 ? "+" : "−"}${Math.abs(pct).toFixed(0)} %`, direction };
@@ -69,7 +70,7 @@ function KpiTile({ kpi }: { kpi: OwnerPulseKpi }) {
         <span className="text-xs font-medium text-muted-foreground">{kpi.label}</span>
         <button
           type="button"
-          aria-label={`Méthode de calcul : ${kpi.label}`}
+          aria-label={tx("screens.components.owner.ownerPulse.methodeDeCalcul", { kpiLabel: kpi.label })}
           aria-expanded={showHint}
           className="shrink-0 rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
           onClick={(e) => {
@@ -92,7 +93,7 @@ function KpiTile({ kpi }: { kpi: OwnerPulseKpi }) {
             className="inline-block h-2 w-2 rounded-full"
             style={{ backgroundColor: color }}
           />
-          {kpi.measured ? STATUS_LABEL[kpi.status] : "Non mesuré"}
+          {kpi.measured ? STATUS_LABEL[kpi.status] : tx("screens.common.nonMesure2")}
         </span>
         {delta && (
           <span className="inline-flex items-center gap-0.5 text-muted-foreground">
@@ -146,11 +147,11 @@ function KpiTile({ kpi }: { kpi: OwnerPulseKpi }) {
  */
 const GROUPES: Array<{ titre: string; keys: string[] }> = [
   {
-    titre: "L'argent",
+    get titre() { return tx("screens.components.owner.ownerPulse.lArgent"); },
     keys: ["cash_collected_month", "outstanding", "operating_balance"],
   },
   {
-    titre: "L'école",
+    get titre() { return tx("screens.components.owner.ownerPulse.lEcole"); },
     keys: ["headcount_active", "fill_rate", "presence_rate"],
   },
 ];
@@ -174,7 +175,7 @@ function grouper(kpis: OwnerPulseKpi[]): Array<{ titre: string; kpis: OwnerPulse
 
   const orphelins = kpis.filter((k) => !connues.has(k.key));
   if (orphelins.length > 0) {
-    groupes.push({ titre: "Autres indicateurs", kpis: orphelins });
+    groupes.push({ titre: tx("screens.components.owner.ownerPulse.autresIndicateurs"), kpis: orphelins });
   }
   return groupes;
 }
@@ -218,7 +219,7 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
         <span>
-          {error instanceof Error ? error.message : "Indicateurs de tête indisponibles."}
+          {error instanceof Error ? error.message : tx("screens.components.owner.ownerPulse.indicateursDeTeteIndisponibles")}
         </span>
         <button
           type="button"
@@ -226,7 +227,7 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
           className="inline-flex items-center gap-1.5 rounded border border-red-300 px-2 py-1 text-xs font-medium hover:bg-red-100"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          Réessayer
+          {tx("screens.common.reessayer")}
         </button>
       </div>
     );
@@ -235,7 +236,7 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
   const computed = new Date(data.computedAt);
 
   return (
-    <section aria-label="Indicateurs de tête" className="space-y-5">
+    <section aria-label={tx("screens.components.owner.ownerPulse.indicateursDeTete")} className="space-y-5">
       {grouper(data.kpis).map((groupe) => (
         <div key={groupe.titre} className="space-y-2">
           <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
@@ -251,9 +252,9 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
 
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
         <span>
-          Données au {computed.toLocaleDateString(formatLocale())} à{" "}
+          {txn("screens.components.owner.ownerPulse.donneesAuA", { computed: computed.toLocaleDateString(formatLocale()) })}{" "}
           {computed.toLocaleTimeString(formatLocale(), { hour: "2-digit", minute: "2-digit" })}
-          {data.academicYearLabel ? ` · année ${data.academicYearLabel}` : ""}
+          {data.academicYearLabel ? (" " + tx("screens.components.owner.ownerPulse.annee", { academicYearLabel: data.academicYearLabel })) : ""}
         </span>
         <button
           type="button"
@@ -266,7 +267,7 @@ export function OwnerPulse({ anneeScolaire }: { anneeScolaire?: string }) {
           ) : (
             <RefreshCw className="h-3 w-3" />
           )}
-          Actualiser
+          {tx("screens.common.actualiser")}
         </button>
       </div>
     </section>

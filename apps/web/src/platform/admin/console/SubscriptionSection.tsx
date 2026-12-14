@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Checkbox, Field, Input, LoadingState, NativeSelect, Notice } from "@ecoledigitale/ui";
@@ -65,7 +66,7 @@ function SubscriptionForm({ tenantId, current }: { tenantId: string; current: Su
               {(catalog.data?.plans ?? []).map((p) => (
                 <option key={p.key} value={p.key}>
                   {p.label}
-                  {p.active ? "" : " (inactif)"}
+                  {p.active ? "" : (" " + tx("screens.platform.admin.console.subscriptionSection.inactif"))}
                 </option>
               ))}
               {form.planKey && !(catalog.data?.plans ?? []).some((p) => p.key === form.planKey) ? <option value={form.planKey}>{form.planKey}</option> : null}

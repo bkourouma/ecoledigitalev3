@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadButtonV2({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -53,7 +54,7 @@ export default function AssignmentDownloadButtonV2({
       });
 
       if (!response.ok) {
-        throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+        throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
       }
 
       // Get the file content
@@ -77,7 +78,7 @@ export default function AssignmentDownloadButtonV2({
       // Clean up
       window.URL.revokeObjectURL(url);
       
-      toast.success('Téléchargement réussi !');
+      toast.success(tx("screens.common.telechargementReussi"));
     } catch (error) {
       console.error('Download error:', error);
       
@@ -85,10 +86,10 @@ export default function AssignmentDownloadButtonV2({
       try {
         const fallbackUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
         window.open(fallbackUrl, '_blank');
-        toast.success('Ouverture du fichier dans un nouvel onglet');
+        toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
       } catch (fallbackError) {
         console.error('Fallback also failed:', fallbackError);
-        toast.error('Impossible de télécharger le fichier. Vérifiez votre connexion.');
+        toast.error(tx("screens.common.impossibleDeTelechargerLeFichierVerifiez"));
       }
     } finally {
       setIsDownloading(false);
@@ -108,7 +109,7 @@ export default function AssignmentDownloadButtonV2({
       ) : (
         <Download className="w-4 h-4 mr-2" />
       )}
-      {isDownloading ? 'Téléchargement...' : 'Télécharger'}
+      {isDownloading ? tx("screens.common.telechargement") : tx("screens.common.telecharger")}
     </Button>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { FileText, Loader2 } from "lucide-react";
@@ -101,7 +102,7 @@ export function Bulletins() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement des bulletins…
+        {tx("screens.owner.pedagogie.bulletins.chargementDesBulletins")}
       </div>
     );
   }
@@ -110,7 +111,7 @@ export function Bulletins() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -124,9 +125,9 @@ export function Bulletins() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Bulletins"
-        question="Les bulletins sortent-ils, et où la chaîne s'arrête-t-elle ?"
-        precision="Sans bulletin définitif, ni diplôme ni attestation ni réinscription ne peuvent suivre."
+        title={tx("screens.common.bulletins")}
+        question={tx("screens.owner.pedagogie.bulletins.lesBulletinsSortentIlsEtOu")}
+        precision={tx("screens.owner.pedagogie.bulletins.sansBulletinDefinitifNiDiplomeNi")}
         pdf={data ? construireRapport : undefined}
         csv={{
           endpoint: "/api/v1/owner/pedagogie",
@@ -141,10 +142,8 @@ export function Bulletins() {
         <Card style={{ borderColor: VIZ_STATUS.critical }}>
           <CardContent className="p-4 text-sm">
             <strong>
-              {b.semestresCloturesSansBulletin} semestre(s) clôturé(s) sans aucun bulletin.
-            </strong>{" "}
-            La clôture annonce que le semestre est terminé, mais aucun étudiant n&apos;a de
-            relevé : ni diplôme, ni attestation, ni réinscription ne peuvent suivre.
+              {txn("screens.owner.pedagogie.bulletins.semestreSClotureSSansAucun", { semestresCloturesSansBulletin: b.semestresCloturesSansBulletin })}
+            </strong>{" "}{tx("screens.owner.pedagogie.bulletins.laClotureAnnonceQueLeSemestre")}
           </CardContent>
         </Card>
       )}
@@ -152,13 +151,13 @@ export function Bulletins() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {(
           [
-            ["Bulletins générés", b.generes, `dont ${b.definitifs} définitif(s)`],
-            ["Provisoires", b.provisoires, "en attente de validation"],
-            ["Semestres clôturés", b.semestresClotures, `sur ${b.semestres} du périmètre`],
+            [tx("screens.common.bulletinsGeneres"), b.generes, tx("screens.owner.pedagogie.bulletins.dontDefinitifS", { definitifs: b.definitifs })],
+            [tx("screens.owner.pedagogie.bulletins.provisoires"), b.provisoires, tx("screens.owner.pedagogie.bulletins.enAttenteDeValidation")],
+            [tx("screens.owner.pedagogie.bulletins.semestresClotures"), b.semestresClotures, tx("screens.owner.pedagogie.bulletins.surDuPerimetre", { semestres: b.semestres })],
             [
-              "Clôturés sans bulletin",
+              tx("screens.owner.pedagogie.bulletins.cloturesSansBulletin"),
               b.semestresCloturesSansBulletin,
-              "la chaîne s'arrête là",
+              tx("screens.owner.pedagogie.bulletins.laChaineSArreteLa"),
             ],
           ] as Array<[string, number, string]>
         ).map(([label, valeur, hint], i) => (
@@ -183,29 +182,28 @@ export function Bulletins() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <FileText className="h-4 w-4" />
-            Par semestre
+            {tx("screens.owner.pedagogie.bulletins.parSemestre")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            Les semestres clôturés sans bulletin sont en tête : c&apos;est là que la chaîne
-            casse.
+            {tx("screens.owner.pedagogie.bulletins.lesSemestresCloturesSansBulletinSont")}
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Semestre</TableHead>
-                <TableHead>Classe</TableHead>
-                <TableHead>Clôturé le</TableHead>
-                <TableHead className="text-right">Bulletins</TableHead>
-                <TableHead className="text-right">Définitifs</TableHead>
+                <TableHead>{tx("screens.common.semestre")}</TableHead>
+                <TableHead>{tx("screens.common.classe")}</TableHead>
+                <TableHead>{tx("screens.owner.pedagogie.bulletins.clotureLe")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.bulletins")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.pedagogie.bulletins.definitifs")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {lignes.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-sm text-muted-foreground">
-                    Aucun semestre sur ce périmètre.
+                    {tx("screens.owner.pedagogie.bulletins.aucunSemestreSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -225,7 +223,7 @@ export function Bulletins() {
                           ? new Date(s.clotureLe).toLocaleDateString(formatLocale())
                           : "—"}
                         {bloque && (
-                          <div className="text-xs">clôturé sans bulletin</div>
+                          <div className="text-xs">{tx("screens.owner.pedagogie.bulletins.clotureSansBulletin")}</div>
                         )}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{s.bulletins}</TableCell>
@@ -242,7 +240,7 @@ export function Bulletins() {
           {/* Aucune troncature silencieuse : on dit ce qui n'est pas montré. */}
           {b.parSemestre.length > lignes.length && (
             <Button variant="outline" size="sm" onClick={() => setToutAfficher(true)}>
-              Afficher les {b.parSemestre.length - lignes.length} autres semestres
+              {txn("screens.owner.pedagogie.bulletins.afficherLesAutresSemestres", { value: b.parSemestre.length - lignes.length })}
             </Button>
           )}
         </CardContent>

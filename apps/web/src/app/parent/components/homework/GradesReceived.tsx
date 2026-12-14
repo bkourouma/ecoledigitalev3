@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -182,13 +183,13 @@ export function GradesReceived({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Award className="h-5 w-5" aria-hidden="true" />
-            Notes Reçues
+            {tx("screens.parent.components.homework.gradesReceived.notesRecues")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <Award className="mx-auto h-12 w-12 text-red-500 mb-4" aria-hidden="true" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement des notes</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargementDesNotes")}</p>
             <p className="text-sm text-gray-500 mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -201,10 +202,10 @@ export function GradesReceived({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Award className="h-5 w-5" aria-hidden="true" />
-          Notes Reçues
+          {tx("screens.parent.components.homework.gradesReceived.notesRecues")}
         </CardTitle>
         <CardDescription>
-          Consultez toutes les notes reçues par vos enfants avec les statistiques détaillées
+          {tx("screens.parent.components.homework.gradesReceived.consultezToutesLesNotesRecuesPar")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -212,13 +213,13 @@ export function GradesReceived({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           {children && children.length > 0 && (
             <div>
-              <Label htmlFor="child-filter">Enfant</Label>
+              <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
               <Select value={selectedChildId || 'all'} onValueChange={handleChildChange}>
-                <SelectTrigger id="child-filter" className="w-full" aria-label="Filtrer par enfant">
-                  <SelectValue placeholder="Tous les enfants" />
+                <SelectTrigger id="child-filter" className="w-full" aria-label={tx("screens.common.filtrerParEnfant")}>
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {(() => {
                     // Log children to detect duplicates
                     const childIds = children.map(c => c.id);
@@ -242,13 +243,13 @@ export function GradesReceived({
 
           {courses && courses.length > 0 && (
             <div>
-              <Label htmlFor="course-filter">Cours</Label>
+              <Label htmlFor="course-filter">{tx("screens.common.cours")}</Label>
               <Select value={selectedCourseId || 'all'} onValueChange={handleCourseChange}>
-                <SelectTrigger id="course-filter" className="w-full" aria-label="Filtrer par cours">
-                  <SelectValue placeholder="Tous les cours" />
+                <SelectTrigger id="course-filter" className="w-full" aria-label={tx("screens.common.filtrerParCours")}>
+                  <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les cours</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                   {(() => {
                     // Log courses to detect duplicates
                     const courseIds = courses.map(c => c.id);
@@ -268,7 +269,7 @@ export function GradesReceived({
           )}
 
           <div>
-            <Label htmlFor="start-date">Date de début</Label>
+            <Label htmlFor="start-date">{tx("screens.common.dateDeDebut2")}</Label>
             <Input
               id="start-date"
               type="date"
@@ -283,7 +284,7 @@ export function GradesReceived({
           </div>
 
           <div>
-            <Label htmlFor="end-date">Date de fin</Label>
+            <Label htmlFor="end-date">{tx("screens.common.dateDeFin")}</Label>
             <Input
               id="end-date"
               type="date"
@@ -305,7 +306,7 @@ export function GradesReceived({
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-600">Moyenne générale</p>
+                    <p className="text-sm text-gray-600">{tx("screens.common.moyenneGenerale")}</p>
                     <p className="text-2xl font-bold">{statistics.average.toFixed(2)}%</p>
                   </div>
                   <TrendingUp className="h-8 w-8 text-blue-500" />
@@ -317,7 +318,7 @@ export function GradesReceived({
               <CardContent className="pt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-600">Total noté</p>
+                    <p className="text-sm text-gray-600">{tx("screens.parent.components.homework.gradesReceived.totalNote")}</p>
                     <p className="text-2xl font-bold">{statistics.totalGraded}</p>
                   </div>
                   <Award className="h-8 w-8 text-green-500" aria-hidden="true" />
@@ -328,7 +329,7 @@ export function GradesReceived({
             <Card>
               <CardContent className="pt-6">
                 <div>
-                  <p className="text-sm text-gray-600 mb-2">Distribution</p>
+                  <p className="text-sm text-gray-600 mb-2">{tx("screens.parent.components.homework.gradesReceived.distribution")}</p>
                   <div className="space-y-1">
                     {Object.entries(statistics.gradeDistribution).map(([range, count]) => (
                       <div key={range} className="flex justify-between text-sm">
@@ -345,16 +346,16 @@ export function GradesReceived({
 
         {/* Grades List */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-12" role="status" aria-label="Chargement des notes">
+          <div className="flex items-center justify-center py-12" role="status" aria-label={tx("screens.parent.components.homework.gradesReceived.chargementDesNotes")}>
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500" aria-hidden="true"></div>
-            <span className="sr-only">Chargement en cours...</span>
+            <span className="sr-only">{tx("screens.common.chargementEnCours")}</span>
           </div>
         ) : !uniqueGrades || uniqueGrades.length === 0 ? (
           <div className="text-center py-8" role="status" aria-live="polite">
             <Award className="h-12 w-12 text-gray-400 mx-auto mb-4" aria-hidden="true" />
-            <p className="text-gray-600 font-medium">Aucune note disponible</p>
+            <p className="text-gray-600 font-medium">{tx("screens.common.aucuneNoteDisponible")}</p>
             <p className="text-sm text-gray-500 mt-2">
-              Les notes apparaîtront ici une fois que les devoirs seront notés
+              {tx("screens.parent.components.homework.gradesReceived.lesNotesApparaitrontIciUneFois")}
             </p>
           </div>
         ) : (
@@ -402,7 +403,7 @@ export function GradesReceived({
                         </div>
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" aria-hidden="true" />
-                          <span>Noté le {formatDate(grade.gradedAt)}</span>
+                          <span>{txn("screens.common.noteLe", { gradedAt: formatDate(grade.gradedAt) })}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-4 mb-2">

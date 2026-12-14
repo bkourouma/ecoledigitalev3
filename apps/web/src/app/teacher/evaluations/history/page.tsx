@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
@@ -63,7 +64,7 @@ export default function EvaluationHistoryPage() {
   // Transform courses data for dropdown - deduplicate by courseId
   const courses = useMemo(() => {
     if (!teacherCoursesData || teacherCoursesData.length === 0) {
-      return [{ id: 'all', name: 'Tous les cours' }];
+      return [{ id: 'all', name: tx("screens.common.tousLesCours") }];
     }
 
     // Deduplicate courses by courseId
@@ -94,7 +95,7 @@ export default function EvaluationHistoryPage() {
     });
 
     return [
-      { id: 'all', name: 'Tous les cours' },
+      { id: 'all', name: tx("screens.common.tousLesCours") },
       ...Array.from(coursesMap.values()).map((course: any) => ({
         id: course.courseId,
         name: course.courseName
@@ -103,23 +104,23 @@ export default function EvaluationHistoryPage() {
   }, [teacherCoursesData]);
 
   const evaluationTypes = [
-    { id: 'all', name: 'Tous les types' },
-    { id: 'evaluation', name: 'Évaluations' },
-    { id: 'homework', name: 'Devoirs' }
+    { id: 'all', name: tx("screens.common.tousLesTypes") },
+    { id: 'evaluation', name: tx("screens.common.evaluations") },
+    { id: 'homework', name: tx("screens.common.devoirs") }
   ];
 
   const periods = [
-    { id: 'all', name: 'Toutes les périodes' },
-    { id: 'current', name: 'Semestre actuel' },
-    { id: 'last', name: 'Semestre dernier' },
-    { id: 'year', name: 'Cette année' }
+    { id: 'all', name: tx("screens.common.toutesLesPeriodes") },
+    { id: 'current', name: tx("screens.teacher.evaluations.history.page.semestreActuel") },
+    { id: 'last', name: tx("screens.teacher.evaluations.history.page.semestreDernier") },
+    { id: 'year', name: tx("screens.common.cetteAnnee") }
   ];
 
   // Transform API data to match the expected format
   const evaluations = (evaluationsData?.assignments || []).map((assignment: any) => ({
     id: assignment.id,
     title: assignment.title,
-    course: assignment.course_title || 'Cours inconnu',
+    course: assignment.course_title || tx("screens.common.coursInconnu"),
     courseId: assignment.course_id,
     type: assignment.type,
     date: assignment.ends_at ? new Date(assignment.ends_at).toISOString().split('T')[0] : '',
@@ -165,17 +166,17 @@ export default function EvaluationHistoryPage() {
   const getTypeLabel = (type: string) => {
     switch (type) {
       case 'evaluation':
-        return 'Évaluation';
+        return tx("screens.common.evaluation");
       case 'homework':
-        return 'Devoir';
+        return tx("screens.common.devoir");
       case 'exam':
-        return 'Examen';
+        return tx("screens.common.examen");
       case 'quiz':
-        return 'Quiz';
+        return tx("screens.common.quiz");
       case 'project':
-        return 'Projet';
+        return tx("screens.common.projet");
       default:
-        return 'Évaluation';
+        return tx("screens.common.evaluation");
     }
   };
 
@@ -226,16 +227,16 @@ export default function EvaluationHistoryPage() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                Historique des Évaluations
+                {tx("screens.common.historiqueDesEvaluations")}
               </h1>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                Consultez l'historique complet de vos évaluations et leurs résultats
+                {tx("screens.teacher.evaluations.history.page.consultezLHistoriqueCompletDeVos")}
               </p>
             </div>
             <div className="flex items-center space-x-4">
               <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50">
                 <Download className="w-4 h-4" />
-                <span>Exporter</span>
+                <span>{tx("screens.common.exporter")}</span>
               </button>
             </div>
           </div>
@@ -249,7 +250,7 @@ export default function EvaluationHistoryPage() {
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Évaluations</p>
+                <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.evaluations.history.page.totalEvaluations")}</p>
                 <p className="text-3xl font-bold text-purple-600">{totalEvaluations}</p>
               </div>
               <div className="bg-purple-100 p-3 rounded-lg">
@@ -261,7 +262,7 @@ export default function EvaluationHistoryPage() {
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Étudiants Évalués</p>
+                <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.evaluations.history.page.etudiantsEvalues")}</p>
                 <p className="text-3xl font-bold text-blue-600">{totalStudents}</p>
               </div>
               <div className="bg-blue-100 p-3 rounded-lg">
@@ -273,7 +274,7 @@ export default function EvaluationHistoryPage() {
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Moyenne Générale</p>
+                <p className="text-sm font-medium text-gray-600">{tx("screens.common.moyenneGenerale2")}</p>
                 <p className="text-3xl font-bold text-green-600">{overallAverage.toFixed(1)}/20</p>
               </div>
               <div className="bg-green-100 p-3 rounded-lg">
@@ -285,7 +286,7 @@ export default function EvaluationHistoryPage() {
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Taux de Participation</p>
+                <p className="text-sm font-medium text-gray-600">{tx("screens.teacher.evaluations.history.page.tauxDeParticipation")}</p>
                 <p className="text-3xl font-bold text-orange-600">{completionRate.toFixed(0)}%</p>
               </div>
               <div className="bg-orange-100 p-3 rounded-lg">
@@ -302,7 +303,7 @@ export default function EvaluationHistoryPage() {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <input
                 type="text"
-                placeholder="Rechercher..."
+                placeholder={tx("screens.common.rechercher")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
@@ -377,32 +378,32 @@ export default function EvaluationHistoryPage() {
                       <div className="flex items-center space-x-2">
                         <Users className="w-4 h-4 text-gray-400" />
                         <span className="text-sm text-gray-600">
-                          {evaluation.submissionsCount}/{evaluation.studentsCount} étudiants
+                          {txn("screens.teacher.evaluations.history.page.etudiants", { submissionsCount: evaluation.submissionsCount, studentsCount: evaluation.studentsCount })}
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Award className="w-4 h-4 text-gray-400" />
                         <span className="text-sm text-gray-600">
-                          {evaluation.totalPoints} points
+                          {txn("screens.teacher.evaluations.history.page.points", { totalPoints: evaluation.totalPoints })}
                         </span>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500 mb-1">Moyenne</p>
+                        <p className="text-xs text-gray-500 mb-1">{tx("screens.common.moyenne")}</p>
                         <p className="text-lg font-semibold text-gray-900">
                           {evaluation.averageGrade.toFixed(1)}/20
                         </p>
                       </div>
                       <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500 mb-1">Note Min/Max</p>
+                        <p className="text-xs text-gray-500 mb-1">{tx("screens.teacher.evaluations.history.page.noteMinMax")}</p>
                         <p className="text-lg font-semibold text-gray-900">
                           {evaluation.minGrade} - {evaluation.maxGrade}
                         </p>
                       </div>
                       <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500 mb-1">Participation</p>
+                        <p className="text-xs text-gray-500 mb-1">{tx("screens.teacher.evaluations.history.page.participation")}</p>
                         <p className="text-lg font-semibold text-gray-900">
                           {((evaluation.submissionsCount / evaluation.studentsCount) * 100).toFixed(0)}%
                         </p>
@@ -413,15 +414,15 @@ export default function EvaluationHistoryPage() {
                   <div className="flex flex-col space-y-2 ml-6">
                     <button className="flex items-center space-x-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
                       <Eye className="w-4 h-4" />
-                      <span>Détails</span>
+                      <span>{tx("screens.common.details")}</span>
                     </button>
                     <button className="flex items-center space-x-2 px-4 py-2 border border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50 transition-colors">
                       <BarChart3 className="w-4 h-4" />
-                      <span>Analyses</span>
+                      <span>{tx("screens.common.analyses")}</span>
                     </button>
                     <button className="flex items-center space-x-2 px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition-colors">
                       <Download className="w-4 h-4" />
-                      <span>Export</span>
+                      <span>{tx("screens.teacher.evaluations.history.page.export")}</span>
                     </button>
                   </div>
                 </div>
@@ -433,9 +434,9 @@ export default function EvaluationHistoryPage() {
         {filteredEvaluations.length === 0 && (
           <div className="bg-white rounded-xl shadow-sm border border-purple-100 p-12 text-center">
             <Archive className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Aucune évaluation trouvée</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">{tx("screens.common.aucuneEvaluationTrouvee")}</h3>
             <p className="text-gray-600">
-              Aucune évaluation ne correspond à vos critères de recherche.
+              {tx("screens.teacher.evaluations.history.page.aucuneEvaluationNeCorrespondAVos")}
             </p>
           </div>
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 
@@ -28,7 +29,7 @@ async function apiFetch<T = any>(url: string, init?: RequestInit): Promise<T> {
     json = null;
   }
   if (!res.ok || (json && json.success === false)) {
-    throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+    throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
   }
   return (json?.data ?? json) as T;
 }
@@ -151,7 +152,7 @@ export function useUploadAssignmentSubjectDocument() {
         json = null;
       }
       if (!res.ok || (json && json.success === false)) {
-        throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+        throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
       }
       return json?.data ?? json;
     },
@@ -260,7 +261,7 @@ export function useSubmitAssignmentWithFile() {
         json = null;
       }
       if (!res.ok || (json && json.success === false)) {
-        throw new Error(json?.message || json?.error || `Erreur HTTP ${res.status}`);
+        throw new Error(json?.message || json?.error || tx("screens.common.erreurHttp", { status: res.status }));
       }
       return json?.data ?? json;
     },
@@ -278,7 +279,7 @@ export async function openSubmissionFile(url: string): Promise<void> {
   delete (headers as any)["content-type"];
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    let msg = `Erreur HTTP ${res.status}`;
+    let msg = tx("screens.common.erreurHttp", { status: res.status });
     try {
       const j = await res.json();
       msg = j?.message ?? msg;
@@ -486,7 +487,7 @@ export async function openAssignmentSubjectDocument(url: string): Promise<void> 
   delete (headers as any)["content-type"];
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    let msg = `Erreur HTTP ${res.status}`;
+    let msg = tx("screens.common.erreurHttp", { status: res.status });
     try {
       const j = await res.json();
       msg = j?.message ?? msg;

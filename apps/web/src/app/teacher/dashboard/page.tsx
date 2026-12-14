@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import Link from "next/link";
 import { useMemo } from "react";
@@ -99,32 +100,32 @@ function formatShortDate(value?: string | null): string {
 function courseStatusLabel(status?: string | null): string {
   switch (status) {
     case "active":
-      return "Actif";
+      return tx("screens.common.actif");
     case "completed":
-      return "Termine";
+      return tx("screens.teacher.dashboard.page.termine");
     case "pending":
-      return "En attente";
+      return tx("screens.common.enAttente2");
     case "paused":
-      return "Suspendu";
+      return tx("screens.common.suspendu");
     default:
-      return "Attribue";
+      return tx("screens.teacher.dashboard.page.attribue");
   }
 }
 
 function hourStatusLabel(status?: string | null, validated?: boolean): string {
-  if (validated) return "Validee";
+  if (validated) return tx("screens.teacher.dashboard.page.validee");
 
   switch ((status || "").toLowerCase()) {
     case "completed":
-      return "Validee";
+      return tx("screens.teacher.dashboard.page.validee");
     case "pending":
-      return "En attente";
+      return tx("screens.common.enAttente2");
     case "draft":
-      return "Brouillon";
+      return tx("screens.common.brouillon");
     case "rejected":
-      return "Rejetee";
+      return tx("screens.teacher.dashboard.page.rejetee");
     default:
-      return "Session";
+      return tx("screens.common.session");
   }
 }
 
@@ -209,7 +210,7 @@ export default function TeacherDashboardPage() {
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(
-          (error as { message?: string }).message || "Impossible de charger les cours de l'enseignant"
+          (error as { message?: string }).message || tx("screens.teacher.dashboard.page.impossibleDeChargerLesCoursDe")
         );
       }
 
@@ -230,7 +231,7 @@ export default function TeacherDashboardPage() {
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(
-          (error as { message?: string }).message || "Impossible de charger les heures d'enseignement"
+          (error as { message?: string }).message || tx("screens.teacher.dashboard.page.impossibleDeChargerLesHeuresD")
         );
       }
 
@@ -251,7 +252,7 @@ export default function TeacherDashboardPage() {
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(
-          (error as { message?: string }).message || "Impossible de charger les paiements de l'enseignant"
+          (error as { message?: string }).message || tx("screens.teacher.dashboard.page.impossibleDeChargerLesPaiementsDe")
         );
       }
 
@@ -266,7 +267,7 @@ export default function TeacherDashboardPage() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement du tableau de bord...
+        {tx("screens.teacher.dashboard.page.chargementDuTableauDeBord")}
       </div>
     );
   }
@@ -286,25 +287,25 @@ export default function TeacherDashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-amber-500" />
-              Profil enseignant introuvable
+              {tx("screens.teacher.dashboard.page.profilEnseignantIntrouvable")}
             </CardTitle>
             <CardDescription>
-              Ce compte a bien un acces enseignant, mais aucune fiche enseignant n&apos;est rattachee.
+              {tx("screens.teacher.dashboard.page.ceCompteABienUnAcces")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Veuillez contacter l&apos;administrateur pour rattacher ce compte a un profil enseignant.
+              {tx("screens.teacher.dashboard.page.veuillezContacterLAdministrateurPourRattache")}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/teacher/profile" className="inline-flex">
                 <Badge variant="outline" className="px-3 py-2">
-                  Ouvrir mon profil
+                  {tx("screens.teacher.dashboard.page.ouvrirMonProfil")}
                 </Badge>
               </Link>
               <Link href="/teacher/settings" className="inline-flex">
                 <Badge variant="outline" className="px-3 py-2">
-                  Ouvrir les parametres
+                  {tx("screens.teacher.dashboard.page.ouvrirLesParametres")}
                 </Badge>
               </Link>
             </div>
@@ -319,12 +320,12 @@ export default function TeacherDashboardPage() {
       <div className="flex min-h-[60vh] items-center justify-center px-4">
         <Card className="max-w-lg">
           <CardHeader>
-            <CardTitle className="text-base text-red-700">Erreur</CardTitle>
+            <CardTitle className="text-base text-red-700">{tx("screens.common.erreur")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-red-700">
             {teacherProfileError instanceof Error
               ? teacherProfileError.message
-              : "Impossible de verifier le profil enseignant."}
+              : tx("screens.teacher.dashboard.page.impossibleDeVerifierLeProfilEnseignant")}
           </CardContent>
         </Card>
       </div>
@@ -391,27 +392,27 @@ export default function TeacherDashboardPage() {
 
   const kpis = [
     {
-      title: "Cours actifs",
+      title: tx("screens.common.coursActifs"),
       value: String(activeCourses || uniqueCourses.length),
-      hint: "Cours actuellement en charge",
+      hint: tx("screens.teacher.dashboard.page.coursActuellementEnCharge"),
       icon: BookOpen,
     },
     {
-      title: "Heures validees",
+      title: tx("screens.teacher.dashboard.page.heuresValidees"),
       value: `${totalValidatedHours}h`,
-      hint: `${totalPendingHours}h encore en attente`,
+      hint: tx("screens.teacher.dashboard.page.hEncoreEnAttente", { totalPendingHours }),
       icon: CheckCircle2,
     },
     {
-      title: "Charge totale",
+      title: tx("screens.teacher.dashboard.page.chargeTotale"),
       value: `${totalHours}h`,
-      hint: `${teachingHours.length} session(s) recensees`,
+      hint: tx("screens.teacher.dashboard.page.sessionSRecensees", { teachingHoursLength: teachingHours.length }),
       icon: Clock3,
     },
     {
-      title: "Paiements verses",
+      title: tx("screens.teacher.dashboard.page.paiementsVerses"),
       value: formatMoney(totalPaid),
-      hint: `${formatMoney(totalPendingPayments)} en attente`,
+      hint: tx("screens.teacher.dashboard.page.enAttente", { totalPendingPayments: formatMoney(totalPendingPayments) }),
       icon: Wallet,
     },
   ];
@@ -421,9 +422,9 @@ export default function TeacherDashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight">Tableau de bord</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{tx("screens.common.tableauDeBord2")}</h2>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Vue rapide de l&apos;activite de {teacherName}, avec vos cours, vos heures et vos paiements.
+          {txn("screens.teacher.dashboard.page.vueRapideDeLActiviteDe", { teacherName })}
         </p>
       </div>
 
@@ -453,24 +454,24 @@ export default function TeacherDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Cours en avant</CardTitle>
+            <CardTitle className="text-base">{tx("screens.teacher.dashboard.page.coursEnAvant")}</CardTitle>
             <CardDescription>
-              Vos cours les plus recents ou actuellement actifs.
+              {tx("screens.teacher.dashboard.page.vosCoursLesPlusRecentsOu")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {coursesQuery.isLoading ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Chargement des cours...
+                {tx("screens.common.chargementDesCours")}
               </div>
             ) : coursesQuery.error ? (
               <p className="text-sm text-muted-foreground">
-                Les cours ne sont pas disponibles pour le moment.
+                {tx("screens.teacher.dashboard.page.lesCoursNeSontPasDisponibles")}
               </p>
             ) : highlightedCourses.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Aucun cours n&apos;est encore rattache a votre compte.
+                {tx("screens.teacher.dashboard.page.aucunCoursNEstEncoreRattache")}
               </p>
             ) : (
               <div className="space-y-3">
@@ -483,7 +484,7 @@ export default function TeacherDashboardPage() {
                       <div className="space-y-1">
                         <p className="font-medium text-foreground">{course.courseName}</p>
                         <p className="text-sm text-muted-foreground">
-                          {course.className || "Classe non renseignee"}
+                          {course.className || tx("screens.teacher.dashboard.page.classeNonRenseignee")}
                           {course.courseCode ? ` - ${course.courseCode}` : ""}
                         </p>
                       </div>
@@ -491,10 +492,9 @@ export default function TeacherDashboardPage() {
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <Badge variant="outline">
-                        {toNumber(course.materialsCount)} support
-                        {toNumber(course.materialsCount) > 1 ? "s" : ""}
+                        {txn("screens.teacher.dashboard.page.support", { materialsCount: toNumber(course.materialsCount), value: toNumber(course.materialsCount) > 1 ? "s" : "" })}
                       </Badge>
-                      <Badge variant="outline">{toNumber(course.hoursValidated)}h remontees</Badge>
+                      <Badge variant="outline">{txn("screens.teacher.dashboard.page.hRemontees", { hoursValidated: toNumber(course.hoursValidated) })}</Badge>
                     </div>
                   </div>
                 ))}
@@ -505,25 +505,25 @@ export default function TeacherDashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Heures recentes</CardTitle>
+            <CardTitle className="text-base">{tx("screens.teacher.dashboard.page.heuresRecentes")}</CardTitle>
             <CardDescription>
-              Suivi des dernieres sessions remontees par votre compte.
+              {tx("screens.teacher.dashboard.page.suiviDesDernieresSessionsRemonteesPar")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {hoursQuery.isLoading ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Chargement des heures...
+                {tx("screens.common.chargementDesHeures")}
               </div>
             ) : hoursQuery.error ? (
               <p className="text-sm text-muted-foreground">
-                Les heures d&apos;enseignement ne sont pas disponibles pour le moment.
+                {tx("screens.teacher.dashboard.page.lesHeuresDEnseignementNeSont")}
               </p>
             ) : recentHours.length === 0 ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <CalendarDays className="h-4 w-4" />
-                Aucune session recente.
+                {tx("screens.teacher.dashboard.page.aucuneSessionRecente")}
               </div>
             ) : (
               <div className="space-y-3">
@@ -532,10 +532,10 @@ export default function TeacherDashboardPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <p className="font-medium text-foreground">
-                          {hour.courseName || "Session d'enseignement"}
+                          {hour.courseName || tx("screens.teacher.dashboard.page.sessionDEnseignement")}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {hour.className || "Classe non renseignee"}
+                          {hour.className || tx("screens.teacher.dashboard.page.classeNonRenseignee")}
                           {hour.startTime && hour.endTime ? ` - ${hour.startTime} - ${hour.endTime}` : ""}
                         </p>
                       </div>
@@ -558,32 +558,32 @@ export default function TeacherDashboardPage() {
       <div className="grid gap-6 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Charge d&apos;enseignement</CardTitle>
+            <CardTitle className="text-base">{tx("screens.teacher.dashboard.page.chargeDEnseignement")}</CardTitle>
             <CardDescription>
-              Repartition rapide de votre activite pedagogique.
+              {tx("screens.teacher.dashboard.page.repartitionRapideDeVotreActivitePedagogique")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <SummaryMetric label="Cours uniques" value={String(uniqueCourses.length)} />
-            <SummaryMetric label="Classes couvertes" value={String(coveredClasses)} />
-            <SummaryMetric label="Supports publies" value={String(totalSupports)} />
-            <SummaryMetric label="Sessions remontees" value={String(teachingHours.length)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.coursUniques")} value={String(uniqueCourses.length)} />
+            <SummaryMetric label={tx("screens.common.classesCouvertes")} value={String(coveredClasses)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.supportsPublies")} value={String(totalSupports)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.sessionsRemontees")} value={String(teachingHours.length)} />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Synthese financiere</CardTitle>
+            <CardTitle className="text-base">{tx("screens.teacher.dashboard.page.syntheseFinanciere")}</CardTitle>
             <CardDescription>
-              Lecture rapide de vos reglements et montants en cours.
+              {tx("screens.teacher.dashboard.page.lectureRapideDeVosReglementsEt")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <SummaryMetric label="Paiements regles" value={String(paidCount)} />
-            <SummaryMetric label="Montant paye" value={formatMoney(totalPaid)} />
-            <SummaryMetric label="Montant en attente" value={formatMoney(totalPendingPayments)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.paiementsRegles")} value={String(paidCount)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.montantPaye")} value={formatMoney(totalPaid)} />
+            <SummaryMetric label={tx("screens.teacher.dashboard.page.montantEnAttente")} value={formatMoney(totalPendingPayments)} />
             <SummaryMetric
-              label="Derniere echeance"
+              label={tx("screens.teacher.dashboard.page.derniereEcheance")}
               value={latestPayment?.periodName || "Aucune"}
             />
           </CardContent>
@@ -591,9 +591,9 @@ export default function TeacherDashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Acces rapides</CardTitle>
+            <CardTitle className="text-base">{tx("screens.teacher.dashboard.page.accesRapides")}</CardTitle>
             <CardDescription>
-              Raccourcis vers les ecrans enseignant les plus utiles.
+              {tx("screens.teacher.dashboard.page.raccourcisVersLesEcransEnseignantLes")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -603,7 +603,7 @@ export default function TeacherDashboardPage() {
             >
               <span className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-muted-foreground" />
-                Mes cours
+                {tx("screens.common.mesCours2")}
               </span>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
             </Link>
@@ -613,7 +613,7 @@ export default function TeacherDashboardPage() {
             >
               <span className="flex items-center gap-2">
                 <Clock3 className="h-4 w-4 text-muted-foreground" />
-                Mes heures
+                {tx("screens.teacher.dashboard.page.mesHeures")}
               </span>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
             </Link>
@@ -623,7 +623,7 @@ export default function TeacherDashboardPage() {
             >
               <span className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-muted-foreground" />
-                Mes paiements
+                {tx("screens.common.mesPaiements2")}
               </span>
               <ArrowRight className="h-4 w-4 text-muted-foreground" />
             </Link>
@@ -635,7 +635,7 @@ export default function TeacherDashboardPage() {
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="flex items-center gap-3 pt-6 text-sm text-amber-800">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            Certaines donnees du dashboard n&apos;ont pas pu etre chargees, mais la session enseignant reste active.
+            {tx("screens.teacher.dashboard.page.certainesDonneesDuDashboardNOnt")}
           </CardContent>
         </Card>
       ) : null}

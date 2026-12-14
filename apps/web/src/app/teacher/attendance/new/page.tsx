@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -25,12 +26,12 @@ import { isSessionActive, sessionLabel } from "@/lib/professional-sessions";
  */
 
 const STATUT_LABEL: Record<string, string> = {
-  ouvert: "Ouverte",
-  en_cours: "En cours",
-  termine: "Terminée",
-  complet: "Complète",
-  annule: "Annulée",
-  brouillon: "Brouillon",
+  get ouvert() { return tx("screens.common.ouverte"); },
+  get en_cours() { return tx("screens.common.enCours"); },
+  get termine() { return tx("screens.common.terminee"); },
+  get complet() { return tx("screens.common.complete2"); },
+  get annule() { return tx("screens.common.annulee"); },
+  get brouillon() { return tx("screens.common.brouillon"); },
 };
 
 export default function TeacherNewAttendancePage() {
@@ -88,13 +89,13 @@ export default function TeacherNewAttendancePage() {
       <div className="max-w-3xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push("/teacher/attendance")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux présences
+          {tx("screens.common.retourAuxPresences")}
         </Button>
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
             <p>
-              {(sessionsQuery.error as Error)?.message ?? "Impossible de charger vos sessions."}
+              {(sessionsQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerVosSessions")}
             </p>
           </CardContent>
         </Card>
@@ -108,15 +109,15 @@ export default function TeacherNewAttendancePage() {
       <div className="space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push("/teacher/attendance")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux présences
+          {tx("screens.common.retourAuxPresences")}
         </Button>
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <UserCheck className="h-7 w-7 text-indigo-500" />
-            Nouvelle présence
+            {tx("screens.common.nouvellePresence")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Choisissez la session, planifiez la séance, puis faites l'appel.
+            {tx("screens.teacher.attendance.new.page.choisissezLaSessionPlanifiezLaSeance")}
           </p>
         </div>
       </div>
@@ -126,27 +127,27 @@ export default function TeacherNewAttendancePage() {
         <CardContent className="p-4 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium">Filière</label>
+              <label className="text-sm font-medium">{tx("screens.common.filiere")}</label>
               <div className="mt-1.5">
                 <SearchableSelect
                   value={filiere}
                   onChange={changeFiliere}
                   icon={<Layers className="h-4 w-4 text-gray-400" />}
-                  placeholder="Toutes les filières"
-                  searchPlaceholder="Rechercher une filière…"
-                  options={[{ value: "all", label: "Toutes les filières" }, ...filiereOptions]}
+                  placeholder={tx("screens.common.toutesLesFilieres")}
+                  searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
+                  options={[{ value: "all", label: tx("screens.common.toutesLesFilieres") }, ...filiereOptions]}
                 />
               </div>
             </div>
             <div>
-              <label className="text-sm font-medium">Session</label>
+              <label className="text-sm font-medium">{tx("screens.common.session")}</label>
               <div className="mt-1.5">
                 <SearchableSelect
                   value={sessionId}
                   onChange={setSessionId}
                   icon={<BookOpen className="h-4 w-4 text-gray-400" />}
-                  placeholder="Sélectionner une session"
-                  searchPlaceholder="Rechercher…"
+                  placeholder={tx("screens.teacher.attendance.new.page.selectionnerUneSession")}
+                  searchPlaceholder={tx("screens.common.rechercher3")}
                   options={visibleSessions.map((s) => ({ value: s.id, label: sessionLabel(s) }))}
                 />
               </div>
@@ -155,8 +156,7 @@ export default function TeacherNewAttendancePage() {
 
           {visibleSessions.length === 0 && (
             <p className="text-sm text-muted-foreground">
-              Aucune session active{filiere === "all" ? "" : " pour cette filière"} : l'appel ne
-              peut se faire que sur une session en cours.
+              {txn("screens.teacher.attendance.new.page.aucuneSessionActiveLAppelNe", { value: filiere === "all" ? "" : (" " + tx("screens.teacher.attendance.new.page.pourCetteFiliere")) })}
             </p>
           )}
 
@@ -169,7 +169,7 @@ export default function TeacherNewAttendancePage() {
               <span>· {selected.filiere_code}</span>
               <span>· {STATUT_LABEL[selected.statut] ?? selected.statut}</span>
               <span>
-                · {selected.nb_inscrits ?? 0} inscrit{(selected.nb_inscrits ?? 0) > 1 ? "s" : ""}
+                {txn("screens.teacher.attendance.new.page.inscrit", { value: selected.nb_inscrits ?? 0, value2: (selected.nb_inscrits ?? 0) > 1 ? "s" : "" })}
               </span>
             </div>
           )}
@@ -186,7 +186,7 @@ export default function TeacherNewAttendancePage() {
               <UserCheck className="h-8 w-8 text-indigo-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une session pour planifier ses séances et faire l'appel.
+              {tx("screens.teacher.attendance.new.page.choisissezUneSessionPourPlanifierSes")}
             </p>
           </CardContent>
         </Card>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -77,31 +78,31 @@ export default function SubmissionReviewModal({
 
     // Check if assignment type matches submission content
     if (data.assignment_type === 'homework' && !data.has_file) {
-      errors.push('Un fichier PDF est requis pour ce devoir');
+      errors.push(tx("screens.components.assignments.submissionReviewModal.unFichierPdfEstRequisPour"));
     }
 
     if (data.assignment_type === 'evaluation' && !data.has_answers) {
-      errors.push('Des réponses aux questions sont requises pour cette évaluation');
+      errors.push(tx("screens.components.assignments.submissionReviewModal.desReponsesAuxQuestionsSontRequises"));
     }
 
     // Check file size if file exists
     if (data.has_file && data.file_size_mb && data.file_size_mb > 10) {
-      warnings.push('Le fichier est assez volumineux (>10MB). Assurez-vous qu\'il se télécharge correctement.');
+      warnings.push(tx("screens.components.assignments.submissionReviewModal.leFichierEstAssezVolumineux10mb"));
     }
 
     // Check if very little time was spent (potential issue)
     if (data.time_spent_seconds && data.time_spent_seconds < 60) {
-      warnings.push('Très peu de temps passé sur cette évaluation. Assurez-vous d\'avoir terminé toutes les questions.');
+      warnings.push(tx("screens.components.assignments.submissionReviewModal.tresPeuDeTempsPasseSur"));
     }
 
     // Check if submission is late
     if (data.is_late) {
-      warnings.push('Cette soumission est en retard. Vérifiez si les soumissions tardives sont autorisées.');
+      warnings.push(tx("screens.components.assignments.submissionReviewModal.cetteSoumissionEstEnRetardVerifiez"));
     }
 
     // Check if no content at all
     if (!data.has_file && !data.has_answers) {
-      errors.push('Aucun contenu soumis. Veuillez ajouter des réponses ou un fichier.');
+      errors.push(tx("screens.components.assignments.submissionReviewModal.aucunContenuSoumisVeuillezAjouterDes"));
     }
 
     return {
@@ -190,10 +191,10 @@ export default function SubmissionReviewModal({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Eye className="h-5 w-5" />
-            Révision avant soumission
+            {tx("screens.components.assignments.submissionReviewModal.revisionAvantSoumission")}
           </DialogTitle>
           <DialogDescription>
-            Vérifiez votre soumission avant l'envoi final. Une fois soumise, vous ne pourrez plus la modifier.
+            {tx("screens.components.assignments.submissionReviewModal.verifiezVotreSoumissionAvantLEnvoi")}
           </DialogDescription>
         </DialogHeader>
 
@@ -201,7 +202,7 @@ export default function SubmissionReviewModal({
           {isReviewing && (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <span className="ml-2">Chargement des données de révision...</span>
+              <span className="ml-2">{tx("screens.components.assignments.submissionReviewModal.chargementDesDonneesDeRevision")}</span>
             </div>
           )}
 
@@ -212,7 +213,7 @@ export default function SubmissionReviewModal({
                 <CardHeader>
                   <CardTitle className="text-lg">{reviewData.assignment_title}</CardTitle>
                   <CardDescription>
-                    Type: {reviewData.assignment_type === 'evaluation' ? 'Évaluation en ligne' : 'Devoir PDF'}
+                    {tx("screens.common.type")} {reviewData.assignment_type === 'evaluation' ? tx("screens.common.evaluationEnLigne") : tx("screens.common.devoirPdf")}
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -222,7 +223,7 @@ export default function SubmissionReviewModal({
                 <Alert>
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
-                    Cette soumission est en retard. La date limite était le {new Date(reviewData.deadline).toLocaleDateString(formatLocale())}.
+                    {txn("screens.components.assignments.submissionReviewModal.cetteSoumissionEstEnRetardLa", { value: new Date(reviewData.deadline).toLocaleDateString(formatLocale()) })}
                   </AlertDescription>
                 </Alert>
               )}
@@ -230,7 +231,7 @@ export default function SubmissionReviewModal({
               {/* Submission Summary */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Résumé de la soumission</CardTitle>
+                  <CardTitle className="text-base">{tx("screens.components.assignments.submissionReviewModal.resumeDeLaSoumission")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {/* File Upload Summary */}
@@ -248,7 +249,7 @@ export default function SubmissionReviewModal({
                         </p>
                       </div>
                       <Badge variant="secondary" className="bg-green-100 text-green-700">
-                        Fichier téléchargé
+                        {tx("screens.components.assignments.submissionReviewModal.fichierTelecharge")}
                       </Badge>
                     </div>
                   )}
@@ -261,14 +262,14 @@ export default function SubmissionReviewModal({
                       </div>
                       <div className="flex-1">
                         <p className="font-medium text-blue-900">
-                          Réponses aux questions
+                          {tx("screens.common.reponsesAuxQuestions")}
                         </p>
                         <p className="text-sm text-blue-600">
-                          {reviewData.answers_count} question{reviewData.answers_count > 1 ? 's' : ''} répondue{reviewData.answers_count > 1 ? 's' : ''}
+                          {txn("screens.components.assignments.submissionReviewModal.questionRepondue", { answers_count: reviewData.answers_count, value: reviewData.answers_count > 1 ? 's' : '' })}
                         </p>
                       </div>
                       <Badge variant="secondary" className="bg-blue-100 text-blue-700">
-                        {reviewData.answers_count} réponses
+                        {txn("screens.components.assignments.submissionReviewModal.reponses", { answers_count: reviewData.answers_count })}
                       </Badge>
                     </div>
                   )}
@@ -281,7 +282,7 @@ export default function SubmissionReviewModal({
                       </div>
                       <div className="flex-1">
                         <p className="font-medium text-gray-900">
-                          Temps passé
+                          {tx("screens.common.tempsPasse")}
                         </p>
                         <p className="text-sm text-gray-600">
                           {formatTime(reviewData.time_spent_seconds)}
@@ -293,12 +294,12 @@ export default function SubmissionReviewModal({
                   {/* Validation Status */}
                   <div className="pt-4 border-t">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium">Statut de validation</span>
+                      <span className="font-medium">{tx("screens.components.assignments.submissionReviewModal.statutDeValidation")}</span>
                       <Badge 
                         variant={validationResult?.isValid ? "default" : "destructive"}
                         className={validationResult?.isValid ? "bg-green-100 text-green-700" : ""}
                       >
-                        {validationResult?.isValid ? "Prêt à soumettre" : "Problèmes détectés"}
+                        {validationResult?.isValid ? tx("screens.components.assignments.submissionReviewModal.pretASoumettre") : tx("screens.components.assignments.submissionReviewModal.problemesDetectes")}
                       </Badge>
                     </div>
                   </div>
@@ -310,7 +311,7 @@ export default function SubmissionReviewModal({
                         <AlertCircle className="h-4 w-4" />
                         <AlertDescription>
                           <div className="space-y-1">
-                            <p className="font-medium">Erreurs de validation :</p>
+                            <p className="font-medium">{tx("screens.components.assignments.submissionReviewModal.erreursDeValidation")}</p>
                             <ul className="list-disc list-inside space-y-1">
                               {validationResult.errors.map((error, index) => (
                                 <li key={index} className="text-sm">{error}</li>
@@ -329,7 +330,7 @@ export default function SubmissionReviewModal({
                         <AlertCircle className="h-4 w-4" />
                         <AlertDescription>
                           <div className="space-y-1">
-                            <p className="font-medium">Avertissements :</p>
+                            <p className="font-medium">{tx("screens.components.assignments.submissionReviewModal.avertissements")}</p>
                             <ul className="list-disc list-inside space-y-1">
                               {validationResult.warnings.map((warning, index) => (
                                 <li key={index} className="text-sm">{warning}</li>
@@ -347,8 +348,7 @@ export default function SubmissionReviewModal({
               <Alert>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>Attention :</strong> Une fois soumise, cette évaluation ne pourra plus être modifiée. 
-                  Assurez-vous d'avoir terminé toutes les questions et téléchargé tous les fichiers nécessaires.
+                  <strong>{tx("screens.components.assignments.submissionReviewModal.attention")}</strong> {tx("screens.components.assignments.submissionReviewModal.uneFoisSoumiseCetteEvaluationNe")}
                 </AlertDescription>
               </Alert>
             </>
@@ -375,7 +375,7 @@ export default function SubmissionReviewModal({
 
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={onClose} disabled={finalizeSubmissionMutation.isPending}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           
           {validationResult?.isValid && (
@@ -387,12 +387,12 @@ export default function SubmissionReviewModal({
               {finalizeSubmissionMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Soumission en cours...
+                  {tx("screens.common.soumissionEnCours")}
                 </>
               ) : (
                 <>
                   <Send className="h-4 w-4 mr-2" />
-                  Soumettre définitivement
+                  {tx("screens.components.assignments.submissionReviewModal.soumettreDefinitivement")}
                 </>
               )}
             </Button>

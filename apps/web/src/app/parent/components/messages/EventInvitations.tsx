@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -91,13 +92,13 @@ export function EventInvitations({
   const getRSVPStatusBadge = (rsvpStatus: string) => {
     switch (rsvpStatus) {
       case 'accepted':
-        return <Badge className="bg-green-100 text-green-800 flex items-center gap-1"><CheckCircle className="h-3 w-3" /> Accepté</Badge>;
+        return <Badge className="bg-green-100 text-green-800 flex items-center gap-1"><CheckCircle className="h-3 w-3" /> {tx("screens.parent.components.messages.eventInvitations.accepte")}</Badge>;
       case 'declined':
-        return <Badge className="bg-red-100 text-red-800 flex items-center gap-1"><XCircle className="h-3 w-3" /> Refusé</Badge>;
+        return <Badge className="bg-red-100 text-red-800 flex items-center gap-1"><XCircle className="h-3 w-3" /> {tx("screens.parent.components.messages.eventInvitations.refuse")}</Badge>;
       case 'tentative':
-        return <Badge className="bg-yellow-100 text-yellow-800 flex items-center gap-1"><HelpCircle className="h-3 w-3" /> Incertain</Badge>;
+        return <Badge className="bg-yellow-100 text-yellow-800 flex items-center gap-1"><HelpCircle className="h-3 w-3" /> {tx("screens.parent.components.messages.eventInvitations.incertain")}</Badge>;
       case 'pending':
-        return <Badge className="bg-gray-100 text-gray-800">En attente</Badge>;
+        return <Badge className="bg-gray-100 text-gray-800">{tx("screens.common.enAttente2")}</Badge>;
       default:
         return null;
     }
@@ -140,10 +141,10 @@ export function EventInvitations({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Invitations d'Événements
+            {tx("screens.parent.components.messages.eventInvitations.invitationsDEvenements")}
           </CardTitle>
           <CardDescription>
-            Invitations aux événements scolaires et conférences parent-enseignant
+            {tx("screens.parent.components.messages.eventInvitations.invitationsAuxEvenementsScolairesEtConferenc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -162,13 +163,13 @@ export function EventInvitations({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Invitations d'Événements
+            {tx("screens.parent.components.messages.eventInvitations.invitationsDEvenements")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium mb-2">Erreur lors du chargement des invitations</p>
+            <p className="text-red-600 font-medium mb-2">{tx("screens.parent.components.messages.eventInvitations.erreurLorsDuChargementDesInvitations")}</p>
             <p className="text-gray-600 text-sm">{error.message}</p>
           </div>
         </CardContent>
@@ -183,10 +184,10 @@ export function EventInvitations({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Invitations d'Événements
+            {tx("screens.parent.components.messages.eventInvitations.invitationsDEvenements")}
           </CardTitle>
           <CardDescription>
-            Invitations aux événements scolaires et conférences parent-enseignant
+            {tx("screens.parent.components.messages.eventInvitations.invitationsAuxEvenementsScolairesEtConferenc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -194,7 +195,7 @@ export function EventInvitations({
           <div className="mb-6 space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-700">Filtres</span>
+              <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               {children.length > 0 && (
@@ -203,10 +204,10 @@ export function EventInvitations({
                   onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Enfant" />
+                    <SelectValue placeholder={tx("screens.common.enfant2")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`event-invitations-child-${index}`} value={child.id}>
                         {child.name}
@@ -217,7 +218,7 @@ export function EventInvitations({
               )}
               <Input
                 type="text"
-                placeholder="Type d'événement"
+                placeholder={tx("screens.parent.components.messages.eventInvitations.typeDEvenement")}
                 value={filters.eventType || ''}
                 onChange={(e) => handleFilterChange('eventType', e.target.value || undefined)}
               />
@@ -226,39 +227,39 @@ export function EventInvitations({
                 onValueChange={(value) => handleFilterChange('rsvpStatus', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Statut RSVP" />
+                  <SelectValue placeholder={tx("screens.parent.components.messages.eventInvitations.statutRsvp")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous</SelectItem>
-                  <SelectItem value="pending">En attente</SelectItem>
-                  <SelectItem value="accepted">Accepté</SelectItem>
-                  <SelectItem value="declined">Refusé</SelectItem>
-                  <SelectItem value="tentative">Incertain</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                  <SelectItem value="pending">{tx("screens.common.enAttente2")}</SelectItem>
+                  <SelectItem value="accepted">{tx("screens.parent.components.messages.eventInvitations.accepte")}</SelectItem>
+                  <SelectItem value="declined">{tx("screens.parent.components.messages.eventInvitations.refuse")}</SelectItem>
+                  <SelectItem value="tentative">{tx("screens.parent.components.messages.eventInvitations.incertain")}</SelectItem>
                 </SelectContent>
               </Select>
               <Input
                 type="date"
-                placeholder="Date de début"
+                placeholder={tx("screens.common.dateDeDebut2")}
                 value={filters.startDate || ''}
                 onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
               />
               <Input
                 type="date"
-                placeholder="Date de fin"
+                placeholder={tx("screens.common.dateDeFin")}
                 value={filters.endDate || ''}
                 onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
               />
             </div>
             {(filters.childId || filters.eventType || filters.rsvpStatus || filters.startDate || filters.endDate) && (
               <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-                Réinitialiser les filtres
+                {tx("screens.common.reinitialiserLesFiltres")}
               </Button>
             )}
           </div>
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Calendar className="h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 font-medium mb-2">Aucune invitation</p>
-            <p className="text-gray-500 text-sm">Vous n'avez pas encore d'invitations d'événements</p>
+            <p className="text-gray-600 font-medium mb-2">{tx("screens.parent.components.messages.eventInvitations.aucuneInvitation")}</p>
+            <p className="text-gray-500 text-sm">{tx("screens.parent.components.messages.eventInvitations.vousNAvezPasEncoreD")}</p>
           </div>
         </CardContent>
       </Card>
@@ -270,10 +271,10 @@ export function EventInvitations({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-emerald-600" />
-          Invitations d'Événements
+          {tx("screens.parent.components.messages.eventInvitations.invitationsDEvenements")}
         </CardTitle>
         <CardDescription>
-          Invitations aux événements scolaires et conférences parent-enseignant
+          {tx("screens.parent.components.messages.eventInvitations.invitationsAuxEvenementsScolairesEtConferenc")}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -281,7 +282,7 @@ export function EventInvitations({
         <div className="mb-6 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700">Filtres</span>
+            <span className="text-sm font-medium text-gray-700">{tx("screens.common.filtres")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {children.length > 0 && (
@@ -290,10 +291,10 @@ export function EventInvitations({
                 onValueChange={(value) => handleFilterChange('childId', value === 'all' ? undefined : value)}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Enfant" />
+                  <SelectValue placeholder={tx("screens.common.enfant2")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={`event-invitations-child-${index}`} value={child.id}>
                       {child.name}
@@ -304,7 +305,7 @@ export function EventInvitations({
             )}
             <Input
               type="text"
-              placeholder="Type d'événement"
+              placeholder={tx("screens.parent.components.messages.eventInvitations.typeDEvenement")}
               value={filters.eventType || ''}
               onChange={(e) => handleFilterChange('eventType', e.target.value || undefined)}
             />
@@ -313,32 +314,32 @@ export function EventInvitations({
               onValueChange={(value) => handleFilterChange('rsvpStatus', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Statut RSVP" />
+                <SelectValue placeholder={tx("screens.parent.components.messages.eventInvitations.statutRsvp")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">Tous</SelectItem>
-                <SelectItem value="pending">En attente</SelectItem>
-                <SelectItem value="accepted">Accepté</SelectItem>
-                <SelectItem value="declined">Refusé</SelectItem>
-                <SelectItem value="tentative">Incertain</SelectItem>
+                <SelectItem value="all">{tx("screens.common.tous")}</SelectItem>
+                <SelectItem value="pending">{tx("screens.common.enAttente2")}</SelectItem>
+                <SelectItem value="accepted">{tx("screens.parent.components.messages.eventInvitations.accepte")}</SelectItem>
+                <SelectItem value="declined">{tx("screens.parent.components.messages.eventInvitations.refuse")}</SelectItem>
+                <SelectItem value="tentative">{tx("screens.parent.components.messages.eventInvitations.incertain")}</SelectItem>
               </SelectContent>
             </Select>
             <Input
               type="date"
-              placeholder="Date de début"
+              placeholder={tx("screens.common.dateDeDebut2")}
               value={filters.startDate || ''}
               onChange={(e) => handleFilterChange('startDate', e.target.value || undefined)}
             />
             <Input
               type="date"
-              placeholder="Date de fin"
+              placeholder={tx("screens.common.dateDeFin")}
               value={filters.endDate || ''}
               onChange={(e) => handleFilterChange('endDate', e.target.value || undefined)}
             />
           </div>
           {(filters.childId || filters.eventType || filters.rsvpStatus || filters.startDate || filters.endDate) && (
             <Button variant="outline" onClick={handleResetFilters} className="mt-2">
-              Réinitialiser les filtres
+              {tx("screens.common.reinitialiserLesFiltres")}
             </Button>
           )}
         </div>
@@ -370,11 +371,11 @@ export function EventInvitations({
                     )}
                     <div className="flex items-center gap-1">
                       <User className="h-4 w-4" />
-                      <span>Organisé par {invitation.organizerName}</span>
+                      <span>{txn("screens.parent.components.messages.eventInvitations.organisePar", { organizerName: invitation.organizerName })}</span>
                     </div>
                     {invitation.childName && (
                       <div className="flex items-center gap-1">
-                        <span>Pour: {invitation.childName}</span>
+                        <span>{txn("screens.common.pour", { childName: invitation.childName })}</span>
                       </div>
                     )}
                   </div>
@@ -386,9 +387,9 @@ export function EventInvitations({
               {invitation.rsvpDeadline && (
                 <div className="flex items-center gap-1 text-sm text-gray-600 mb-2">
                   <Clock className="h-4 w-4" />
-                  <span>Date limite de réponse: {formatDateOnly(invitation.rsvpDeadline)}</span>
+                  <span>{txn("screens.parent.components.messages.eventInvitations.dateLimiteDeReponse", { rsvpDeadline: formatDateOnly(invitation.rsvpDeadline) })}</span>
                   {isRSVPDeadlinePassed(invitation.rsvpDeadline) && (
-                    <Badge className="bg-red-100 text-red-800 ml-2">Délai dépassé</Badge>
+                    <Badge className="bg-red-100 text-red-800 ml-2">{tx("screens.parent.components.messages.eventInvitations.delaiDepasse")}</Badge>
                   )}
                 </div>
               )}
@@ -402,7 +403,7 @@ export function EventInvitations({
                     disabled={respondToInvitationMutation.isPending}
                   >
                     <CheckCircle className="h-4 w-4 mr-1" />
-                    Accepter
+                    {tx("screens.parent.components.messages.eventInvitations.accepter")}
                   </Button>
                   <Button
                     size="sm"
@@ -412,7 +413,7 @@ export function EventInvitations({
                     disabled={respondToInvitationMutation.isPending}
                   >
                     <HelpCircle className="h-4 w-4 mr-1" />
-                    Incertain
+                    {tx("screens.parent.components.messages.eventInvitations.incertain")}
                   </Button>
                   <Button
                     size="sm"
@@ -422,7 +423,7 @@ export function EventInvitations({
                     disabled={respondToInvitationMutation.isPending}
                   >
                     <XCircle className="h-4 w-4 mr-1" />
-                    Refuser
+                    {tx("screens.parent.components.messages.eventInvitations.refuser")}
                   </Button>
                 </div>
               )}
@@ -434,7 +435,7 @@ export function EventInvitations({
         {pagination && pagination.totalPages > 1 && (
           <div className="flex items-center justify-between mt-6 pt-4 border-t">
             <div className="text-sm text-gray-600">
-              Page {pagination.page} sur {pagination.totalPages} ({pagination.total} invitations)
+              {txn("screens.parent.components.messages.eventInvitations.pageSurInvitations", { page: pagination.page, totalPages: pagination.totalPages, pagination: pagination.total })}
             </div>
             <div className="flex gap-2">
               <Button
@@ -443,7 +444,7 @@ export function EventInvitations({
                 onClick={() => onPageChange && onPageChange(pagination.page - 1)}
                 disabled={pagination.page === 1}
               >
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <Button
                 variant="outline"
@@ -451,7 +452,7 @@ export function EventInvitations({
                 onClick={() => onPageChange && onPageChange(pagination.page + 1)}
                 disabled={pagination.page === pagination.totalPages}
               >
-                Suivant
+                {tx("screens.common.suivant")}
               </Button>
             </div>
           </div>
@@ -478,11 +479,11 @@ export function EventInvitations({
                       )}
                       <div className="flex items-center gap-1">
                         <User className="h-4 w-4" />
-                        <span>Organisé par {selectedInvitation.organizerName}</span>
+                        <span>{txn("screens.parent.components.messages.eventInvitations.organisePar", { organizerName: selectedInvitation.organizerName })}</span>
                       </div>
                       {selectedInvitation.childName && (
                         <div className="flex items-center gap-1">
-                          <span>Pour: {selectedInvitation.childName}</span>
+                          <span>{txn("screens.common.pour", { childName: selectedInvitation.childName })}</span>
                         </div>
                       )}
                     </div>
@@ -504,15 +505,15 @@ export function EventInvitations({
                 {selectedInvitation.rsvpDeadline && (
                   <div className="flex items-center gap-1 text-sm text-gray-600 mb-4">
                     <Clock className="h-4 w-4" />
-                    <span>Date limite de réponse: {formatDateOnly(selectedInvitation.rsvpDeadline)}</span>
+                    <span>{txn("screens.parent.components.messages.eventInvitations.dateLimiteDeReponse", { rsvpDeadline: formatDateOnly(selectedInvitation.rsvpDeadline) })}</span>
                     {isRSVPDeadlinePassed(selectedInvitation.rsvpDeadline) && (
-                      <Badge className="bg-red-100 text-red-800 ml-2">Délai dépassé</Badge>
+                      <Badge className="bg-red-100 text-red-800 ml-2">{tx("screens.parent.components.messages.eventInvitations.delaiDepasse")}</Badge>
                     )}
                   </div>
                 )}
                 {selectedInvitation.rsvpResponseAt && (
                   <div className="text-sm text-gray-600 mb-4">
-                    Réponse envoyée le: {formatDate(selectedInvitation.rsvpResponseAt)}
+                    {txn("screens.parent.components.messages.eventInvitations.reponseEnvoyeeLe", { rsvpResponseAt: formatDate(selectedInvitation.rsvpResponseAt) })}
                   </div>
                 )}
                 {selectedInvitation.rsvpStatus === 'pending' && !isRSVPDeadlinePassed(selectedInvitation.rsvpDeadline) && (
@@ -523,7 +524,7 @@ export function EventInvitations({
                       disabled={respondToInvitationMutation.isPending}
                     >
                       <CheckCircle className="h-4 w-4 mr-2" />
-                      Accepter
+                      {tx("screens.parent.components.messages.eventInvitations.accepter")}
                     </Button>
                     <Button
                       variant="outline"
@@ -532,7 +533,7 @@ export function EventInvitations({
                       disabled={respondToInvitationMutation.isPending}
                     >
                       <HelpCircle className="h-4 w-4 mr-2" />
-                      Incertain
+                      {tx("screens.parent.components.messages.eventInvitations.incertain")}
                     </Button>
                     <Button
                       variant="outline"
@@ -541,7 +542,7 @@ export function EventInvitations({
                       disabled={respondToInvitationMutation.isPending}
                     >
                       <XCircle className="h-4 w-4 mr-2" />
-                      Refuser
+                      {tx("screens.parent.components.messages.eventInvitations.refuser")}
                     </Button>
                   </div>
                 )}

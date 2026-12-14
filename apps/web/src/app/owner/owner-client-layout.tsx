@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Suspense, useEffect } from "react";
@@ -46,7 +47,7 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
   if (status === "loading" || !session) {
     return (
       <div className="flex min-h-screen items-center justify-center text-muted-foreground">
-        Chargement…
+        {tx("screens.common.chargement")}
       </div>
     );
   }
@@ -64,7 +65,7 @@ export default function OwnerLayout({ children }: { children: React.ReactNode })
     // Le pouls, lui, ne vit plus dans le layout : monté ici, il coiffait les
     // dix-sept écrans de l'espace et volait un tiers de la hauteur utile de
     // chacun. Il est désormais le corps du tableau de bord.
-    <Suspense fallback={<div className="text-muted-foreground">Chargement…</div>}>
+    <Suspense fallback={<div className="text-muted-foreground">{tx("screens.common.chargement")}</div>}>
       <OwnerFiltersProvider>
         <OwnerFilterSlot />
         {children}

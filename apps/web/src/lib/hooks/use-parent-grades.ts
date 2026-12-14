@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -71,7 +72,7 @@ export function useAssignmentGrades(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch assignment grades' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentGrades.failedToFetchAssignmentGrades") }));
         throw new Error(error.message || 'Failed to fetch assignment grades');
       }
       
@@ -106,7 +107,7 @@ export function useGradesByCourse(childId?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch grades by course' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentGrades.failedToFetchGradesByCourse") }));
         throw new Error(error.message || 'Failed to fetch grades by course');
       }
       
@@ -147,7 +148,7 @@ export function useOverallAverages(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch overall averages' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentGrades.failedToFetchOverallAverages") }));
         throw new Error(error.message || 'Failed to fetch overall averages');
       }
       
@@ -190,7 +191,7 @@ export function useGradeTrends(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch grade trends' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentGrades.failedToFetchGradeTrends") }));
         throw new Error(error.message || 'Failed to fetch grade trends');
       }
       

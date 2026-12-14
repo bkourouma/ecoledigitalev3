@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
@@ -65,7 +66,7 @@ export default function AdminUsersPage() {
     return (
       <div className="flex items-center justify-center py-24 gap-2 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement…
+        {tx("screens.common.chargement")}
       </div>
     );
   }
@@ -77,10 +78,10 @@ export default function AdminUsersPage() {
       <div className="p-6">
         <Card className="max-w-lg border-red-200 bg-red-50">
           <CardHeader>
-            <CardTitle className="text-red-800 text-base">Accès refusé</CardTitle>
+            <CardTitle className="text-red-800 text-base">{tx("screens.common.accesRefuse")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-red-700">
-            Cette page est réservée aux administrateurs de l&apos;établissement.
+            {tx("screens.common.cettePageEstReserveeAuxAdministrateurs")}
           </CardContent>
         </Card>
       </div>
@@ -95,19 +96,19 @@ export default function AdminUsersPage() {
     setNotice(null);
 
     if (!form.firstName.trim() || !form.lastName.trim()) {
-      setFormError("Le nom et le prénom sont obligatoires.");
+      setFormError(tx("screens.gDashboard.admin.utilisateurs.page.leNomEtLePrenomSont"));
       return;
     }
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
-      setFormError("Adresse email invalide.");
+      setFormError(tx("screens.gDashboard.admin.utilisateurs.page.adresseEmailInvalide"));
       return;
     }
     if (form.password.length < 6) {
-      setFormError("Le mot de passe doit contenir au moins 6 caractères.");
+      setFormError(tx("screens.gDashboard.admin.utilisateurs.page.leMotDePasseDoitContenir"));
       return;
     }
     if (!form.adminRoleId) {
-      setFormError("Sélectionnez un rôle.");
+      setFormError(tx("screens.gDashboard.admin.utilisateurs.page.selectionnezUnRole"));
       return;
     }
 
@@ -119,10 +120,10 @@ export default function AdminUsersPage() {
         password: form.password,
         adminRoleId: form.adminRoleId,
       });
-      setNotice(`Utilisateur ${form.firstName} ${form.lastName} créé.`);
+      setNotice(tx("screens.gDashboard.admin.utilisateurs.page.utilisateurCree", { firstName: form.firstName, lastName: form.lastName }));
       setForm(EMPTY_FORM);
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "Création impossible.");
+      setFormError(error instanceof Error ? error.message : tx("screens.gDashboard.admin.utilisateurs.page.creationImpossible"));
     }
   }
 
@@ -135,7 +136,7 @@ export default function AdminUsersPage() {
         adminRoleId: value === NO_ROLE ? null : value,
       });
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : "Affectation impossible.");
+      setFormError(error instanceof Error ? error.message : tx("screens.gDashboard.admin.utilisateurs.page.affectationImpossible"));
     }
   }
 
@@ -144,10 +145,9 @@ export default function AdminUsersPage() {
       <div className="flex items-center gap-3">
         <Users className="h-6 w-6 text-blue-600" />
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Utilisateurs</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{tx("screens.common.utilisateurs")}</h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Créez des comptes et attribuez-leur un rôle : à la connexion, l&apos;utilisateur ne verra
-            que les menus autorisés par ce rôle.
+            {tx("screens.gDashboard.admin.utilisateurs.page.creezDesComptesEtAttribuezLeur")}
           </p>
         </div>
       </div>
@@ -163,25 +163,24 @@ export default function AdminUsersPage() {
       {/* ----------------------------------------------------------------- */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Enregistrer un utilisateur</CardTitle>
+          <CardTitle className="text-base">{tx("screens.gDashboard.admin.utilisateurs.page.enregistrerUnUtilisateur")}</CardTitle>
           <CardDescription>
-            Le compte reçoit le rôle socle « administrateur », restreint aux menus du rôle choisi.
+            {tx("screens.gDashboard.admin.utilisateurs.page.leCompteRecoitLeRoleSocle")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {roles.length === 0 && !rolesQ.isLoading ? (
             <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              Aucun rôle actif n&apos;existe.{" "}
+              {tx("screens.gDashboard.admin.utilisateurs.page.aucunRoleActifNExiste")}{" "}
               <Link href="/admin/roles" className="underline font-medium">
-                Créez d&apos;abord un rôle
-              </Link>{" "}
-              pour pouvoir enregistrer un utilisateur.
+                {tx("screens.gDashboard.admin.utilisateurs.page.creezDAbordUnRole")}
+              </Link>{" "}{tx("screens.gDashboard.admin.utilisateurs.page.pourPouvoirEnregistrerUnUtilisateur")}
             </div>
           ) : null}
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="lastName">Nom *</Label>
+              <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
               <Input
                 id="lastName"
                 value={form.lastName}
@@ -189,7 +188,7 @@ export default function AdminUsersPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="firstName">Prénoms *</Label>
+              <Label htmlFor="firstName">{tx("screens.gDashboard.admin.utilisateurs.page.prenoms")}</Label>
               <Input
                 id="firstName"
                 value={form.firstName}
@@ -197,7 +196,7 @@ export default function AdminUsersPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email *</Label>
+              <Label htmlFor="email">{tx("screens.common.email")}</Label>
               <Input
                 id="email"
                 type="email"
@@ -207,24 +206,24 @@ export default function AdminUsersPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe *</Label>
+              <Label htmlFor="password">{tx("screens.gDashboard.admin.utilisateurs.page.motDePasse")}</Label>
               <Input
                 id="password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="6 caractères minimum"
+                placeholder={tx("screens.gDashboard.admin.utilisateurs.page.n6CaracteresMinimum")}
                 value={form.password}
                 onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="role">Rôle *</Label>
+              <Label htmlFor="role">{tx("screens.gDashboard.admin.utilisateurs.page.role")}</Label>
               <Select
                 value={form.adminRoleId}
                 onValueChange={(value) => setForm((prev) => ({ ...prev, adminRoleId: value }))}
               >
                 <SelectTrigger id="role">
-                  <SelectValue placeholder="Sélectionner un rôle" />
+                  <SelectValue placeholder={tx("screens.gDashboard.admin.utilisateurs.page.selectionnerUnRole")} />
                 </SelectTrigger>
                 <SelectContent>
                   {roles.map((role) => (
@@ -245,7 +244,7 @@ export default function AdminUsersPage() {
             ) : (
               <UserPlus className="h-4 w-4 mr-2" />
             )}
-            Enregistrer
+            {tx("screens.common.enregistrer")}
           </Button>
         </CardContent>
       </Card>
@@ -255,24 +254,24 @@ export default function AdminUsersPage() {
       {/* ----------------------------------------------------------------- */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Utilisateurs de l&apos;établissement</CardTitle>
+          <CardTitle className="text-base">{tx("screens.gDashboard.admin.utilisateurs.page.utilisateursDeLEtablissement")}</CardTitle>
           <CardDescription>
-            « Accès complet » signifie qu&apos;aucun rôle ne restreint les menus de cet utilisateur.
+            {tx("screens.gDashboard.admin.utilisateurs.page.accesCompletSignifieQuAucunRole")}
           </CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           {usersQ.isLoading ? (
             <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Chargement des utilisateurs…
+              {tx("screens.gDashboard.admin.utilisateurs.page.chargementDesUtilisateurs")}
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Utilisateur</TableHead>
-                  <TableHead>Rôles socle</TableHead>
-                  <TableHead className="w-[260px]">Rôle administratif</TableHead>
+                  <TableHead>{tx("screens.common.utilisateur")}</TableHead>
+                  <TableHead>{tx("screens.gDashboard.admin.utilisateurs.page.rolesSocle")}</TableHead>
+                  <TableHead className="w-[260px]">{tx("screens.gDashboard.admin.utilisateurs.page.roleAdministratif")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -307,7 +306,7 @@ export default function AdminUsersPage() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value={NO_ROLE}>Accès complet (aucun rôle)</SelectItem>
+                          <SelectItem value={NO_ROLE}>{tx("screens.gDashboard.admin.utilisateurs.page.accesCompletAucunRole")}</SelectItem>
                           {roles.map((role) => (
                             <SelectItem key={role.id} value={role.id}>
                               {role.name}

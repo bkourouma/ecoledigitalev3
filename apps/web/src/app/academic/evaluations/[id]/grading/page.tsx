@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Badge } from "@ecoledigitale/ui";
 import { ArrowLeft, Filter, Search, Download, CheckCircle, Clock, AlertTriangle } from "lucide-react";
 import { useState } from "react";
@@ -31,7 +32,7 @@ export default function GradingPage() {
   };
 
   const handleAutoGradeAll = async () => {
-    if (!confirm("Êtes-vous sûr de vouloir corriger automatiquement toutes les évaluations soumises ?")) {
+    if (!confirm(tx("screens.academic.evaluations.pId.grading.page.etesVousSurDeVouloirCorriger"))) {
       return;
     }
 
@@ -69,11 +70,11 @@ export default function GradingPage() {
           <Link href={`/academic/evaluations/${assignmentId}`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Chargement...</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.chargement2")}</h2>
           </div>
         </div>
       </div>
@@ -87,13 +88,13 @@ export default function GradingPage() {
           <Link href={`/academic/evaluations/${assignmentId}`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Erreur</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.erreur")}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Erreur lors du chargement: {String(error)}
+              {txn("screens.common.erreurLorsDuChargement", { error: String(error) })}
             </p>
           </div>
         </div>
@@ -109,13 +110,13 @@ export default function GradingPage() {
           <Link href={`/academic/evaluations/${assignmentId}`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold leading-tight text-2xl md:text-3xl">Correction - {assignment.title}</h2>
+            <h2 className="whitespace-nowrap font-bold leading-tight text-2xl md:text-3xl">{txn("screens.academic.evaluations.pId.grading.page.correction", { assignmentTitle: assignment.title })}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Gérez la correction et la notation des soumissions
+              {tx("screens.academic.evaluations.pId.grading.page.gerezLaCorrectionEtLaNotation")}
             </p>
           </div>
         </div>
@@ -126,12 +127,12 @@ export default function GradingPage() {
               disabled={autoGradeMutation.isPending}
             >
               <CheckCircle className="h-4 w-4 mr-2" />
-              Correction automatique
+              {tx("screens.common.correctionAutomatique")}
             </Button>
           )}
           <Button variant="outline">
             <Download className="h-4 w-4 mr-2" />
-            Exporter
+            {tx("screens.common.exporter")}
           </Button>
         </div>
       </div>
@@ -145,8 +146,8 @@ export default function GradingPage() {
                 <span className="text-blue-600 font-medium text-sm">{stats.total}</span>
               </div>
               <div>
-                <p className="text-sm font-medium">Total</p>
-                <p className="text-xs text-muted-foreground">Soumissions</p>
+                <p className="text-sm font-medium">{tx("screens.common.total")}</p>
+                <p className="text-xs text-muted-foreground">{tx("screens.common.soumissions")}</p>
               </div>
             </div>
           </CardContent>
@@ -158,7 +159,7 @@ export default function GradingPage() {
               <Clock className="h-4 w-4 text-yellow-600" />
               <div>
                 <p className="text-sm font-medium">{stats.inProgress}</p>
-                <p className="text-xs text-muted-foreground">En cours</p>
+                <p className="text-xs text-muted-foreground">{tx("screens.common.enCours")}</p>
               </div>
             </div>
           </CardContent>
@@ -170,7 +171,7 @@ export default function GradingPage() {
               <AlertTriangle className="h-4 w-4 text-orange-600" />
               <div>
                 <p className="text-sm font-medium">{stats.submitted}</p>
-                <p className="text-xs text-muted-foreground">À corriger</p>
+                <p className="text-xs text-muted-foreground">{tx("screens.common.aCorriger")}</p>
               </div>
             </div>
           </CardContent>
@@ -182,7 +183,7 @@ export default function GradingPage() {
               <CheckCircle className="h-4 w-4 text-green-600" />
               <div>
                 <p className="text-sm font-medium">{stats.graded}</p>
-                <p className="text-xs text-muted-foreground">Corrigé</p>
+                <p className="text-xs text-muted-foreground">{tx("screens.common.corrige")}</p>
               </div>
             </div>
           </CardContent>
@@ -194,17 +195,17 @@ export default function GradingPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Filter className="h-4 w-4" />
-            Filtres
+            {tx("screens.common.filtres")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Recherche étudiant</label>
+              <label className="text-sm font-medium">{tx("screens.academic.evaluations.pId.grading.page.rechercheEtudiant")}</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Nom ou email..."
+                  placeholder={tx("screens.academic.evaluations.pId.grading.page.nomOuEmail")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -213,22 +214,22 @@ export default function GradingPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Statut</label>
+              <label className="text-sm font-medium">{tx("screens.common.statut")}</label>
               <Select value={filters.status || "all"} onValueChange={(value) => handleFilterChange("status", value)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Tous les statuts" />
+                  <SelectValue placeholder={tx("screens.common.tousLesStatuts")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="in_progress">En cours</SelectItem>
-                  <SelectItem value="submitted">Soumis</SelectItem>
-                  <SelectItem value="graded">Corrigé</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="in_progress">{tx("screens.common.enCours")}</SelectItem>
+                  <SelectItem value="submitted">{tx("screens.common.soumis")}</SelectItem>
+                  <SelectItem value="graded">{tx("screens.common.corrige")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Affichage</label>
+              <label className="text-sm font-medium">{tx("screens.academic.evaluations.pId.grading.page.affichage")}</label>
               <Select 
                 value={filters.limit?.toString() || "20"} 
                 onValueChange={(value) => handleFilterChange("limit", value)}
@@ -237,10 +238,10 @@ export default function GradingPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="10">10 par page</SelectItem>
-                  <SelectItem value="20">20 par page</SelectItem>
-                  <SelectItem value="50">50 par page</SelectItem>
-                  <SelectItem value="100">100 par page</SelectItem>
+                  <SelectItem value="10">{tx("screens.academic.evaluations.pId.grading.page.n10ParPage")}</SelectItem>
+                  <SelectItem value="20">{tx("screens.academic.evaluations.pId.grading.page.n20ParPage")}</SelectItem>
+                  <SelectItem value="50">{tx("screens.academic.evaluations.pId.grading.page.n50ParPage")}</SelectItem>
+                  <SelectItem value="100">{tx("screens.academic.evaluations.pId.grading.page.n100ParPage")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -253,7 +254,7 @@ export default function GradingPage() {
         {isLoading ? (
           <Card>
             <CardContent className="p-6">
-              <p>Chargement des soumissions...</p>
+              <p>{tx("screens.academic.evaluations.pId.grading.page.chargementDesSoumissions")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -271,7 +272,7 @@ export default function GradingPage() {
           <CardContent className="p-4">
             <div className="flex justify-between items-center">
               <p className="text-sm text-muted-foreground">
-                Affichage de {submissions.length} sur {submissionsData.total} soumissions
+                {txn("screens.academic.evaluations.pId.grading.page.affichageDeSurSoumissions", { submissionsLength: submissions.length, submissionsData: submissionsData.total })}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -280,7 +281,7 @@ export default function GradingPage() {
                   disabled={filters.page === 1}
                   onClick={() => handleFilterChange("page", String((filters.page || 1) - 1))}
                 >
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <Button
                   variant="outline"
@@ -288,7 +289,7 @@ export default function GradingPage() {
                   disabled={submissions.length < (filters.limit || 20)}
                   onClick={() => handleFilterChange("page", String((filters.page || 1) + 1))}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                 </Button>
               </div>
             </div>

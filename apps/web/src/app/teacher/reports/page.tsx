@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -85,7 +86,7 @@ export default function TeacherReportsDashboardPage() {
         headers: createApiHeaders(session),
       });
       if (!response.ok) {
-        throw new Error("Impossible de charger la performance des classes");
+        throw new Error(tx("screens.teacher.reports.page.impossibleDeChargerLaPerformanceDes"));
       }
       const data = await response.json();
       return data.data || [];
@@ -103,7 +104,7 @@ export default function TeacherReportsDashboardPage() {
         headers: createApiHeaders(session),
       });
       if (!response.ok) {
-        throw new Error("Impossible de charger la progression des étudiants");
+        throw new Error(tx("screens.teacher.reports.page.impossibleDeChargerLaProgressionDes"));
       }
       const data = await response.json();
       return data.data || [];
@@ -181,9 +182,9 @@ export default function TeacherReportsDashboardPage() {
 
   const trendDistributionData = useMemo(
     () => [
-      { name: "En progression", value: stats.improving },
-      { name: "À risque", value: stats.atRisk },
-      { name: "Stables", value: stats.stable },
+      { name: tx("screens.teacher.reports.page.enProgression"), value: stats.improving },
+      { name: tx("screens.common.aRisque"), value: stats.atRisk },
+      { name: tx("screens.teacher.reports.page.stables"), value: stats.stable },
     ],
     [stats.improving, stats.atRisk, stats.stable]
   );
@@ -212,21 +213,21 @@ export default function TeacherReportsDashboardPage() {
     const lines: string[] = [];
 
     if (stats.avgGrade < 10) {
-      lines.push("La moyenne globale est sous 10/20: prioriser les remédiations sur les classes les plus faibles.");
+      lines.push(tx("screens.teacher.reports.page.laMoyenneGlobaleEstSous10"));
     } else if (stats.avgGrade >= 14) {
-      lines.push("La moyenne globale est solide: opportunité de renforcer les objectifs d'excellence.");
+      lines.push(tx("screens.teacher.reports.page.laMoyenneGlobaleEstSolideOpportunite"));
     }
 
     if (stats.atRisk > 0) {
-      lines.push(`${stats.atRisk} étudiant(s) sont à risque (note < 10/20): prévoir un suivi individualisé.`);
+      lines.push(tx("screens.teacher.reports.page.etudiantSSontARisqueNote", { atRisk: stats.atRisk }));
     }
 
     if (stats.avgCompletion < 70) {
-      lines.push("Le taux de complétion est faible: ajuster charge de devoirs et calendrier de remise.");
+      lines.push(tx("screens.teacher.reports.page.leTauxDeCompletionEstFaible"));
     }
 
     if (lines.length === 0) {
-      lines.push("Les indicateurs sont globalement stables. Continuer le suivi hebdomadaire.");
+      lines.push(tx("screens.teacher.reports.page.lesIndicateursSontGlobalementStablesContinue"));
     }
 
     return lines;
@@ -253,9 +254,9 @@ export default function TeacherReportsDashboardPage() {
           <CardContent className="py-12">
             <div className="text-center">
               <AlertTriangle className="h-12 w-12 text-red-500 mx-auto mb-4" />
-              <h2 className="text-xl font-bold text-gray-900 mb-2">Erreur de chargement</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">{tx("screens.common.erreurDeChargement")}</h2>
               <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                {(classesError as Error)?.message || (progressError as Error)?.message || "Erreur inconnue"}
+                {(classesError as Error)?.message || (progressError as Error)?.message || tx("screens.common.erreurInconnue")}
               </p>
             </div>
           </CardContent>
@@ -268,9 +269,9 @@ export default function TeacherReportsDashboardPage() {
     <div className="container mx-auto px-4 py-8 space-y-6">
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
-          <h1 className="font-bold text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">Dashboard Analytique Enseignant</h1>
+          <h1 className="font-bold text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.teacher.reports.page.dashboardAnalytiqueEnseignant")}</h1>
           <p className="text-slate-300 whitespace-nowrap text-sm md:text-base text-muted-foreground">
-            Vue unifiée des évaluations, progression et performance des classes
+            {tx("screens.teacher.reports.page.vueUnifieeDesEvaluationsProgressionEt")}
           </p>
         </div>
       </div>
@@ -279,19 +280,19 @@ export default function TeacherReportsDashboardPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Filter className="h-5 w-5" />
-            Filtres d'analyse
+            {tx("screens.teacher.reports.page.filtresDAnalyse")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium mb-2 block">Classe</label>
+              <label className="text-sm font-medium mb-2 block">{tx("screens.common.classe")}</label>
               <Select value={selectedClass} onValueChange={setSelectedClass}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Toutes les classes" />
+                  <SelectValue placeholder={tx("screens.common.toutesLesClasses")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Toutes les classes</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.toutesLesClasses")}</SelectItem>
                   {classes.map((cls) => (
                     <SelectItem key={cls.id} value={cls.id}>
                       {cls.name}
@@ -301,16 +302,16 @@ export default function TeacherReportsDashboardPage() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Période</label>
+              <label className="text-sm font-medium mb-2 block">{tx("screens.common.periode")}</label>
               <Select value={timeRange} onValueChange={setTimeRange}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Période" />
+                  <SelectValue placeholder={tx("screens.common.periode")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="week">Cette semaine</SelectItem>
-                  <SelectItem value="month">Ce mois</SelectItem>
-                  <SelectItem value="semester">Ce semestre</SelectItem>
-                  <SelectItem value="year">Cette année</SelectItem>
+                  <SelectItem value="week">{tx("screens.common.cetteSemaine")}</SelectItem>
+                  <SelectItem value="month">{tx("screens.common.ceMois")}</SelectItem>
+                  <SelectItem value="semester">{tx("screens.common.ceSemestre")}</SelectItem>
+                  <SelectItem value="year">{tx("screens.common.cetteAnnee")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -321,7 +322,7 @@ export default function TeacherReportsDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Classes analysées</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.teacher.reports.page.classesAnalysees")}</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <span className="text-3xl font-bold">{stats.totalClasses}</span>
@@ -331,7 +332,7 @@ export default function TeacherReportsDashboardPage() {
 
         <Card className="border-l-4 border-l-green-500">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Étudiants suivis</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.common.etudiantsSuivis")}</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <span className="text-3xl font-bold">{stats.totalStudents}</span>
@@ -341,7 +342,7 @@ export default function TeacherReportsDashboardPage() {
 
         <Card className="border-l-4 border-l-purple-500">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Moyenne globale</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.teacher.reports.page.moyenneGlobale")}</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <span className="text-3xl font-bold">{stats.avgGrade.toFixed(1)}/20</span>
@@ -351,7 +352,7 @@ export default function TeacherReportsDashboardPage() {
 
         <Card className="border-l-4 border-l-orange-500">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium">Complétion devoirs</CardTitle>
+            <CardTitle className="text-sm font-medium">{tx("screens.teacher.reports.page.completionDevoirs")}</CardTitle>
           </CardHeader>
           <CardContent className="flex items-center justify-between">
             <span className="text-3xl font-bold">{stats.avgCompletion.toFixed(0)}%</span>
@@ -369,9 +370,9 @@ export default function TeacherReportsDashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Ranking performance classes
+              {tx("screens.teacher.reports.page.rankingPerformanceClasses")}
             </CardTitle>
-            <CardDescription>Moyenne et taux de complétion par classe</CardDescription>
+            <CardDescription>{tx("screens.teacher.reports.page.moyenneEtTauxDeCompletionPar")}</CardDescription>
           </CardHeader>
           <CardContent>
             {classRankingData.length > 0 ? (
@@ -386,15 +387,15 @@ export default function TeacherReportsDashboardPage() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-[320px] flex items-center justify-center text-gray-500">Aucune donnée</div>
+              <div className="h-[320px] flex items-center justify-center text-gray-500">{tx("screens.common.aucuneDonnee")}</div>
             )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Distribution des tendances étudiants</CardTitle>
-            <CardDescription>Lecture rapide des profils de progression</CardDescription>
+            <CardTitle>{tx("screens.teacher.reports.page.distributionDesTendancesEtudiants")}</CardTitle>
+            <CardDescription>{tx("screens.teacher.reports.page.lectureRapideDesProfilsDeProgression")}</CardDescription>
           </CardHeader>
           <CardContent>
             {trendDistributionData.some((d) => d.value > 0) ? (
@@ -409,7 +410,7 @@ export default function TeacherReportsDashboardPage() {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-[320px] flex items-center justify-center text-gray-500">Aucune donnée</div>
+              <div className="h-[320px] flex items-center justify-center text-gray-500">{tx("screens.common.aucuneDonnee")}</div>
             )}
           </CardContent>
         </Card>
@@ -417,7 +418,7 @@ export default function TeacherReportsDashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Taux de complétion des devoirs par classe</CardTitle>
+          <CardTitle>{tx("screens.teacher.reports.page.tauxDeCompletionDesDevoirsPar")}</CardTitle>
         </CardHeader>
         <CardContent>
           {assignmentCompletionByClass.length > 0 ? (
@@ -431,15 +432,15 @@ export default function TeacherReportsDashboardPage() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="h-[300px] flex items-center justify-center text-gray-500">Aucune donnée</div>
+            <div className="h-[300px] flex items-center justify-center text-gray-500">{tx("screens.common.aucuneDonnee")}</div>
           )}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Insights et recommandations</CardTitle>
-          <CardDescription>Analyse automatique à partir des données d'évaluation</CardDescription>
+          <CardTitle>{tx("screens.teacher.reports.page.insightsEtRecommandations")}</CardTitle>
+          <CardDescription>{tx("screens.teacher.reports.page.analyseAutomatiqueAPartirDesDonnees")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
           {insights.map((text, idx) => (

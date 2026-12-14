@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent, Button, Badge } from "@ecoledigitale/ui";
 import { useTeacher } from "@/lib/hooks/use-teachers";
@@ -20,10 +21,10 @@ export default function TeacherAssignmentsPage() {
     <div className="container mx-auto px-6 py-8 max-w-5xl space-y-6">
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.back()}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <div className="text-right">
-          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Affectations</h2>
+          <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.teachers.pId.assignments.page.affectations")}</h2>
           {teacher && (
             <p className="text-muted-foreground flex items-center justify-end gap-2 whitespace-nowrap text-sm md:text-base">
               <User className="h-4 w-4" /> {teacher.firstName} {teacher.lastName}
@@ -34,13 +35,13 @@ export default function TeacherAssignmentsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Liste des affectations</CardTitle>
+          <CardTitle>{tx("screens.academic.teachers.pId.assignments.page.listeDesAffectations")}</CardTitle>
         </CardHeader>
         <CardContent>
           {loadingAssignments ? (
-            <p className="text-sm text-muted-foreground">Chargement...</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.common.chargement2")}</p>
           ) : assignments.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucune affectation pour cet enseignant.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.academic.teachers.pId.assignments.page.aucuneAffectationPourCetEnseignant")}</p>
           ) : (
             <div className="space-y-3">
               {assignments.map((a: any) => (
@@ -48,9 +49,9 @@ export default function TeacherAssignmentsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm">
                       <BookOpen className="h-4 w-4" />
-                      <span>Cours:</span>
+                      <span>{tx("screens.common.cours2")}</span>
                       <code>{a.course_id}</code>
-                      <span className="ml-2">Classe:</span>
+                      <span className="ml-2">{tx("screens.common.classe3")}</span>
                       <code>{a.class_id}</code>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">

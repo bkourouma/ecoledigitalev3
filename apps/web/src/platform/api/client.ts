@@ -11,6 +11,7 @@
  * `globalThis.fetch` à chaque requête, donc il en bénéficie tant qu'il existe, sans en dépendre.
  */
 
+import { tx } from "@/platform/i18n/tx";
 import type { ZodTypeAny, z } from "zod";
 import { ApiError, ClientErrorCode, normalizeErrorResponse } from "./errors";
 
@@ -127,7 +128,7 @@ function defaultSleep(ms: number, signal?: AbortSignal): Promise<void> {
 }
 
 function abortedError(cause?: unknown): ApiError {
-  return new ApiError({ code: ClientErrorCode.ABORTED, message: "Requête annulée.", cause });
+  return new ApiError({ code: ClientErrorCode.ABORTED, message: tx("screens.platform.api.client.requeteAnnulee"), cause });
 }
 
 function parseRetryAfter(header: string | null): number | null {
@@ -183,14 +184,14 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       if (!tenant && !options.tenantless) {
         throw new ApiError({
           code: ClientErrorCode.TENANT_UNKNOWN,
-          message: "Établissement inconnu : impossible d'appeler l'API sans tenant.",
+          message: tx("screens.platform.api.client.etablissementInconnuImpossibleDAppelerL"),
         });
       }
       if (tenant && !options.tenantless) headers["X-Tenant"] = tenant;
       const token = await options.getToken?.();
       if (token) headers.Authorization = `Bearer ${token}`;
       else if (options.requireToken) {
-        throw new ApiError({ code: "UNAUTHORIZED", message: "Authentification requise.", status: 401 });
+        throw new ApiError({ code: "UNAUTHORIZED", message: tx("screens.common.authentificationRequise2"), status: 401 });
       }
     }
 
@@ -249,7 +250,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
             if (!parsed.success) {
               throw new ApiError({
                 code: ClientErrorCode.RESPONSE_INVALID,
-                message: "Réponse de l'API invalide.",
+                message: tx("screens.common.reponseDeLApiInvalide"),
                 status: response.status,
                 details: { issues: parsed.error.issues },
                 requestId: requestId ?? undefined,
@@ -277,9 +278,9 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         } else if (opts.signal?.aborted) {
           throw abortedError(error);
         } else if (timedOut) {
-          failure = new ApiError({ code: ClientErrorCode.TIMEOUT, message: "Le serveur met trop de temps à répondre.", cause: error });
+          failure = new ApiError({ code: ClientErrorCode.TIMEOUT, message: tx("screens.platform.api.client.leServeurMetTropDeTemps"), cause: error });
         } else {
-          failure = new ApiError({ code: ClientErrorCode.NETWORK, message: "Connexion au serveur impossible.", cause: error });
+          failure = new ApiError({ code: ClientErrorCode.NETWORK, message: tx("screens.common.connexionAuServeurImpossible"), cause: error });
         }
       }
 

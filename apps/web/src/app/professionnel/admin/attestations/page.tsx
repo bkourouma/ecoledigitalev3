@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -44,10 +45,10 @@ type StatutFilter = "tous" | "eligibles";
 /** Ordre d'affichage des cycles pour les onglets de filtre. */
 const CYCLE_ORDER = ["LICENCE", "MASTER", "BTS", "DOCTORAT"] as const;
 const CYCLE_LABEL: Record<string, string> = {
-  LICENCE: "Licence",
-  MASTER: "Master",
+  get LICENCE() { return tx("screens.common.licence"); },
+  get MASTER() { return tx("screens.common.master"); },
   BTS: "BTS",
-  DOCTORAT: "Doctorat",
+  get DOCTORAT() { return tx("screens.professionnel.admin.attestations.page.doctorat"); },
 };
 
 export default function AttestationsPage() {
@@ -108,7 +109,7 @@ export default function AttestationsPage() {
     const set = new Set<string>();
     for (const n of noms) if (n.annee_scolaire) set.add(n.annee_scolaire);
     const arr = [...set].sort((a, b) => b.localeCompare(a));
-    return [{ value: "", label: "Toutes les années" }, ...arr.map((a) => ({ value: a, label: a }))];
+    return [{ value: "", label: tx("screens.common.toutesLesAnnees") }, ...arr.map((a) => ({ value: a, label: a }))];
   }, [noms]);
 
   // Étudiants après application des filtres client (statut, année, recherche).
@@ -184,7 +185,7 @@ export default function AttestationsPage() {
       await openAttestationPdf(input, win);
     } catch (e: any) {
       if (win && !win.closed) win.close();
-      setGenError(e?.message ?? "Erreur lors de la génération de l'attestation.");
+      setGenError(e?.message ?? tx("screens.professionnel.admin.attestations.page.erreurLorsDeLaGenerationDe"));
     } finally {
       setGeneratingId(null);
     }
@@ -196,12 +197,10 @@ export default function AttestationsPage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent flex items-center gap-2">
           <Award className="h-7 w-7 text-amber-500" />
-          Attestations de réussite
+          {tx("screens.common.attestationsDeReussite")}
         </h1>
         <p className="text-muted-foreground max-w-3xl whitespace-nowrap text-sm md:text-base">
-          Recherchez un étudiant par classe, année scolaire ou nom, puis générez son attestation.
-          L'attestation est délivrable dès que l'étudiant a validé toutes les UE des semestres de sa
-          classe — les années antérieures restent consultables.
+          {tx("screens.professionnel.admin.attestations.page.recherchezUnEtudiantParClasseAnnee")}
         </p>
         {/* Export de la LISTE — l'attestation nominative, elle, se génère
             ligne par ligne dans le tableau. */}
@@ -229,7 +228,7 @@ export default function AttestationsPage() {
           {cyclesPresents.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
               <FilterPill active={cycle === ""} onClick={() => setCycle("")}>
-                Tous les cycles
+                {tx("screens.common.tousLesCycles")}
               </FilterPill>
               {cyclesPresents.map((c) => (
                 <FilterPill key={c} active={cycle === c} onClick={() => setCycle(c)}>
@@ -243,7 +242,7 @@ export default function AttestationsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                Année scolaire
+                {tx("screens.common.anneeScolaire")}
               </label>
               <SearchableSelect
                 value={annee}
@@ -252,23 +251,23 @@ export default function AttestationsPage() {
                   setNomKey("");
                 }}
                 icon={<CalendarDays className="h-4 w-4 text-gray-400" />}
-                placeholder="Toutes les années"
-                searchPlaceholder="Rechercher une année…"
+                placeholder={tx("screens.common.toutesLesAnnees")}
+                searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
                 options={anneeOptions}
               />
             </div>
             <div>
               <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                Nom de classe
+                {tx("screens.common.nomDeClasse")}
               </label>
               <SearchableSelect
                 value={nomKey}
                 onChange={setNomKey}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
                 placeholder={
-                  nomsQuery.isLoading ? "Chargement…" : "Sélectionner un nom de classe"
+                  nomsQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.selectionnerUnNomDeClasse")
                 }
-                searchPlaceholder="Rechercher un nom de classe…"
+                searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
                 options={filiereOptions}
               />
             </div>
@@ -277,14 +276,14 @@ export default function AttestationsPage() {
           {/* La recherche occupe sa propre ligne, pleine largeur, sous les deux sélecteurs. */}
           <div>
             <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-              Rechercher un étudiant
+              {tx("screens.common.rechercherUnEtudiant2")}
             </label>
             <div className="relative">
               <Search className="h-4 w-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Nom ou matricule…"
+                placeholder={tx("screens.common.nomOuMatricule")}
                 className="pl-9"
                 disabled={!filiereId}
               />
@@ -294,13 +293,13 @@ export default function AttestationsPage() {
           {/* Filtre de statut */}
           {filiereId && (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Afficher :</span>
+              <span className="text-xs font-medium text-muted-foreground">{tx("screens.common.afficher2")}</span>
               <FilterPill active={statut === "tous"} onClick={() => setStatut("tous")}>
-                Tous les inscrits
+                {tx("screens.professionnel.admin.attestations.page.tousLesInscrits")}
               </FilterPill>
               <FilterPill active={statut === "eligibles"} onClick={() => setStatut("eligibles")}>
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Éligibles uniquement
+                {tx("screens.professionnel.admin.attestations.page.eligiblesUniquement")}
               </FilterPill>
             </div>
           )}
@@ -312,25 +311,25 @@ export default function AttestationsPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <StatCard
             icon={<Users className="h-5 w-5" />}
-            label="Étudiants inscrits"
+            label={tx("screens.common.etudiantsInscrits")}
             value={stats.total}
             gradient="from-amber-500 to-orange-600"
           />
           <StatCard
             icon={<Layers className="h-5 w-5" />}
-            label="UE requises"
+            label={tx("screens.common.ueRequises")}
             value={ueRequises.length}
             gradient="from-indigo-500 to-purple-600"
           />
           <StatCard
             icon={<Award className="h-5 w-5" />}
-            label="Attestations disponibles"
+            label={tx("screens.professionnel.admin.attestations.page.attestationsDisponibles")}
             value={stats.eligibleAll}
             gradient="from-green-500 to-emerald-600"
           />
           <StatCard
             icon={<GraduationCap className="h-5 w-5" />}
-            label="Résultats affichés"
+            label={tx("screens.common.resultatsAffiches")}
             value={stats.shown}
             gradient="from-sky-500 to-cyan-600"
           />
@@ -345,8 +344,7 @@ export default function AttestationsPage() {
               <Award className="h-8 w-8 text-amber-500" />
             </div>
             <p className="text-muted-foreground max-w-md">
-              Choisissez une classe pour afficher ses étudiants inscrits et générer leurs
-              attestations.
+              {tx("screens.professionnel.admin.attestations.page.choisissezUneClassePourAfficherSes")}
             </p>
           </CardContent>
         </Card>
@@ -357,11 +355,11 @@ export default function AttestationsPage() {
       ) : ueRequises.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Cette classe n'a aucune UE rattachée à ses semestres. Composez d'abord ses semestres (
+            {tx("screens.professionnel.admin.attestations.page.cetteClasseNAAucuneUe")}
             <a href="/professionnel/admin/semestres" className="underline">
-              Semestres
+              {tx("screens.common.semestres")}
             </a>
-            ) avant de pouvoir générer des attestations.
+            {tx("screens.professionnel.admin.attestations.page.avantDePouvoirGenererDesAttestations")}
           </CardContent>
         </Card>
       ) : (
@@ -375,11 +373,11 @@ export default function AttestationsPage() {
               </span>
             </CardTitle>
             <CardDescription>
-              {ueRequises.length} UE réparties sur les semestres ·{" "}
-              {ueRequises.reduce((s: number, u: any) => s + u.nb_uv, 0)} UV au total
+              {txn("screens.professionnel.admin.attestations.page.ueRepartiesSurLesSemestres", { ueRequisesLength: ueRequises.length })}{" "}
+              {ueRequises.reduce((s: number, u: any) => s + u.nb_uv, 0)} {tx("screens.professionnel.admin.attestations.page.uvAuTotal")}
               {diplomeLabel && (
                 <>
-                  {" · Diplôme délivré : "}
+                  {" "}{tx("screens.professionnel.admin.attestations.page.diplomeDelivre")}{" "}
                   <span className="font-medium text-foreground">{diplomeLabel}</span>
                 </>
               )}
@@ -388,18 +386,18 @@ export default function AttestationsPage() {
           <CardContent className="p-0 overflow-x-auto">
             {filtered.length === 0 ? (
               <div className="py-16 text-center text-muted-foreground text-sm">
-                Aucun étudiant ne correspond aux filtres sélectionnés.
+                {tx("screens.common.aucunEtudiantNeCorrespondAuxFiltres")}
               </div>
             ) : (
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b bg-muted/30">
-                    <th className="px-4 py-3">Étudiant</th>
-                    <th className="px-4 py-3">Matricule</th>
-                    <th className="px-4 py-3">Année scolaire</th>
-                    <th className="px-4 py-3 text-center">Crédits validés</th>
-                    <th className="px-4 py-3 text-center">Statut</th>
-                    <th className="px-4 py-3 text-right">Action</th>
+                    <th className="px-4 py-3">{tx("screens.common.etudiant")}</th>
+                    <th className="px-4 py-3">{tx("screens.common.matricule2")}</th>
+                    <th className="px-4 py-3">{tx("screens.common.anneeScolaire")}</th>
+                    <th className="px-4 py-3 text-center">{tx("screens.common.creditsValides")}</th>
+                    <th className="px-4 py-3 text-center">{tx("screens.common.statut")}</th>
+                    <th className="px-4 py-3 text-right">{tx("screens.common.action")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -437,19 +435,18 @@ export default function AttestationsPage() {
                         {s.eligible ? (
                           <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-green-100 text-green-700">
                             <CheckCircle2 className="h-3.5 w-3.5" />
-                            Validés
+                            {tx("screens.professionnel.admin.attestations.page.valides")}
                           </span>
                         ) : (
                           <span
                             className="inline-flex rounded-full px-2 py-0.5 text-xs font-medium bg-gray-100 text-gray-600"
                             title={
                               s.ue_manquantes?.length
-                                ? `UE restantes : ${s.ue_manquantes.map((u: any) => u.code).join(", ")}`
+                                ? tx("screens.professionnel.admin.attestations.page.ueRestantes", { map: s.ue_manquantes.map((u: any) => u.code).join(", ") })
                                 : undefined
                             }
                           >
-                            {s.ue_manquantes?.length ?? 0} UE restante
-                            {(s.ue_manquantes?.length ?? 0) > 1 ? "s" : ""}
+                            {txn("screens.professionnel.admin.attestations.page.ueRestante", { value: s.ue_manquantes?.length ?? 0, value2: (s.ue_manquantes?.length ?? 0) > 1 ? "s" : "" })}
                           </span>
                         )}
                       </td>
@@ -464,12 +461,12 @@ export default function AttestationsPage() {
                             {generatingId === s.student_id ? (
                               <>
                                 <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
-                                Génération…
+                                {tx("screens.common.generation3")}
                               </>
                             ) : (
                               <>
                                 <FileText className="h-3.5 w-3.5 mr-1.5" />
-                                Générer
+                                {tx("screens.common.generer")}
                               </>
                             )}
                           </Button>

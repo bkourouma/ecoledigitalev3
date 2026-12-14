@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -77,7 +78,7 @@ function SemestreBlockCard({
             {semestre.libelle}
           </CardTitle>
           <span className="text-sm text-muted-foreground">
-            {semestre.nb_ue ?? 0} UE · {semestre.nb_uv ?? 0} crédits
+            {txn("screens.professionnel.admin.sessions.new.page.ueCredits", { value: semestre.nb_ue ?? 0, value2: semestre.nb_uv ?? 0 })}
           </span>
         </div>
       </CardHeader>
@@ -85,7 +86,7 @@ function SemestreBlockCard({
         {/* Période de la classe */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Date de début</label>
+            <label className="text-sm font-medium">{tx("screens.common.dateDeDebut2")}</label>
             <Input
               type="date"
               value={block.date_debut}
@@ -93,7 +94,7 @@ function SemestreBlockCard({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Date de fin</label>
+            <label className="text-sm font-medium">{tx("screens.common.dateDeFin")}</label>
             <Input
               type="date"
               value={block.date_fin}
@@ -106,15 +107,15 @@ function SemestreBlockCard({
         <div className="space-y-3 rounded-lg border p-4">
           <h3 className="text-sm font-semibold flex items-center gap-2">
             <UserCog className="h-4 w-4 text-indigo-600" />
-            UE et affectation des enseignants par ECUE
+            {tx("screens.professionnel.admin.sessions.new.page.ueEtAffectationDesEnseignantsPar")}
           </h3>
 
           {detailQuery.isLoading ? (
             <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
-              <Loader2 className="h-4 w-4 animate-spin" /> Chargement des UE…
+              <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargementDesUe")}
             </div>
           ) : ues.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Aucune UE dans ce semestre.</p>
+            <p className="text-sm text-muted-foreground">{tx("screens.professionnel.admin.sessions.new.page.aucuneUeDansCeSemestre")}</p>
           ) : (
             <div className="space-y-4">
               {ues.map((u) => {
@@ -127,19 +128,19 @@ function SemestreBlockCard({
                         <span className="font-medium">{u.libelle}</span>
                       </div>
                       <span className="text-xs text-muted-foreground shrink-0">
-                        {u.nb_uv ?? 0} crédits
+                        {txn("screens.common.credits4", { value: u.nb_uv ?? 0 })}
                       </span>
                     </div>
                     {ecues.length === 0 ? (
                       <p className="text-sm text-muted-foreground px-3 py-2">
-                        Aucune ECUE rattachée à cette UE.
+                        {tx("screens.common.aucuneEcueRattacheeACetteUe")}
                       </p>
                     ) : (
                       <table className="w-full text-sm">
                         <thead className="text-left text-xs uppercase text-muted-foreground border-b">
                           <tr>
                             <th className="py-2 px-3">ECUE</th>
-                            <th className="py-2 pr-3 w-72">Enseignant</th>
+                            <th className="py-2 pr-3 w-72">{tx("screens.common.enseignant")}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -152,16 +153,16 @@ function SemestreBlockCard({
                               <td className="py-2 pr-3">
                                 {ec.is_conduite ? (
                                   <span className="text-xs text-muted-foreground italic">
-                                    Note de conduite — pas d'enseignant
+                                    {tx("screens.professionnel.admin.sessions.new.page.noteDeConduitePasDEnseignant")}
                                   </span>
                                 ) : (
                                   <SearchableSelect
                                     value={selections[ec.ecue_id] ?? NONE}
                                     onChange={(v) => onTeacher(ec.ecue_id, v)}
-                                    placeholder="Non affecté"
-                                    searchPlaceholder="Rechercher un enseignant…"
+                                    placeholder={tx("screens.common.nonAffecte")}
+                                    searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
                                     options={[
-                                      { value: NONE, label: "— Non affecté —" },
+                                      { value: NONE, label: tx("screens.common.nonAffecte2") },
                                       ...teachers.map((t) => ({
                                         value: t.id,
                                         label: teacherLabel(t),
@@ -288,7 +289,7 @@ export default function NewProfessionalSessionPage() {
         semestreIds: porteeIds,
       });
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de l'enregistrement de la portée.");
+      setError(err?.message ?? tx("screens.professionnel.admin.sessions.new.page.erreurLorsDeLEnregistrementDe"));
     }
   }
 
@@ -334,20 +335,20 @@ export default function NewProfessionalSessionPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!filiereId) return setError("Veuillez sélectionner une classe.");
-    if (!nomClasse.trim()) return setError("Veuillez saisir le nom de la classe.");
-    if (targetSemestres.length === 0) return setError("Veuillez sélectionner un semestre.");
+    if (!filiereId) return setError(tx("screens.common.veuillezSelectionnerUneClasse"));
+    if (!nomClasse.trim()) return setError(tx("screens.professionnel.admin.sessions.new.page.veuillezSaisirLeNomDeLa"));
+    if (targetSemestres.length === 0) return setError(tx("screens.professionnel.admin.sessions.new.page.veuillezSelectionnerUnSemestre"));
     if (porteeIds.length === 0)
-      return setError("Veuillez cocher les semestres que ce nom couvrira.");
+      return setError(tx("screens.professionnel.admin.sessions.new.page.veuillezCocherLesSemestresQueCe"));
 
     const payloadBlocks = [];
     for (const s of targetSemestres) {
       const b = blocks[s.id];
       if (!b) continue;
       if (!b.date_debut || !b.date_fin)
-        return setError(`Dates manquantes pour « ${s.libelle} ».`);
+        return setError(tx("screens.professionnel.admin.sessions.new.page.datesManquantesPour", { libelle: s.libelle }));
       if (b.date_fin < b.date_debut)
-        return setError(`Pour « ${s.libelle} », la date de fin doit suivre la date de début.`);
+        return setError(tx("screens.professionnel.admin.sessions.new.page.pourLaDateDeFinDoit", { libelle: s.libelle }));
 
       const sel = teacherSel[s.id] ?? {};
       const ecue_teachers = Object.entries(sel)
@@ -384,7 +385,7 @@ export default function NewProfessionalSessionPage() {
       }
       router.push(LIST_URL);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création des classes.");
+      setError(err?.message ?? tx("screens.professionnel.admin.sessions.new.page.erreurLorsDeLaCreationDes"));
     }
   }
 
@@ -394,14 +395,14 @@ export default function NewProfessionalSessionPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Ouvrir une classe
+            {tx("screens.common.ouvrirUneClasse")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Ouvrez une classe sur un semestre et affectez les enseignants par ECUE en même temps.
+            {tx("screens.professionnel.admin.sessions.new.page.ouvrezUneClasseSurUnSemestre")}
           </p>
         </div>
       </div>
@@ -416,21 +417,20 @@ export default function NewProfessionalSessionPage() {
         {/* Classe + semestre */}
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Classe, nom et semestre</CardTitle>
+            <CardTitle>{tx("screens.professionnel.admin.sessions.new.page.classeNomEtSemestre")}</CardTitle>
             <CardDescription>
-              Un nom de classe se poursuit d&apos;un semestre à l&apos;autre : reprenez
-              celui d&apos;une ouverture précédente, ou saisissez-en un nouveau.
+              {tx("screens.professionnel.admin.sessions.new.page.unNomDeClasseSePoursuit")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Classe</label>
+              <label className="text-sm font-medium">{tx("screens.common.classe")}</label>
               <SearchableSelect
                 value={filiereId}
                 onChange={selectFiliere}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
                 placeholder={
-                  programmesQuery.isLoading ? "Chargement…" : "Sélectionner une classe"
+                  programmesQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.selectionnerUneClasse")
                 }
                 options={filieres.map((f) => ({
                   value: f.id,
@@ -441,18 +441,18 @@ export default function NewProfessionalSessionPage() {
 
             {filiereId && (
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Nom de la classe</label>
+                <label className="text-sm font-medium">{tx("screens.common.nomDeLaClasse")}</label>
                 <Input
                   value={nomClasse}
                   onChange={(e) => setNomClasse(e.target.value)}
-                  placeholder="Ex. : LICENCE 1 TRANSPORT LOGISTIQUE"
+                  placeholder={tx("screens.professionnel.admin.sessions.new.page.exLicence1TransportLogistique")}
                 />
 
                 {/* Noms commencés mais pas encore bouclés : un clic les reprend. */}
                 {nomsEnCours.length > 0 && (
                   <div className="space-y-1.5 pt-1">
                     <p className="text-xs text-muted-foreground">
-                      Noms déjà commencés pour cette classe :
+                      {tx("screens.professionnel.admin.sessions.new.page.nomsDejaCommencesPourCetteClasse")}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {nomsEnCours.map((n) => {
@@ -467,9 +467,9 @@ export default function NewProfessionalSessionPage() {
                                 ? "border-indigo-500 bg-indigo-500/10 text-indigo-500"
                                 : "border-input hover:bg-accent hover:text-accent-foreground"
                             }`}
-                            title={`Reste : ${n.semestres_restants
+                            title={tx("screens.professionnel.admin.sessions.new.page.reste", { map: n.semestres_restants
                               .map((sm) => sm.libelle)
-                              .join(", ")}`}
+                              .join(", ") })}
                           >
                             <Tag className="h-3 w-3 shrink-0" />
                             <span>{n.nom}</span>
@@ -492,8 +492,8 @@ export default function NewProfessionalSessionPage() {
                 <div className="flex items-center justify-between gap-3">
                   <label className="text-sm font-medium">
                     {nomCourant
-                      ? "Semestres couverts par ce nom"
-                      : "Ce nom sera utilisé pour"}
+                      ? tx("screens.professionnel.admin.sessions.new.page.semestresCouvertsParCeNom")
+                      : tx("screens.professionnel.admin.sessions.new.page.ceNomSeraUtilisePour")}
                   </label>
                   {porteeModifiee && (
                     <Button
@@ -506,7 +506,7 @@ export default function NewProfessionalSessionPage() {
                       {declareMut.isPending ? (
                         <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                       ) : null}
-                      Enregistrer la portée
+                      {tx("screens.professionnel.admin.sessions.new.page.enregistrerLaPortee")}
                     </Button>
                   )}
                 </div>
@@ -522,7 +522,7 @@ export default function NewProfessionalSessionPage() {
                         onClick={() => togglePortee(sm.id)}
                         title={
                           verrouille
-                            ? "Déjà ouvert sous ce nom : ne peut plus sortir de la portée"
+                            ? tx("screens.professionnel.admin.sessions.new.page.dejaOuvertSousCeNomNe")
                             : undefined
                         }
                         className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
@@ -548,7 +548,7 @@ export default function NewProfessionalSessionPage() {
                           <span className="block truncate">{sm.libelle}</span>
                           {verrouille && (
                             <span className="block text-xs text-muted-foreground">
-                              déjà ouvert
+                              {tx("screens.professionnel.admin.sessions.new.page.dejaOuvert")}
                             </span>
                           )}
                         </span>
@@ -557,38 +557,38 @@ export default function NewProfessionalSessionPage() {
                   })}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Le nom disparaîtra de la liste une fois ces semestres ouverts.
+                  {tx("screens.professionnel.admin.sessions.new.page.leNomDisparaitraDeLaListe")}
                 </p>
               </div>
             )}
 
             {filiereId && (
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Semestre</label>
+                <label className="text-sm font-medium">{tx("screens.common.semestre")}</label>
                 <SearchableSelect
                   value={semestreId}
                   onChange={setSemestreId}
                   icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
                   placeholder={
                     semestresQuery.isLoading
-                      ? "Chargement…"
+                      ? tx("screens.common.chargement")
                       : semestresDisponibles.length === 0
-                        ? "Tous les semestres sont déjà ouverts pour ce nom"
-                        : "Sélectionner un semestre"
+                        ? tx("screens.professionnel.admin.sessions.new.page.tousLesSemestresSontDejaOuverts")
+                        : tx("screens.common.selectionnerUnSemestre")
                   }
-                  searchPlaceholder="Rechercher un semestre…"
+                  searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
                   options={semestresDisponibles.map((sm) => ({
                     value: sm.id,
-                    label: `${sm.libelle} · ${sm.nb_ue ?? 0} UE`,
+                    label: tx("screens.professionnel.admin.sessions.new.page.ue", { libelle: sm.libelle, value: sm.nb_ue ?? 0 }),
                   }))}
                 />
                 {nomCourant && (
                   <p className="text-xs text-muted-foreground">
-                    Ce nom couvre{" "}
+                    {tx("screens.professionnel.admin.sessions.new.page.ceNomCouvre")}{" "}
                     {nomCourant.semestres_portee.map((sm) => sm.libelle).join(", ")}.
                     {nomCourant.semestres_ouverts.length > 0 && (
                       <>
-                        {" "}Déjà ouvert :{" "}
+                        {" "}{tx("screens.professionnel.admin.sessions.new.page.dejaOuvert2")}{" "}
                         {nomCourant.semestres_ouverts.map((sm) => sm.libelle).join(", ")}.
                       </>
                     )}
@@ -600,8 +600,7 @@ export default function NewProfessionalSessionPage() {
             {filiereId && targetSemestres.length > 0 && (
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Info className="h-4 w-4" />
-                {targetSemestres.length} semestre{targetSemestres.length > 1 ? "s" : ""} ·{" "}
-                {totalUe} classe{totalUe > 1 ? "s" : ""} seront créées (une par UE).
+                {txn("screens.professionnel.admin.sessions.new.page.semestreClasseSerontCreeesUnePar", { targetSemestresLength: targetSemestres.length, value: targetSemestres.length > 1 ? "s" : "", totalUe, value2: totalUe > 1 ? "s" : "" })}
               </p>
             )}
           </CardContent>
@@ -627,16 +626,16 @@ export default function NewProfessionalSessionPage() {
             onClick={() => router.push(LIST_URL)}
             disabled={saving}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button type="submit" disabled={saving || targetSemestres.length === 0}>
             {saving ? (
               <span className="flex items-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement…
+                {tx("screens.common.enregistrement2")}
               </span>
             ) : (
-              "Créer"
+              tx("screens.common.creer")
             )}
           </Button>
         </div>

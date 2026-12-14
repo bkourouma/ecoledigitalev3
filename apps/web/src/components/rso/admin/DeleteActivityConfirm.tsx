@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,18 +27,16 @@ export function DeleteActivityConfirm({ open, onClose, onConfirm, activity }: De
     <AlertDialog open={open} onOpenChange={onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Confirmer la suppression</AlertDialogTitle>
+          <AlertDialogTitle>{tx("screens.common.confirmerLaSuppression")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Êtes-vous sûr de vouloir supprimer l'activité{" "}
-            <strong>{activity.titre}</strong> ?
-            Cette action est irréversible et supprimera toutes les données
-            associées à cette activité.
+            {tx("screens.components.rso.admin.deleteActivityConfirm.etesVousSurDeVouloirSupprimer")}{" "}
+            <strong>{activity.titre}</strong> {tx("screens.components.rso.admin.deleteActivityConfirm.cetteActionEstIrreversibleEtSupprimera")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Annuler</AlertDialogCancel>
+          <AlertDialogCancel>{tx("screens.common.annuler")}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm} className="bg-red-600 hover:bg-red-700">
-            Supprimer
+            {tx("screens.common.supprimer")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

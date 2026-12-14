@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -83,13 +84,13 @@ export default function TeacherSpecialtiesPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Profil introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.profilIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Votre profil enseignant n'a pas été trouvé. Veuillez contacter l'administrateur.
+                  {tx("screens.common.votreProfilEnseignantNAPas")}
                 </p>
               </div>
               <Link href="/teacher/profile">
-                <Button variant="outline">Retour au profil</Button>
+                <Button variant="outline">{tx("screens.common.retourAuProfil")}</Button>
               </Link>
             </div>
           </CardContent>
@@ -124,7 +125,7 @@ export default function TeacherSpecialtiesPage() {
       router.push('/teacher/profile');
     } catch (error) {
       console.error('Error updating specialties:', error);
-      alert('Erreur lors de la sauvegarde des spécialités');
+      alert(tx("screens.teacher.specialties.page.erreurLorsDeLaSauvegardeDes"));
     } finally {
       setIsSaving(false);
     }
@@ -140,15 +141,15 @@ export default function TeacherSpecialtiesPage() {
               <Link href="/teacher/profile">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Retour
+                  {tx("screens.common.retour")}
                 </Button>
               </Link>
               <div>
                 <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
-                  Mes Spécialités
+                  {tx("screens.teacher.specialties.page.mesSpecialites")}
                 </h1>
                 <p className="whitespace-nowrap text-gray-600 text-muted-foreground text-sm md:text-base">
-                  Gérez vos spécialités et domaines d'expertise
+                  {tx("screens.teacher.specialties.page.gerezVosSpecialitesEtDomainesD")}
                 </p>
               </div>
             </div>
@@ -160,12 +161,12 @@ export default function TeacherSpecialtiesPage() {
               {isSaving ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Enregistrement...
+                  {tx("screens.common.enregistrement")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4 mr-2" />
-                  Enregistrer
+                  {tx("screens.common.enregistrer")}
                 </>
               )}
             </Button>
@@ -179,22 +180,22 @@ export default function TeacherSpecialtiesPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5" />
-              Spécialités
+              {tx("screens.common.specialites")}
             </CardTitle>
             <CardDescription>
-              Ajoutez vos domaines d'expertise et spécialités académiques. Ces informations seront visibles sur votre profil.
+              {tx("screens.teacher.specialties.page.ajoutezVosDomainesDExpertiseEt")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Add Specialty Input */}
             <div className="space-y-2">
-              <Label htmlFor="newSpecialty">Ajouter une spécialité</Label>
+              <Label htmlFor="newSpecialty">{tx("screens.teacher.specialties.page.ajouterUneSpecialite")}</Label>
               <div className="flex gap-2">
                 <Input
                   id="newSpecialty"
                   value={newSpecialty}
                   onChange={(e) => setNewSpecialty(e.target.value)}
-                  placeholder="Ex: Mathématiques, Informatique, Physique, Chimie..."
+                  placeholder={tx("screens.teacher.specialties.page.exMathematiquesInformatiquePhysiqueChimie")}
                   onKeyPress={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
@@ -212,13 +213,13 @@ export default function TeacherSpecialtiesPage() {
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Appuyez sur Entrée ou cliquez sur le bouton + pour ajouter
+                {tx("screens.teacher.specialties.page.appuyezSurEntreeOuCliquezSur")}
               </p>
             </div>
 
             {/* Specialties List */}
             <div className="space-y-2">
-              <Label>Vos spécialités ({specialties.length})</Label>
+              <Label>{txn("screens.teacher.specialties.page.vosSpecialites", { specialtiesLength: specialties.length })}</Label>
               {specialties.length > 0 ? (
                 <div className="flex flex-wrap gap-2 p-4 border rounded-lg bg-gray-50">
                   {specialties.map((specialty, index) => (
@@ -232,7 +233,7 @@ export default function TeacherSpecialtiesPage() {
                         type="button"
                         onClick={() => handleRemoveSpecialty(index)}
                         className="ml-1 hover:text-red-600 transition-colors"
-                        aria-label={`Supprimer ${specialty}`}
+                        aria-label={tx("screens.teacher.specialties.page.supprimer", { specialty })}
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -243,7 +244,7 @@ export default function TeacherSpecialtiesPage() {
                 <div className="p-8 border rounded-lg bg-gray-50 text-center">
                   <Award className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-muted-foreground">
-                    Aucune spécialité ajoutée. Commencez par ajouter vos domaines d'expertise ci-dessus.
+                    {tx("screens.teacher.specialties.page.aucuneSpecialiteAjouteeCommencezParAjouter")}
                   </p>
                 </div>
               )}
@@ -252,8 +253,7 @@ export default function TeacherSpecialtiesPage() {
             {/* Info Box */}
             <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-sm text-blue-900">
-                <strong>Astuce :</strong> Vos spécialités aident les administrateurs à vous assigner les cours appropriés. 
-                Ajoutez tous les domaines dans lesquels vous êtes compétent.
+                <strong>{tx("screens.common.astuce")}</strong> {tx("screens.teacher.specialties.page.vosSpecialitesAidentLesAdministrateursA")}
               </p>
             </div>
           </CardContent>

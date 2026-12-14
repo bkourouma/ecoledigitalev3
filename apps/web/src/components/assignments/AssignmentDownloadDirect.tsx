@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, ExternalLink } from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AssignmentDownloadDirect({
 
   const handleDownload = async () => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -44,7 +45,7 @@ export default function AssignmentDownloadDirect({
       // Try to open in new tab first
       try {
         window.open(fullUrl, '_blank');
-        toast.success('Ouverture du fichier dans un nouvel onglet');
+        toast.success(tx("screens.common.ouvertureDuFichierDansUnNouvel"));
         return;
       } catch (error) {
         console.log('Window.open failed:', error);
@@ -78,11 +79,11 @@ export default function AssignmentDownloadDirect({
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
           
-          toast.success('Téléchargement réussi !');
+          toast.success(tx("screens.common.telechargementReussi"));
         } else {
-          const errorText = await response.text().catch(() => 'Erreur inconnue');
+          const errorText = await response.text().catch(() => tx("screens.common.erreurInconnue"));
           console.error('Error response:', errorText);
-          throw new Error(`Erreur ${response.status}: ${errorText}`);
+          throw new Error(tx("screens.common.erreur7", { status: response.status, errorText }));
         }
       } catch (fetchError) {
         console.error('Fetch error:', fetchError);
@@ -91,7 +92,7 @@ export default function AssignmentDownloadDirect({
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.common.erreur9", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
     }
@@ -111,7 +112,7 @@ export default function AssignmentDownloadDirect({
         ) : (
           <Download className="w-4 h-4 mr-2" />
         )}
-        {isDownloading ? 'Téléchargement...' : 'Télécharger (Direct)'}
+        {isDownloading ? tx("screens.common.telechargement") : tx("screens.components.assignments.assignmentDownloadDirect.telechargerDirect")}
       </Button>
       
       {fileUrl && (

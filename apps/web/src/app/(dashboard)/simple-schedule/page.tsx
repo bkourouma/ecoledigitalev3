@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -58,13 +59,13 @@ interface Teacher {
 }
 
 const DAYS = [
-  { value: 'monday', label: 'Lundi' },
-  { value: 'tuesday', label: 'Mardi' },
-  { value: 'wednesday', label: 'Mercredi' },
-  { value: 'thursday', label: 'Jeudi' },
-  { value: 'friday', label: 'Vendredi' },
-  { value: 'saturday', label: 'Samedi' },
-  { value: 'sunday', label: 'Dimanche' },
+  { value: 'monday', get label() { return tx("screens.common.lundi"); } },
+  { value: 'tuesday', get label() { return tx("screens.common.mardi"); } },
+  { value: 'wednesday', get label() { return tx("screens.common.mercredi"); } },
+  { value: 'thursday', get label() { return tx("screens.common.jeudi"); } },
+  { value: 'friday', get label() { return tx("screens.common.vendredi"); } },
+  { value: 'saturday', get label() { return tx("screens.common.samedi"); } },
+  { value: 'sunday', get label() { return tx("screens.common.dimanche"); } },
 ];
 
 const TIME_SLOTS = [
@@ -189,7 +190,7 @@ export default function SimpleSchedulePage() {
       return response.json();
     },
     onSuccess: (data) => {
-      alert(`✅ Généré ${data.sessions.length} sessions!`);
+      alert(tx("screens.gDashboard.simpleSchedule.page.genereSessions", { sessionsLength: data.sessions.length }));
       router.push('/schedule-generation/calendar');
     },
   });
@@ -210,13 +211,13 @@ export default function SimpleSchedulePage() {
 
   const handleGenerate = () => {
     if (!selectedClassId || !startDate || selections.length === 0) {
-      alert('Veuillez remplir tous les champs');
+      alert(tx("screens.common.veuillezRemplirTousLesChamps"));
       return;
     }
 
     const invalidSelections = selections.filter(s => !s.courseId || !s.teacherId);
     if (invalidSelections.length > 0) {
-      alert('Veuillez sélectionner un cours et un enseignant pour chaque créneau');
+      alert(tx("screens.gDashboard.simpleSchedule.page.veuillezSelectionnerUnCoursEtUn"));
       return;
     }
 
@@ -241,19 +242,19 @@ export default function SimpleSchedulePage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Génération Simplifiée de Planning</h1>
-        <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">Créez un emploi du temps directement</p>
+        <h1 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.gDashboard.simpleSchedule.page.generationSimplifieeDePlanning")}</h1>
+        <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">{tx("screens.gDashboard.simpleSchedule.page.creezUnEmploiDuTempsDirectement")}</p>
       </motion.div>
 
       {/* Class Selection */}
       <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="text-foreground">1. Sélectionner la Classe</CardTitle>
+          <CardTitle className="text-foreground">{tx("screens.gDashboard.simpleSchedule.page.n1SelectionnerLaClasse")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Select value={selectedClassId} onValueChange={setSelectedClassId}>
             <SelectTrigger className="bg-background border-border text-foreground">
-              <SelectValue placeholder="Choisissez une classe" />
+              <SelectValue placeholder={tx("screens.common.choisissezUneClasse")} />
             </SelectTrigger>
             <SelectContent>
               {classes.map((cls) => (
@@ -269,7 +270,7 @@ export default function SimpleSchedulePage() {
       {/* Start Date */}
       <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="text-foreground">2. Date de Début</CardTitle>
+          <CardTitle className="text-foreground">{tx("screens.gDashboard.simpleSchedule.page.n2DateDeDebut")}</CardTitle>
         </CardHeader>
         <CardContent>
           <Input
@@ -285,16 +286,16 @@ export default function SimpleSchedulePage() {
       {/* Time Slot Selections */}
       <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="text-foreground">3. Créneaux Horaires</CardTitle>
+          <CardTitle className="text-foreground">{tx("screens.gDashboard.simpleSchedule.page.n3CreneauxHoraires")}</CardTitle>
           <CardDescription className="text-muted-foreground">
-            Sélectionnez un jour, un horaire, et le cours à enseigner. Le système générera automatiquement les sessions jusqu'à atteindre le nombre d'heures requis.
+            {tx("screens.gDashboard.simpleSchedule.page.selectionnezUnJourUnHoraireEt")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {selections.map((selection, index) => (
             <div key={index} className="flex items-end gap-3 p-4 border border-border rounded-lg bg-accent/50">
               <div className="flex-1">
-                <Label className="text-foreground">Jour</Label>
+                <Label className="text-foreground">{tx("screens.common.jour")}</Label>
                 <Select 
                   value={selection.day} 
                   onValueChange={(value) => updateSelection(index, 'day', value)}
@@ -313,7 +314,7 @@ export default function SimpleSchedulePage() {
               </div>
 
               <div className="flex-1">
-                <Label className="text-foreground">Horaire</Label>
+                <Label className="text-foreground">{tx("screens.common.horaire")}</Label>
                 <Select 
                   value={selection.timeSlot} 
                   onValueChange={(value) => updateSelection(index, 'timeSlot', value)}
@@ -332,14 +333,14 @@ export default function SimpleSchedulePage() {
               </div>
 
               <div className="flex-1">
-                <Label className="text-foreground">Cours</Label>
+                <Label className="text-foreground">{tx("screens.common.cours")}</Label>
                 <Select 
                   value={selection.courseId} 
                   onValueChange={(value) => updateSelection(index, 'courseId', value)}
                   disabled={!selectedClassId}
                 >
                   <SelectTrigger className="bg-background border-border text-foreground">
-                    <SelectValue placeholder="Sélectionner un cours" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnCours")} />
                   </SelectTrigger>
                   <SelectContent>
                     {courses.map(course => (
@@ -352,14 +353,14 @@ export default function SimpleSchedulePage() {
               </div>
 
               <div className="flex-1">
-                <Label className="text-foreground">Enseignant</Label>
+                <Label className="text-foreground">{tx("screens.common.enseignant")}</Label>
                 <Select 
                   value={selection.teacherId} 
                   onValueChange={(value) => updateSelection(index, 'teacherId', value)}
                   disabled={!selection.courseId}
                 >
                   <SelectTrigger className="bg-background border-border text-foreground">
-                    <SelectValue placeholder="Sélectionner un enseignant" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnEnseignant")} />
                   </SelectTrigger>
                   <SelectContent>
                     {getTeachersForCourse(selection.courseId).length > 0 ? (
@@ -371,7 +372,7 @@ export default function SimpleSchedulePage() {
                     ) : (
                       <SelectItem disabled value="none">
                         <span className="text-muted-foreground">
-                          {!selection.courseId ? 'Sélectionnez d\'abord un cours' : 'Aucun enseignant assigné'}
+                          {!selection.courseId ? tx("screens.gDashboard.simpleSchedule.page.selectionnezDAbordUnCours") : tx("screens.gDashboard.simpleSchedule.page.aucunEnseignantAssigne")}
                         </span>
                       </SelectItem>
                     )}
@@ -392,7 +393,7 @@ export default function SimpleSchedulePage() {
 
           <Button onClick={addSelection} variant="outline" className="w-full bg-background hover:bg-accent border-border text-foreground">
             <Plus className="h-4 w-4 mr-2" />
-            Ajouter un créneau
+            {tx("screens.common.ajouterUnCreneau")}
           </Button>
         </CardContent>
       </Card>
@@ -401,18 +402,18 @@ export default function SimpleSchedulePage() {
       {selections.length > 0 && (
         <Card className="bg-card border-border">
           <CardHeader>
-            <CardTitle className="text-foreground">Résumé</CardTitle>
+            <CardTitle className="text-foreground">{tx("screens.common.resume")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
               <p className="text-foreground">
-                <strong className="text-foreground">Créneaux sélectionnés:</strong> <span className="text-muted-foreground">{selections.length}</span>
+                <strong className="text-foreground">{tx("screens.common.creneauxSelectionnes")}</strong> <span className="text-muted-foreground">{selections.length}</span>
               </p>
               <p className="text-foreground">
-                <strong className="text-foreground">Heures totales des cours:</strong> <span className="text-muted-foreground">{getTotalHours()}h</span>
+                <strong className="text-foreground">{tx("screens.gDashboard.simpleSchedule.page.heuresTotalesDesCours")}</strong> <span className="text-muted-foreground">{getTotalHours()}h</span>
               </p>
               <div>
-                <strong className="text-foreground">Distribution:</strong>
+                <strong className="text-foreground">{tx("screens.gDashboard.simpleSchedule.page.distribution")}</strong>
                 <ul className="mt-2 space-y-1">
                   {Array.from(new Set(selections.map(s => s.courseId))).map(courseId => {
                     const course = courses.find(c => c.id === courseId);
@@ -420,7 +421,7 @@ export default function SimpleSchedulePage() {
                     if (!course) return null;
                     return (
                       <li key={courseId} className="text-sm text-muted-foreground">
-                        • {course.name}: {count} créneau(x) par semaine × {course.hoursTotal}h total
+                        {txn("screens.gDashboard.simpleSchedule.page.creneauXParSemaineHTotal", { courseName: course.name, count, hoursTotal: course.hoursTotal })}
                       </li>
                     );
                   })}
@@ -438,7 +439,7 @@ export default function SimpleSchedulePage() {
           onClick={() => router.push('/schedule-generation/calendar')}
           className="bg-background hover:bg-accent border-border text-foreground"
         >
-          Voir le Calendrier
+          {tx("screens.gDashboard.simpleSchedule.page.voirLeCalendrier")}
         </Button>
         <Button
           onClick={handleGenerate}
@@ -448,12 +449,12 @@ export default function SimpleSchedulePage() {
           {generateMutation.isPending ? (
             <>
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              Génération...
+              {tx("screens.common.generation")}
             </>
           ) : (
             <>
               <CheckCircle2 className="h-4 w-4 mr-2" />
-              Générer le Planning
+              {tx("screens.common.genererLePlanning")}
             </>
           )}
         </Button>
@@ -463,7 +464,7 @@ export default function SimpleSchedulePage() {
       {generateMutation.isError && (
         <Alert variant="destructive">
           <AlertDescription>
-            {generateMutation.error?.message || 'Erreur lors de la génération'}
+            {generateMutation.error?.message || tx("screens.gDashboard.simpleSchedule.page.erreurLorsDeLaGeneration")}
           </AlertDescription>
         </Alert>
       )}

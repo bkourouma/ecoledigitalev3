@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -48,7 +49,7 @@ export default function ProfessionalEcueDetailPage() {
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-8 w-8 animate-spin text-green-600" />
-            <p className="text-gray-600 mt-3">Chargement de l'ECUE…</p>
+            <p className="text-gray-600 mt-3">{tx("screens.common.chargementDeLEcue")}</p>
           </CardContent>
         </Card>
       </div>
@@ -60,7 +61,7 @@ export default function ProfessionalEcueDetailPage() {
       <div className="max-w-7xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <Card className="shadow-lg">
           <CardContent className="flex flex-col items-center justify-center py-12">
@@ -68,7 +69,7 @@ export default function ProfessionalEcueDetailPage() {
               <AlertCircle className="h-8 w-8 text-red-600" />
             </div>
             <p className="text-muted-foreground mt-3">
-              {(ecueQuery.error as Error)?.message ?? "ECUE introuvable."}
+              {(ecueQuery.error as Error)?.message ?? tx("screens.common.ecueIntrouvable")}
             </p>
           </CardContent>
         </Card>
@@ -77,8 +78,8 @@ export default function ProfessionalEcueDetailPage() {
   }
 
   const TABS: Array<{ id: Tab; label: string; icon: React.ElementType }> = [
-    { id: "infos", label: "Informations", icon: Info },
-    { id: "supports", label: "Supports de cours", icon: FileText },
+    { id: "infos", label: tx("screens.common.informations"), icon: Info },
+    { id: "supports", label: tx("screens.common.supportsDeCours"), icon: FileText },
   ];
 
   return (
@@ -88,7 +89,7 @@ export default function ProfessionalEcueDetailPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
@@ -102,7 +103,7 @@ export default function ProfessionalEcueDetailPage() {
           className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white"
         >
           <Edit className="h-4 w-4 mr-2" />
-          Modifier
+          {tx("screens.common.modifier")}
         </Button>
       </div>
 
@@ -136,20 +137,20 @@ export default function ProfessionalEcueDetailPage() {
             {/* Informations */}
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle>Informations de l'ECUE</CardTitle>
+                <CardTitle>{tx("screens.common.informationsDeLEcue")}</CardTitle>
                 <CardDescription>
-                  Objet pédagogique réutilisable. Le prix et les UV sont portés par l'UE.
+                  {tx("screens.professionnel.admin.matieres.pId.page.objetPedagogiqueReutilisableLePrixEt")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Field label="Code" value={<span className="font-mono">{ecue.code}</span>} />
-                  <Field label="Libellé" value={ecue.libelle} />
-                  <Field label="Crédits" value={ecue.credits ?? "—"} />
+                  <Field label={tx("screens.common.code")} value={<span className="font-mono">{ecue.code}</span>} />
+                  <Field label={tx("screens.common.libelle2")} value={ecue.libelle} />
+                  <Field label={tx("screens.common.credits2")} value={ecue.credits ?? "—"} />
                 </div>
                 {ecue.description && (
                   <div className="mt-4 space-y-0.5">
-                    <p className="text-xs font-medium text-muted-foreground">Description</p>
+                    <p className="text-xs font-medium text-muted-foreground">{tx("screens.common.description")}</p>
                     <p className="text-sm whitespace-pre-line">{ecue.description}</p>
                   </div>
                 )}

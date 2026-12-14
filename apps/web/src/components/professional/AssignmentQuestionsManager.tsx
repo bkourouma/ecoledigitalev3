@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import {
   Button,
@@ -34,11 +35,11 @@ interface Props {
 }
 
 const QUESTION_TYPE_OPTIONS = [
-  { value: "mcq_single", label: "QCM — choix unique" },
-  { value: "mcq_multi", label: "QCM — choix multiple" },
-  { value: "true_false", label: "Vrai / Faux" },
-  { value: "short_answer", label: "Réponse courte" },
-  { value: "long_answer", label: "Réponse longue" },
+  { value: "mcq_single", get label() { return tx("screens.components.professional.assignmentQuestionsManager.qcmChoixUnique"); } },
+  { value: "mcq_multi", get label() { return tx("screens.components.professional.assignmentQuestionsManager.qcmChoixMultiple"); } },
+  { value: "true_false", get label() { return tx("screens.components.professional.assignmentQuestionsManager.vraiFaux"); } },
+  { value: "short_answer", get label() { return tx("screens.common.reponseCourte"); } },
+  { value: "long_answer", get label() { return tx("screens.common.reponseLongue"); } },
 ];
 
 const TYPE_BADGE: Record<string, string> = {
@@ -50,11 +51,11 @@ const TYPE_BADGE: Record<string, string> = {
 };
 
 const TYPE_LABEL: Record<string, string> = {
-  mcq_single: "QCM unique",
-  mcq_multi: "QCM multiple",
-  true_false: "Vrai/Faux",
-  short_answer: "Courte",
-  long_answer: "Longue",
+  get mcq_single() { return tx("screens.common.qcmUnique"); },
+  get mcq_multi() { return tx("screens.common.qcmMultiple"); },
+  get true_false() { return tx("screens.common.vraiFaux"); },
+  get short_answer() { return tx("screens.components.professional.assignmentQuestionsManager.courte"); },
+  get long_answer() { return tx("screens.components.professional.assignmentQuestionsManager.longue"); },
 };
 
 export function AssignmentQuestionsManager({ assignment, onClose }: Props) {
@@ -70,11 +71,11 @@ export function AssignmentQuestionsManager({ assignment, onClose }: Props) {
 
   async function handleDelete(id: string) {
     setError(null);
-    if (!window.confirm("Supprimer définitivement cette question ?")) return;
+    if (!window.confirm(tx("screens.components.professional.assignmentQuestionsManager.supprimerDefinitivementCetteQuestion"))) return;
     try {
       await deleteMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -83,13 +84,13 @@ export function AssignmentQuestionsManager({ assignment, onClose }: Props) {
       <div className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
-            <h3 className="font-semibold">Questions — {assignment.titre}</h3>
+            <h3 className="font-semibold">{txn("screens.components.professional.assignmentQuestionsManager.questions", { titre: assignment.titre })}</h3>
             <p className="text-xs text-muted-foreground">
-              {questions.length} question{questions.length > 1 ? "s" : ""} ·{" "}
-              <span className="font-medium">{totalPoints}</span> pt(s) cumulés · barème /{assignment.note_max}
+              {txn("screens.components.professional.assignmentQuestionsManager.question", { questionsLength: questions.length, value: questions.length > 1 ? "s" : "" })}{" "}
+              <span className="font-medium">{totalPoints}</span> {txn("screens.components.professional.assignmentQuestionsManager.ptSCumulesBareme", { note_max: assignment.note_max })}
               {totalPoints !== Number(assignment.note_max) && questions.length > 0 && (
                 <span className="ml-2 text-amber-500">
-                  ⚠ ne correspond pas au barème
+                  {tx("screens.components.professional.assignmentQuestionsManager.neCorrespondPasAuBareme")}
                 </span>
               )}
             </p>
@@ -114,7 +115,7 @@ export function AssignmentQuestionsManager({ assignment, onClose }: Props) {
             <div className="text-center py-10">
               <HelpCircle className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
               <p className="text-sm text-muted-foreground">
-                Aucune question. Cliquez sur « Ajouter une question » pour commencer.
+                {tx("screens.components.professional.assignmentQuestionsManager.aucuneQuestionCliquezSurAjouterUne")}
               </p>
             </div>
           ) : (
@@ -134,10 +135,10 @@ export function AssignmentQuestionsManager({ assignment, onClose }: Props) {
         <div className="flex justify-between gap-2 px-4 py-3 border-t border-border bg-muted/40">
           <Button onClick={() => setShowCreate(true)}>
             <Plus className="h-4 w-4 mr-2" />
-            Ajouter une question
+            {tx("screens.common.ajouterUneQuestion")}
           </Button>
           <Button variant="outline" onClick={onClose}>
-            Fermer
+            {tx("screens.common.fermer")}
           </Button>
         </div>
       </div>
@@ -212,7 +213,7 @@ function QuestionCard({
                 {TYPE_LABEL[question.type] ?? question.type}
               </span>
               <span className="text-muted-foreground">
-                {question.points} pt{Number(question.points) > 1 ? "s" : ""}
+                {txn("screens.common.pt", { points: question.points, value: Number(question.points) > 1 ? "s" : "" })}
               </span>
             </div>
           </div>
@@ -223,7 +224,7 @@ function QuestionCard({
             size="sm"
             variant="outline"
             onClick={() => setExpanded((v) => !v)}
-            title={expanded ? "Réduire" : "Voir le détail"}
+            title={expanded ? tx("screens.common.reduire") : tx("screens.common.voirLeDetail")}
           >
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </Button>
@@ -249,7 +250,7 @@ function QuestionCard({
             question.type === "mcq_multi" ||
             question.type === "true_false") && (
             <div className="space-y-1">
-              <p className="font-medium">Options :</p>
+              <p className="font-medium">{tx("screens.components.professional.assignmentQuestionsManager.options")}</p>
               <ul className="space-y-0.5">
                 {(question.options ?? []).map((opt: any) => {
                   let isCorrect = false;
@@ -280,13 +281,13 @@ function QuestionCard({
           )}
           {(question.type === "short_answer" || question.type === "long_answer") && (
             <p>
-              <span className="font-medium">Réponse attendue :</span>{" "}
+              <span className="font-medium">{tx("screens.components.professional.assignmentQuestionsManager.reponseAttendue")}</span>{" "}
               <span className="text-muted-foreground">{correctLabel}</span>
             </p>
           )}
           {question.explanation && (
             <p>
-              <span className="font-medium">Explication :</span>{" "}
+              <span className="font-medium">{tx("screens.common.explication")}</span>{" "}
               <span className="text-muted-foreground">{question.explanation}</span>
             </p>
           )}
@@ -328,8 +329,8 @@ function QuestionFormModal({
     }
     if (initial?.type === "true_false") {
       return [
-        { id: "true", text: "Vrai" },
-        { id: "false", text: "Faux" },
+        { id: "true", text: tx("screens.common.vrai") },
+        { id: "false", text: tx("screens.common.faux") },
       ];
     }
     return [
@@ -373,8 +374,8 @@ function QuestionFormModal({
     setType(newType);
     if (newType === "true_false") {
       setOptions([
-        { id: "true", text: "Vrai" },
-        { id: "false", text: "Faux" },
+        { id: "true", text: tx("screens.common.vrai") },
+        { id: "false", text: tx("screens.common.faux") },
       ]);
       setCorrectSingle("true");
     } else if (newType === "mcq_single" || newType === "mcq_multi") {
@@ -412,20 +413,20 @@ function QuestionFormModal({
   }
 
   function validate(): string | null {
-    if (!questionText.trim()) return "Le libellé de la question est requis.";
-    if (Number(points) <= 0) return "Le nombre de points doit être supérieur à 0.";
+    if (!questionText.trim()) return tx("screens.components.professional.assignmentQuestionsManager.leLibelleDeLaQuestionEst");
+    if (Number(points) <= 0) return tx("screens.components.professional.assignmentQuestionsManager.leNombreDePointsDoitEtre");
     if (type === "mcq_single" || type === "mcq_multi") {
       const filled = options.filter((o) => o.text.trim());
-      if (filled.length < 2) return "Au moins 2 options sont requises.";
+      if (filled.length < 2) return tx("screens.components.professional.assignmentQuestionsManager.auMoins2OptionsSontRequises");
       if (type === "mcq_single" && !correctSingle)
-        return "Sélectionnez la bonne réponse.";
+        return tx("screens.components.professional.assignmentQuestionsManager.selectionnezLaBonneReponse");
       if (type === "mcq_multi" && correctMulti.length === 0)
-        return "Cochez au moins une bonne réponse.";
+        return tx("screens.components.professional.assignmentQuestionsManager.cochezAuMoinsUneBonneReponse");
     } else if (type === "true_false") {
-      if (!correctSingle) return "Choisissez Vrai ou Faux.";
+      if (!correctSingle) return tx("screens.components.professional.assignmentQuestionsManager.choisissezVraiOuFaux");
     } else if (type === "short_answer") {
       if (!correctText.trim())
-        return "Saisissez la réponse attendue (utilisée pour l'auto-correction).";
+        return tx("screens.components.professional.assignmentQuestionsManager.saisissezLaReponseAttendueUtiliseePour");
     }
     return null;
   }
@@ -466,7 +467,7 @@ function QuestionFormModal({
       }
       onClose();
     } catch (e: any) {
-      onError(e?.message ?? "Erreur lors de l'enregistrement.");
+      onError(e?.message ?? tx("screens.common.erreurLorsDeLEnregistrement2"));
     }
   }
 
@@ -482,7 +483,7 @@ function QuestionFormModal({
       >
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <h4 className="font-semibold">
-            {initial ? "Modifier la question" : "Nouvelle question"}
+            {initial ? tx("screens.components.professional.assignmentQuestionsManager.modifierLaQuestion") : tx("screens.components.professional.assignmentQuestionsManager.nouvelleQuestion")}
           </h4>
           <Button type="button" size="sm" variant="outline" onClick={onClose}>
             <X className="h-4 w-4" />
@@ -492,7 +493,7 @@ function QuestionFormModal({
         <div className="p-4 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="md:col-span-2 space-y-1">
-              <label className="text-sm font-medium">Type de question</label>
+              <label className="text-sm font-medium">{tx("screens.common.typeDeQuestion")}</label>
               <Select value={type} onValueChange={handleTypeChange}>
                 <SelectTrigger>
                   <SelectValue />
@@ -507,7 +508,7 @@ function QuestionFormModal({
               </Select>
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-medium">Points</label>
+              <label className="text-sm font-medium">{tx("screens.common.points")}</label>
               <Input
                 type="number"
                 min={0.25}
@@ -519,13 +520,13 @@ function QuestionFormModal({
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-medium">Libellé de la question</label>
+            <label className="text-sm font-medium">{tx("screens.components.professional.assignmentQuestionsManager.libelleDeLaQuestion")}</label>
             <textarea
               value={questionText}
               onChange={(e) => setQuestionText(e.target.value)}
               rows={3}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              placeholder="Saisir l'énoncé de la question…"
+              placeholder={tx("screens.components.professional.assignmentQuestionsManager.saisirLEnonceDeLaQuestion")}
             />
           </div>
 
@@ -533,7 +534,7 @@ function QuestionFormModal({
           {(isChoice || isTF) && (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                {isTF ? "Réponse correcte" : "Options de réponse"}
+                {isTF ? tx("screens.common.reponseCorrecte") : tx("screens.common.optionsDeReponse")}
               </label>
               {options.map((opt, idx) => {
                 const isSelected =
@@ -545,7 +546,7 @@ function QuestionFormModal({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleMultiCorrect(opt.id)}
-                        title="Cocher si bonne réponse"
+                        title={tx("screens.components.professional.assignmentQuestionsManager.cocherSiBonneReponse")}
                       />
                     ) : (
                       <input
@@ -553,13 +554,13 @@ function QuestionFormModal({
                         name="correct-option"
                         checked={isSelected}
                         onChange={() => setCorrectSingle(opt.id)}
-                        title="Sélectionner la bonne réponse"
+                        title={tx("screens.components.professional.assignmentQuestionsManager.selectionnerLaBonneReponse")}
                       />
                     )}
                     <Input
                       value={opt.text}
                       onChange={(e) => updateOptionText(idx, e.target.value)}
-                      placeholder={isTF ? "" : `Option ${idx + 1}`}
+                      placeholder={isTF ? "" : tx("screens.common.option", { value: idx + 1 })}
                       disabled={isTF}
                       className="flex-1"
                     />
@@ -579,13 +580,13 @@ function QuestionFormModal({
               {!isTF && (
                 <Button type="button" variant="outline" size="sm" onClick={addOption}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Ajouter une option
+                  {tx("screens.common.ajouterUneOption")}
                 </Button>
               )}
               <p className="text-[11px] text-muted-foreground">
                 {type === "mcq_multi"
-                  ? "Cochez toutes les bonnes réponses (au moins une)."
-                  : "Sélectionnez l'unique bonne réponse en cliquant sur le bouton radio."}
+                  ? tx("screens.components.professional.assignmentQuestionsManager.cochezToutesLesBonnesReponsesAu")
+                  : tx("screens.components.professional.assignmentQuestionsManager.selectionnezLUniqueBonneReponseEn")}
               </p>
             </div>
           )}
@@ -593,14 +594,14 @@ function QuestionFormModal({
           {/* Réponse courte */}
           {type === "short_answer" && (
             <div className="space-y-1">
-              <label className="text-sm font-medium">Réponse attendue</label>
+              <label className="text-sm font-medium">{tx("screens.common.reponseAttendue2")}</label>
               <Input
                 value={correctText}
                 onChange={(e) => setCorrectText(e.target.value)}
-                placeholder="Ex : 300000"
+                placeholder={tx("screens.components.professional.assignmentQuestionsManager.ex300000")}
               />
               <p className="text-[11px] text-muted-foreground">
-                L'auto-correction compare en insensible à la casse et aux espaces multiples.
+                {tx("screens.components.professional.assignmentQuestionsManager.lAutoCorrectionCompareEnInsensible")}
               </p>
             </div>
           )}
@@ -608,26 +609,25 @@ function QuestionFormModal({
           {/* Réponse longue */}
           {type === "long_answer" && (
             <div className="rounded-md border border-purple-500/40 bg-purple-500/10 px-3 py-2 text-xs">
-              Les réponses longues sont <strong>corrigées manuellement</strong> par l'enseignant
-              dans l'écran de correction.
+              {tx("screens.components.professional.assignmentQuestionsManager.lesReponsesLonguesSont")} <strong>{tx("screens.components.professional.assignmentQuestionsManager.corrigeesManuellement")}</strong> {tx("screens.components.professional.assignmentQuestionsManager.parLEnseignantDansLEcran")}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-sm font-medium">Explication / Correction (optionnel)</label>
+            <label className="text-sm font-medium">{tx("screens.components.professional.assignmentQuestionsManager.explicationCorrectionOptionnel")}</label>
             <textarea
               value={explanation}
               onChange={(e) => setExplanation(e.target.value)}
               rows={2}
               className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              placeholder="Affichée à l'étudiant après correction (mode 'after_correction')."
+              placeholder={tx("screens.components.professional.assignmentQuestionsManager.afficheeALEtudiantApresCorrection")}
             />
           </div>
         </div>
 
         <div className="flex justify-end gap-2 px-4 py-3 border-t border-border bg-muted/40">
           <Button type="button" variant="outline" onClick={onClose}>
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button type="submit" disabled={isPending}>
             {isPending ? (
@@ -635,7 +635,7 @@ function QuestionFormModal({
             ) : (
               <CheckCircle2 className="h-4 w-4 mr-2" />
             )}
-            {initial ? "Enregistrer" : "Créer la question"}
+            {initial ? tx("screens.common.enregistrer") : tx("screens.common.creerLaQuestion")}
           </Button>
         </div>
       </form>

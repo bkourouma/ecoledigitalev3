@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -35,7 +36,7 @@ export function useOwnerRecrutement(params: OwnerRecrutementParams) {
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "Impossible de charger le recrutement"
+          (err as { message?: string }).message || tx("screens.lib.hooks.useOwnerRecrutement.impossibleDeChargerLeRecrutement")
         );
       }
       return res.json();

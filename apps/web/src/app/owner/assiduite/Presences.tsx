@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import {
   Loader2,
@@ -39,12 +40,12 @@ import { VIZ_SEQUENTIAL, VIZ_STATUS, formatPct } from "@/components/owner/charts
 
 
 const JOURS = [
-  { key: "1", label: "Lundi" },
-  { key: "2", label: "Mardi" },
-  { key: "3", label: "Mercredi" },
-  { key: "4", label: "Jeudi" },
-  { key: "5", label: "Vendredi" },
-  { key: "6", label: "Samedi" },
+  { key: "1", get label() { return tx("screens.common.lundi"); } },
+  { key: "2", get label() { return tx("screens.common.mardi"); } },
+  { key: "3", get label() { return tx("screens.common.mercredi"); } },
+  { key: "4", get label() { return tx("screens.common.jeudi"); } },
+  { key: "5", get label() { return tx("screens.common.vendredi"); } },
+  { key: "6", get label() { return tx("screens.common.samedi"); } },
 ];
 
 /** Amplitude affichée, alignée sur l'amplitude ouvrable retenue par l'API. */
@@ -275,7 +276,7 @@ export function Presences() {
     return (
       <div className="flex items-center justify-center py-24 text-muted-foreground gap-2">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de l&apos;assiduité…
+        {tx("screens.owner.assiduite.presences.chargementDeLAssiduite")}
       </div>
     );
   }
@@ -284,10 +285,10 @@ export function Presences() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800 text-base">Erreur</CardTitle>
+          <CardTitle className="text-red-800 text-base">{tx("screens.common.erreur")}</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -296,9 +297,9 @@ export function Presences() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Présences"
-        question="Est-ce que mes élèves viennent, et mes salles servent-elles ?"
-        precision={`Du ${data.dateDebut} au ${data.dateFin}. Les taux de présence portent sur les séances réellement tenues ; l'occupation et la charge, sur l'emploi du temps planifié.`}
+        title={tx("screens.common.presences")}
+        question={tx("screens.owner.assiduite.presences.estCeQueMesElevesViennent")}
+        precision={tx("screens.owner.assiduite.presences.duAuLesTauxDePresence", { dateDebut: data.dateDebut, dateFin: data.dateFin })}
         pdf={construireRapport}
         csv={{
           endpoint: "/api/v1/owner/assiduite/export",
@@ -315,34 +316,34 @@ export function Presences() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
-          label="Taux de présence"
+          label={tx("screens.common.tauxDePresence")}
           value={formatPct(data.kpis.presenceRate)}
-          hint="Retards comptés présents"
+          hint={tx("screens.owner.assiduite.presences.retardsComptesPresents")}
           icon={UserCheck}
         />
         <StatCard
-          label="Heures d'absence"
+          label={tx("screens.common.heuresDAbsence")}
           value={`${data.kpis.absenceHours.toFixed(1)} h`}
-          hint="Absences non excusées"
+          hint={tx("screens.owner.assiduite.presences.absencesNonExcusees")}
           icon={Clock}
           deltaPolarity="lower-is-better"
         />
         <StatCard
-          label="Appels effectués"
+          label={tx("screens.common.appelsEffectues")}
           value={formatPct(data.kpis.callRate)}
-          hint="Séances passées pointées"
+          hint={tx("screens.owner.assiduite.presences.seancesPasseesPointees")}
           icon={ClipboardCheck}
         />
         <StatCard
-          label="Occupation des salles"
+          label={tx("screens.owner.assiduite.presences.occupationDesSalles")}
           value={formatPct(data.kpis.roomOccupancyRate)}
-          hint={`Base ${data.openingHoursPerWeek} h ouvrables/semaine`}
+          hint={tx("screens.owner.assiduite.presences.baseHOuvrablesSemaine", { openingHoursPerWeek: data.openingHoursPerWeek })}
           icon={DoorOpen}
         />
         <StatCard
-          label="Heures planifiées"
+          label={tx("screens.owner.assiduite.presences.heuresPlanifiees")}
           value={`${data.kpis.plannedHours.toFixed(1)} h`}
-          hint="Par semaine, emploi du temps"
+          hint={tx("screens.owner.assiduite.presences.parSemaineEmploiDuTemps")}
           icon={CalendarClock}
         />
       </div>
@@ -352,7 +353,7 @@ export function Presences() {
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-red-600" aria-hidden />
-              ECUE obligatoires sans enseignant
+              {tx("screens.owner.assiduite.presences.ecueObligatoiresSansEnseignant")}
               <span className="text-sm font-normal text-muted-foreground">
                 — {data.unassignedEcue.length}
               </span>
@@ -360,8 +361,7 @@ export function Presences() {
           </CardHeader>
           <CardContent className="text-sm space-y-1">
             <p className="text-muted-foreground mb-2">
-              Ces sessions sont ouvertes aux inscriptions alors que l&apos;ECUE n&apos;a
-              personne pour l&apos;assurer.
+              {tx("screens.owner.assiduite.presences.cesSessionsSontOuvertesAuxInscriptions")}
             </p>
             <ul className="space-y-1">
               {data.unassignedEcue.slice(0, 10).map((u) => (
@@ -377,8 +377,7 @@ export function Presences() {
             </ul>
             {data.unassignedEcue.length > 10 ? (
               <p className="text-xs text-muted-foreground pt-1">
-                … et {data.unassignedEcue.length - 10} autre
-                {data.unassignedEcue.length - 10 > 1 ? "s" : ""}.
+                {txn("screens.owner.assiduite.presences.etAutre", { value: data.unassignedEcue.length - 10, value2: data.unassignedEcue.length - 10 > 1 ? "s" : "" })}
               </p>
             ) : null}
           </CardContent>
@@ -386,23 +385,23 @@ export function Presences() {
       ) : null}
 
       <HeatmapGrid
-        title="Assiduité par semaine et par filière"
-        subtitle="Taux de présence hebdomadaire. Une case vide signifie qu'aucun pointage n'a été saisi cette semaine-là."
+        title={tx("screens.owner.assiduite.presences.assiduiteParSemaineEtParFiliere")}
+        subtitle={tx("screens.owner.assiduite.presences.tauxDePresenceHebdomadaireUneCase")}
         rows={attendanceHeatmap.rows}
         cols={attendanceHeatmap.cols}
         cells={attendanceHeatmap.cells}
-        scaleLabel="Présence 0 → 100 %"
+        scaleLabel={tx("screens.owner.assiduite.presences.presence0100")}
       />
 
       <LineChartCard
-        title="Évolution du taux de présence"
-        subtitle="Toutes filières du périmètre confondues."
+        title={tx("screens.common.evolutionDuTauxDePresence")}
+        subtitle={tx("screens.owner.assiduite.presences.toutesFilieresDuPerimetreConfondues")}
         data={data.presenceTrend.map((t) => ({
           semaine: t.weekStart.slice(5),
           presence: t.presentRate,
         }))}
         categoryKey="semaine"
-        series={[{ key: "presence", label: "Présence", color: VIZ_SEQUENTIAL[2] }]}
+        series={[{ key: "presence", label: tx("screens.common.presence"), color: VIZ_SEQUENTIAL[2] }]}
         yDomain={[0, 100]}
         height={240}
         valueFormatter={(v) => formatPct(v)}
@@ -410,8 +409,8 @@ export function Presences() {
       />
 
       <HeatmapGrid
-        title="Occupation des salles"
-        subtitle="Part des salles actives occupées, par jour et par créneau. Source : emploi du temps planifié."
+        title={tx("screens.owner.assiduite.presences.occupationDesSalles")}
+        subtitle={tx("screens.owner.assiduite.presences.partDesSallesActivesOccupeesPar")}
         rows={JOURS}
         cols={HEURES}
         cells={occupancyHeatmap}
@@ -421,8 +420,8 @@ export function Presences() {
       <div className="grid gap-6 lg:grid-cols-2">
         <BarChartCard
           className="lg:col-span-2"
-          title="Étudiants les plus absents"
-          subtitle="Heures d'absence non excusées, cumulées sur la période."
+          title={tx("screens.owner.assiduite.presences.etudiantsLesPlusAbsents")}
+          subtitle={tx("screens.owner.assiduite.presences.heuresDAbsenceNonExcuseesCumulees")}
           data={data.topAbsentStudents.map((s) => ({
             etudiant: s.studentName,
             absences: s.absenceHours,
@@ -433,16 +432,16 @@ export function Presences() {
           stacked
           height={Math.max(220, data.topAbsentStudents.length * 26 + 60)}
           series={[
-            { key: "absences", label: "Absences", color: VIZ_STATUS.critical },
-            { key: "excusees", label: "Absences excusées", color: VIZ_STATUS.serious },
+            { key: "absences", label: tx("screens.common.absences"), color: VIZ_STATUS.critical },
+            { key: "excusees", label: tx("screens.owner.assiduite.presences.absencesExcusees"), color: VIZ_STATUS.serious },
           ]}
           valueFormatter={(v) => `${v.toFixed(1)} h`}
         />
 
         <BarChartCard
           className="lg:col-span-2"
-          title="Charge par enseignant"
-          subtitle="Heures hebdomadaires issues de l'emploi du temps planifié."
+          title={tx("screens.owner.assiduite.presences.chargeParEnseignant")}
+          subtitle={tx("screens.owner.assiduite.presences.heuresHebdomadairesIssuesDeLEmploi")}
           data={data.teacherLoad.map((t) => ({
             enseignant: t.teacherName,
             heures: t.weeklyHours,
@@ -450,35 +449,34 @@ export function Presences() {
           categoryKey="enseignant"
           orientation="horizontal"
           height={Math.max(220, data.teacherLoad.length * 26 + 60)}
-          series={[{ key: "heures", label: "Heures / semaine", color: VIZ_SEQUENTIAL[2] }]}
+          series={[{ key: "heures", label: tx("screens.owner.assiduite.presences.heuresSemaine"), color: VIZ_SEQUENTIAL[2] }]}
           valueFormatter={(v) => `${v.toFixed(1)} h`}
         />
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Enseignants</CardTitle>
+          <CardTitle className="text-base">{tx("screens.common.enseignants")}</CardTitle>
           <p className="text-xs text-muted-foreground font-normal">
-            Un enseignant peut exister sans compte de connexion : la colonne
-            « Compte » le signale.
+            {tx("screens.owner.assiduite.presences.unEnseignantPeutExisterSansCompte")}
           </p>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Enseignant</TableHead>
-                <TableHead className="text-right">Heures / semaine</TableHead>
+                <TableHead>{tx("screens.common.enseignant")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.assiduite.presences.heuresSemaine")}</TableHead>
                 <TableHead className="text-right">ECUE</TableHead>
-                <TableHead className="text-right">Filières</TableHead>
-                <TableHead className="text-right">Compte</TableHead>
+                <TableHead className="text-right">{tx("screens.common.filieres")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.compte")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.teacherLoad.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-muted-foreground text-sm">
-                    Aucun enseignant planifié sur ce périmètre.
+                    {tx("screens.owner.assiduite.presences.aucunEnseignantPlanifieSurCePerimetre")}
                   </TableCell>
                 </TableRow>
               ) : (
@@ -492,10 +490,10 @@ export function Presences() {
                     <TableCell className="text-right tabular-nums">{t.filiereCount}</TableCell>
                     <TableCell className="text-right">
                       {t.hasUserAccount ? (
-                        <span className="text-muted-foreground">Oui</span>
+                        <span className="text-muted-foreground">{tx("screens.common.oui")}</span>
                       ) : (
                         <span className="text-amber-700 dark:text-amber-400 font-medium">
-                          Aucun
+                          {tx("screens.common.aucun")}
                         </span>
                       )}
                     </TableCell>
@@ -509,28 +507,27 @@ export function Presences() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Salles sous-utilisées</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.assiduite.presences.sallesSousUtilisees")}</CardTitle>
           <p className="text-xs text-muted-foreground font-normal">
-            Triées par heures croissantes. Croiser la capacité et le taux permet de
-            repérer les grandes salles réservées pour de petits effectifs.
+            {tx("screens.owner.assiduite.presences.trieesParHeuresCroissantesCroiserLa")}
           </p>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Salle</TableHead>
-                <TableHead>Bâtiment</TableHead>
-                <TableHead className="text-right">Capacité</TableHead>
-                <TableHead className="text-right">Heures / semaine</TableHead>
-                <TableHead className="text-right">Taux</TableHead>
+                <TableHead>{tx("screens.common.salle")}</TableHead>
+                <TableHead>{tx("screens.common.batiment")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.capacite")}</TableHead>
+                <TableHead className="text-right">{tx("screens.owner.assiduite.presences.heuresSemaine")}</TableHead>
+                <TableHead className="text-right">{tx("screens.common.taux")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {data.roomUsage.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-muted-foreground text-sm">
-                    Aucune salle active.
+                    {tx("screens.owner.assiduite.presences.aucuneSalleActive")}
                   </TableCell>
                 </TableRow>
               ) : (

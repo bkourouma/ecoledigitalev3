@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@ecoledigitale/ui";
@@ -27,9 +28,9 @@ import { AntSelect } from "@/platform/ui/FormField";
 /* ========================= Libellés et formats ======================== */
 
 export const STATUT_LABELS: Record<SeanceStatut, string> = {
-  planifiee: "Planifiée",
-  realisee: "Réalisée",
-  annulee: "Annulée",
+  get planifiee() { return tx("screens.professionnel.admin.remuneration.seances.shared.planifiee"); },
+  get realisee() { return tx("screens.professionnel.admin.remuneration.seances.shared.realisee"); },
+  get annulee() { return tx("screens.common.annulee"); },
 };
 
 /**
@@ -170,18 +171,18 @@ export function AideStatuts() {
   const lignes: Array<{ statut: SeanceStatut; quoi: string; paie: string }> = [
     {
       statut: "planifiee",
-      quoi: "Le cours est au programme, on ne sait pas encore s'il a eu lieu. C'est la valeur par défaut à la création.",
-      paie: "Jamais payée en l'état, mais bien listée ici : c'est souvent le statut d'une séance dont l'appel vient d'être fait. Passez-la en « Réalisée » pour pouvoir la valider.",
+      quoi: tx("screens.professionnel.admin.remuneration.seances.shared.leCoursEstAuProgrammeOn"),
+      paie: tx("screens.professionnel.admin.remuneration.seances.shared.jamaisPayeeEnLEtatMais"),
     },
     {
       statut: "realisee",
-      quoi: "Le cours a bien eu lieu. C'est un constat pédagogique, pas un engagement de dépense.",
-      paie: "Nécessaire pour être payée, mais pas suffisant : il faut encore la valider.",
+      quoi: tx("screens.professionnel.admin.remuneration.seances.shared.leCoursABienEuLieu"),
+      paie: tx("screens.professionnel.admin.remuneration.seances.shared.necessairePourEtrePayeeMaisPas"),
     },
     {
       statut: "annulee",
-      quoi: "Le cours n'a pas eu lieu.",
-      paie: "Jamais payée. Le passage à « Annulée » est refusé si la séance est déjà dans un paiement approuvé ou payé.",
+      quoi: tx("screens.professionnel.admin.remuneration.seances.shared.leCoursNAPasEu"),
+      paie: tx("screens.professionnel.admin.remuneration.seances.shared.jamaisPayeeLePassageAAnnulee"),
     },
   ];
 
@@ -192,7 +193,7 @@ export function AideStatuts() {
         className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-medium text-foreground"
       >
         <HelpCircle className="h-4 w-4 text-indigo-400 shrink-0" />
-        Que signifient les statuts « Planifiée », « Réalisée » et « Annulée » ?
+        {tx("screens.professionnel.admin.remuneration.seances.shared.queSignifientLesStatutsPlanifieeRealisee")}
         <ChevronDown
           className={`h-4 w-4 text-muted-foreground ml-auto shrink-0 transition-transform ${
             ouvert ? "rotate-180" : ""
@@ -217,12 +218,10 @@ export function AideStatuts() {
           ))}
 
           <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
-            <p className="font-medium">Statut et validation sont deux choses distinctes.</p>
+            <p className="font-medium">{tx("screens.professionnel.admin.remuneration.seances.shared.statutEtValidationSontDeuxChoses")}</p>
             <p className="mt-1">
-              Une séance n'est payée que si elle est <strong>Réalisée</strong> ET{" "}
-              <strong>validée</strong>, avec un enseignant et une durée connue. Faire sortir une
-              séance de « Réalisée » <strong>efface sa validation</strong> : la remettre à
-              « Réalisée » ne la revalide pas, il faut la valider de nouveau.
+              {tx("screens.professionnel.admin.remuneration.seances.shared.uneSeanceNEstPayeeQue")} <strong>{tx("screens.professionnel.admin.remuneration.seances.shared.realisee")}</strong> ET{" "}
+              <strong>{tx("screens.professionnel.admin.remuneration.seances.shared.validee")}</strong>{tx("screens.professionnel.admin.remuneration.seances.shared.avecUnEnseignantEtUneDuree")} <strong>{tx("screens.professionnel.admin.remuneration.seances.shared.effaceSaValidation")}</strong> {tx("screens.professionnel.admin.remuneration.seances.shared.laRemettreARealiseeNeLa")}
             </p>
           </div>
         </div>
@@ -264,7 +263,7 @@ export function PaginationTableau({
   return (
     <div className="border-t border-border px-3 py-2 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <span>Afficher</span>
+        <span>{tx("screens.common.afficher")}</span>
         <AntSelect
           value={taillePage}
           onChange={(e) => onTaillePage(Number(e.target.value))}
@@ -276,11 +275,11 @@ export function PaginationTableau({
             </option>
           ))}
         </AntSelect>
-        <span>par page</span>
+        <span>{tx("screens.professionnel.admin.remuneration.seances.shared.parPage")}</span>
       </div>
 
       <div className="text-sm text-muted-foreground">
-        {total === 0 ? "Aucune séance" : `${premier}–${dernier} sur ${total}`}
+        {total === 0 ? tx("screens.professionnel.admin.remuneration.seances.shared.aucuneSeance") : tx("screens.professionnel.admin.remuneration.seances.shared.sur", { premier, dernier, total })}
       </div>
 
       <div className="flex items-center gap-1">
@@ -288,17 +287,17 @@ export function PaginationTableau({
           «
         </button>
         <button onClick={() => onPage(page - 1)} disabled={page === 0} className={bouton}>
-          Précédent
+          {tx("screens.common.precedent")}
         </button>
         <span className="px-2 text-sm text-muted-foreground">
-          Page {page + 1} / {nbPages}
+          {txn("screens.professionnel.admin.remuneration.seances.shared.page", { value: page + 1, nbPages })}
         </span>
         <button
           onClick={() => onPage(page + 1)}
           disabled={page + 1 >= nbPages}
           className={bouton}
         >
-          Suivant
+          {tx("screens.common.suivant")}
         </button>
         <button
           onClick={() => onPage(nbPages - 1)}

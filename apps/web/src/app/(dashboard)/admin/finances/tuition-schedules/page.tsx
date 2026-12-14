@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -70,16 +71,16 @@ export default function TuitionSchedulesPage() {
         setSelectedSchedule(result.data);
       } else {
         toast({ 
-          title: "Erreur", 
-          description: "Impossible de charger l'échéancier existant", 
+          title: tx("screens.common.erreur"), 
+          description: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.impossibleDeChargerLEcheancierExistant"), 
           variant: "destructive" as any 
         });
       }
     } catch (err) {
       console.error("Failed to load existing schedule:", err);
       toast({ 
-        title: "Erreur", 
-        description: "Impossible de charger l'échéancier existant", 
+        title: tx("screens.common.erreur"), 
+        description: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.impossibleDeChargerLEcheancierExistant"), 
         variant: "destructive" as any 
       });
     }
@@ -120,14 +121,14 @@ export default function TuitionSchedulesPage() {
     try {
       await deleteSchedule(scheduleId);
       toast({
-        title: "Echeancier supprime",
-        description: "La suppression a ete effectuee avec succes.",
+        title: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.echeancierSupprime"),
+        description: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.laSuppressionAEteEffectueeAvec"),
       });
     } catch (error) {
       console.error("Failed to delete schedule:", error);
       toast({
-        title: "Suppression impossible",
-        description: error instanceof Error ? error.message : "Une erreur est survenue pendant la suppression.",
+        title: tx("screens.common.suppressionImpossible"),
+        description: error instanceof Error ? error.message : tx("screens.gDashboard.admin.finances.tuitionSchedules.page.uneErreurEstSurvenuePendantLa"),
         variant: "destructive" as any,
       });
     }
@@ -148,10 +149,10 @@ export default function TuitionSchedulesPage() {
       const res = await generateInstallments({ scheduleId, overwriteExisting: false });
       const created = res?.data?.createdCount ?? 0;
       const updated = res?.data?.updatedCount ?? 0;
-      toast({ title: "Échéances générées", description: `${created} créées / ${updated} mises à jour` });
+      toast({ title: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.echeancesGenerees"), description: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.creeesMisesAJour", { created, updated }) });
     } catch (e) {
       console.error("Failed to generate installments", e);
-      toast({ title: "Échec de génération", description: "Veuillez réessayer.", variant: "destructive" as any });
+      toast({ title: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.echecDeGeneration"), description: tx("screens.gDashboard.admin.finances.tuitionSchedules.page.veuillezReessayer"), variant: "destructive" as any });
     } finally {
       setGeneratingFor(null);
     }
@@ -168,15 +169,15 @@ export default function TuitionSchedulesPage() {
       >
         <div>
           <h1 className="font-bold text-white whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Échéanciers de Paiement
+            {tx("screens.common.echeanciersDePaiement")}
           </h1>
           <p className="font-normal text-white whitespace-nowrap text-sm md:text-base">
-            Gérez les échéanciers de paiement pour les frais de scolarité
+            {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.gerezLesEcheanciersDePaiementPour")}
           </p>
         </div>
         <Button onClick={() => router.push("/admin/finances/tuition-schedules/new")}>
           <Plus className="h-4 w-4 mr-2" />
-          Créer un Échéancier
+          {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.creerUnEcheancier")}
         </Button>
       </motion.div>
 
@@ -191,7 +192,7 @@ export default function TuitionSchedulesPage() {
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
             <Input
-              placeholder="Rechercher par nom, année académique ou cycle..."
+              placeholder={tx("screens.gDashboard.admin.finances.tuitionSchedules.page.rechercherParNomAnneeAcademiqueOu")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600"
@@ -200,12 +201,12 @@ export default function TuitionSchedulesPage() {
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-full md:w-48">
-            <SelectValue placeholder="Statut" />
+            <SelectValue placeholder={tx("screens.common.statut")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tous les statuts</SelectItem>
-            <SelectItem value="active">Actif</SelectItem>
-            <SelectItem value="inactive">Inactif</SelectItem>
+            <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+            <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+            <SelectItem value="inactive">{tx("screens.common.inactif")}</SelectItem>
           </SelectContent>
         </Select>
       </motion.div>
@@ -222,7 +223,7 @@ export default function TuitionSchedulesPage() {
             <CardContent className="text-center py-12">
               <div className="flex items-center justify-center space-x-2 text-gray-700 dark:text-gray-300">
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 dark:border-blue-400 border-t-transparent" />
-                <span>Chargement des échéanciers...</span>
+                <span>{tx("screens.gDashboard.admin.finances.tuitionSchedules.page.chargementDesEcheanciers")}</span>
               </div>
             </CardContent>
           </Card>
@@ -230,9 +231,9 @@ export default function TuitionSchedulesPage() {
           <Card>
             <CardContent className="text-center py-12">
               <AlertTriangle className="h-12 w-12 mx-auto mb-4 text-red-500 dark:text-red-400" />
-              <p className="text-red-600 dark:text-red-400 mb-4 font-medium">Erreur lors du chargement: {error}</p>
+              <p className="text-red-600 dark:text-red-400 mb-4 font-medium">{txn("screens.common.erreurLorsDuChargement", { error })}</p>
               <Button onClick={refetch} variant="outline">
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </CardContent>
           </Card>
@@ -240,10 +241,10 @@ export default function TuitionSchedulesPage() {
           <Card>
             <CardContent className="text-center py-12">
               <Calendar className="h-12 w-12 mx-auto mb-4 text-gray-400 dark:text-gray-500" />
-              <p className="text-gray-600 dark:text-gray-400 mb-4">Aucun échéancier trouvé</p>
+              <p className="text-gray-600 dark:text-gray-400 mb-4">{tx("screens.gDashboard.admin.finances.tuitionSchedules.page.aucunEcheancierTrouve")}</p>
               <Button onClick={() => router.push("/admin/finances/tuition-schedules/new")}>
                 <Plus className="h-4 w-4 mr-2" />
-                Créer le premier échéancier
+                {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.creerLePremierEcheancier")}
               </Button>
             </CardContent>
           </Card>
@@ -272,24 +273,24 @@ export default function TuitionSchedulesPage() {
                             {schedule.isActive ? (
                               <>
                                 <CheckCircle2 className="h-3 w-3 mr-1" />
-                                Actif
+                                {tx("screens.common.actif")}
                               </>
                             ) : (
                               <>
                                 <Clock className="h-3 w-3 mr-1" />
-                                Inactif
+                                {tx("screens.common.inactif")}
                               </>
                             )}
                           </Badge>
                         </CardTitle>
                         <CardDescription className="flex items-center gap-4 mt-2 text-gray-700 dark:text-gray-200">
-                          <span className="font-medium">Année: <span className="font-normal">{schedule.academicYearName || "Non définie"}</span></span>
+                          <span className="font-medium">{tx("screens.common.annee")} <span className="font-normal">{schedule.academicYearName || tx("screens.common.nonDefinie")}</span></span>
                           <span className="text-gray-400 dark:text-gray-500">•</span>
-                          <span className="font-medium">Cycle: <span className="font-normal">{schedule.cycleName || "Tous les cycles"}</span></span>
+                          <span className="font-medium">{tx("screens.common.cycle2")} <span className="font-normal">{schedule.cycleName || tx("screens.common.tousLesCycles")}</span></span>
                           <span className="text-gray-400 dark:text-gray-500">•</span>
                           <span className="flex items-center gap-1 font-medium">
                             <Users className="h-4 w-4" />
-                            <span className="font-normal">{schedule.studentsCount || 0} étudiants</span>
+                            <span className="font-normal">{txn("screens.common.etudiants2", { value: schedule.studentsCount || 0 })}</span>
                           </span>
                         </CardDescription>
                       </div>
@@ -310,12 +311,12 @@ export default function TuitionSchedulesPage() {
                           {generatingFor === schedule.id ? (
                             <>
                               <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent mr-1" />
-                              Génération...
+                              {tx("screens.common.generation")}
                             </>
                           ) : (
                             <>
                               <Settings className="h-4 w-4 mr-1" />
-                              Générer les Échéances
+                              {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.genererLesEcheances")}
                             </>
                           )}
                         </Button>
@@ -333,7 +334,7 @@ export default function TuitionSchedulesPage() {
                   <CardContent>
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-semibold mb-3 text-gray-900 dark:text-gray-100 text-base">Échéances de Paiement</h4>
+                        <h4 className="font-semibold mb-3 text-gray-900 dark:text-gray-100 text-base">{tx("screens.gDashboard.admin.finances.tuitionSchedules.page.echeancesDePaiement")}</h4>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           {schedule.installments.map((installment, idx) => (
                             <div
@@ -361,7 +362,7 @@ export default function TuitionSchedulesPage() {
                         <Alert>
                           <AlertTriangle className="h-4 w-4" />
                           <AlertDescription>
-                            Cet échéancier est inactif et ne sera pas appliqué aux nouveaux étudiants.
+                            {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.cetEcheancierEstInactifEtNe")}
                           </AlertDescription>
                         </Alert>
                       )}
@@ -379,9 +380,9 @@ export default function TuitionSchedulesPage() {
         <Dialog open={!!selectedSchedule} onOpenChange={() => setSelectedSchedule(null)}>
           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Modifier l'Échéancier</DialogTitle>
+              <DialogTitle>{tx("screens.gDashboard.admin.finances.tuitionSchedules.page.modifierLEcheancier")}</DialogTitle>
               <DialogDescription>
-                Modifiez les paramètres de l'échéancier de paiement
+                {tx("screens.gDashboard.admin.finances.tuitionSchedules.page.modifiezLesParametresDeLEcheancier")}
               </DialogDescription>
             </DialogHeader>
             <CreateScheduleForm

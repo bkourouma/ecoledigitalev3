@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
@@ -43,7 +44,7 @@ export function useAdminMenuCatalog() {
     queryKey: ["admin-menu-catalog", tenantId],
     queryFn: async () => {
       const res = await fetch(`${BASE}/menus/catalog`, { headers: createApiHeaders(session) });
-      if (!res.ok) await readError(res, "Impossible de charger le catalogue des menus");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.impossibleDeChargerLeCatalogueDes"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",
@@ -59,7 +60,7 @@ export function useAdminRoles() {
     queryKey: ["admin-roles", tenantId],
     queryFn: async () => {
       const res = await fetch(`${BASE}/roles`, { headers: createApiHeaders(session) });
-      if (!res.ok) await readError(res, "Impossible de charger les rôles");
+      if (!res.ok) await readError(res, tx("screens.common.impossibleDeChargerLesRoles"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",
@@ -79,7 +80,7 @@ export function useCreateAdminRole() {
         headers: createApiHeaders(session),
         body: JSON.stringify(input),
       });
-      if (!res.ok) await readError(res, "Création du rôle impossible");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.creationDuRoleImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -104,7 +105,7 @@ export function useUpdateAdminRole() {
         headers: createApiHeaders(session),
         body: JSON.stringify(patch),
       });
-      if (!res.ok) await readError(res, "Mise à jour du rôle impossible");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.miseAJourDuRoleImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -125,7 +126,7 @@ export function useDeleteAdminRole() {
         method: "DELETE",
         headers: createApiHeaders(session),
       });
-      if (!res.ok) await readError(res, "Suppression impossible");
+      if (!res.ok) await readError(res, tx("screens.common.suppressionImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -142,7 +143,7 @@ export function useAdminManagedUsers() {
     queryKey: ["admin-managed-users", tenantId],
     queryFn: async () => {
       const res = await fetch(`${BASE}/users`, { headers: createApiHeaders(session) });
-      if (!res.ok) await readError(res, "Impossible de charger les utilisateurs");
+      if (!res.ok) await readError(res, tx("screens.common.impossibleDeChargerLesUtilisateurs"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",
@@ -166,7 +167,7 @@ export function useCreateAdminUser() {
         headers: createApiHeaders(session),
         body: JSON.stringify(input),
       });
-      if (!res.ok) await readError(res, "Création de l'utilisateur impossible");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.creationDeLUtilisateurImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -188,7 +189,7 @@ export function useSetUserAdminRole() {
         headers: createApiHeaders(session),
         body: JSON.stringify({ adminRoleId }),
       });
-      if (!res.ok) await readError(res, "Affectation du rôle impossible");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.affectationDuRoleImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -206,7 +207,7 @@ export function useRoleMenus() {
     queryKey: ["role-menus", tenantId],
     queryFn: async () => {
       const res = await fetch(`${BASE}/role-menus`, { headers: createApiHeaders(session) });
-      if (!res.ok) await readError(res, "Impossible de charger les menus des rôles");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.impossibleDeChargerLesMenusDes"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",
@@ -226,7 +227,7 @@ export function useSaveRoleMenus() {
         headers: createApiHeaders(session),
         body: JSON.stringify({ allowedMenuKeys }),
       });
-      if (!res.ok) await readError(res, "Enregistrement des menus impossible");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.enregistrementDesMenusImpossible"));
       return res.json();
     },
     onSuccess: async () => {
@@ -251,7 +252,7 @@ export function useAdminMenuAccess() {
     queryKey: ["admin-my-menus", tenantId],
     queryFn: async () => {
       const res = await fetch(`${BASE}/me/menus`, { headers: createApiHeaders(session) });
-      if (!res.ok) await readError(res, "Impossible de charger vos permissions");
+      if (!res.ok) await readError(res, tx("screens.lib.hooks.useAdminRoles.impossibleDeChargerVosPermissions"));
       return res.json();
     },
     enabled: !!session && tenantId !== "no-tenant",

@@ -1,5 +1,6 @@
 'use client';
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -49,15 +50,15 @@ export function GradesByCourse({
   // Get grade badge color
   const getGradeBadge = (percentage: number) => {
     if (percentage >= 90) {
-      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">Excellent</Badge>;
+      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">{tx("screens.common.excellent")}</Badge>;
     } else if (percentage >= 80) {
-      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">Très bien</Badge>;
+      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">{tx("screens.common.tresBien")}</Badge>;
     } else if (percentage >= 70) {
-      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">Bien</Badge>;
+      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">{tx("screens.common.bien")}</Badge>;
     } else if (percentage >= 60) {
-      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">Assez bien</Badge>;
+      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">{tx("screens.common.assezBien")}</Badge>;
     } else {
-      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">Insuffisant</Badge>;
+      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">{tx("screens.common.insuffisant")}</Badge>;
     }
   };
 
@@ -65,25 +66,25 @@ export function GradesByCourse({
   const getCourseAverageBadge = (average: number) => {
     const percentage = (average / 20) * 100;
     if (percentage >= 90) {
-      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">Excellent</Badge>;
+      return <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-200">{tx("screens.common.excellent")}</Badge>;
     } else if (percentage >= 80) {
-      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">Très bien</Badge>;
+      return <Badge variant="outline" className="border-sky-500/40 bg-sky-500/15 text-sky-200">{tx("screens.common.tresBien")}</Badge>;
     } else if (percentage >= 70) {
-      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">Bien</Badge>;
+      return <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-200">{tx("screens.common.bien")}</Badge>;
     } else if (percentage >= 60) {
-      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">Assez bien</Badge>;
+      return <Badge variant="outline" className="border-orange-500/40 bg-orange-500/15 text-orange-200">{tx("screens.common.assezBien")}</Badge>;
     } else {
-      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">Insuffisant</Badge>;
+      return <Badge variant="outline" className="border-red-500/40 bg-red-500/15 text-red-200">{tx("screens.common.insuffisant")}</Badge>;
     }
   };
 
   // Loading state with skeleton
   if (isLoading) {
     return (
-      <Card aria-label="Chargement des notes par cours">
+      <Card aria-label={tx("screens.parent.components.grades.gradesByCourse.chargementDesNotesParCours")}>
         <CardHeader>
-          <CardTitle>Notes par cours</CardTitle>
-          <CardDescription>Chargement des notes...</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradesByCourse.notesParCours")}</CardTitle>
+          <CardDescription>{tx("screens.common.chargementDesNotes")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
@@ -125,20 +126,20 @@ export function GradesByCourse({
     return (
       <Card role="alert" aria-live="polite">
         <CardHeader>
-          <CardTitle>Notes par cours</CardTitle>
-          <CardDescription>Erreur lors du chargement des notes</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradesByCourse.notesParCours")}</CardTitle>
+          <CardDescription>{tx("screens.common.erreurLorsDuChargementDesNotes")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto mb-4 h-12 w-12 text-destructive" aria-hidden="true" />
-            <p className="mb-2 text-lg font-semibold text-destructive">Erreur lors du chargement des notes</p>
-            <p className="mb-4 text-sm text-muted-foreground">{error.message || 'Une erreur est survenue lors du chargement des notes.'}</p>
+            <p className="mb-2 text-lg font-semibold text-destructive">{tx("screens.common.erreurLorsDuChargementDesNotes")}</p>
+            <p className="mb-4 text-sm text-muted-foreground">{error.message || tx("screens.common.uneErreurEstSurvenueLorsDu")}</p>
             <Button
               onClick={() => window.location.reload()}
               variant="outline"
-              aria-label="Réessayer de charger les notes"
+              aria-label={tx("screens.common.reessayerDeChargerLesNotes")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -151,13 +152,13 @@ export function GradesByCourse({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Notes par cours</CardTitle>
-          <CardDescription>Aucune note disponible</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradesByCourse.notesParCours")}</CardTitle>
+          <CardDescription>{tx("screens.common.aucuneNoteDisponible")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
             <BookOpen className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-            <p>Aucune note n'est disponible pour le moment.</p>
+            <p>{tx("screens.parent.components.grades.gradesByCourse.aucuneNoteNEstDisponiblePour")}</p>
           </div>
         </CardContent>
       </Card>
@@ -167,24 +168,24 @@ export function GradesByCourse({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Notes par cours</CardTitle>
-        <CardDescription>Vue des notes organisées par cours</CardDescription>
+        <CardTitle>{tx("screens.parent.components.grades.gradesByCourse.notesParCours")}</CardTitle>
+        <CardDescription>{tx("screens.parent.components.grades.gradesByCourse.vueDesNotesOrganiseesParCours")}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* Filters */}
         {children && children.length > 0 && (
           <div className="mb-6">
             <div className="space-y-2">
-              <Label htmlFor="child-filter">Enfant</Label>
+              <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
               <Select
                 value={selectedChildId || 'all'}
                 onValueChange={handleChildChange}
               >
                 <SelectTrigger id="child-filter">
-                  <SelectValue placeholder="Tous les enfants" />
+                  <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les enfants</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                   {children.map((child, index) => (
                     <SelectItem key={`grades-by-course-child-${index}`} value={child.id}>
                       {child.name}
@@ -226,7 +227,7 @@ export function GradesByCourse({
                     </div>
                     {getCourseAverageBadge(course.courseAverage)}
                     <div className="mt-1 text-sm text-muted-foreground">
-                      {course.totalGraded} {course.totalGraded === 1 ? 'note' : 'notes'}
+                      {course.totalGraded} {course.totalGraded === 1 ? tx("screens.common.note") : tx("screens.common.notes2")}
                     </div>
                   </div>
                 </div>
@@ -235,7 +236,7 @@ export function GradesByCourse({
                 {/* Assignment Grades */}
                 {course.assignmentGrades.length > 0 ? (
                   <div className="space-y-3">
-                    <h4 className="mb-3 text-sm font-semibold text-foreground">Notes des devoirs</h4>
+                    <h4 className="mb-3 text-sm font-semibold text-foreground">{tx("screens.parent.components.grades.gradesByCourse.notesDesDevoirs")}</h4>
                     {course.assignmentGrades.map((assignmentGrade, index) => (
                       <div
                         key={`assignment-grade-${index}`}
@@ -248,7 +249,7 @@ export function GradesByCourse({
                           </div>
                           {assignmentGrade.gradedAt && (
                             <div className="text-xs text-muted-foreground">
-                              Noté le {formatDate(assignmentGrade.gradedAt)}
+                              {txn("screens.common.noteLe", { gradedAt: formatDate(assignmentGrade.gradedAt) })}
                             </div>
                           )}
                         </div>
@@ -265,7 +266,7 @@ export function GradesByCourse({
                   </div>
                 ) : (
                   <div className="py-4 text-center text-sm text-muted-foreground">
-                    Aucune note disponible pour ce cours.
+                    {tx("screens.parent.components.grades.gradesByCourse.aucuneNoteDisponiblePourCeCours")}
                   </div>
                 )}
               </CardContent>

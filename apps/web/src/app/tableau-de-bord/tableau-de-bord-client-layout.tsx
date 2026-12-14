@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -37,7 +38,7 @@ export default function TableauDeBordLayout({ children }: { children: React.Reac
   if (status === "loading" || !session || !allowed) {
     return (
       <div className="flex min-h-screen items-center justify-center text-muted-foreground">
-        Chargement…
+        {tx("screens.common.chargement")}
       </div>
     );
   }

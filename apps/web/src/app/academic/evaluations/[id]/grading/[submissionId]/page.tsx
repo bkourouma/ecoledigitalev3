@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { Card, CardContent, CardHeader, CardTitle, Button, Input, Label, Textarea, Badge } from "@ecoledigitale/ui";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ArrowLeft, Save, CheckCircle, XCircle, User, Clock, FileText, Download } from "lucide-react";
@@ -56,7 +57,7 @@ export default function GradeSubmissionPage() {
         submissionId,
       });
     } catch (error) {
-      alert('Erreur lors de la correction automatique: ' + String(error));
+      alert(tx("screens.common.erreurLorsDeLaCorrectionAutomatique", { error: String(error) }));
     }
   };
 
@@ -72,7 +73,7 @@ export default function GradeSubmissionPage() {
       });
       router.push(`/academic/evaluations/${assignmentId}/grading`);
     } catch (error) {
-      alert('Erreur lors de la sauvegarde: ' + String(error));
+      alert(tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.erreurLorsDeLaSauvegarde", { error: String(error) }));
     }
   };
 
@@ -131,11 +132,11 @@ export default function GradeSubmissionPage() {
           <Link href={`/academic/evaluations/${assignmentId}/grading`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Chargement...</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.common.chargement2")}</h2>
           </div>
         </div>
       </div>
@@ -149,20 +150,20 @@ export default function GradeSubmissionPage() {
           <Link href={`/academic/evaluations/${assignmentId}/grading`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Soumission indisponible</h2>
+            <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.soumissionIndisponible")}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Impossible de charger les d&eacute;tails de cette copie pour le moment.
+              {tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.impossibleDeChargerLesDetailsDe")}
             </p>
           </div>
         </div>
 
         <Alert variant="destructive">
           <AlertDescription>
-            {errorMessage || "Les donn&eacute;es de la soumission sont introuvables ou incompl&egrave;tes."}
+            {errorMessage || tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.lesDonnEacuteEsDeLa")}
           </AlertDescription>
         </Alert>
       </div>
@@ -181,11 +182,11 @@ export default function GradeSubmissionPage() {
           <Link href={`/academic/evaluations/${assignmentId}/grading`}>
             <Button variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
           </Link>
           <div>
-            <h2 className="whitespace-nowrap font-bold leading-tight text-2xl md:text-3xl">Correction - {submission.student_name}</h2>
+            <h2 className="whitespace-nowrap font-bold leading-tight text-2xl md:text-3xl">{txn("screens.academic.evaluations.pId.grading.pSubmissionId.page.correction", { student_name: submission.student_name })}</h2>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
               {assignment.title}
             </p>
@@ -199,7 +200,7 @@ export default function GradeSubmissionPage() {
               disabled={autoGradeMutation.isPending}
             >
               <CheckCircle className="h-4 w-4 mr-2" />
-              Correction auto
+              {tx("screens.common.correctionAuto")}
             </Button>
           )}
           <Button 
@@ -207,7 +208,7 @@ export default function GradeSubmissionPage() {
             disabled={gradeSubmissionMutation.isPending}
           >
             <Save className="h-4 w-4 mr-2" />
-            Sauvegarder
+            {tx("screens.common.sauvegarder")}
           </Button>
         </div>
       </div>
@@ -217,13 +218,13 @@ export default function GradeSubmissionPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <User className="h-4 w-4" />
-            Informations étudiant
+            {tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.informationsEtudiant")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-sm font-medium">Nom</p>
+              <p className="text-sm font-medium">{tx("screens.common.nom2")}</p>
               <p className="text-sm text-muted-foreground">{submission.student_name}</p>
             </div>
             <div>
@@ -231,11 +232,11 @@ export default function GradeSubmissionPage() {
               <p className="text-sm text-muted-foreground">{submission.student_email}</p>
             </div>
             <div>
-              <p className="text-sm font-medium">Numéro étudiant</p>
+              <p className="text-sm font-medium">{tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.numeroEtudiant")}</p>
               <p className="text-sm text-muted-foreground">{submission.student_number}</p>
             </div>
             <div>
-              <p className="text-sm font-medium">Tentative</p>
+              <p className="text-sm font-medium">{tx("screens.common.tentative")}</p>
               <p className="text-sm text-muted-foreground">{submission.attempt_number}</p>
             </div>
           </div>
@@ -247,27 +248,27 @@ export default function GradeSubmissionPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-4 w-4" />
-            Informations de soumission
+            {tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.informationsDeSoumission")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-sm font-medium">Statut</p>
+              <p className="text-sm font-medium">{tx("screens.common.statut")}</p>
               <Badge variant={submission.status === 'graded' ? 'default' : 'secondary'}>
-                {submission.status === 'graded' ? 'Corrigé' : 
-                 submission.status === 'submitted' ? 'Soumis' : 'En cours'}
+                {submission.status === 'graded' ? tx("screens.common.corrige") : 
+                 submission.status === 'submitted' ? tx("screens.common.soumis") : tx("screens.common.enCours")}
               </Badge>
             </div>
             <div>
-              <p className="text-sm font-medium">Date de soumission</p>
+              <p className="text-sm font-medium">{tx("screens.common.dateDeSoumission")}</p>
               <p className="text-sm text-muted-foreground">
                 {submission.submitted_at && format(new Date(submission.submitted_at), "PPP à HH:mm", { locale: fr })}
               </p>
             </div>
             {isEvaluation && (
               <div>
-                <p className="text-sm font-medium">Temps passé</p>
+                <p className="text-sm font-medium">{tx("screens.common.tempsPasse")}</p>
                 <p className="text-sm text-muted-foreground">
                   {formatTime(submission.time_spent_seconds)}
                 </p>
@@ -275,8 +276,8 @@ export default function GradeSubmissionPage() {
             )}
             {submission.is_late && (
               <div>
-                <p className="text-sm font-medium">Retard</p>
-                <Badge variant="destructive">En retard</Badge>
+                <p className="text-sm font-medium">{tx("screens.common.retard")}</p>
+                <Badge variant="destructive">{tx("screens.common.enRetard2")}</Badge>
               </div>
             )}
           </div>
@@ -289,7 +290,7 @@ export default function GradeSubmissionPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
-              Fichier soumis
+              {tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.fichierSoumis")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -319,7 +320,7 @@ export default function GradeSubmissionPage() {
                     });
 
                     if (!response.ok) {
-                      throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+                      throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
                     }
 
                     // Create blob and download
@@ -334,12 +335,12 @@ export default function GradeSubmissionPage() {
                     window.URL.revokeObjectURL(url);
                   } catch (error) {
                     console.error('Erreur lors du téléchargement:', error);
-                    alert(`Erreur lors du téléchargement: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+                    alert(tx("screens.common.erreurLorsDuTelechargement2", { value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
                   }
                 }}
               >
                 <Download className="h-4 w-4 mr-2" />
-                Télécharger
+                {tx("screens.common.telecharger")}
               </Button>
             </div>
           </CardContent>
@@ -350,7 +351,7 @@ export default function GradeSubmissionPage() {
       {isEvaluation && questions.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Réponses aux questions</CardTitle>
+            <CardTitle>{tx("screens.common.reponsesAuxQuestions")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
@@ -364,7 +365,7 @@ export default function GradeSubmissionPage() {
                   <div key={question.id} className="border rounded-lg p-4">
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">Question {index + 1}</span>
+                        <span className="font-medium">{txn("screens.common.question", { value: index + 1 })}</span>
                         {isCorrect ? (
                           <CheckCircle className="h-4 w-4 text-green-600" />
                         ) : (
@@ -372,7 +373,7 @@ export default function GradeSubmissionPage() {
                         )}
                       </div>
                       <span className="text-sm text-muted-foreground">
-                        {question.points} point{question.points > 1 ? 's' : ''}
+                        {txn("screens.common.point", { points: question.points, value: question.points > 1 ? 's' : '' })}
                       </span>
                     </div>
 
@@ -411,7 +412,7 @@ export default function GradeSubmissionPage() {
                                 </span>
                                 {isUserAnswer && (
                                   <Badge variant="outline" className="ml-auto">
-                                    Réponse étudiant
+                                    {tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.reponseEtudiant")}
                                   </Badge>
                                 )}
                               </div>
@@ -425,13 +426,13 @@ export default function GradeSubmissionPage() {
                     {(question.type === 'short_text' || question.type === 'fill_blank') && (
                       <div className="space-y-2">
                         <div>
-                          <p className="text-sm font-medium">Réponse de l'étudiant:</p>
+                          <p className="text-sm font-medium">{tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.reponseDeLEtudiant")}</p>
                           <div className="bg-gray-50 p-2 rounded border">
-                            {answer || <span className="text-muted-foreground">Aucune réponse</span>}
+                            {answer || <span className="text-muted-foreground">{tx("screens.common.aucuneReponse")}</span>}
                           </div>
                         </div>
                         <div>
-                          <p className="text-sm font-medium">Réponse attendue:</p>
+                          <p className="text-sm font-medium">{tx("screens.common.reponseAttendue")}</p>
                           <div className="bg-green-50 p-2 rounded border border-green-200">
                             {String(question.correct_answer)}
                           </div>
@@ -449,7 +450,7 @@ export default function GradeSubmissionPage() {
       {/* Grading */}
       <Card>
         <CardHeader>
-          <CardTitle>Notation et commentaires</CardTitle>
+          <CardTitle>{tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.notationEtCommentaires")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Current scores */}
@@ -458,14 +459,14 @@ export default function GradeSubmissionPage() {
               <CheckCircle className="h-4 w-4" />
               <AlertDescription>
                 {submission.auto_score !== null && (
-                  <span>Note automatique: {submission.auto_score}/20</span>
+                  <span>{txn("screens.academic.evaluations.pId.grading.pSubmissionId.page.noteAutomatique20", { auto_score: submission.auto_score })}</span>
                 )}
                 {submission.auto_score !== null && submission.manual_score !== null && " • "}
                 {submission.manual_score !== null && (
-                  <span>Note manuelle: {submission.manual_score}/20</span>
+                  <span>{txn("screens.academic.evaluations.pId.grading.pSubmissionId.page.noteManuelle20", { manual_score: submission.manual_score })}</span>
                 )}
                 {submission.final_score !== null && (
-                  <span> • Note finale: {submission.final_score}/20</span>
+                  <span> {txn("screens.academic.evaluations.pId.grading.pSubmissionId.page.noteFinale20", { final_score: submission.final_score })}</span>
                 )}
               </AlertDescription>
             </Alert>
@@ -473,7 +474,7 @@ export default function GradeSubmissionPage() {
 
           {/* Manual score input */}
           <div className="space-y-2">
-            <Label htmlFor="manual_score">Note manuelle (sur 20)</Label>
+            <Label htmlFor="manual_score">{tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.noteManuelleSur20")}</Label>
             <Input
               id="manual_score"
               type="number"
@@ -482,19 +483,19 @@ export default function GradeSubmissionPage() {
               step="0.5"
               value={manualScore}
               onChange={(e) => setManualScore(e.target.value === "" ? "" : parseFloat(e.target.value))}
-              placeholder="Saisissez la note..."
+              placeholder={tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.saisissezLaNote")}
               className="w-32"
             />
           </div>
 
           {/* Feedback */}
           <div className="space-y-2">
-            <Label htmlFor="feedback">Commentaires</Label>
+            <Label htmlFor="feedback">{tx("screens.common.commentaires")}</Label>
             <Textarea
               id="feedback"
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
-              placeholder="Ajoutez vos commentaires pour l'étudiant..."
+              placeholder={tx("screens.academic.evaluations.pId.grading.pSubmissionId.page.ajoutezVosCommentairesPourLEtudiant")}
               rows={4}
             />
           </div>
@@ -502,7 +503,7 @@ export default function GradeSubmissionPage() {
           {/* Grading info */}
           {submission.graded_at && (
             <div className="text-sm text-muted-foreground">
-              Dernière correction: {format(new Date(submission.graded_at), "PPP à HH:mm", { locale: fr })}
+              {txn("screens.academic.evaluations.pId.grading.pSubmissionId.page.derniereCorrection", { format: format(new Date(submission.graded_at), "PPP à HH:mm", { locale: fr }) })}
             </div>
           )}
         </CardContent>

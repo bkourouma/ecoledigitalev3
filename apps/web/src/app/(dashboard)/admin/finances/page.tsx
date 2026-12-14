@@ -1,5 +1,6 @@
 "use client";
 
+import { tx as i18nTx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -64,7 +65,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 const formatMonth = (monthStr: string): string => {
   if (!monthStr) return '';
   const [year, month] = monthStr.split('-');
-  const monthNames = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+  const monthNames = [i18nTx("screens.common.jan"), i18nTx("screens.common.fev"), i18nTx("screens.common.mar"), i18nTx("screens.common.avr"), i18nTx("screens.common.mai"), i18nTx("screens.common.juin"), i18nTx("screens.common.juil"), i18nTx("screens.common.aou"), i18nTx("screens.common.sep"), i18nTx("screens.common.oct"), i18nTx("screens.common.nov"), i18nTx("screens.common.dec")];
   return monthNames[parseInt(month) - 1] || month;
 };
 
@@ -207,9 +208,9 @@ export default function AdminFinancesPage() {
         className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3"
       >
         <div>
-          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">Gestion Financière</h1>
+          <h1 className="font-bold text-gray-900 whitespace-nowrap text-2xl leading-tight md:text-3xl">{i18nTx("screens.common.gestionFinanciere")}</h1>
           <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-            Tableau de bord des paiements étudiants et revenus
+            {i18nTx("screens.gDashboard.admin.finances.page.tableauDeBordDesPaiementsEtudiants")}
           </p>
         </div>
         <div className="flex gap-3">
@@ -218,20 +219,20 @@ export default function AdminFinancesPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="current_year">Année en cours</SelectItem>
-              <SelectItem value="last_year">Année précédente</SelectItem>
-              <SelectItem value="current_month">Mois en cours</SelectItem>
-              <SelectItem value="last_month">Mois précédent</SelectItem>
+              <SelectItem value="current_year">{i18nTx("screens.common.anneeEnCours")}</SelectItem>
+              <SelectItem value="last_year">{i18nTx("screens.common.anneePrecedente")}</SelectItem>
+              <SelectItem value="current_month">{i18nTx("screens.common.moisEnCours")}</SelectItem>
+              <SelectItem value="last_month">{i18nTx("screens.gDashboard.admin.finances.page.moisPrecedent")}</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
-            Exporter
+            {i18nTx("screens.common.exporter")}
           </Button>
           <Link href="/admin/finances/tuition-schedules">
             <Button size="sm">
               <Plus className="h-4 w-4 mr-2" />
-              Gérer Échéanciers
+              {i18nTx("screens.gDashboard.admin.finances.page.gererEcheanciers")}
             </Button>
           </Link>
         </div>
@@ -242,7 +243,7 @@ export default function AdminFinancesPage() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>
-            Erreur lors du chargement des données: {dashboardError instanceof Error ? dashboardError.message : 'Erreur inconnue'}
+            {i18nTx("screens.common.erreurLorsDuChargementDesDonnees")} {dashboardError instanceof Error ? dashboardError.message : i18nTx("screens.common.erreurInconnue")}
           </AlertDescription>
         </Alert>
       )}
@@ -258,7 +259,7 @@ export default function AdminFinancesPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Étudiants</p>
+                <p className="text-sm font-medium text-muted-foreground">{i18nTx("screens.common.etudiants")}</p>
                 {isLoading ? (
                   <Loader2 className="h-6 w-6 animate-spin text-gray-400 mt-2" />
                 ) : (
@@ -278,7 +279,7 @@ export default function AdminFinancesPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Revenus Totaux</p>
+                <p className="text-sm font-medium text-muted-foreground">{i18nTx("screens.common.revenusTotaux")}</p>
                 {isLoading ? (
                   <Loader2 className="h-6 w-6 animate-spin text-gray-400 mt-2" />
                 ) : (
@@ -298,7 +299,7 @@ export default function AdminFinancesPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">En Attente</p>
+                <p className="text-sm font-medium text-muted-foreground">{i18nTx("screens.common.enAttente")}</p>
                 {isLoading ? (
                   <Loader2 className="h-6 w-6 animate-spin text-gray-400 mt-2" />
                 ) : (
@@ -318,7 +319,7 @@ export default function AdminFinancesPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">En Retard</p>
+                <p className="text-sm font-medium text-muted-foreground">{i18nTx("screens.common.enRetard")}</p>
                 {isLoading ? (
                   <Loader2 className="h-6 w-6 animate-spin text-gray-400 mt-2" />
                 ) : (
@@ -343,10 +344,10 @@ export default function AdminFinancesPage() {
       >
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="overview">Vue d'ensemble</TabsTrigger>
-            <TabsTrigger value="analytics">Analyses</TabsTrigger>
-            <TabsTrigger value="transactions">Transactions</TabsTrigger>
-            <TabsTrigger value="reports">Rapports</TabsTrigger>
+            <TabsTrigger value="overview">{i18nTx("screens.gDashboard.admin.finances.page.vueDEnsemble")}</TabsTrigger>
+            <TabsTrigger value="analytics">{i18nTx("screens.common.analyses")}</TabsTrigger>
+            <TabsTrigger value="transactions">{i18nTx("screens.common.transactions")}</TabsTrigger>
+            <TabsTrigger value="reports">{i18nTx("screens.common.rapports")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -354,8 +355,8 @@ export default function AdminFinancesPage() {
               {/* Revenue by Fee Type */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Revenus par Type de Frais</CardTitle>
-                  <CardDescription>Répartition des revenus collectés</CardDescription>
+                  <CardTitle>{i18nTx("screens.common.revenusParTypeDeFrais")}</CardTitle>
+                  <CardDescription>{i18nTx("screens.gDashboard.admin.finances.page.repartitionDesRevenusCollectes")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {isLoading ? (
@@ -363,7 +364,7 @@ export default function AdminFinancesPage() {
                       <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
                     </div>
                   ) : feeTypeData.length === 0 ? (
-                    <p className="text-center text-gray-500 py-8">Aucune donnée disponible</p>
+                    <p className="text-center text-gray-500 py-8">{i18nTx("screens.common.aucuneDonneeDisponible")}</p>
                   ) : (
                     <div className="space-y-4">
                       {feeTypeData.map((data) => {
@@ -381,7 +382,7 @@ export default function AdminFinancesPage() {
                               />
                             </div>
                             <div className="text-xs text-gray-600">
-                              {percentage.toFixed(1)}% collecté
+                              {txn("screens.gDashboard.admin.finances.page.collecte", { percentage: percentage.toFixed(1) })}
                             </div>
                           </div>
                         );
@@ -394,8 +395,8 @@ export default function AdminFinancesPage() {
               {/* Payment Methods Distribution */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Méthodes de Paiement</CardTitle>
-                  <CardDescription>Répartition par méthode de paiement</CardDescription>
+                  <CardTitle>{i18nTx("screens.common.methodesDePaiement")}</CardTitle>
+                  <CardDescription>{i18nTx("screens.gDashboard.admin.finances.page.repartitionParMethodeDePaiement")}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {isLoading ? (
@@ -403,7 +404,7 @@ export default function AdminFinancesPage() {
                       <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
                     </div>
                   ) : pieChartData.length === 0 ? (
-                    <p className="text-center text-gray-500 py-8">Aucune donnée disponible</p>
+                    <p className="text-center text-gray-500 py-8">{i18nTx("screens.common.aucuneDonneeDisponible")}</p>
                   ) : (
                     <ResponsiveContainer width="100%" height={300}>
                       <PieChart>
@@ -434,9 +435,9 @@ export default function AdminFinancesPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5" />
-                  Transactions Récentes
+                  {i18nTx("screens.gDashboard.admin.finances.page.transactionsRecentes")}
                 </CardTitle>
-                <CardDescription>Dernières transactions de paiement</CardDescription>
+                <CardDescription>{i18nTx("screens.gDashboard.admin.finances.page.dernieresTransactionsDePaiement")}</CardDescription>
               </CardHeader>
               <CardContent>
                 {isLoading ? (
@@ -444,7 +445,7 @@ export default function AdminFinancesPage() {
                     <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
                   </div>
                 ) : recentTransactions.length === 0 ? (
-                  <p className="text-center text-gray-500 py-8">Aucune transaction récente</p>
+                  <p className="text-center text-gray-500 py-8">{i18nTx("screens.gDashboard.admin.finances.page.aucuneTransactionRecente")}</p>
                 ) : (
                   <div className="space-y-4">
                     {recentTransactions.map((transaction) => (
@@ -466,7 +467,7 @@ export default function AdminFinancesPage() {
                         <div className="text-right">
                           <p className="font-bold">{formatCurrency(transaction.amount)}</p>
                           <Badge variant="secondary" className={getStatusColor(transaction.status)}>
-                            {transaction.status === "completed" ? "Complété" : transaction.status === "pending" ? "En attente" : transaction.status}
+                            {transaction.status === "completed" ? i18nTx("screens.common.complete") : transaction.status === "pending" ? i18nTx("screens.common.enAttente2") : transaction.status}
                           </Badge>
                         </div>
                       </div>
@@ -475,7 +476,7 @@ export default function AdminFinancesPage() {
                 )}
                 <div className="mt-4 text-center">
                   <Link href="/admin/finances/transactions">
-                    <Button variant="outline">Voir toutes les transactions</Button>
+                    <Button variant="outline">{i18nTx("screens.gDashboard.admin.finances.page.voirToutesLesTransactions")}</Button>
                   </Link>
                 </div>
               </CardContent>
@@ -486,8 +487,8 @@ export default function AdminFinancesPage() {
             {/* Monthly Revenue Chart */}
             <Card>
               <CardHeader>
-                <CardTitle>Évolution des Revenus</CardTitle>
-                <CardDescription>Revenus mensuels vs objectifs</CardDescription>
+                <CardTitle>{i18nTx("screens.common.evolutionDesRevenus")}</CardTitle>
+                <CardDescription>{i18nTx("screens.gDashboard.admin.finances.page.revenusMensuelsVsObjectifs")}</CardDescription>
               </CardHeader>
               <CardContent>
                 {isLoading ? (
@@ -495,7 +496,7 @@ export default function AdminFinancesPage() {
                     <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
                   </div>
                 ) : monthlyRevenueData.length === 0 ? (
-                  <p className="text-center text-gray-500 py-8">Aucune donnée disponible</p>
+                  <p className="text-center text-gray-500 py-8">{i18nTx("screens.common.aucuneDonneeDisponible")}</p>
                 ) : (
                   <ResponsiveContainer width="100%" height={400}>
                     <BarChart data={monthlyRevenueData}>
@@ -515,17 +516,17 @@ export default function AdminFinancesPage() {
           <TabsContent value="transactions" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Gestion des Transactions</CardTitle>
+                <CardTitle>{i18nTx("screens.gDashboard.admin.finances.page.gestionDesTransactions")}</CardTitle>
                 <CardDescription>
-                  Consultez et gérez toutes les transactions de paiement
+                  {i18nTx("screens.gDashboard.admin.finances.page.consultezEtGerezToutesLesTransactions")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-8">
                   <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                  <p className="text-gray-500 mb-4">Interface de gestion des transactions</p>
+                  <p className="text-gray-500 mb-4">{i18nTx("screens.gDashboard.admin.finances.page.interfaceDeGestionDesTransactions")}</p>
                   <Link href="/admin/finances/transactions">
-                    <Button>Accéder aux Transactions</Button>
+                    <Button>{i18nTx("screens.gDashboard.admin.finances.page.accederAuxTransactions")}</Button>
                   </Link>
                 </div>
               </CardContent>
@@ -535,17 +536,17 @@ export default function AdminFinancesPage() {
           <TabsContent value="reports" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Rapports Financiers</CardTitle>
+                <CardTitle>{i18nTx("screens.common.rapportsFinanciers")}</CardTitle>
                 <CardDescription>
-                  Générez des rapports détaillés sur les finances
+                  {i18nTx("screens.gDashboard.admin.finances.page.generezDesRapportsDetaillesSurLes")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-8">
                   <Download className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                  <p className="text-gray-500 mb-4">Fonctionnalité de rapports en développement</p>
+                  <p className="text-gray-500 mb-4">{i18nTx("screens.gDashboard.admin.finances.page.fonctionnaliteDeRapportsEnDeveloppement")}</p>
                   <Button variant="outline" disabled>
-                    Générer Rapport
+                    {i18nTx("screens.gDashboard.admin.finances.page.genererRapport")}
                   </Button>
                 </div>
               </CardContent>

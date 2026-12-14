@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect, useCallback } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -108,31 +109,31 @@ function CoefDecimalInput({
 }
 
 const courseFormSchema = z.object({
-  name: z.string().max(255, "Le nom est trop long").optional(),
-  programmeId: z.string().min(1, "Le programme est requis"),
-  bilanTypeId: z.string().min(1, "Le type de bilan est requis").refine(
+  name: z.string().max(255, tx("screens.common.leNomEstTropLong")).optional(),
+  programmeId: z.string().min(1, tx("screens.common.leProgrammeEstRequis")),
+  bilanTypeId: z.string().min(1, tx("screens.components.academic.courseForm.leTypeDeBilanEstRequis")).refine(
     (value) => value !== "no-bilan-type",
-    "Veuillez sélectionner un type de bilan valide"
+    tx("screens.components.academic.courseForm.veuillezSelectionnerUnTypeDeBilan")
   ),
   cm: z.string().optional(),
   td: z.string().optional(),
   tp: z.string().optional(),
-  coef: z.number({ required_error: "Le coefficient est requis" })
+  coef: z.number({ required_error: tx("screens.components.academic.courseForm.leCoefficientEstRequis") })
     .finite("Coefficient invalide")
-    .gt(0, "Le coefficient doit être supérieur à 0"),
+    .gt(0, tx("screens.components.academic.courseForm.leCoefficientDoitEtreSuperieurA")),
   vhh: z.string().optional(),
   bulkItems: z.array(z.object({
     name: z.string().optional(),
     cm: z.string().optional(),
     td: z.string().optional(),
     tp: z.string().optional(),
-    coef: z.number({ required_error: "Le coefficient est requis" })
+    coef: z.number({ required_error: tx("screens.components.academic.courseForm.leCoefficientEstRequis") })
       .finite("Coefficient invalide")
-      .gt(0, "Le coefficient doit être supérieur à 0"),
+      .gt(0, tx("screens.components.academic.courseForm.leCoefficientDoitEtreSuperieurA")),
     vhh: z.string().optional(),
   })).optional(),
   status: z.enum(["draft", "active", "inactive"], {
-    required_error: "Le statut est requis",
+    required_error: tx("screens.common.leStatutEstRequis"),
   }).default("active"),
 });
 
@@ -204,7 +205,7 @@ export function CourseForm({
           .filter((item) => item.name.length > 0);
 
         if (normalized.length === 0) {
-          form.setError("bulkItems.0.name" as never, { message: "Ajoutez au moins une matière" });
+          form.setError("bulkItems.0.name" as never, { message: tx("screens.components.academic.courseForm.ajoutezAuMoinsUneMatiere") });
           return;
         }
 
@@ -224,7 +225,7 @@ export function CourseForm({
 
       const courseName = data.name?.trim();
       if (!courseName) {
-        form.setError("name", { message: "Le nom est requis" });
+        form.setError("name", { message: tx("screens.common.leNomEstRequis") });
         return;
       }
 
@@ -235,7 +236,7 @@ export function CourseForm({
       await onSubmit(dataToSubmit);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -247,11 +248,11 @@ export function CourseForm({
           name="programmeId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Programme</FormLabel>
+              <FormLabel>{tx("screens.common.programme3")}</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un programme" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnProgramme")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -263,7 +264,7 @@ export function CourseForm({
                     ))
                   ) : (
                     <SelectItem value="no-programme" disabled>
-                      Aucun programme disponible
+                      {tx("screens.common.aucunProgrammeDisponible")}
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -278,11 +279,11 @@ export function CourseForm({
           name="bilanTypeId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type de bilan</FormLabel>
+              <FormLabel>{tx("screens.components.academic.courseForm.typeDeBilan")}</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un type de bilan" />
+                    <SelectValue placeholder={tx("screens.components.academic.courseForm.selectionnerUnTypeDeBilan")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -294,7 +295,7 @@ export function CourseForm({
                     ))
                   ) : (
                     <SelectItem value="no-bilan-type" disabled>
-                      Aucun type de bilan disponible
+                      {tx("screens.components.academic.courseForm.aucunTypeDeBilanDisponible")}
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -312,9 +313,9 @@ export function CourseForm({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Matière</FormLabel>
+                    <FormLabel>{tx("screens.common.matiere")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex. : Mathématiques appliquées" {...field} />
+                      <Input placeholder={tx("screens.components.academic.courseForm.exMathematiquesAppliquees")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -328,17 +329,17 @@ export function CourseForm({
                   const statusValue = field.value || "active";
                   return (
                     <FormItem>
-                      <FormLabel>Statut</FormLabel>
+                      <FormLabel>{tx("screens.common.statut")}</FormLabel>
                       <Select onValueChange={field.onChange} value={statusValue} key={statusValue}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Sélectionner un statut" />
+                            <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="draft">Brouillon</SelectItem>
-                          <SelectItem value="active">Actif</SelectItem>
-                          <SelectItem value="inactive">Inactif</SelectItem>
+                          <SelectItem value="draft">{tx("screens.common.brouillon")}</SelectItem>
+                          <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                          <SelectItem value="inactive">{tx("screens.common.inactif")}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -354,14 +355,14 @@ export function CourseForm({
                 name="coef"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>COEF *</FormLabel>
+                    <FormLabel>{tx("screens.components.academic.courseForm.coef")}</FormLabel>
                     <FormControl>
                       <CoefDecimalInput
                         value={field.value}
                         onChange={field.onChange}
                         onBlur={field.onBlur}
                         disabled={isLoading}
-                        placeholder="Ex. : 2 ou 2,5"
+                        placeholder={tx("screens.components.academic.courseForm.ex2Ou25")}
                       />
                     </FormControl>
                     <FormMessage />
@@ -375,7 +376,7 @@ export function CourseForm({
                   <FormItem>
                     <FormLabel>CM</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: 20h" value={field.value ?? ""} onChange={field.onChange} />
+                      <Input placeholder={tx("screens.components.academic.courseForm.ex20h")} value={field.value ?? ""} onChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -388,7 +389,7 @@ export function CourseForm({
                   <FormItem>
                     <FormLabel>TD</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: 10h" value={field.value ?? ""} onChange={field.onChange} />
+                      <Input placeholder={tx("screens.components.academic.courseForm.ex10h")} value={field.value ?? ""} onChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -401,7 +402,7 @@ export function CourseForm({
                   <FormItem>
                     <FormLabel>TP</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: 8h" value={field.value ?? ""} onChange={field.onChange} />
+                      <Input placeholder={tx("screens.components.academic.courseForm.ex8h")} value={field.value ?? ""} onChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -414,7 +415,7 @@ export function CourseForm({
                   <FormItem>
                     <FormLabel>VHH</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: 38h" value={field.value ?? ""} onChange={field.onChange} />
+                      <Input placeholder={tx("screens.components.academic.courseForm.ex38h")} value={field.value ?? ""} onChange={field.onChange} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -424,12 +425,12 @@ export function CourseForm({
           </>
         ) : (
           <div className="space-y-4">
-            <h3 className="text-sm font-medium">Matières à créer</h3>
+            <h3 className="text-sm font-medium">{tx("screens.components.academic.courseForm.matieresACreer")}</h3>
 
             {fields.map((item, index) => (
               <div key={item.id} className="rounded-lg border p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold">Matière {index + 1}</h4>
+                  <h4 className="text-sm font-semibold">{txn("screens.components.academic.courseForm.matiere", { value: index + 1 })}</h4>
                   <button
                     type="button"
                     onClick={() => remove(index)}
@@ -437,7 +438,7 @@ export function CourseForm({
                     disabled={fields.length === 1 || isLoading}
                   >
                     <Trash2 className="h-4 w-4" />
-                    Retirer
+                    {tx("screens.common.retirer")}
                   </button>
                 </div>
 
@@ -447,9 +448,9 @@ export function CourseForm({
                     name={`bulkItems.${index}.name`}
                     render={({ field }) => (
                       <FormItem className="md:col-span-2 lg:col-span-3">
-                        <FormLabel>Matière</FormLabel>
+                        <FormLabel>{tx("screens.common.matiere")}</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex. : Mathématiques appliquées" {...field} value={field.value ?? ""} />
+                          <Input placeholder={tx("screens.components.academic.courseForm.exMathematiquesAppliquees")} {...field} value={field.value ?? ""} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -461,14 +462,14 @@ export function CourseForm({
                     name={`bulkItems.${index}.coef`}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>COEF *</FormLabel>
+                        <FormLabel>{tx("screens.components.academic.courseForm.coef")}</FormLabel>
                         <FormControl>
                           <CoefDecimalInput
                             value={field.value}
                             onChange={field.onChange}
                             onBlur={field.onBlur}
                             disabled={isLoading}
-                            placeholder="Ex. : 2 ou 2,5"
+                            placeholder={tx("screens.components.academic.courseForm.ex2Ou25")}
                           />
                         </FormControl>
                         <FormMessage />
@@ -482,7 +483,7 @@ export function CourseForm({
                       <FormItem>
                         <FormLabel>CM</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex: 20h" value={field.value ?? ""} onChange={field.onChange} />
+                          <Input placeholder={tx("screens.components.academic.courseForm.ex20h")} value={field.value ?? ""} onChange={field.onChange} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -495,7 +496,7 @@ export function CourseForm({
                       <FormItem>
                         <FormLabel>TD</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex: 10h" value={field.value ?? ""} onChange={field.onChange} />
+                          <Input placeholder={tx("screens.components.academic.courseForm.ex10h")} value={field.value ?? ""} onChange={field.onChange} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -508,7 +509,7 @@ export function CourseForm({
                       <FormItem>
                         <FormLabel>TP</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex: 8h" value={field.value ?? ""} onChange={field.onChange} />
+                          <Input placeholder={tx("screens.components.academic.courseForm.ex8h")} value={field.value ?? ""} onChange={field.onChange} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -521,7 +522,7 @@ export function CourseForm({
                       <FormItem>
                         <FormLabel>VHH</FormLabel>
                         <FormControl>
-                          <Input placeholder="Ex: 38h" value={field.value ?? ""} onChange={field.onChange} />
+                          <Input placeholder={tx("screens.components.academic.courseForm.ex38h")} value={field.value ?? ""} onChange={field.onChange} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -539,7 +540,7 @@ export function CourseForm({
                 disabled={isLoading}
               >
                 <Plus className="h-4 w-4" />
-                Ajouter une matière
+                {tx("screens.components.academic.courseForm.ajouterUneMatiere")}
               </button>
             </div>
           </div>
@@ -552,7 +553,7 @@ export function CourseForm({
             className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-all duration-200 font-medium"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -562,10 +563,10 @@ export function CourseForm({
             {isLoading ? (
               <span className="flex items-center justify-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement...
+                {tx("screens.common.enregistrement")}
               </span>
             ) : (
-              "Enregistrer"
+              tx("screens.common.enregistrer")
             )}
           </button>
         </div>

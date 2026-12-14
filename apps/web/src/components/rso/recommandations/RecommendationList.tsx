@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
 import { Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Input } from "@ecoledigitale/ui";
@@ -44,7 +45,7 @@ export function RecommendationList({
     try {
       await deleteMutation.mutateAsync(id);
     } catch (error: any) {
-      alert(error.message || "Erreur lors de la suppression");
+      alert(error.message || tx("screens.common.erreurLorsDeLaSuppression2"));
     }
   };
 
@@ -52,7 +53,7 @@ export function RecommendationList({
     return (
       <Card>
         <CardContent className="p-6">
-          <p className="text-red-600">Erreur: {error.message}</p>
+          <p className="text-red-600">{txn("screens.common.erreur5", { message: error.message })}</p>
         </CardContent>
       </Card>
     );
@@ -66,12 +67,12 @@ export function RecommendationList({
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <Filter className="h-5 w-5" />
-              Filtres
+              {tx("screens.common.filtres")}
             </CardTitle>
             {showCreateButton && activiteId && installationId && (
               <Button onClick={() => setCreateModalOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
-                Nouvelle Recommandation
+                {tx("screens.components.rso.recommandations.recommendationList.nouvelleRecommandation")}
               </Button>
             )}
           </div>
@@ -79,7 +80,7 @@ export function RecommendationList({
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="text-sm font-medium mb-2 block">Statut</label>
+              <label className="text-sm font-medium mb-2 block">{tx("screens.common.statut")}</label>
               <Select
                 value={filters.statut || "all"}
                 onValueChange={(value) =>
@@ -90,18 +91,18 @@ export function RecommendationList({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Tous les statuts</SelectItem>
-                  <SelectItem value="en_attente">En attente</SelectItem>
-                  <SelectItem value="en_cours">En cours</SelectItem>
-                  <SelectItem value="terminee">Terminée</SelectItem>
-                  <SelectItem value="validee">Validée</SelectItem>
-                  <SelectItem value="annulee">Annulée</SelectItem>
+                  <SelectItem value="all">{tx("screens.common.tousLesStatuts")}</SelectItem>
+                  <SelectItem value="en_attente">{tx("screens.common.enAttente2")}</SelectItem>
+                  <SelectItem value="en_cours">{tx("screens.common.enCours")}</SelectItem>
+                  <SelectItem value="terminee">{tx("screens.common.terminee")}</SelectItem>
+                  <SelectItem value="validee">{tx("screens.common.validee")}</SelectItem>
+                  <SelectItem value="annulee">{tx("screens.common.annulee")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div>
-              <label className="text-sm font-medium mb-2 block">Priorité</label>
+              <label className="text-sm font-medium mb-2 block">{tx("screens.common.priorite")}</label>
               <Select
                 value={filters.priorite || "all"}
                 onValueChange={(value) =>
@@ -112,11 +113,11 @@ export function RecommendationList({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Toutes les priorités</SelectItem>
-                  <SelectItem value="basse">Basse</SelectItem>
-                  <SelectItem value="moyenne">Moyenne</SelectItem>
-                  <SelectItem value="haute">Haute</SelectItem>
-                  <SelectItem value="critique">Critique</SelectItem>
+                  <SelectItem value="all">{tx("screens.components.rso.recommandations.recommendationList.toutesLesPriorites")}</SelectItem>
+                  <SelectItem value="basse">{tx("screens.common.basse")}</SelectItem>
+                  <SelectItem value="moyenne">{tx("screens.common.moyenne")}</SelectItem>
+                  <SelectItem value="haute">{tx("screens.common.haute")}</SelectItem>
+                  <SelectItem value="critique">{tx("screens.common.critique")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -129,7 +130,7 @@ export function RecommendationList({
                   onChange={(e) => setFilters({ ...filters, enRetard: e.target.checked || undefined })}
                   className="rounded"
                 />
-                <span className="text-sm">En retard uniquement</span>
+                <span className="text-sm">{tx("screens.components.rso.recommandations.recommendationList.enRetardUniquement")}</span>
               </label>
             </div>
           </div>
@@ -156,7 +157,7 @@ export function RecommendationList({
       ) : (
         <Card>
           <CardContent className="p-6 text-center text-muted-foreground">
-            Aucune recommandation trouvée
+            {tx("screens.components.rso.recommandations.recommendationList.aucuneRecommandationTrouvee")}
           </CardContent>
         </Card>
       )}
@@ -165,7 +166,7 @@ export function RecommendationList({
       {data && data.pagination && data.pagination.totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {data.pagination.page} sur {data.pagination.totalPages} ({data.pagination.total} recommandations)
+            {txn("screens.components.rso.recommandations.recommendationList.pageSurRecommandations", { page: data.pagination.page, totalPages: data.pagination.totalPages, pagination: data.pagination.total })}
           </p>
           <div className="flex gap-2">
             <Button
@@ -174,7 +175,7 @@ export function RecommendationList({
               disabled={data.pagination.page === 1}
               onClick={() => setFilters({ ...filters, page: (filters.page || 1) - 1 })}
             >
-              Précédent
+              {tx("screens.common.precedent")}
             </Button>
             <Button
               variant="outline"
@@ -182,7 +183,7 @@ export function RecommendationList({
               disabled={data.pagination.page >= data.pagination.totalPages}
               onClick={() => setFilters({ ...filters, page: (filters.page || 1) + 1 })}
             >
-              Suivant
+              {tx("screens.common.suivant")}
             </Button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useParams, useRouter } from "next/navigation";
 import { Button, Card, CardContent } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2 } from "lucide-react";
@@ -34,14 +35,13 @@ export default function EditFilierePage() {
   if (error || !filiere) {
     return (
       <div className="max-w-2xl mx-auto p-6 space-y-4">
-        <h3 className="text-lg font-medium">Filière introuvable</h3>
+        <h3 className="text-lg font-medium">{tx("screens.academic.programmes.pId.edit.page.filiereIntrouvable")}</h3>
         <p className="text-muted-foreground">
-          La filière demandée n&apos;existe pas ou vous n&apos;avez pas les
-          permissions pour la modifier.
+          {tx("screens.academic.programmes.pId.edit.page.laFiliereDemandeeNExistePas")}
         </p>
         <Button onClick={() => router.push("/academic/programmes")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour aux filières
+          {tx("screens.common.retourAuxFilieres")}
         </Button>
       </div>
     );
@@ -52,11 +52,11 @@ export default function EditFilierePage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" onClick={() => router.push("/academic/programmes")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier la filière
+            {tx("screens.common.modifierLaFiliere")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">{filiere.name}</p>
         </div>

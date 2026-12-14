@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -38,9 +39,9 @@ import {
  */
 
 const TYPE_LABELS: Record<string, string> = {
-  salary: "Salaire fixe",
-  hourly: "Taux horaire",
-  mixed: "Mixte",
+  get salary() { return tx("screens.common.salaireFixe"); },
+  get hourly() { return tx("screens.common.tauxHoraire"); },
+  get mixed() { return tx("screens.common.mixte"); },
 };
 
 /* Mêmes teintes que l'historique des paiements : c'est la même notion de type
@@ -112,9 +113,9 @@ export default function TeacherPaymentConfigsPage() {
     () => ({
       enseignant: enseignantId
         ? (optionsEnseignants.find((o) => o.value === enseignantId)?.label ?? enseignantId)
-        : "Tous les enseignants",
+        : tx("screens.common.tousLesEnseignants"),
       tronquee: pagination?.hasMore
-        ? `${pagination.total} configurations existent : seules les ${configs.length} plus récentes sont reprises ici.`
+        ? tx("screens.payments.teacherConfigs.page.configurationsExistentSeulesLesPlusRecentes", { pagination: pagination.total, configsLength: configs.length })
         : undefined,
     }),
     [enseignantId, optionsEnseignants, pagination, configs.length]
@@ -122,15 +123,15 @@ export default function TeacherPaymentConfigsPage() {
 
   const lancerSuppression = async (config: TeacherPaymentConfigRow) => {
     const nom = config.teacherName ?? "cet enseignant";
-    if (!confirm(`Supprimer la configuration de ${nom} ? Cette action est définitive.`)) return;
+    if (!confirm(tx("screens.payments.teacherConfigs.page.supprimerLaConfigurationDeCetteAction", { nom }))) return;
 
     try {
       await supprimer.mutateAsync(config.id);
-      toast({ title: "Configuration supprimée", description: `Celle de ${nom} n'existe plus.` });
+      toast({ title: tx("screens.payments.teacherConfigs.page.configurationSupprimee"), description: tx("screens.payments.teacherConfigs.page.celleDeNExistePlus", { nom }) });
     } catch (error) {
       toast({
-        title: "Suppression impossible",
-        description: (error as Error)?.message ?? "Erreur de connexion",
+        title: tx("screens.common.suppressionImpossible"),
+        description: (error as Error)?.message ?? tx("screens.common.erreurDeConnexion"),
         variant: "destructive",
       });
     }
@@ -142,11 +143,10 @@ export default function TeacherPaymentConfigsPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Settings className="h-7 w-7 text-indigo-500 shrink-0" />
-            Configuration des rémunérations
+            {tx("screens.payments.teacherConfigs.page.configurationDesRemunerations")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Comment chaque enseignant est payé : salaire fixe, taux horaire ou les deux. Un
-            enseignant sans configuration n&apos;apparaîtra dans aucun bulletin.
+            {tx("screens.payments.teacherConfigs.page.commentChaqueEnseignantEstPayeSalaire")}
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -155,12 +155,12 @@ export default function TeacherPaymentConfigsPage() {
             disabled={query.isLoading || affichees.length === 0}
             onExportPdf={(win) => openTeacherConfigsPdf(affichees, exportOptions, win)}
             onError={(message) =>
-              toast({ title: "Export impossible", description: message, variant: "destructive" })
+              toast({ title: tx("screens.payments.teacherConfigs.page.exportImpossible"), description: message, variant: "destructive" })
             }
           />
           <Button onClick={() => router.push("/payments/teacher-configs/new")}>
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle configuration
+            {tx("screens.payments.teacherConfigs.page.nouvelleConfiguration")}
           </Button>
         </div>
       </div>
@@ -169,18 +169,17 @@ export default function TeacherPaymentConfigsPage() {
       <Card className="shadow-sm">
         <CardContent className="p-4">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-muted-foreground">Enseignant</span>
+            <span className="text-muted-foreground">{tx("screens.common.enseignant")}</span>
             <SearchableSelect
               value={enseignantId}
               onChange={setEnseignantId}
               icon={<UserRound className="h-4 w-4 text-muted-foreground" />}
-              placeholder="Tous les enseignants"
-              searchPlaceholder="Rechercher un enseignant…"
-              options={[{ value: "", label: "Tous les enseignants" }, ...optionsEnseignants]}
+              placeholder={tx("screens.common.tousLesEnseignants")}
+              searchPlaceholder={tx("screens.common.rechercherUnEnseignant")}
+              options={[{ value: "", label: tx("screens.common.tousLesEnseignants") }, ...optionsEnseignants]}
             />
             <span className="text-xs text-muted-foreground">
-              Seuls les enseignants ayant au moins une configuration sont proposés. Le nombre entre
-              parenthèses est celui de leurs configurations.
+              {tx("screens.payments.teacherConfigs.page.seulsLesEnseignantsAyantAuMoins")}
             </span>
           </label>
         </CardContent>
@@ -189,21 +188,21 @@ export default function TeacherPaymentConfigsPage() {
       {/* Indicateurs du périmètre affiché */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Indicateur
-          label="Configurations"
+          label={tx("screens.payments.teacherConfigs.page.configurations")}
           valeur={String(stats.total)}
           icone={<FileText className="h-5 w-5" />}
         />
         <Indicateur
-          label="Enseignants concernés"
+          label={tx("screens.common.enseignantsConcernes")}
           valeur={String(stats.enseignants)}
           icone={<Users className="h-5 w-5" />}
         />
         <Indicateur
-          label="En vigueur aujourd'hui"
+          label={tx("screens.payments.teacherConfigs.page.enVigueurAujourdHui")}
           valeur={String(stats.actives)}
           hint={
             stats.total > stats.actives
-              ? `${stats.total - stats.actives} arrivée(s) à échéance`
+              ? tx("screens.payments.teacherConfigs.page.arriveeSAEcheance", { value: stats.total - stats.actives })
               : undefined
           }
           icone={<CalendarRange className="h-5 w-5" />}
@@ -217,8 +216,7 @@ export default function TeacherPaymentConfigsPage() {
           <CardContent className="flex items-center gap-3 py-4 text-amber-500 text-sm">
             <AlertTriangle className="h-5 w-5 shrink-0" />
             <p>
-              {pagination.total} configurations existent, seules les {configs.length} plus récentes
-              sont chargées.
+              {txn("screens.payments.teacherConfigs.page.configurationsExistentSeulesLesPlusRecentes2", { pagination: pagination.total, configsLength: configs.length })}
             </p>
           </CardContent>
         </Card>
@@ -233,7 +231,7 @@ export default function TeacherPaymentConfigsPage() {
         <Card className="border-red-500/40">
           <CardContent className="flex items-center gap-3 py-8 text-red-400">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(query.error as Error)?.message ?? "Impossible de charger les configurations."}</p>
+            <p>{(query.error as Error)?.message ?? tx("screens.payments.teacherConfigs.page.impossibleDeChargerLesConfigurations")}</p>
           </CardContent>
         </Card>
       ) : affichees.length === 0 ? (
@@ -244,23 +242,22 @@ export default function TeacherPaymentConfigsPage() {
             </div>
             {enseignantId ? (
               <>
-                <p className="text-muted-foreground">Aucune configuration pour cet enseignant.</p>
+                <p className="text-muted-foreground">{tx("screens.payments.teacherConfigs.page.aucuneConfigurationPourCetEnseignant")}</p>
                 <Button variant="outline" onClick={() => setEnseignantId("")}>
-                  Voir tous les enseignants
+                  {tx("screens.payments.teacherConfigs.page.voirTousLesEnseignants")}
                 </Button>
               </>
             ) : (
               <>
                 <div>
-                  <h3 className="text-lg font-semibold">Aucune configuration</h3>
+                  <h3 className="text-lg font-semibold">{tx("screens.common.aucuneConfiguration")}</h3>
                   <p className="text-muted-foreground mt-1">
-                    Tant qu&apos;aucun enseignant n&apos;est configuré, aucun bulletin ne peut être
-                    généré.
+                    {tx("screens.payments.teacherConfigs.page.tantQuAucunEnseignantNEst")}
                   </p>
                 </div>
                 <Button onClick={() => router.push("/payments/teacher-configs/new")}>
                   <Plus className="h-4 w-4 mr-2" />
-                  Créer la première configuration
+                  {tx("screens.payments.teacherConfigs.page.creerLaPremiereConfiguration")}
                 </Button>
               </>
             )}
@@ -305,42 +302,42 @@ function LigneConfig({
   const donnees: { label: string; valeur: string; hint?: string; fort?: boolean }[] = [];
   if (config.monthlySalary != null) {
     donnees.push({
-      label: "Salaire mensuel",
+      label: tx("screens.common.salaireMensuel2"),
       valeur: fmtMontant(config.monthlySalary),
-      hint: config.annualSalary != null ? `${fmtMontant(config.annualSalary)} / an` : undefined,
+      hint: config.annualSalary != null ? tx("screens.payments.teacherConfigs.page.an", { annualSalary: fmtMontant(config.annualSalary) }) : undefined,
       fort: true,
     });
   }
   if (config.defaultHourlyRate != null) {
     donnees.push({
-      label: "Taux horaire",
+      label: tx("screens.common.tauxHoraire"),
       valeur: `${fmtMontant(config.defaultHourlyRate)}/h`,
       fort: true,
     });
   }
   if (heuresComptent && config.overtimeThreshold != null) {
-    donnees.push({ label: "Seuil heures sup.", valeur: `${config.overtimeThreshold} h` });
+    donnees.push({ label: tx("screens.common.seuilHeuresSup"), valeur: `${config.overtimeThreshold} h` });
   }
   if (heuresComptent && config.overtimeMultiplier != null) {
-    donnees.push({ label: "Majoration", valeur: `×${config.overtimeMultiplier}` });
+    donnees.push({ label: tx("screens.common.majoration"), valeur: `×${config.overtimeMultiplier}` });
   }
 
   return (
     <Card>
       <CardContent className="p-4 flex flex-col lg:flex-row lg:items-center gap-4">
         <div className="lg:w-56 shrink-0 min-w-0">
-          <div className="font-semibold break-words">{config.teacherName ?? "Enseignant"}</div>
+          <div className="font-semibold break-words">{config.teacherName ?? tx("screens.common.enseignant")}</div>
           <div className="text-sm text-muted-foreground break-words">{config.teacherEmail}</div>
           <div className="text-xs text-muted-foreground mt-1">
             {fmtDate(config.effectiveFrom)}
-            {config.effectiveTo ? ` → ${fmtDate(config.effectiveTo)}` : " → sans fin"}
+            {config.effectiveTo ? ` → ${fmtDate(config.effectiveTo)}` : (" " + tx("screens.common.sansFin"))}
           </div>
         </div>
 
         <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 min-w-0">
           {donnees.length === 0 ? (
             <span className="text-sm text-muted-foreground col-span-full">
-              Aucun montant paramétré sur cette configuration.
+              {tx("screens.common.aucunMontantParametreSurCetteConfiguration")}
             </span>
           ) : (
             donnees.map((d) => (
@@ -357,7 +354,7 @@ function LigneConfig({
           >
             {TYPE_LABELS[config.configType] ?? config.configType}
           </span>
-          <Button variant="outline" size="sm" onClick={onModifier} title="Modifier">
+          <Button variant="outline" size="sm" onClick={onModifier} title={tx("screens.common.modifier")}>
             <Edit className="h-4 w-4" />
           </Button>
           <Button
@@ -365,7 +362,7 @@ function LigneConfig({
             size="sm"
             onClick={onSupprimer}
             disabled={suppressionEnCours}
-            title="Supprimer"
+            title={tx("screens.common.supprimer")}
             className="text-red-400 hover:text-red-300"
           >
             <Trash2 className="h-4 w-4" />

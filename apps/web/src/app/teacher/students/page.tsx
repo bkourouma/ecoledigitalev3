@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Users, Search, Layers, Loader2, AlertCircle, Mail, GraduationCap, Eye } from "lucide-react";
@@ -80,7 +81,7 @@ export default function TeacherStudentsPage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Impossible de charger vos étudiants."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.teacher.students.page.impossibleDeChargerVosEtudiants")}</p>
           </CardContent>
         </Card>
       </div>
@@ -93,10 +94,10 @@ export default function TeacherStudentsPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <Users className="h-7 w-7 text-purple-500" />
-          Mes Étudiants
+          {tx("screens.common.mesEtudiants")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Tous les étudiants de vos sessions actives, selon les ECUE qui vous sont affectées.
+          {tx("screens.teacher.students.page.tousLesEtudiantsDeVosSessions")}
         </p>
       </div>
 
@@ -108,9 +109,9 @@ export default function TeacherStudentsPage() {
               value={filiere}
               onChange={setFiliere}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
-              placeholder="Toutes les filières"
-              searchPlaceholder="Rechercher une filière…"
-              options={[{ value: "all", label: "Toutes les filières" }, ...filiereOptions]}
+              placeholder={tx("screens.common.toutesLesFilieres")}
+              searchPlaceholder={tx("screens.common.rechercherUneFiliere")}
+              options={[{ value: "all", label: tx("screens.common.toutesLesFilieres") }, ...filiereOptions]}
             />
           </div>
           <div className="relative lg:w-72">
@@ -118,13 +119,12 @@ export default function TeacherStudentsPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un étudiant…"
+              placeholder={tx("screens.common.rechercherUnEtudiant3")}
               className="pl-9"
             />
           </div>
           <div className="text-sm text-muted-foreground whitespace-nowrap">
-            <span className="font-medium text-foreground">{students.length}</span> étudiant
-            {students.length > 1 ? "s" : ""}
+            <span className="font-medium text-foreground">{students.length}</span> {txn("screens.teacher.students.page.etudiant", { value: students.length > 1 ? "s" : "" })}
           </div>
         </CardContent>
       </Card>
@@ -138,8 +138,8 @@ export default function TeacherStudentsPage() {
             </div>
             <p className="text-muted-foreground max-w-md">
               {rows.length === 0
-                ? "Aucun étudiant : aucune session active avec des inscrits sur vos ECUE."
-                : "Aucun étudiant ne correspond à ces filtres."}
+                ? tx("screens.teacher.students.page.aucunEtudiantAucuneSessionActiveAvec")
+                : tx("screens.common.aucunEtudiantNeCorrespondACes")}
             </p>
           </CardContent>
         </Card>
@@ -178,7 +178,7 @@ export default function TeacherStudentsPage() {
                   className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 border border-white/20 transition-colors rounded-lg py-2 text-sm font-medium"
                 >
                   <Eye className="h-4 w-4" />
-                  Voir les détails
+                  {tx("screens.common.voirLesDetails")}
                 </button>
               </div>
 

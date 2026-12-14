@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -34,10 +35,10 @@ import { useStudent } from "@/lib/hooks/use-students";
 const LIST_URL = "/professionnel/admin/inscrits";
 
 const STATUT: Record<string, { label: string; cls: string }> = {
-  en_attente_paiement: { label: "En attente paiement", cls: "bg-amber-100 text-amber-700" },
-  confirmee: { label: "Confirmée", cls: "bg-green-100 text-green-700" },
-  terminee: { label: "Terminée", cls: "bg-blue-100 text-blue-700" },
-  annulee: { label: "Annulée", cls: "bg-gray-100 text-gray-600" },
+  en_attente_paiement: { get label() { return tx("screens.common.enAttentePaiement"); }, cls: "bg-amber-100 text-amber-700" },
+  confirmee: { get label() { return tx("screens.common.confirmee"); }, cls: "bg-green-100 text-green-700" },
+  terminee: { get label() { return tx("screens.common.terminee"); }, cls: "bg-blue-100 text-blue-700" },
+  annulee: { get label() { return tx("screens.common.annulee"); }, cls: "bg-gray-100 text-gray-600" },
 };
 const STATUT_OPTIONS = ["en_attente_paiement", "confirmee", "terminee", "annulee"];
 
@@ -92,12 +93,12 @@ export default function InscritDetailPage() {
     return (
       <div className="max-w-3xl mx-auto p-6 space-y-4">
         <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-          <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+          <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
         </Button>
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(enrollQuery.error as Error)?.message ?? "Inscription introuvable."}</p>
+            <p>{(enrollQuery.error as Error)?.message ?? tx("screens.professionnel.admin.inscrits.pId.page.inscriptionIntrouvable")}</p>
           </CardContent>
         </Card>
       </div>
@@ -112,14 +113,14 @@ export default function InscritDetailPage() {
       await updateMut.mutateAsync({ id, statut });
       enrollQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la mise à jour du statut.");
+      setError(err?.message ?? tx("screens.professionnel.admin.inscrits.pId.page.erreurLorsDeLaMiseA"));
     }
   }
 
   async function handleDelete() {
     if (
       typeof window !== "undefined" &&
-      !window.confirm(`Supprimer l'inscription de ${e.first_name} ${e.last_name} ?`)
+      !window.confirm(tx("screens.professionnel.admin.inscrits.pId.page.supprimerLInscriptionDe", { first_name: e.first_name, last_name: e.last_name }))
     )
       return;
     setError(null);
@@ -127,14 +128,14 @@ export default function InscritDetailPage() {
       await deleteMut.mutateAsync(id);
       router.push(LIST_URL);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
   const TABS: Array<{ id: Tab; label: string; icon: any }> = [
-    { id: "etudiant", label: "Étudiant", icon: GraduationCap },
-    { id: "inscription", label: "Inscription", icon: CheckCircle2 },
-    { id: "session", label: "Session", icon: BookOpen },
+    { id: "etudiant", label: tx("screens.common.etudiant"), icon: GraduationCap },
+    { id: "inscription", label: tx("screens.common.inscription"), icon: CheckCircle2 },
+    { id: "session", label: tx("screens.common.session"), icon: BookOpen },
   ];
 
   return (
@@ -143,7 +144,7 @@ export default function InscritDetailPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.push(LIST_URL)}>
-            <ArrowLeft className="h-4 w-4 mr-2" /> Retour
+            <ArrowLeft className="h-4 w-4 mr-2" /> {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
@@ -167,7 +168,7 @@ export default function InscritDetailPage() {
           onClick={handleDelete}
           disabled={deleteMut.isPending}
         >
-          <Trash2 className="h-4 w-4 mr-2" /> Supprimer
+          <Trash2 className="h-4 w-4 mr-2" /> {tx("screens.common.supprimer")}
         </Button>
       </div>
 
@@ -205,24 +206,24 @@ export default function InscritDetailPage() {
       {tab === "etudiant" && (
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Informations de l'étudiant</CardTitle>
-            <CardDescription>Données personnelles et scolaires.</CardDescription>
+            <CardTitle>{tx("screens.common.informationsDeLEtudiant")}</CardTitle>
+            <CardDescription>{tx("screens.common.donneesPersonnellesEtScolaires")}</CardDescription>
           </CardHeader>
           <CardContent>
             {studentQuery.isLoading ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground py-2">
-                <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
+                <Loader2 className="h-4 w-4 animate-spin" /> {tx("screens.common.chargement")}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Info label="Prénom" value={u.firstName ?? e.first_name} />
-                <Info label="Nom" value={u.lastName ?? e.last_name} />
+                <Info label={tx("screens.common.prenom2")} value={u.firstName ?? e.first_name} />
+                <Info label={tx("screens.common.nom2")} value={u.lastName ?? e.last_name} />
                 <Info icon={Mail} label="E-mail" value={u.email ?? e.email} />
-                <Info label="Sexe" value={s?.gender === "feminin" ? "Féminin" : s?.gender === "masculin" ? "Masculin" : "—"} />
-                <Info label="Nationalité" value={s?.nationality} />
-                <Info icon={Phone} label="Téléphone" value={s?.phone} />
-                <Info icon={Calendar} label="Date de naissance" value={fmtDate(s?.dateOfBirth)} />
-                <Info label="Matricule" value={s?.studentNumber ?? e.matricule} />
+                <Info label={tx("screens.common.sexe2")} value={s?.gender === "feminin" ? tx("screens.common.feminin") : s?.gender === "masculin" ? "Masculin" : "—"} />
+                <Info label={tx("screens.common.nationalite")} value={s?.nationality} />
+                <Info icon={Phone} label={tx("screens.common.telephone")} value={s?.phone} />
+                <Info icon={Calendar} label={tx("screens.common.dateDeNaissance")} value={fmtDate(s?.dateOfBirth)} />
+                <Info label={tx("screens.common.matricule2")} value={s?.studentNumber ?? e.matricule} />
               </div>
             )}
           </CardContent>
@@ -233,25 +234,25 @@ export default function InscritDetailPage() {
       {tab === "inscription" && (
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Détails de l'inscription</CardTitle>
-            <CardDescription>Statut, commande et tarification.</CardDescription>
+            <CardTitle>{tx("screens.professionnel.admin.inscrits.pId.page.detailsDeLInscription")}</CardTitle>
+            <CardDescription>{tx("screens.professionnel.admin.inscrits.pId.page.statutCommandeEtTarification")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Info
-                label="Statut de l'inscription"
+                label={tx("screens.professionnel.admin.inscrits.pId.page.statutDeLInscription")}
                 value={<span className={`rounded-full px-2 py-0.5 text-xs font-medium ${st.cls}`}>{st.label}</span>}
               />
-              <Info icon={Receipt} label="Référence commande" value={<span className="font-mono">{e.order_reference}</span>} />
-              <Info label="Prix de l'inscription" value={fmtPrice(e.prix_unitaire, e.order_devise)} />
-              <Info label="Statut de la commande" value={e.order_statut} />
-              <Info label="Montant total commande" value={fmtPrice(e.order_montant, e.order_devise)} />
-              <Info icon={Calendar} label="Inscrit le" value={fmtDate(e.created_at)} />
+              <Info icon={Receipt} label={tx("screens.professionnel.admin.inscrits.pId.page.referenceCommande")} value={<span className="font-mono">{e.order_reference}</span>} />
+              <Info label={tx("screens.professionnel.admin.inscrits.pId.page.prixDeLInscription")} value={fmtPrice(e.prix_unitaire, e.order_devise)} />
+              <Info label={tx("screens.professionnel.admin.inscrits.pId.page.statutDeLaCommande")} value={e.order_statut} />
+              <Info label={tx("screens.professionnel.admin.inscrits.pId.page.montantTotalCommande")} value={fmtPrice(e.order_montant, e.order_devise)} />
+              <Info icon={Calendar} label={tx("screens.common.inscritLe2")} value={fmtDate(e.created_at)} />
             </div>
 
             {/* Changer le statut */}
             <div className="border-t border-border pt-4 space-y-2">
-              <p className="text-sm font-medium">Changer le statut</p>
+              <p className="text-sm font-medium">{tx("screens.professionnel.admin.inscrits.pId.page.changerLeStatut")}</p>
               <div className="flex flex-wrap gap-2">
                 {STATUT_OPTIONS.map((opt) => {
                   const active = e.statut === opt;
@@ -280,16 +281,16 @@ export default function InscritDetailPage() {
       {tab === "session" && (
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Session</CardTitle>
-            <CardDescription>UE, classe et période.</CardDescription>
+            <CardTitle>{tx("screens.common.session")}</CardTitle>
+            <CardDescription>{tx("screens.professionnel.admin.inscrits.pId.page.ueClasseEtPeriode")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Info label="Session" value={e.session_libelle} />
+              <Info label={tx("screens.common.session")} value={e.session_libelle} />
               <Info label="UE" value={`${e.ue_code ?? ""} ${e.ue_libelle ?? ""}`.trim()} />
-              <Info icon={Layers} label="Classe" value={`${e.filiere_nom ?? ""}${e.filiere_code ? ` (${e.filiere_code})` : ""}`} />
-              <Info icon={Calendar} label="Période" value={`${fmtDate(e.date_debut)} → ${fmtDate(e.date_fin)}`} />
-              <Info label="Statut de la session" value={e.session_statut} />
+              <Info icon={Layers} label={tx("screens.common.classe")} value={`${e.filiere_nom ?? ""}${e.filiere_code ? ` (${e.filiere_code})` : ""}`} />
+              <Info icon={Calendar} label={tx("screens.common.periode")} value={`${fmtDate(e.date_debut)} → ${fmtDate(e.date_fin)}`} />
+              <Info label={tx("screens.professionnel.admin.inscrits.pId.page.statutDeLaSession")} value={e.session_statut} />
             </div>
             <div className="mt-4">
               <Button
@@ -297,7 +298,7 @@ export default function InscritDetailPage() {
                 size="sm"
                 onClick={() => router.push(`/professionnel/admin/sessions/${e.ue_session_id}`)}
               >
-                <BookOpen className="h-4 w-4 mr-2" /> Ouvrir la session
+                <BookOpen className="h-4 w-4 mr-2" /> {tx("screens.common.ouvrirLaSession")}
               </Button>
             </div>
           </CardContent>

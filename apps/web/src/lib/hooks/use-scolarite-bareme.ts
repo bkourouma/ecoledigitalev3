@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders } from "@/lib/api-utils";
 import { getToken, getUserFromToken } from "@/lib/jwt-storage";
@@ -72,7 +73,7 @@ async function readError(response: Response, fallback: string) {
     const error = await response.json();
     return error.message || error.error || fallback;
   } catch {
-    return `Erreur ${response.status}: ${response.statusText}`;
+    return tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
   }
 }
 
@@ -87,7 +88,7 @@ export function useScolariteBareme(filiereId: string) {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response, "Impossible de charger le barème de la filière"));
+        throw new Error(await readError(response, tx("screens.lib.hooks.useScolariteBareme.impossibleDeChargerLeBaremeDe")));
       }
 
       const payload = await response.json();
@@ -109,7 +110,7 @@ export function useUpsertScolarite() {
       });
 
       if (!response.ok) {
-        throw new Error(await readError(response, "Impossible d'enregistrer les frais"));
+        throw new Error(await readError(response, tx("screens.lib.hooks.useScolariteBareme.impossibleDEnregistrerLesFrais")));
       }
 
       return response.json();

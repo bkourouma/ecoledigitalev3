@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -54,18 +55,18 @@ import { EVALUATION_TYPE_LABEL } from "@/components/professional/ProfessionalAss
 type Step = "source" | "targets" | "confirm" | "done";
 
 const STEPS: Array<{ id: Step; title: string; icon: React.ElementType }> = [
-  { id: "source", title: "Devoir à assigner", icon: FileText },
-  { id: "targets", title: "Filières cibles", icon: Layers },
-  { id: "confirm", title: "Validation", icon: CheckCircle2 },
+  { id: "source", get title() { return tx("screens.academic.assignments.assign.page.devoirAAssigner"); }, icon: FileText },
+  { id: "targets", get title() { return tx("screens.academic.assignments.assign.page.filieresCibles"); }, icon: Layers },
+  { id: "confirm", get title() { return tx("screens.common.validation"); }, icon: CheckCircle2 },
 ];
 
 const SKIP_LABELS: Record<string, string> = {
-  SAME_AS_SOURCE: "Cible identique à la source",
-  ECUE_NOT_FOUND: "ECUE introuvable",
-  FORBIDDEN: "ECUE non enseignée",
-  ECUE_NOT_IN_COHORT: "ECUE absente de la cohorte",
-  EXAMEN_EXISTS: "Examen déjà présent",
-  INVALID: "Cible invalide",
+  get SAME_AS_SOURCE() { return tx("screens.academic.assignments.assign.page.cibleIdentiqueALaSource"); },
+  get ECUE_NOT_FOUND() { return tx("screens.academic.assignments.assign.page.ecueIntrouvable"); },
+  get FORBIDDEN() { return tx("screens.academic.assignments.assign.page.ecueNonEnseignee"); },
+  get ECUE_NOT_IN_COHORT() { return tx("screens.academic.assignments.assign.page.ecueAbsenteDeLaCohorte"); },
+  get EXAMEN_EXISTS() { return tx("screens.academic.assignments.assign.page.examenDejaPresent"); },
+  get INVALID() { return tx("screens.academic.assignments.assign.page.cibleInvalide"); },
 };
 
 function targetKey(e: { ue_session_id: string; ecue_id: string }) {
@@ -190,7 +191,7 @@ export default function AssignAssignmentPage() {
   const targetsByFiliere = useMemo(() => {
     const groups = new Map<string, TeacherEcue[]>();
     for (const e of filteredTargets) {
-      const key = e.filiere_nom || e.filiere_code || "Autre filière";
+      const key = e.filiere_nom || e.filiere_code || tx("screens.academic.assignments.assign.page.autreFiliere");
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key)!.push(e);
     }
@@ -254,7 +255,7 @@ export default function AssignAssignmentPage() {
       setResult(res);
       setStep("done");
     } catch (e: any) {
-      setError(e?.message ?? "Erreur lors de l'assignation.");
+      setError(e?.message ?? tx("screens.academic.assignments.assign.page.erreurLorsDeLAssignation"));
     }
   }
 
@@ -276,16 +277,15 @@ export default function AssignAssignmentPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
         <Button variant="outline" size="sm" onClick={() => router.back()}>
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2 text-2xl leading-tight md:text-3xl">
             <Send className="w-7 h-7 text-indigo-600" />
-            Assigner un devoir à d'autres filières
+            {tx("screens.academic.assignments.assign.page.assignerUnDevoirADAutres")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Dupliquez une de vos évaluations vers d'autres cohortes selon les ECUE qui vous sont
-            affectés.
+            {tx("screens.academic.assignments.assign.page.dupliquezUneDeVosEvaluationsVers")}
           </p>
         </div>
       </div>
@@ -347,9 +347,9 @@ export default function AssignAssignmentPage() {
           {step === "source" && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-xl font-semibold">Choisir le devoir à assigner</h2>
+                <h2 className="text-xl font-semibold">{tx("screens.academic.assignments.assign.page.choisirLeDevoirAAssigner")}</h2>
                 <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                  Sélectionnez l'une de vos évaluations existantes à dupliquer.
+                  {tx("screens.academic.assignments.assign.page.selectionnezLUneDeVosEvaluations")}
                 </p>
               </div>
               <div className="relative">
@@ -357,7 +357,7 @@ export default function AssignAssignmentPage() {
                 <Input
                   value={sourceSearch}
                   onChange={(e) => setSourceSearch(e.target.value)}
-                  placeholder="Rechercher un devoir, une matière…"
+                  placeholder={tx("screens.academic.assignments.assign.page.rechercherUnDevoirUneMatiere")}
                   className="pl-9"
                 />
               </div>
@@ -371,8 +371,8 @@ export default function AssignAssignmentPage() {
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
                     {items.length === 0
-                      ? "Vous n'avez encore aucune évaluation. Créez-en une depuis « Mes évaluations »."
-                      : "Aucune évaluation ne correspond à votre recherche."}
+                      ? tx("screens.academic.assignments.assign.page.vousNAvezEncoreAucuneEvaluation")
+                      : tx("screens.academic.assignments.assign.page.aucuneEvaluationNeCorrespondAVotre")}
                   </AlertDescription>
                 </Alert>
               ) : (
@@ -400,7 +400,7 @@ export default function AssignAssignmentPage() {
                               <TypeBadge type={a.evaluation_type} />
                               {a.type === "examen" && (
                                 <span className="text-[10px] uppercase tracking-wide text-amber-600 font-semibold">
-                                  Examen
+                                  {tx("screens.common.examen")}
                                 </span>
                               )}
                             </div>
@@ -413,7 +413,7 @@ export default function AssignAssignmentPage() {
                                 <Layers className="h-3 w-3" />
                                 {a.session_libelle ?? a.filiere_nom ?? "—"}
                               </span>
-                              <span>/ {a.note_max} · coef {a.coefficient}</span>
+                              <span>{txn("screens.academic.assignments.assign.page.coef", { note_max: a.note_max, coefficient: a.coefficient })}</span>
                             </div>
                           </div>
                           {isSel && (
@@ -432,9 +432,9 @@ export default function AssignAssignmentPage() {
           {step === "targets" && (
             <div className="space-y-4">
               <div>
-                <h2 className="text-xl font-semibold">Filières / cohortes cibles</h2>
+                <h2 className="text-xl font-semibold">{tx("screens.academic.assignments.assign.page.filieresCohortesCibles")}</h2>
                 <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                  Cochez les ECUE (dans d'autres filières) qui recevront une copie de ce devoir.
+                  {tx("screens.academic.assignments.assign.page.cochezLesEcueDansDAutres")}
                 </p>
               </div>
 
@@ -452,13 +452,12 @@ export default function AssignAssignmentPage() {
                   <Input
                     value={targetSearch}
                     onChange={(e) => setTargetSearch(e.target.value)}
-                    placeholder="Rechercher une filière, une ECUE, une cohorte…"
+                    placeholder={tx("screens.academic.assignments.assign.page.rechercherUneFiliereUneEcueUne")}
                     className="pl-9"
                   />
                 </div>
                 <span className="text-sm text-muted-foreground whitespace-nowrap">
-                  <span className="font-semibold text-foreground">{selected.size}</span>{" "}
-                  sélectionnée{selected.size > 1 ? "s" : ""}
+                  <span className="font-semibold text-foreground">{selected.size}</span>{" "}{txn("screens.academic.assignments.assign.page.selectionnee", { value: selected.size > 1 ? "s" : "" })}
                 </span>
               </div>
 
@@ -471,8 +470,8 @@ export default function AssignAssignmentPage() {
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
                     {targetEcues.length === 0
-                      ? "Aucune autre ECUE ne vous est affectée pour recevoir ce devoir."
-                      : "Aucune cible ne correspond à votre recherche."}
+                      ? tx("screens.academic.assignments.assign.page.aucuneAutreEcueNeVousEst")
+                      : tx("screens.academic.assignments.assign.page.aucuneCibleNeCorrespondAVotre")}
                   </AlertDescription>
                 </Alert>
               ) : (
@@ -492,7 +491,7 @@ export default function AssignAssignmentPage() {
                             onClick={() => toggleFiliere(list)}
                             className="text-xs text-indigo-600 hover:underline"
                           >
-                            {allSel ? "Tout décocher" : "Tout cocher"}
+                            {allSel ? tx("screens.academic.assignments.assign.page.toutDecocher") : tx("screens.academic.assignments.assign.page.toutCocher")}
                           </button>
                         </div>
                         <div className="divide-y divide-border">
@@ -526,7 +525,7 @@ export default function AssignAssignmentPage() {
                                     </span>
                                     <span className="inline-flex items-center gap-1">
                                       <Users className="h-3 w-3" />
-                                      {e.session_libelle ?? "—"} · {e.nb_inscrits} étud.
+                                      {txn("screens.academic.assignments.assign.page.etud", { value: e.session_libelle ?? "—", nb_inscrits: e.nb_inscrits })}
                                     </span>
                                   </div>
                                 </div>
@@ -546,9 +545,9 @@ export default function AssignAssignmentPage() {
           {step === "confirm" && source && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-xl font-semibold">Valider l'assignation</h2>
+                <h2 className="text-xl font-semibold">{tx("screens.academic.assignments.assign.page.validerLAssignation")}</h2>
                 <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                  Vérifiez le devoir, les cibles et les options avant de confirmer.
+                  {tx("screens.academic.assignments.assign.page.verifiezLeDevoirLesCiblesEt")}
                 </p>
               </div>
 
@@ -559,20 +558,19 @@ export default function AssignAssignmentPage() {
                   <TypeBadge type={source.evaluation_type} />
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  Source :{" "}
+                  {tx("screens.academic.assignments.assign.page.source")}{" "}
                   <span className="font-mono">{source.ecue_code}</span> — {source.ecue_libelle}
                   {source.session_libelle ? ` · ${source.session_libelle}` : ""}
                 </div>
                 <div className="text-sm flex items-center gap-2">
                   <Layers className="h-4 w-4 text-indigo-500" />
-                  <span className="font-semibold">{selected.size}</span> cible
-                  {selected.size > 1 ? "s" : ""} sélectionnée{selected.size > 1 ? "s" : ""}
+                  <span className="font-semibold">{selected.size}</span> {txn("screens.academic.assignments.assign.page.cibleSelectionnee", { value: selected.size > 1 ? "s" : "" })}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="due_at">Nouvelle échéance (optionnelle)</Label>
+                  <Label htmlFor="due_at">{tx("screens.academic.assignments.assign.page.nouvelleEcheanceOptionnelle")}</Label>
                   <Input
                     id="due_at"
                     type="datetime-local"
@@ -580,24 +578,24 @@ export default function AssignAssignmentPage() {
                     onChange={(e) => setDueAt(e.target.value)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    Laissez vide pour conserver l'échéance du devoir source.
+                    {tx("screens.academic.assignments.assign.page.laissezVidePourConserverLEcheance")}
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="statut">Statut des copies</Label>
+                  <Label htmlFor="statut">{tx("screens.academic.assignments.assign.page.statutDesCopies")}</Label>
                   <Select value={statutMode} onValueChange={(v) => setStatutMode(v as any)}>
                     <SelectTrigger id="statut">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="source">Identique au devoir source</SelectItem>
-                      <SelectItem value="brouillon">Brouillon</SelectItem>
-                      <SelectItem value="publie">Publié</SelectItem>
-                      <SelectItem value="cloture">Clôturé</SelectItem>
+                      <SelectItem value="source">{tx("screens.academic.assignments.assign.page.identiqueAuDevoirSource")}</SelectItem>
+                      <SelectItem value="brouillon">{tx("screens.common.brouillon")}</SelectItem>
+                      <SelectItem value="publie">{tx("screens.common.publie")}</SelectItem>
+                      <SelectItem value="cloture">{tx("screens.common.cloture")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-muted-foreground">
-                    « Brouillon » pour préparer avant publication dans chaque filière.
+                    {tx("screens.academic.assignments.assign.page.brouillonPourPreparerAvantPublicationDans")}
                   </p>
                 </div>
               </div>
@@ -605,9 +603,7 @@ export default function AssignAssignmentPage() {
               <Alert>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  La configuration, les questions et le sujet PDF éventuel sont recopiés. Les
-                  soumissions et notes ne le sont pas. Une cible où un « examen » existe déjà sera
-                  ignorée.
+                  {tx("screens.academic.assignments.assign.page.laConfigurationLesQuestionsEtLe")}
                 </AlertDescription>
               </Alert>
             </div>
@@ -622,15 +618,12 @@ export default function AssignAssignmentPage() {
                 </div>
                 <h2 className="text-xl font-semibold">
                   {result.created.length > 0
-                    ? `Devoir assigné à ${result.created.length} cible${
-                        result.created.length > 1 ? "s" : ""
-                      }`
-                    : "Aucune copie créée"}
+                    ? tx("screens.academic.assignments.assign.page.devoirAssigneACible", { createdLength: result.created.length, value: result.created.length > 1 ? "s" : "" })
+                    : tx("screens.academic.assignments.assign.page.aucuneCopieCreee")}
                 </h2>
                 {result.skipped.length > 0 && (
                   <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-                    {result.skipped.length} cible{result.skipped.length > 1 ? "s" : ""} ignorée
-                    {result.skipped.length > 1 ? "s" : ""}.
+                    {txn("screens.academic.assignments.assign.page.cibleIgnoree", { skippedLength: result.skipped.length, value: result.skipped.length > 1 ? "s" : "" })}
                   </p>
                 )}
               </div>
@@ -665,14 +658,14 @@ export default function AssignAssignmentPage() {
                   onClick={reset}
                 >
                   <RotateCcw className="h-4 w-4 mr-2" />
-                  Assigner un autre devoir
+                  {tx("screens.academic.assignments.assign.page.assignerUnAutreDevoir")}
                 </Button>
                 <Button
                   className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white"
                   onClick={() => router.push("/teacher/assignments/create")}
                 >
                   <ClipboardList className="h-4 w-4 mr-2" />
-                  Voir mes évaluations
+                  {tx("screens.academic.assignments.assign.page.voirMesEvaluations")}
                 </Button>
               </div>
             </div>
@@ -683,7 +676,7 @@ export default function AssignAssignmentPage() {
             <div className="flex justify-between pt-6 mt-6 border-t">
               <Button variant="outline" onClick={goPrev} disabled={stepIndex === 0}>
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Précédent
+                {tx("screens.common.precedent")}
               </Button>
               <Button
                 onClick={goNext}
@@ -694,17 +687,17 @@ export default function AssignAssignmentPage() {
                   duplicateMut.isPending ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Assignation…
+                      {tx("screens.academic.assignments.assign.page.assignation")}
                     </>
                   ) : (
                     <>
                       <Save className="h-4 w-4 mr-2" />
-                      Confirmer l'assignation
+                      {tx("screens.academic.assignments.assign.page.confirmerLAssignation")}
                     </>
                   )
                 ) : (
                   <>
-                    Suivant
+                    {tx("screens.common.suivant")}
                     <ArrowRight className="h-4 w-4 ml-2" />
                   </>
                 )}

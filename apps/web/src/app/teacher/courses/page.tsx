@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -94,7 +95,7 @@ export default function TeacherEcuePage() {
         <Card className="border-red-200">
           <CardContent className="flex items-center gap-3 py-8 text-red-700">
             <AlertCircle className="h-6 w-6 shrink-0" />
-            <p>{(error as Error)?.message ?? "Impossible de charger vos matières."}</p>
+            <p>{(error as Error)?.message ?? tx("screens.teacher.courses.page.impossibleDeChargerVosMatieres")}</p>
           </CardContent>
         </Card>
       </div>
@@ -106,19 +107,19 @@ export default function TeacherEcuePage() {
       {/* Header */}
       <div>
         <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-          Mes matières (ECUE)
+          {tx("screens.teacher.courses.page.mesMatieresEcue")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Les ECUE du Module Professionnel auxquelles vous avez été affecté.
+          {tx("screens.teacher.courses.page.lesEcueDuModuleProfessionnelAuxquelles")}
         </p>
       </div>
 
       {/* Statistiques */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={BookOpen} label="Matières affectées" value={stats.total} color="indigo" />
-        <StatCard icon={Layers} label="Filières" value={stats.filieres} color="purple" />
-        <StatCard icon={Users} label="Étudiants" value={stats.etudiants} color="blue" />
-        <StatCard icon={CalendarDays} label="Séances" value={stats.seances} color="green" />
+        <StatCard icon={BookOpen} label={tx("screens.teacher.courses.page.matieresAffectees")} value={stats.total} color="indigo" />
+        <StatCard icon={Layers} label={tx("screens.common.filieres")} value={stats.filieres} color="purple" />
+        <StatCard icon={Users} label={tx("screens.common.etudiants")} value={stats.etudiants} color="blue" />
+        <StatCard icon={CalendarDays} label={tx("screens.common.seances")} value={stats.seances} color="green" />
       </div>
 
       {/* Filtres */}
@@ -129,24 +130,23 @@ export default function TeacherEcuePage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher une ECUE, une UE, une filière…"
+              placeholder={tx("screens.teacher.courses.page.rechercherUneEcueUneUeUne")}
               className="pl-9"
             />
           </div>
           <div className="w-full md:w-56">
             <Select value={statut} onValueChange={setStatut}>
               <SelectTrigger>
-                <SelectValue placeholder="Statut" />
+                <SelectValue placeholder={tx("screens.common.statut")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="en_cours">En cours</SelectItem>
-                <SelectItem value="termine">Terminée</SelectItem>
+                <SelectItem value="en_cours">{tx("screens.common.enCours")}</SelectItem>
+                <SelectItem value="termine">{tx("screens.common.terminee")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="text-sm text-muted-foreground whitespace-nowrap">
-            <span className="font-medium text-foreground">{filtered.length}</span> matière
-            {filtered.length > 1 ? "s" : ""}
+            <span className="font-medium text-foreground">{filtered.length}</span> {txn("screens.teacher.courses.page.matiere", { value: filtered.length > 1 ? "s" : "" })}
           </div>
         </CardContent>
       </Card>
@@ -160,13 +160,13 @@ export default function TeacherEcuePage() {
             </div>
             <h3 className="text-lg font-semibold">
               {ecues.length === 0
-                ? "Aucune matière affectée"
-                : "Aucune matière ne correspond"}
+                ? tx("screens.teacher.courses.page.aucuneMatiereAffectee")
+                : tx("screens.teacher.courses.page.aucuneMatiereNeCorrespond")}
             </h3>
             <p className="text-muted-foreground max-w-md">
               {ecues.length === 0
-                ? "Vous n'êtes affecté à aucune ECUE pour le moment. Contactez l'administration."
-                : "Essayez d'ajuster votre recherche ou le filtre de statut."}
+                ? tx("screens.teacher.courses.page.vousNEtesAffecteAAucune")
+                : tx("screens.teacher.courses.page.essayezDAjusterVotreRechercheOu")}
             </p>
           </CardContent>
         </Card>
@@ -214,15 +214,15 @@ export default function TeacherEcuePage() {
                   <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mt-auto pt-2 border-t border-border">
                     <span className="inline-flex items-center gap-1">
                       <Award className="h-3.5 w-3.5" />
-                      {e.credits ?? "—"} crédit{(e.credits ?? 0) > 1 ? "s" : ""}
+                      {txn("screens.teacher.courses.page.credit", { value: e.credits ?? "—", value2: (e.credits ?? 0) > 1 ? "s" : "" })}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Users className="h-3.5 w-3.5" />
-                      {e.nb_inscrits} étudiant{e.nb_inscrits > 1 ? "s" : ""}
+                      {txn("screens.teacher.courses.page.etudiant", { nb_inscrits: e.nb_inscrits, value: e.nb_inscrits > 1 ? "s" : "" })}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <CalendarDays className="h-3.5 w-3.5" />
-                      {e.nb_seances} séance{e.nb_seances > 1 ? "s" : ""}
+                      {txn("screens.teacher.courses.page.seance", { nb_seances: e.nb_seances, value: e.nb_seances > 1 ? "s" : "" })}
                     </span>
                   </div>
 
@@ -231,7 +231,7 @@ export default function TeacherEcuePage() {
                     onClick={() => router.push(`/teacher/courses/${e.ue_session_id}`)}
                   >
                     <Eye className="h-4 w-4 mr-2" />
-                    Gérer (séances & présence)
+                    {tx("screens.teacher.courses.page.gererSeancesPresence")}
                   </Button>
                 </CardContent>
               </Card>

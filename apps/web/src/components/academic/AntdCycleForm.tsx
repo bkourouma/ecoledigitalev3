@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -28,15 +29,15 @@ import {
 } from "@ecoledigitale/contracts";
 
 const cycleFormSchema = z.object({
-  name: z.string().min(1, "Le nom du cycle est requis").max(255, "Le nom ne peut pas dépasser 255 caractères"),
-  code: z.string().max(20, "Le code ne peut pas dépasser 20 caractères").optional(),
+  name: z.string().min(1, tx("screens.components.academic.antdCycleForm.leNomDuCycleEstRequis")).max(255, tx("screens.components.academic.antdCycleForm.leNomNePeutPasDepasser")),
+  code: z.string().max(20, tx("screens.components.academic.antdCycleForm.leCodeNePeutPasDepasser")).optional(),
   type: z.enum(["academic", "professional", "short", "certification"], {
-    required_error: "Le type est requis",
+    required_error: tx("screens.components.academic.antdCycleForm.leTypeEstRequis"),
   }),
   description: z.string().optional(),
   certificationLevel: z.string().optional(),
   status: z.enum(["draft", "active", "archived"], {
-    required_error: "Le statut est requis",
+    required_error: tx("screens.common.leStatutEstRequis"),
   }).optional(),
 });
 
@@ -50,16 +51,16 @@ interface AntdCycleFormProps {
 }
 
 const cycleTypes: { value: CycleType; label: string }[] = [
-  { value: "academic", label: "Académique" },
-  { value: "professional", label: "Professionnel" },
-  { value: "short", label: "Formation courte" },
-  { value: "certification", label: "Certification" },
+  { value: "academic", get label() { return tx("screens.common.academique"); } },
+  { value: "professional", get label() { return tx("screens.common.professionnel"); } },
+  { value: "short", get label() { return tx("screens.common.formationCourte"); } },
+  { value: "certification", get label() { return tx("screens.common.certification"); } },
 ];
 
 const cycleStatuses: { value: CycleStatus; label: string }[] = [
-  { value: "draft", label: "Brouillon" },
-  { value: "active", label: "Actif" },
-  { value: "archived", label: "Archivé" },
+  { value: "draft", get label() { return tx("screens.common.brouillon"); } },
+  { value: "active", get label() { return tx("screens.common.actif"); } },
+  { value: "archived", get label() { return tx("screens.common.archive"); } },
 ];
 
 export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: AntdCycleFormProps) {
@@ -88,14 +89,14 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
       console.error("Error submitting form:", error);
       
       // Extract error message
-      const errorMessage = error?.message || "Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.";
+      const errorMessage = error?.message || tx("screens.common.erreurLorsDeLEnregistrementVerifiez");
       
       // If error is related to code field, set error on that field
       if (error?.field === "code" || errorMessage.includes("code")) {
         form.setError("code", {
           type: "manual",
           message: errorMessage.includes("existe déjà") || errorMessage.includes("already exists")
-            ? "Un cycle avec ce code existe déjà. Veuillez utiliser un code différent."
+            ? tx("screens.common.unCycleAvecCeCodeExiste")
             : errorMessage
         });
         toast.error(errorMessage, {
@@ -121,9 +122,9 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nom du cycle</FormLabel>
+                <FormLabel>{tx("screens.components.academic.antdCycleForm.nomDuCycle")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: BTS Services Informatiques" {...field} />
+                  <Input placeholder={tx("screens.common.exBtsServicesInformatiques")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -135,9 +136,9 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             name="code"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Code</FormLabel>
+                <FormLabel>{tx("screens.common.code")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: BTS-SIO" value={field.value ?? ""} onChange={field.onChange} />
+                  <Input placeholder={tx("screens.common.exBtsSio")} value={field.value ?? ""} onChange={field.onChange} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -151,11 +152,11 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             name="type"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Type</FormLabel>
+                <FormLabel>{tx("screens.common.type2")}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionnez un type" />
+                      <SelectValue placeholder={tx("screens.common.selectionnezUnType")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -176,9 +177,9 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             name="certificationLevel"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Niveau de certification</FormLabel>
+                <FormLabel>{tx("screens.common.niveauDeCertification")}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Ex: Bac+2, Bac+3" {...field} />
+                  <Input placeholder={tx("screens.common.exBac2Bac3")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -191,10 +192,10 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{tx("screens.common.description")}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Description du cycle académique..."
+                  placeholder={tx("screens.common.descriptionDuCycleAcademique")}
                   className="min-h-[80px]"
                   {...field}
                 />
@@ -211,11 +212,11 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Statut</FormLabel>
+                <FormLabel>{tx("screens.common.statut")}</FormLabel>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionnez un statut" />
+                      <SelectValue placeholder={tx("screens.components.academic.antdCycleForm.selectionnezUnStatut")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -239,14 +240,14 @@ export function AntdCycleForm({ cycle, onSubmit, onCancel, isLoading = false }: 
             className="flex-1 px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
             className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-md hover:from-blue-600 hover:to-purple-700 transition-colors disabled:opacity-50"
             disabled={isLoading}
           >
-            {isLoading ? "Enregistrement..." : "Enregistrer"}
+            {isLoading ? tx("screens.common.enregistrement") : tx("screens.common.enregistrer")}
           </button>
         </div>
       </form>

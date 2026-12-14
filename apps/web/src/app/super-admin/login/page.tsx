@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,7 @@ export default function SuperAdminLoginPage() {
       });
 
       if (!response.ok) {
-        setError("Identifiants super-admin invalides.");
+        setError(tx("screens.superAdmin.login.page.identifiantsSuperAdminInvalides"));
         return;
       }
 
@@ -40,7 +41,7 @@ export default function SuperAdminLoginPage() {
       localStorage.setItem("superAdminEmail", data.superAdmin.email);
       router.push("/super-admin/tenants");
     } catch {
-      setError("Impossible de joindre l'API.");
+      setError(tx("screens.superAdmin.login.page.impossibleDeJoindreLApi"));
     } finally {
       setLoading(false);
     }
@@ -50,8 +51,8 @@ export default function SuperAdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card variant="glass" className="w-full max-w-md">
         <CardHeader>
-          <CardTitle gradient>Super administration</CardTitle>
-          <CardDescription>Connexion globale hors tenant.</CardDescription>
+          <CardTitle gradient>{tx("screens.superAdmin.login.page.superAdministration")}</CardTitle>
+          <CardDescription>{tx("screens.superAdmin.login.page.connexionGlobaleHorsTenant")}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={submit} className="space-y-4">
@@ -60,7 +61,7 @@ export default function SuperAdminLoginPage() {
               <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </div>
             <div>
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">{tx("screens.common.motDePasse")}</Label>
               <Input
                 id="password"
                 type="password"
@@ -71,7 +72,7 @@ export default function SuperAdminLoginPage() {
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Connexion..." : "Se connecter"}
+              {loading ? tx("screens.superAdmin.login.page.connexion") : tx("screens.common.seConnecter")}
             </Button>
           </form>
         </CardContent>

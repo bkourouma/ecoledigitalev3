@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -53,17 +54,17 @@ import { AssignmentQuestionsManager } from "@/components/professional/Assignment
  */
 
 const TYPE_FILTERS = [
-  { value: "all", label: "Tous les types" },
-  { value: "online", label: "En ligne" },
-  { value: "pdf", label: "Sujet PDF" },
+  { value: "all", get label() { return tx("screens.common.tousLesTypes"); } },
+  { value: "online", get label() { return tx("screens.common.enLigne"); } },
+  { value: "pdf", get label() { return tx("screens.common.sujetPdf"); } },
   { value: "ai_generated", label: "IA" },
 ];
 
 const STATUT_FILTERS = [
-  { value: "all", label: "Tous les statuts" },
-  { value: "brouillon", label: "Brouillon" },
-  { value: "publie", label: "Publié" },
-  { value: "cloture", label: "Clôturé" },
+  { value: "all", get label() { return tx("screens.common.tousLesStatuts"); } },
+  { value: "brouillon", get label() { return tx("screens.common.brouillon"); } },
+  { value: "publie", get label() { return tx("screens.common.publie"); } },
+  { value: "cloture", get label() { return tx("screens.common.cloture"); } },
 ];
 
 function fmtDateTime(value?: string | null): string {
@@ -173,14 +174,14 @@ export default function TeacherEvaluationsPage() {
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:mb-8 md:gap-3">
           <Button variant="outline" size="sm" onClick={() => router.back()}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Retour
+            {tx("screens.common.retour")}
           </Button>
           <div>
             <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent leading-tight text-2xl md:text-3xl">
-              Mes évaluations
+              {tx("screens.common.mesEvaluations")}
             </h1>
             <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-              Créez, suivez et corrigez les évaluations de toutes vos matières.
+              {tx("screens.teacher.assignments.create.page.creezSuivezEtCorrigezLesEvaluations")}
             </p>
           </div>
         </div>
@@ -192,7 +193,7 @@ export default function TeacherEvaluationsPage() {
           }}
         >
           <Plus className="h-4 w-4 mr-2" />
-          Nouvelle évaluation
+          {tx("screens.common.nouvelleEvaluation")}
         </Button>
       </div>
 
@@ -208,10 +209,10 @@ export default function TeacherEvaluationsPage() {
 
       {/* Statistiques */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={ClipboardList} label="Total évaluations" value={stats.total} color="indigo" />
-        <StatCard icon={CheckCircle2} label="Publiées" value={stats.publiees} color="green" />
-        <StatCard icon={FileText} label="Brouillons" value={stats.brouillons} color="purple" />
-        <StatCard icon={Edit2} label="Copies à corriger" value={stats.aCorriger} color="blue" />
+        <StatCard icon={ClipboardList} label={tx("screens.teacher.assignments.create.page.totalEvaluations")} value={stats.total} color="indigo" />
+        <StatCard icon={CheckCircle2} label={tx("screens.common.publiees")} value={stats.publiees} color="green" />
+        <StatCard icon={FileText} label={tx("screens.common.brouillons")} value={stats.brouillons} color="purple" />
+        <StatCard icon={Edit2} label={tx("screens.common.copiesACorriger")} value={stats.aCorriger} color="blue" />
       </div>
 
       {/* Filtres */}
@@ -222,13 +223,13 @@ export default function TeacherEvaluationsPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un titre, une matière…"
+              placeholder={tx("screens.teacher.assignments.create.page.rechercherUnTitreUneMatiere")}
               className="pl-9"
             />
           </div>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
             <SelectTrigger>
-              <SelectValue placeholder="Type" />
+              <SelectValue placeholder={tx("screens.common.type2")} />
             </SelectTrigger>
             <SelectContent>
               {TYPE_FILTERS.map((o) => (
@@ -240,7 +241,7 @@ export default function TeacherEvaluationsPage() {
           </Select>
           <Select value={statutFilter} onValueChange={setStatutFilter}>
             <SelectTrigger>
-              <SelectValue placeholder="Statut" />
+              <SelectValue placeholder={tx("screens.common.statut")} />
             </SelectTrigger>
             <SelectContent>
               {STATUT_FILTERS.map((o) => (
@@ -252,10 +253,10 @@ export default function TeacherEvaluationsPage() {
           </Select>
           <Select value={sessionFilter} onValueChange={setSessionFilter}>
             <SelectTrigger>
-              <SelectValue placeholder="Cohorte" />
+              <SelectValue placeholder={tx("screens.common.cohorte")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Toutes les cohortes</SelectItem>
+              <SelectItem value="all">{tx("screens.teacher.assignments.create.page.toutesLesCohortes")}</SelectItem>
               {sessionOptions.map((o) => (
                 <SelectItem key={o.id} value={o.id}>
                   {o.label}
@@ -277,7 +278,7 @@ export default function TeacherEvaluationsPage() {
             <div className="flex flex-col items-center justify-center text-center py-16 gap-3">
               <AlertCircle className="h-8 w-8 text-red-500" />
               <p className="text-muted-foreground">
-                {(listQuery.error as Error)?.message ?? "Impossible de charger vos évaluations."}
+                {(listQuery.error as Error)?.message ?? tx("screens.common.impossibleDeChargerVosEvaluations")}
               </p>
             </div>
           ) : filtered.length === 0 ? (
@@ -286,12 +287,12 @@ export default function TeacherEvaluationsPage() {
                 <ClipboardList className="h-8 w-8 text-indigo-500" />
               </div>
               <h3 className="text-lg font-semibold">
-                {items.length === 0 ? "Aucune évaluation" : "Aucune évaluation ne correspond"}
+                {items.length === 0 ? tx("screens.teacher.assignments.create.page.aucuneEvaluation") : tx("screens.teacher.assignments.create.page.aucuneEvaluationNeCorrespond")}
               </h3>
               <p className="text-muted-foreground max-w-md">
                 {items.length === 0
-                  ? "Vous n'avez encore créé aucune évaluation. Cliquez sur « Nouvelle évaluation » pour commencer."
-                  : "Essayez d'ajuster votre recherche ou vos filtres."}
+                  ? tx("screens.teacher.assignments.create.page.vousNAvezEncoreCreeAucune")
+                  : tx("screens.teacher.assignments.create.page.essayezDAjusterVotreRechercheOu")}
               </p>
               {items.length === 0 && (
                 <Button
@@ -299,7 +300,7 @@ export default function TeacherEvaluationsPage() {
                   onClick={() => setPicking(true)}
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouvelle évaluation
+                  {tx("screens.common.nouvelleEvaluation")}
                 </Button>
               )}
             </div>
@@ -308,16 +309,16 @@ export default function TeacherEvaluationsPage() {
               <table className="w-full text-sm">
                 <thead className="text-left text-xs uppercase text-muted-foreground border-b bg-muted/30">
                   <tr>
-                    <th className="py-2.5 px-3">Titre</th>
-                    <th className="py-2.5 px-3">Matière</th>
-                    <th className="py-2.5 px-3">Cohorte</th>
-                    <th className="py-2.5 px-3">Type</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.titre2")}</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.matiere")}</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.cohorte")}</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.type2")}</th>
                     <th className="py-2.5 px-3 text-right">/Note</th>
-                    <th className="py-2.5 px-3 text-right">Coef.</th>
-                    <th className="py-2.5 px-3">Échéance</th>
-                    <th className="py-2.5 px-3">Statut</th>
-                    <th className="py-2.5 px-3 text-right">Soumis</th>
-                    <th className="py-2.5 px-3 text-right">Notés</th>
+                    <th className="py-2.5 px-3 text-right">{tx("screens.common.coef")}</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.echeance2")}</th>
+                    <th className="py-2.5 px-3">{tx("screens.common.statut")}</th>
+                    <th className="py-2.5 px-3 text-right">{tx("screens.common.soumis")}</th>
+                    <th className="py-2.5 px-3 text-right">{tx("screens.common.notes3")}</th>
                     <th className="py-2.5 px-3"></th>
                   </tr>
                 </thead>
@@ -335,7 +336,7 @@ export default function TeacherEvaluationsPage() {
                         </button>
                         {a.type === "examen" && (
                           <span className="text-[10px] uppercase tracking-wide text-amber-600 font-semibold">
-                            Examen
+                            {tx("screens.common.examen")}
                           </span>
                         )}
                       </td>
@@ -370,7 +371,7 @@ export default function TeacherEvaluationsPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => setManagingQuestionsFor(a)}
-                            title="Gérer les questions"
+                            title={tx("screens.common.gererLesQuestions")}
                             className="mr-1"
                           >
                             <ListChecks className="h-4 w-4" />
@@ -380,7 +381,7 @@ export default function TeacherEvaluationsPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => setGradingFor(a)}
-                          title="Corriger"
+                          title={tx("screens.common.corriger")}
                         >
                           <ClipboardList className="h-4 w-4" />
                         </Button>
@@ -391,7 +392,7 @@ export default function TeacherEvaluationsPage() {
                           onClick={() =>
                             router.push(`/academic/assignments/assign?source=${a.id}`)
                           }
-                          title="Assigner à d'autres filières"
+                          title={tx("screens.teacher.assignments.create.page.assignerADAutresFilieres")}
                         >
                           <Send className="h-4 w-4" />
                         </Button>
@@ -401,7 +402,7 @@ export default function TeacherEvaluationsPage() {
                             variant="outline"
                             className="ml-1"
                             onClick={() => router.push(`/teacher/courses/${a.ue_session_id}`)}
-                            title="Ouvrir la session"
+                            title={tx("screens.common.ouvrirLaSession")}
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
@@ -411,7 +412,7 @@ export default function TeacherEvaluationsPage() {
                           variant="outline"
                           className="ml-1"
                           onClick={() => setEditing(a)}
-                          title="Modifier"
+                          title={tx("screens.common.modifier")}
                         >
                           <Edit2 className="h-4 w-4" />
                         </Button>
@@ -541,9 +542,9 @@ function EcuePickerModal({
       <div className="bg-background text-foreground border border-border rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b">
           <div>
-            <h3 className="font-semibold">Nouvelle évaluation</h3>
+            <h3 className="font-semibold">{tx("screens.common.nouvelleEvaluation")}</h3>
             <p className="text-xs text-muted-foreground">
-              Choisissez d'abord la matière (ECUE) concernée
+              {tx("screens.teacher.assignments.create.page.choisissezDAbordLaMatiereEcue")}
             </p>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={onClose}>
@@ -557,7 +558,7 @@ function EcuePickerModal({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher une matière, une cohorte…"
+              placeholder={tx("screens.teacher.assignments.create.page.rechercherUneMatiereUneCohorte")}
               className="pl-9"
               autoFocus
             />
@@ -572,8 +573,8 @@ function EcuePickerModal({
           ) : filtered.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">
               {ecues.length === 0
-                ? "Aucune matière ne vous est affectée. Contactez l'administration."
-                : "Aucune matière ne correspond à votre recherche."}
+                ? tx("screens.teacher.assignments.create.page.aucuneMatiereNeVousEstAffectee")
+                : tx("screens.teacher.assignments.create.page.aucuneMatiereNeCorrespondAVotre")}
             </p>
           ) : (
             <div className="space-y-2">

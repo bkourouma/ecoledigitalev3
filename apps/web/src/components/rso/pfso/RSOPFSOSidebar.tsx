@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import {
   BarChart3,
@@ -19,12 +20,12 @@ interface RSOPFSOSidebarProps {
 const pfsoMenuItems = [
   {
     icon: BarChart3,
-    label: 'Consultation',
+    get label() { return tx("screens.components.rso.pfso.rSOPFSOSidebar.consultation"); },
     href: '/rso/pfso/consultation',
   },
   {
     icon: Activity,
-    label: 'Mes Activités',
+    get label() { return tx("screens.components.rso.pfso.rSOPFSOSidebar.mesActivites"); },
     href: '/rso/pfso/activites',
   },
 ];
@@ -75,14 +76,14 @@ export function RSOPFSOSidebar({ onCloseMobileMenu }: RSOPFSOSidebarProps) {
           <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
             <ShieldCheck className="w-5 h-5 text-white" />
           </div>
-          <span className="text-white font-normal text-xs tracking-wide">RSO-PFSO</span>
+          <span className="text-white font-normal text-xs tracking-wide">{tx("screens.common.rsoPfso")}</span>
         </div>
         {/* Mobile close button */}
         {onCloseMobileMenu && (
           <button
             onClick={onCloseMobileMenu}
             className="md:hidden p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-md transition-colors"
-            aria-label="Close menu"
+            aria-label={tx("screens.common.closeMenu")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -122,7 +123,7 @@ export function RSOPFSOSidebar({ onCloseMobileMenu }: RSOPFSOSidebarProps) {
           className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-[16px] font-normal text-gray-300 hover:bg-gray-800 hover:text-white transition-colors"
         >
           <LogOut className="w-5 h-5" />
-          <span>Déconnexion</span>
+          <span>{tx("screens.common.deconnexion")}</span>
         </button>
       </div>
     </div>

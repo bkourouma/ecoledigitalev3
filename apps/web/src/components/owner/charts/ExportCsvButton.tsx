@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { Download, Loader2 } from "lucide-react";
 import { useSession } from "next-auth/react";
@@ -27,7 +28,7 @@ export function ExportCsvButton({
   endpoint,
   queryString,
   filename,
-  label = "Exporter en CSV",
+  label = tx("screens.components.owner.charts.exportCsvButton.exporterEnCsv"),
 }: ExportCsvButtonProps) {
   const { data: session } = useSession();
   const [busy, setBusy] = useState(false);
@@ -45,7 +46,7 @@ export function ExportCsvButton({
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
-          (err as { message?: string }).message || "L'export a échoué"
+          (err as { message?: string }).message || tx("screens.components.owner.charts.exportCsvButton.lExportAEchoue")
         );
       }
       const blob = await res.blob();
@@ -57,7 +58,7 @@ export function ExportCsvButton({
       a.click();
       a.remove();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "L'export a échoué");
+      setError(e instanceof Error ? e.message : tx("screens.components.owner.charts.exportCsvButton.lExportAEchoue"));
     } finally {
       // Toujours révoquer : sans cela le blob reste en mémoire jusqu'au
       // rechargement de la page.
@@ -81,7 +82,7 @@ export function ExportCsvButton({
         ) : (
           <Download className="h-4 w-4" aria-hidden />
         )}
-        {busy ? "Génération…" : label}
+        {busy ? tx("screens.common.generation3") : label}
       </Button>
       {error ? (
         <p role="alert" className="text-xs text-red-600 dark:text-red-400">

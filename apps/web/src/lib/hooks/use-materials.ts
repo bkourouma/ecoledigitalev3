@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
@@ -294,7 +295,7 @@ export function useUploadMaterial() {
       });
 
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Upload failed' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.uploadFailed") }));
         throw new Error(error.message || 'Failed to upload material');
       }
 

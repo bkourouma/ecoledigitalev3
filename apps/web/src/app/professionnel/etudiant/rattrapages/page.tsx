@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Button } from "@ecoledigitale/ui";
@@ -37,16 +38,16 @@ export default function MesRattrapagesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-amber-500 to-orange-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <RotateCcw className="h-7 w-7 text-amber-500" />
-            Mes rattrapages
+            {tx("screens.professionnel.etudiant.rattrapages.page.mesRattrapages")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Les ECUE que vous devez repasser en Session 2.
+            {tx("screens.professionnel.etudiant.rattrapages.page.lesEcueQueVousDevezRepasser")}
           </p>
         </div>
         <Link href="/student/documents">
           <Button variant="outline">
             <FileSpreadsheet className="h-4 w-4 mr-2" />
-            Mes bulletins
+            {tx("screens.professionnel.etudiant.rattrapages.page.mesBulletins")}
           </Button>
         </Link>
       </div>
@@ -54,7 +55,7 @@ export default function MesRattrapagesPage() {
       {nom && (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <GraduationCap className="h-4 w-4 text-amber-500" />
-          Rattrapages de <span className="font-semibold text-foreground">{nom}</span>
+          {tx("screens.common.rattrapagesDe")} <span className="font-semibold text-foreground">{nom}</span>
         </div>
       )}
 

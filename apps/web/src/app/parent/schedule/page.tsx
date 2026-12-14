@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
@@ -57,24 +58,24 @@ export default function ParentSchedulePage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <CalendarClock className="h-7 w-7 text-indigo-500" />
-          Emploi du temps de mon enfant
+          {tx("screens.parent.schedule.page.emploiDuTempsDeMonEnfant")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Les cours de la semaine, d'après le planning configuré par l'administration.
+          {tx("screens.parent.schedule.page.lesCoursDeLaSemaineD")}
         </p>
       </div>
 
       {/* Le sélecteur d'enfant n'a de sens qu'à partir de deux enfants. */}
       {childOptions.length > 1 && (
         <div className="sm:max-w-md">
-          <label className="text-sm font-medium">Enfant</label>
+          <label className="text-sm font-medium">{tx("screens.common.enfant2")}</label>
           <div className="mt-1.5">
             <SearchableSelect
               value={childId}
               onChange={setChildId}
               icon={<Users className="h-4 w-4 text-gray-400" />}
-              placeholder="Choisir un enfant"
-              searchPlaceholder="Rechercher un enfant…"
+              placeholder={tx("screens.common.choisirUnEnfant")}
+              searchPlaceholder={tx("screens.parent.schedule.page.rechercherUnEnfant")}
               options={childOptions}
             />
           </div>
@@ -85,10 +86,10 @@ export default function ParentSchedulePage() {
         childId={childId || null}
         noChildMessage={
           isLoadingChildren
-            ? 'Chargement de vos enfants…'
+            ? tx("screens.parent.schedule.page.chargementDeVosEnfants")
             : childOptions.length === 0
-              ? "Aucun enfant n'est rattaché à votre compte."
-              : 'Sélectionnez un enfant ci-dessus pour afficher son emploi du temps.'
+              ? tx("screens.common.aucunEnfantNEstRattacheA")
+              : tx("screens.parent.schedule.page.selectionnezUnEnfantCiDessusPour")
         }
       />
     </div>

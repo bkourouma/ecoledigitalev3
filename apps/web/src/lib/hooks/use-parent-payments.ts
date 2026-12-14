@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -62,7 +63,7 @@ export function usePaymentHistory(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch payment history' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchPaymentHistory") }));
         throw new Error(error.message || 'Failed to fetch payment history');
       }
       
@@ -101,7 +102,7 @@ export function useTuitionInstallments(childId?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch tuition installments' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchTuitionInstallments") }));
         throw new Error(error.message || 'Failed to fetch tuition installments');
       }
       
@@ -140,7 +141,7 @@ export function usePaymentSchedules(childId?: string) {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch payment schedules' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchPaymentSchedules") }));
         throw new Error(error.message || 'Failed to fetch payment schedules');
       }
       
@@ -180,7 +181,7 @@ export function useOutstandingBalances(childId?: string, feeType?: 'tuition' | '
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch outstanding balances' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchOutstandingBalances") }));
         throw new Error(error.message || 'Failed to fetch outstanding balances');
       }
       
@@ -235,7 +236,7 @@ export function usePaymentReceipts(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch payment receipts' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchPaymentReceipts") }));
         throw new Error(error.message || 'Failed to fetch payment receipts');
       }
       
@@ -269,7 +270,7 @@ export function usePaymentMethods() {
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch payment methods' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentPayments.failedToFetchPaymentMethods") }));
         throw new Error(error.message || 'Failed to fetch payment methods');
       }
       

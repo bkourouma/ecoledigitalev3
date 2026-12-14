@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Download, Loader2, Bug, Zap } from 'lucide-react';
@@ -27,7 +28,7 @@ export default function AssignmentDownloadTest({
 
   const handleDownload = async (method: string) => {
     if (!fileUrl) {
-      toast.error('Aucun fichier disponible pour le téléchargement');
+      toast.error(tx("screens.common.aucunFichierDisponiblePourLeTelechargement"));
       return;
     }
 
@@ -57,7 +58,7 @@ export default function AssignmentDownloadTest({
         });
 
         if (!response.ok) {
-          throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+          throw new Error(tx("screens.common.erreur4", { status: response.status, statusText: response.statusText }));
         }
 
         const blob = await response.blob();
@@ -71,7 +72,7 @@ export default function AssignmentDownloadTest({
         document.body.removeChild(link);
         window.URL.revokeObjectURL(url);
         
-        toast.success('Téléchargement direct réussi !');
+        toast.success(tx("screens.common.telechargementDirectReussi"));
         
       } else if (method === 'api') {
         // Method 2: API endpoint
@@ -86,18 +87,18 @@ export default function AssignmentDownloadTest({
         link.click();
         document.body.removeChild(link);
         
-        toast.success('Téléchargement via API réussi !');
+        toast.success(tx("screens.common.telechargementViaApiReussi"));
         
       } else if (method === 'window') {
         // Method 3: Open in new window
         const fullUrl = fileUrl.startsWith('http') ? fileUrl : `http://localhost:4000${fileUrl}`;
         window.open(fullUrl, '_blank');
-        toast.success('Ouverture dans un nouvel onglet');
+        toast.success(tx("screens.common.ouvertureDansUnNouvelOnglet"));
       }
       
     } catch (error) {
       console.error('Download error:', error);
-      toast.error(`Erreur avec la méthode ${method}: ${error instanceof Error ? error.message : 'Erreur inconnue'}`);
+      toast.error(tx("screens.components.assignments.assignmentDownloadTest.erreurAvecLaMethode", { method, value: error instanceof Error ? error.message : tx("screens.common.erreurInconnue") }));
     } finally {
       setIsDownloading(false);
       setMethod('');
@@ -119,7 +120,7 @@ export default function AssignmentDownloadTest({
           ) : (
             <Download className="w-4 h-4 mr-2" />
           )}
-          Direct
+          {tx("screens.common.direct")}
         </Button>
         
         <Button
@@ -149,7 +150,7 @@ export default function AssignmentDownloadTest({
           ) : (
             <Bug className="w-4 h-4 mr-2" />
           )}
-          Window
+          {tx("screens.common.window")}
         </Button>
       </div>
       

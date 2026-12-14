@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -28,30 +29,30 @@ import {
 import { useClasses } from "@/lib/hooks/use-classes";
 
 const enrollmentBaseSchema = z.object({
-  classId: z.string().min(1, "La classe est requise"),
-  originSchool: z.string().max(255, "L'établissement d'origine est trop long").optional().or(z.literal("")),
-  lv2: z.string().max(100, "La LV2 est trop longue").optional().or(z.literal("")),
+  classId: z.string().min(1, tx("screens.common.laClasseEstRequise")),
+  originSchool: z.string().max(255, tx("screens.components.academic.enrollmentForm.lEtablissementDOrigineEstTrop")).optional().or(z.literal("")),
+  lv2: z.string().max(100, tx("screens.components.academic.enrollmentForm.laLv2EstTropLongue")).optional().or(z.literal("")),
   scholarshipLevel: z.enum(["oui", "non"]).default("non"),
   isRepeating: z.boolean().default(false),
   isTransfer: z.boolean().default(false),
   isInscribed: z.boolean().default(true),
-  transferDecision: z.string().max(255, "La décision de transfert est trop longue").optional().or(z.literal("")),
+  transferDecision: z.string().max(255, tx("screens.components.academic.enrollmentForm.laDecisionDeTransfertEstTrop")).optional().or(z.literal("")),
   affectationStatus: z.enum(["affecte", "non_affecte", "prise_en_charge"]).default("affecte"),
-  affectationDecision: z.string().max(255, "La décision d'affectation est trop longue").optional().or(z.literal("")),
-  cepeCode: z.string().max(100, "Le code CEPE est trop long").optional().or(z.literal("")),
-  enrollmentDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format de date invalide (YYYY-MM-DD)").optional(),
+  affectationDecision: z.string().max(255, tx("screens.components.academic.enrollmentForm.laDecisionDAffectationEstTrop")).optional().or(z.literal("")),
+  cepeCode: z.string().max(100, tx("screens.components.academic.enrollmentForm.leCodeCepeEstTropLong")).optional().or(z.literal("")),
+  enrollmentDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, tx("screens.common.formatDeDateInvalideYyyyMm")).optional(),
   status: z.enum(["active", "suspended", "completed", "dropped", "transferred"]).default("active"),
   fees: z.object({
-    inscription: z.number().nonnegative("Les frais d'inscription doivent être positifs").default(0),
-    scolarite: z.number().nonnegative("Les frais de scolarité doivent être positifs").default(0),
-    annexes: z.number().nonnegative("Les frais annexes doivent être positifs").default(0),
-    autres: z.number().nonnegative("Les autres frais doivent être positifs").default(0),
+    inscription: z.number().nonnegative(tx("screens.components.academic.enrollmentForm.lesFraisDInscriptionDoiventEtre")).default(0),
+    scolarite: z.number().nonnegative(tx("screens.components.academic.enrollmentForm.lesFraisDeScolariteDoiventEtre")).default(0),
+    annexes: z.number().nonnegative(tx("screens.components.academic.enrollmentForm.lesFraisAnnexesDoiventEtrePositifs")).default(0),
+    autres: z.number().nonnegative(tx("screens.components.academic.enrollmentForm.lesAutresFraisDoiventEtrePositifs")).default(0),
     currency: z.string().default("FCFA"),
   }),
 });
 
 const createEnrollmentFormSchema = enrollmentBaseSchema.extend({
-  studentId: z.string().min(1, "L'étudiant est requis"),
+  studentId: z.string().min(1, tx("screens.common.lEtudiantEstRequis")),
 });
 
 const editEnrollmentFormSchema = enrollmentBaseSchema;
@@ -255,7 +256,7 @@ export function EnrollmentForm({
       await onSubmit(data);
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Erreur lors de l'enregistrement. Vérifiez que tous les champs sont correctement remplis.");
+      alert(tx("screens.common.erreurLorsDeLEnregistrementVerifiez"));
     }
   };
 
@@ -276,10 +277,10 @@ export function EnrollmentForm({
             name="studentId"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Étudiant *</FormLabel>
+                <FormLabel>{tx("screens.common.etudiant2")}</FormLabel>
                 <div className="space-y-2">
                   <Input
-                    placeholder="Rechercher un étudiant..."
+                    placeholder={tx("screens.common.rechercherUnEtudiant")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="mb-2"
@@ -287,19 +288,19 @@ export function EnrollmentForm({
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner un étudiant" />
+                        <SelectValue placeholder={tx("screens.common.selectionnerUnEtudiant")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent side="bottom" sideOffset={4} position="item-aligned">
                       {students.length > 0 ? (
                         students.map((student) => (
                           <SelectItem key={student.id} value={student.id}>
-                            {student.firstName} {student.lastName} ({student.studentNumber || "Pas de matricule"})
+                            {student.firstName} {student.lastName} ({student.studentNumber || tx("screens.components.academic.enrollmentForm.pasDeMatricule")})
                           </SelectItem>
                         ))
                       ) : (
                         <SelectItem value="no-student" disabled>
-                          {searchTerm ? "Aucun résultat" : "Aucun étudiant disponible"}
+                          {searchTerm ? tx("screens.common.aucunResultat") : tx("screens.common.aucunEtudiantDisponible")}
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -317,11 +318,11 @@ export function EnrollmentForm({
             name="classId"
             render={({ field }) => (
               <FormItem className="md:col-span-2">
-                <FormLabel>Classe *</FormLabel>
+                <FormLabel>{tx("screens.common.classe2")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner une classe" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUneClasse")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent side="bottom" sideOffset={4} position="item-aligned">
@@ -333,7 +334,7 @@ export function EnrollmentForm({
                       ))
                     ) : (
                       <SelectItem value="no-class" disabled>
-                        Aucune classe disponible
+                        {tx("screens.common.aucuneClasseDisponible")}
                       </SelectItem>
                     )}
                   </SelectContent>
@@ -348,7 +349,7 @@ export function EnrollmentForm({
             name="enrollmentDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date inscription</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.dateInscription")}</FormLabel>
                 <FormControl>
                   <DatePickerFr
                     value={field.value}
@@ -368,9 +369,9 @@ export function EnrollmentForm({
             name="originSchool"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Établissement d'origine</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.etablissementDOrigine")}</FormLabel>
                 <FormControl>
-                  <Input {...field} value={field.value || ""} placeholder="Etabl. d'origine" />
+                  <Input {...field} value={field.value || ""} placeholder={tx("screens.components.academic.enrollmentForm.etablDOrigine")} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -384,7 +385,7 @@ export function EnrollmentForm({
               <FormItem>
                 <FormLabel>LV2</FormLabel>
                 <FormControl>
-                  <Input {...field} value={field.value || ""} placeholder="Ex: Espagnol" />
+                  <Input {...field} value={field.value || ""} placeholder={tx("screens.components.academic.enrollmentForm.exEspagnol")} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -396,7 +397,7 @@ export function EnrollmentForm({
             name="scholarshipLevel"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Bourse</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.bourse")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value || "non"}>
                   <FormControl>
                     <SelectTrigger>
@@ -404,8 +405,8 @@ export function EnrollmentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="non">Non</SelectItem>
-                    <SelectItem value="oui">Oui</SelectItem>
+                    <SelectItem value="non">{tx("screens.common.non")}</SelectItem>
+                    <SelectItem value="oui">{tx("screens.common.oui")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -420,7 +421,7 @@ export function EnrollmentForm({
             name="isRepeating"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Redoublé ?</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.redouble")}</FormLabel>
                 <Select onValueChange={(value) => field.onChange(value === "oui")} value={field.value ? "oui" : "non"}>
                   <FormControl>
                     <SelectTrigger>
@@ -428,8 +429,8 @@ export function EnrollmentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="non">Non</SelectItem>
-                    <SelectItem value="oui">Oui</SelectItem>
+                    <SelectItem value="non">{tx("screens.common.non")}</SelectItem>
+                    <SelectItem value="oui">{tx("screens.common.oui")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -442,7 +443,7 @@ export function EnrollmentForm({
             name="isTransfer"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Transfert ?</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.transfert")}</FormLabel>
                 <Select onValueChange={(value) => field.onChange(value === "oui")} value={field.value ? "oui" : "non"}>
                   <FormControl>
                     <SelectTrigger>
@@ -450,8 +451,8 @@ export function EnrollmentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="non">Non</SelectItem>
-                    <SelectItem value="oui">Oui</SelectItem>
+                    <SelectItem value="non">{tx("screens.common.non")}</SelectItem>
+                    <SelectItem value="oui">{tx("screens.common.oui")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -464,7 +465,7 @@ export function EnrollmentForm({
             name="isInscribed"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Inscrit ?</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.inscrit")}</FormLabel>
                 <Select onValueChange={(value) => field.onChange(value === "oui")} value={field.value ? "oui" : "non"}>
                   <FormControl>
                     <SelectTrigger>
@@ -472,8 +473,8 @@ export function EnrollmentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="oui">Oui</SelectItem>
-                    <SelectItem value="non">Non</SelectItem>
+                    <SelectItem value="oui">{tx("screens.common.oui")}</SelectItem>
+                    <SelectItem value="non">{tx("screens.common.non")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -488,9 +489,9 @@ export function EnrollmentForm({
             name="transferDecision"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Dec. Transf.</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.decTransf")}</FormLabel>
                 <FormControl>
-                  <Input {...field} value={field.value || ""} placeholder="Décision de transfert" />
+                  <Input {...field} value={field.value || ""} placeholder={tx("screens.components.academic.enrollmentForm.decisionDeTransfert")} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -502,7 +503,7 @@ export function EnrollmentForm({
             name="affectationStatus"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Statut affectation</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.statutAffectation")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value || "affecte"}>
                   <FormControl>
                     <SelectTrigger>
@@ -510,9 +511,9 @@ export function EnrollmentForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="affecte">Affecté(e)</SelectItem>
-                    <SelectItem value="non_affecte">Non affecté(e)</SelectItem>
-                    <SelectItem value="prise_en_charge">Prise en charge</SelectItem>
+                    <SelectItem value="affecte">{tx("screens.components.academic.enrollmentForm.affecteE")}</SelectItem>
+                    <SelectItem value="non_affecte">{tx("screens.components.academic.enrollmentForm.nonAffecteE")}</SelectItem>
+                    <SelectItem value="prise_en_charge">{tx("screens.components.academic.enrollmentForm.priseEnCharge")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -527,9 +528,9 @@ export function EnrollmentForm({
             name="affectationDecision"
             render={({ field }) => (
               <FormItem className="md:col-span-2">
-                <FormLabel>Décision affect.</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.decisionAffect")}</FormLabel>
                 <FormControl>
-                  <Input {...field} value={field.value || ""} placeholder="Décision d'affectation" />
+                  <Input {...field} value={field.value || ""} placeholder={tx("screens.components.academic.enrollmentForm.decisionDAffectation")} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -541,9 +542,9 @@ export function EnrollmentForm({
             name="cepeCode"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>CodeEP+N°TableCEPE</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.codeepNTablecepe")}</FormLabel>
                 <FormControl>
-                  <Input {...field} value={field.value || ""} placeholder="Code CEPE" />
+                  <Input {...field} value={field.value || ""} placeholder={tx("screens.components.academic.enrollmentForm.codeCepe")} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -557,19 +558,19 @@ export function EnrollmentForm({
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Statut d'inscription</FormLabel>
+                <FormLabel>{tx("screens.components.academic.enrollmentForm.statutDInscription")}</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un statut" />
+                      <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="active">Actif</SelectItem>
-                    <SelectItem value="suspended">Suspendu</SelectItem>
-                    <SelectItem value="completed">Terminé</SelectItem>
-                    <SelectItem value="dropped">Abandonné</SelectItem>
-                    <SelectItem value="transferred">Transféré</SelectItem>
+                    <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                    <SelectItem value="suspended">{tx("screens.common.suspendu")}</SelectItem>
+                    <SelectItem value="completed">{tx("screens.common.termine")}</SelectItem>
+                    <SelectItem value="dropped">{tx("screens.common.abandonne")}</SelectItem>
+                    <SelectItem value="transferred">{tx("screens.common.transfere")}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -582,7 +583,7 @@ export function EnrollmentForm({
           <div>
             <div className="flex items-center space-x-2 mb-4">
               <DollarSign className="h-4 w-4" />
-              <FormLabel>Frais d'inscription (FCFA)</FormLabel>
+              <FormLabel>{tx("screens.components.academic.enrollmentForm.fraisDInscriptionFcfa")}</FormLabel>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -591,11 +592,11 @@ export function EnrollmentForm({
                 name="fees.inscription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm">Inscription</FormLabel>
+                    <FormLabel className="text-sm">{tx("screens.common.inscription")}</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
-                        placeholder="Ex: 25 000"
+                        placeholder={tx("screens.components.academic.enrollmentForm.ex25000")}
                         value={field.value ? formatNumberWithSpaces(field.value) : ""}
                         onChange={(e) => {
                           const value = e.target.value.replace(/\s/g, "");
@@ -613,11 +614,11 @@ export function EnrollmentForm({
                 name="fees.scolarite"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm">Scolarité</FormLabel>
+                    <FormLabel className="text-sm">{tx("screens.common.scolarite")}</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
-                        placeholder="Ex: 80 000"
+                        placeholder={tx("screens.components.academic.enrollmentForm.ex80000")}
                         value={field.value ? formatNumberWithSpaces(field.value) : ""}
                         onChange={(e) => {
                           const value = e.target.value.replace(/\s/g, "");
@@ -635,11 +636,11 @@ export function EnrollmentForm({
                 name="fees.annexes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm">Frais annexes</FormLabel>
+                    <FormLabel className="text-sm">{tx("screens.common.fraisAnnexes")}</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
-                        placeholder="Ex: 1 500"
+                        placeholder={tx("screens.components.academic.enrollmentForm.ex1500")}
                         value={field.value ? formatNumberWithSpaces(field.value) : ""}
                         onChange={(e) => {
                           const value = e.target.value.replace(/\s/g, "");
@@ -657,11 +658,11 @@ export function EnrollmentForm({
                 name="fees.autres"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm">Autres frais</FormLabel>
+                    <FormLabel className="text-sm">{tx("screens.common.autresFrais")}</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
-                        placeholder="Ex: 3 000"
+                        placeholder={tx("screens.components.academic.enrollmentForm.ex3000")}
                         value={field.value ? formatNumberWithSpaces(field.value) : ""}
                         onChange={(e) => {
                           const value = e.target.value.replace(/\s/g, "");
@@ -677,7 +678,7 @@ export function EnrollmentForm({
 
             <div className="mt-4 p-3 bg-gray-50 rounded-lg">
               <div className="flex justify-between items-center">
-                <span className="font-medium">Total:</span>
+                <span className="font-medium">{tx("screens.common.total2")}</span>
                 <span className="text-lg font-bold text-blue-600">
                   {calculateTotal().toLocaleString(formatLocale())} FCFA
                 </span>
@@ -693,7 +694,7 @@ export function EnrollmentForm({
             className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-all duration-200 font-medium"
             disabled={isLoading}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </button>
           <button
             type="submit"
@@ -703,12 +704,12 @@ export function EnrollmentForm({
             {isLoading ? (
               <span className="flex items-center justify-center">
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Enregistrement...
+                {tx("screens.common.enregistrement")}
               </span>
             ) : isEdit ? (
-              "Modifier l'inscription"
+              tx("screens.common.modifierLInscription")
             ) : (
-              "Créer l'inscription"
+              tx("screens.components.academic.enrollmentForm.creerLInscription")
             )}
           </button>
         </div>

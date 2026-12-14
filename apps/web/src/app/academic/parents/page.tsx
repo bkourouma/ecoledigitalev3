@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
@@ -57,14 +58,14 @@ export default function ParentsPage() {
   };
 
   const handleDelete = async (parent: Parent) => {
-    const confirmMessage = `Êtes-vous sûr de vouloir supprimer le parent "${parent.name}" ?\n\nCette action est irréversible.`;
+    const confirmMessage = tx("screens.academic.parents.page.etesVousSurDeVouloirSupprimer", { parentName: parent.name });
 
     if (window.confirm(confirmMessage)) {
       try {
         await deleteParentMutation.mutateAsync(parent.id);
       } catch (error: any) {
         console.error("Error deleting parent:", error);
-        const errorMessage = error?.message || "Erreur inconnue lors de la suppression";
+        const errorMessage = error?.message || tx("screens.common.erreurInconnueLorsDeLaSuppression");
         
         // Check if error mentions students
         const hasStudents = errorMessage.toLowerCase().includes("étudiants") || 
@@ -74,7 +75,7 @@ export default function ParentsPage() {
         if (hasStudents) {
           alert(errorMessage);
         } else {
-          alert(`Erreur lors de la suppression du parent:\n\n${errorMessage}`);
+          alert(tx("screens.academic.parents.page.erreurLorsDeLaSuppressionDu", { errorMessage }));
         }
       }
     }
@@ -85,9 +86,9 @@ export default function ParentsPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Gestion des parents</h2>
+            <h2 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.academic.parents.page.gestionDesParents")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les parents et leurs relations avec les étudiants
+              {tx("screens.academic.parents.page.gerezLesParentsEtLeursRelations")}
             </p>
           </div>
         </div>
@@ -99,13 +100,13 @@ export default function ParentsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les parents. Vérifiez votre connexion.
+                  {tx("screens.academic.parents.page.impossibleDeChargerLesParentsVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()}>
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -120,10 +121,10 @@ export default function ParentsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Gestion des parents
+            {tx("screens.academic.parents.page.gestionDesParents")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les parents et leurs relations avec les étudiants
+            {tx("screens.academic.parents.page.gerezLesParentsEtLeursRelations")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -132,7 +133,7 @@ export default function ParentsPage() {
             className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouveau parent
+            {tx("screens.common.nouveauParent")}
           </Button>
         </div>
       </div>
@@ -144,7 +145,7 @@ export default function ParentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total parents
+                  {tx("screens.academic.parents.page.totalParents")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{totalCount}</p>
               </div>
@@ -158,7 +159,7 @@ export default function ParentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Avec enfants
+                  {tx("screens.academic.parents.page.avecEnfants")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{withChildrenCount}</p>
               </div>
@@ -172,7 +173,7 @@ export default function ParentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total enfants
+                  {tx("screens.academic.parents.page.totalEnfants")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{childrenCount}</p>
               </div>
@@ -186,7 +187,7 @@ export default function ParentsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Moyenne enfants
+                  {tx("screens.academic.parents.page.moyenneEnfants")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{averageChildren}</p>
               </div>
@@ -206,7 +207,7 @@ export default function ParentsPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
-                placeholder="Rechercher par nom, email..."
+                placeholder={tx("screens.academic.parents.page.rechercherParNomEmail")}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -228,7 +229,7 @@ export default function ParentsPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{totalCount}</span>
               <span className="ml-1">
-                {totalCount === 1 ? 'parent trouvé' : 'parents trouvés'}
+                {totalCount === 1 ? tx("screens.academic.parents.page.parentTrouve") : tx("screens.academic.parents.page.parentsTrouves")}
               </span>
             </div>
           </div>
@@ -243,7 +244,7 @@ export default function ParentsPage() {
               <div className="bg-gradient-to-br from-rose-100 to-pink-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-rose-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des parents...</p>
+              <p className="text-gray-600 text-lg">{tx("screens.academic.parents.page.chargementDesParents")}</p>
             </div>
           </CardContent>
         </Card>
@@ -268,10 +269,10 @@ export default function ParentsPage() {
                     {parent.email}
                   </p>
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Nom complet:</span> {parent.firstName} {parent.lastName}
+                    <span className="font-medium">{tx("screens.academic.parents.page.nomComplet")}</span> {parent.firstName} {parent.lastName}
                   </p>
                   <p className="text-white/90 text-sm">
-                    <span className="font-medium">Nombre d'enfants:</span> {parent.childrenCount || 0}
+                    <span className="font-medium">{tx("screens.academic.parents.page.nombreDEnfants")}</span> {parent.childrenCount || 0}
                   </p>
                 </div>
 
@@ -284,7 +285,7 @@ export default function ParentsPage() {
                       e.stopPropagation();
                       handleView(parent);
                     }}
-                    title="Voir les détails"
+                    title={tx("screens.common.voirLesDetails")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -296,7 +297,7 @@ export default function ParentsPage() {
                       e.stopPropagation();
                       handleEdit(parent);
                     }}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -308,7 +309,7 @@ export default function ParentsPage() {
                       e.stopPropagation();
                       handleDelete(parent);
                     }}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -332,9 +333,9 @@ export default function ParentsPage() {
                 <Users className="h-10 w-10 text-rose-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun parent trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.academic.parents.page.aucunParentTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre premier parent
+                  {tx("screens.academic.parents.page.commencezParCreerVotrePremierParent")}
                 </p>
               </div>
               <Button
@@ -342,7 +343,7 @@ export default function ParentsPage() {
                 className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer un parent
+                {tx("screens.academic.parents.page.creerUnParent")}
               </Button>
             </div>
           </CardContent>
@@ -358,9 +359,9 @@ export default function ParentsPage() {
                 <Search className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucun parent ne correspond à vos critères de recherche
+                  {tx("screens.academic.parents.page.aucunParentNeCorrespondAVos")}
                 </p>
               </div>
               <div className="flex gap-3">
@@ -373,14 +374,14 @@ export default function ParentsPage() {
                   className="border-gray-300 hover:bg-gray-50"
                 >
                   <X className="h-4 w-4 mr-2" />
-                  Effacer les filtres
+                  {tx("screens.common.effacerLesFiltres")}
                 </Button>
                 <Button
                   onClick={() => router.push('/academic/parents/new')}
                   className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouveau parent
+                  {tx("screens.common.nouveauParent")}
                 </Button>
               </div>
             </div>
@@ -394,7 +395,7 @@ export default function ParentsPage() {
           <CardContent className="p-4">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-sm text-gray-600">
-                <span className="whitespace-nowrap">Parents par page</span>
+                <span className="whitespace-nowrap">{tx("screens.academic.parents.page.parentsParPage")}</span>
                 <Select
                   value={String(pageSize)}
                   onValueChange={(value) => setPageSize(Number(value))}
@@ -413,7 +414,7 @@ export default function ParentsPage() {
               </div>
 
               <div className="text-sm text-gray-600 whitespace-nowrap">
-                {firstShown}–{lastShown} sur {totalCount}
+                {txn("screens.academic.parents.page.sur", { firstShown, lastShown, totalCount })}
               </div>
 
               <div className="flex items-center gap-2">
@@ -425,10 +426,10 @@ export default function ParentsPage() {
                   className="border-gray-300"
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-gray-600 whitespace-nowrap px-1">
-                  Page {page} / {totalPages}
+                  {txn("screens.common.page", { page, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -437,7 +438,7 @@ export default function ParentsPage() {
                   disabled={page >= totalPages}
                   className="border-gray-300"
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>

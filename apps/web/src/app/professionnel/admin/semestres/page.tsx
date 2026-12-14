@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -75,8 +76,8 @@ export default function ProfessionalSemestresListPage() {
     return {
       filtreLibelle:
         filiereFilter === "all" || !filiere
-          ? "Toutes les classes"
-          : `Classe : ${filiere.name}${filiere.code ? ` (${filiere.code})` : ""}`,
+          ? tx("screens.common.toutesLesClasses")
+          : tx("screens.professionnel.admin.semestres.page.classe", { filiereName: filiere.name, value: filiere.code ? ` (${filiere.code})` : "" }),
     };
   }, [filiereFilter, filieres]);
 
@@ -85,7 +86,7 @@ export default function ProfessionalSemestresListPage() {
     if (
       typeof window !== "undefined" &&
       !window.confirm(
-        "Supprimer définitivement ce semestre ?\n\nLes UE ne sont pas supprimées, seul le semestre l'est. Cette action est irréversible."
+        tx("screens.professionnel.admin.semestres.page.supprimerDefinitivementCeSemestreLesUe")
       )
     ) {
       return;
@@ -93,7 +94,7 @@ export default function ProfessionalSemestresListPage() {
     try {
       await deleteMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -103,10 +104,10 @@ export default function ProfessionalSemestresListPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Semestres
+            {tx("screens.common.semestres")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Composez les semestres d'une classe avec ses UE. Les sessions se créent ensuite.
+            {tx("screens.professionnel.admin.semestres.page.composezLesSemestresDUneClasse")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -121,7 +122,7 @@ export default function ProfessionalSemestresListPage() {
             className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouveau semestre
+            {tx("screens.professionnel.admin.semestres.page.nouveauSemestre")}
           </Button>
         </div>
       </div>
@@ -138,7 +139,7 @@ export default function ProfessionalSemestresListPage() {
           <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total semestres</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.professionnel.admin.semestres.page.totalSemestres")}</p>
                 <p className="text-3xl font-bold mt-1">{semestres.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -149,7 +150,7 @@ export default function ProfessionalSemestresListPage() {
           <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">UE regroupées</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.professionnel.admin.semestres.page.ueRegroupees")}</p>
                 <p className="text-3xl font-bold mt-1">{totalUe}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -169,9 +170,9 @@ export default function ProfessionalSemestresListPage() {
                 value={filiereFilter}
                 onChange={setFiliereFilter}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par classe"
+                placeholder={tx("screens.common.filtrerParClasse")}
                 options={[
-                  { value: "all", label: "Toutes les classes" },
+                  { value: "all", label: tx("screens.common.toutesLesClasses") },
                   ...filieres.map((f) => ({
                     value: f.id,
                     label: `${f.name}${f.code ? ` (${f.code})` : ""}`,
@@ -182,7 +183,7 @@ export default function ProfessionalSemestresListPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{semestres.length}</span>
               <span className="ml-1">
-                {semestres.length === 1 ? "semestre affiché" : "semestres affichés"}
+                {semestres.length === 1 ? tx("screens.professionnel.admin.semestres.page.semestreAffiche") : tx("screens.professionnel.admin.semestres.page.semestresAffiches")}
               </span>
             </div>
           </div>
@@ -197,7 +198,7 @@ export default function ProfessionalSemestresListPage() {
               <div className="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des semestres…</p>
+              <p className="text-gray-600 text-lg">{tx("screens.professionnel.admin.semestres.page.chargementDesSemestres")}</p>
             </div>
           </CardContent>
         </Card>
@@ -213,7 +214,7 @@ export default function ProfessionalSemestresListPage() {
               </div>
               <p className="text-muted-foreground">
                 {(semestresQuery.error as Error)?.message ??
-                  "Impossible de charger les semestres."}
+                  tx("screens.professionnel.admin.semestres.page.impossibleDeChargerLesSemestres")}
               </p>
             </div>
           </CardContent>
@@ -237,7 +238,7 @@ export default function ProfessionalSemestresListPage() {
                     </span>
                     <span className="bg-white/20 text-xs font-medium px-2 py-0.5 rounded inline-flex items-center gap-1">
                       <GraduationCap className="h-3 w-3" />
-                      {s.nb_uv ?? 0} crédits
+                      {txn("screens.common.credits4", { value: s.nb_uv ?? 0 })}
                     </span>
                   </div>
                 </div>
@@ -246,7 +247,7 @@ export default function ProfessionalSemestresListPage() {
                   <p className="text-white/90 flex items-center gap-1.5">
                     <Layers className="h-3.5 w-3.5 shrink-0" />
                     <span>
-                      <span className="font-medium">Classe :</span>{" "}
+                      <span className="font-medium">{tx("screens.common.classe4")}</span>{" "}
                       {s.filiere_nom ?? "—"}
                     </span>
                   </p>
@@ -258,7 +259,7 @@ export default function ProfessionalSemestresListPage() {
                     size="sm"
                     className="bg-white/20 hover:bg-white/30 text-white border-white/20 hover:border-white/30 transition-all duration-200 p-2"
                     onClick={() => router.push(`/professionnel/admin/semestres/${s.id}`)}
-                    title="Voir le détail"
+                    title={tx("screens.common.voirLeDetail")}
                   >
                     <Eye className="w-4 h-4" />
                   </Button>
@@ -267,7 +268,7 @@ export default function ProfessionalSemestresListPage() {
                     size="sm"
                     className="bg-white/20 hover:bg-white/30 text-white border-white/20 hover:border-white/30 transition-all duration-200 p-2"
                     onClick={() => router.push(`/professionnel/admin/semestres/${s.id}/edit`)}
-                    title="Modifier"
+                    title={tx("screens.common.modifier")}
                   >
                     <Edit className="w-4 h-4" />
                   </Button>
@@ -277,7 +278,7 @@ export default function ProfessionalSemestresListPage() {
                     className="bg-red-50 hover:bg-red-100 text-red-600 border-red-100 transition-all duration-200 p-2"
                     onClick={() => handleDelete(s.id)}
                     disabled={deleteMut.isPending}
-                    title="Supprimer"
+                    title={tx("screens.common.supprimer")}
                   >
                     {deleteMut.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -304,11 +305,11 @@ export default function ProfessionalSemestresListPage() {
             disabled={currentPage <= 1}
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
-            Précédent
+            {tx("screens.common.precedent")}
           </Button>
           <span className="text-sm text-gray-600">
-            Page <span className="font-medium">{currentPage}</span> / {pageCount}
-            <span className="ml-2 text-gray-400">({semestres.length} semestres)</span>
+            {tx("screens.common.page3")} <span className="font-medium">{currentPage}</span> / {pageCount}
+            <span className="ml-2 text-gray-400">{txn("screens.professionnel.admin.semestres.page.semestres", { semestresLength: semestres.length })}</span>
           </span>
           <Button
             variant="outline"
@@ -316,7 +317,7 @@ export default function ProfessionalSemestresListPage() {
             onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
             disabled={currentPage >= pageCount}
           >
-            Suivant
+            {tx("screens.common.suivant")}
             <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
@@ -332,19 +333,19 @@ export default function ProfessionalSemestresListPage() {
               </div>
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                  Aucun semestre trouvé
+                  {tx("screens.professionnel.admin.semestres.page.aucunSemestreTrouve")}
                 </h3>
                 <p className="text-gray-600 text-lg">
                   {filiereFilter === "all"
-                    ? "Commencez par créer votre premier semestre."
-                    : "Aucun semestre pour la classe sélectionnée."}
+                    ? tx("screens.professionnel.admin.semestres.page.commencezParCreerVotrePremierSemestre")
+                    : tx("screens.professionnel.admin.semestres.page.aucunSemestrePourLaClasseSelectionnee")}
                 </p>
               </div>
               <div className="flex gap-3">
                 {filiereFilter !== "all" && (
                   <Button variant="outline" onClick={() => setFiliereFilter("all")}>
                     <X className="h-4 w-4 mr-2" />
-                    Effacer le filtre
+                    {tx("screens.common.effacerLeFiltre")}
                   </Button>
                 )}
                 <Button
@@ -352,7 +353,7 @@ export default function ProfessionalSemestresListPage() {
                   className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white"
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  Nouveau semestre
+                  {tx("screens.professionnel.admin.semestres.page.nouveauSemestre")}
                 </Button>
               </div>
             </div>

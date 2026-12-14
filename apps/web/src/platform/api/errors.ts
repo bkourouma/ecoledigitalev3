@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 /**
  * Erreurs normalisées du client API.
  *
@@ -70,13 +71,13 @@ const DEFAULT_CODE_BY_STATUS: Record<number, string> = {
 };
 
 const DEFAULT_MESSAGE_BY_STATUS: Record<number, string> = {
-  400: "Données invalides.",
-  401: "Authentification requise.",
-  403: "Action non autorisée.",
-  404: "Ressource introuvable.",
-  409: "Conflit avec l'état actuel de la ressource.",
-  422: "Données invalides.",
-  429: "Trop de requêtes, réessayez dans un instant.",
+  get 400() { return tx("screens.platform.api.errors.donneesInvalides"); },
+  get 401() { return tx("screens.common.authentificationRequise2"); },
+  get 403() { return tx("screens.common.actionNonAutorisee"); },
+  get 404() { return tx("screens.platform.api.errors.ressourceIntrouvable"); },
+  get 409() { return tx("screens.platform.api.errors.conflitAvecLEtatActuelDe"); },
+  get 422() { return tx("screens.platform.api.errors.donneesInvalides"); },
+  get 429() { return tx("screens.platform.api.errors.tropDeRequetesReessayezDansUn"); },
 };
 
 export function defaultCodeForStatus(status: number): string {
@@ -105,7 +106,7 @@ export function normalizeErrorResponse(status: number, body: unknown, requestIdH
     (root ? str(root.error) : undefined) ??
     (typeof body === "string" ? str(body.slice(0, 300)) : undefined) ??
     DEFAULT_MESSAGE_BY_STATUS[status] ??
-    (status >= 500 ? "Erreur interne du serveur." : `Erreur ${status}.`);
+    (status >= 500 ? tx("screens.platform.api.errors.erreurInterneDuServeur") : tx("screens.platform.api.errors.erreur", { status }));
 
   let details: unknown = source?.details;
   const issues = source?.issues;

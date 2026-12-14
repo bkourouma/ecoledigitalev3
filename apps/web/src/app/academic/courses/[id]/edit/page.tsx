@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -43,7 +44,7 @@ export default function EditCoursePage() {
             <div className="bg-gradient-to-br from-blue-100 to-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des informations du cours...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.academic.courses.pId.edit.page.chargementDesInformationsDuCours")}</p>
           </div>
         </div>
       </div>
@@ -60,13 +61,13 @@ export default function EditCoursePage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Cours introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.academic.courses.pId.edit.page.coursIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  Le cours demandé n'existe pas ou vous n'avez pas les permissions pour le modifier.
+                  {tx("screens.academic.courses.pId.edit.page.leCoursDemandeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/courses")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -85,23 +86,23 @@ export default function EditCoursePage() {
           onClick={() => router.push("/academic/courses")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier le cours
+            {tx("screens.common.modifierLeCours")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {course.name}
+            {txn("screens.academic.courses.pId.edit.page.modifiezLesInformationsDe", { courseName: course.name })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations du cours</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDuCours")}</CardTitle>
           <CardDescription>
-            Modifiez les informations du cours
+            {tx("screens.common.modifiezLesInformationsDuCours")}
           </CardDescription>
         </CardHeader>
         <CardContent>

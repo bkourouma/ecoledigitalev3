@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft } from "lucide-react";
@@ -17,7 +18,7 @@ export default function NewEnrollmentPage() {
 
   const handleSubmit = async (data: any) => {
     if (!activeYearData?.data) {
-      alert("Aucune année académique active trouvée");
+      alert(tx("screens.common.aucuneAnneeAcademiqueActiveTrouvee"));
       return;
     }
 
@@ -64,17 +65,17 @@ export default function NewEnrollmentPage() {
       <div className="container mx-auto px-6 py-8 max-w-4xl">
         <Card className="border-orange-200 bg-orange-50">
           <CardHeader>
-            <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+            <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700 mb-4">
-              Vous devez d'abord créer et activer une année académique avant de pouvoir inscrire des étudiants.
+              {tx("screens.common.vousDevezDAbordCreerEt2")}
             </p>
             <Button
               onClick={() => router.push('/annee-academique/demarrer')}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Démarrer une Année Académique
+              {tx("screens.common.demarrerUneAnneeAcademique")}
             </Button>
           </CardContent>
         </Card>
@@ -92,23 +93,23 @@ export default function NewEnrollmentPage() {
           onClick={() => router.push("/annee-academique/inscription")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle inscription
+            {tx("screens.common.nouvelleInscription")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Inscrivez un étudiant pour l'année académique {activeYear.name}
+            {txn("screens.anneeAcademique.inscription.new.page.inscrivezUnEtudiantPourLAnnee", { activeYearName: activeYear.name })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations d'inscription</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDInscription")}</CardTitle>
           <CardDescription>
-            Remplissez les informations pour créer une nouvelle inscription
+            {tx("screens.anneeAcademique.inscription.new.page.remplissezLesInformationsPourCreerUne")}
           </CardDescription>
         </CardHeader>
         <CardContent>

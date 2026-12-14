@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -56,62 +57,62 @@ export default function StudentSupportPage() {
   const faqItems: FAQItem[] = [
     {
       id: '1',
-      question: 'Comment puis-je accéder à mes devoirs ?',
-      answer: 'Vous pouvez accéder à vos devoirs en allant dans la section "Devoirs" du menu. Tous vos devoirs actifs seront affichés avec leurs dates d\'échéance. Cliquez sur "Voir détails" pour ouvrir un devoir spécifique.',
+      question: tx("screens.student.support.page.commentPuisJeAccederAMes"),
+      answer: tx("screens.student.support.page.vousPouvezAccederAVosDevoirs"),
       category: 'academic',
     },
     {
       id: '2',
-      question: 'Comment soumettre un devoir ?',
-      answer: 'Ouvrez le devoir que vous souhaitez compléter, puis cliquez sur l\'onglet "Ma soumission". Vous pouvez soit télécharger un fichier, soit saisir votre réponse directement dans le champ de texte. N\'oubliez pas de cliquer sur "Soumettre" une fois terminé.',
+      question: tx("screens.student.support.page.commentSoumettreUnDevoir"),
+      answer: tx("screens.student.support.page.ouvrezLeDevoirQueVousSouhaitez"),
       category: 'academic',
     },
     {
       id: '3',
-      question: 'Mon fichier ne s\'upload pas, que faire ?',
-      answer: 'Vérifiez que votre fichier ne dépasse pas 10 Mo et qu\'il est dans un format accepté (.pdf, .doc, .docx, etc.). Essayez également de rafraîchir la page ou d\'utiliser un autre navigateur. Si le problème persiste, contactez le support technique.',
+      question: tx("screens.student.support.page.monFichierNeSUploadPas"),
+      answer: tx("screens.student.support.page.verifiezQueVotreFichierNeDepasse"),
       category: 'technical',
     },
     {
       id: '4',
-      question: 'Comment voir mes notes ?',
-      answer: 'Accédez à la section "Mes Notes" dans le menu principal. Vous y trouverez toutes vos notes organisées par cours et par période académique.',
+      question: tx("screens.student.support.page.commentVoirMesNotes"),
+      answer: tx("screens.student.support.page.accedezALaSectionMesNotes"),
       category: 'academic',
     },
     {
       id: '5',
-      question: 'J\'ai oublié mon mot de passe, comment le réinitialiser ?',
-      answer: 'Sur la page de connexion, cliquez sur "Mot de passe oublié". Vous recevrez un email avec les instructions pour réinitialiser votre mot de passe.',
+      question: tx("screens.student.support.page.jAiOublieMonMotDe"),
+      answer: tx("screens.student.support.page.surLaPageDeConnexionCliquez"),
       category: 'account',
     },
     {
       id: '6',
-      question: 'Comment contacter mon professeur ?',
-      answer: 'Vous pouvez contacter vos professeurs via la section "Messages" dans le menu. Sélectionnez le cours concerné et envoyez un message à votre professeur.',
+      question: tx("screens.student.support.page.commentContacterMonProfesseur"),
+      answer: tx("screens.student.support.page.vousPouvezContacterVosProfesseursVia"),
       category: 'academic',
     },
     {
       id: '7',
-      question: 'Où puis-je trouver les supports de cours ?',
-      answer: 'Tous les supports de cours sont disponibles dans la section "Contenu Récent". Vous pouvez filtrer par cours et télécharger les fichiers dont vous avez besoin.',
+      question: tx("screens.student.support.page.ouPuisJeTrouverLesSupports"),
+      answer: tx("screens.student.support.page.tousLesSupportsDeCoursSont"),
       category: 'academic',
     },
     {
       id: '8',
-      question: 'Comment fonctionne le Tuteur IA ?',
-      answer: 'Le Tuteur IA est disponible dans la section "Aide & Support". Vous pouvez lui poser des questions sur vos cours, devoirs ou tout autre sujet académique. Il vous fournira des réponses personnalisées basées sur votre contexte d\'apprentissage.',
+      question: tx("screens.student.support.page.commentFonctionneLeTuteurIa"),
+      answer: tx("screens.student.support.page.leTuteurIaEstDisponibleDans"),
       category: 'general',
     },
     {
       id: '9',
-      question: 'Mon texte ne se sauvegarde pas automatiquement',
-      answer: 'Assurez-vous d\'être connecté à Internet. La sauvegarde automatique se fait toutes les 2 secondes. Si le problème persiste, essayez de rafraîchir la page ou de vous reconnecter.',
+      question: tx("screens.student.support.page.monTexteNeSeSauvegardePas"),
+      answer: tx("screens.student.support.page.assurezVousDEtreConnecteA"),
       category: 'technical',
     },
     {
       id: '10',
-      question: 'Comment modifier mes informations personnelles ?',
-      answer: 'Allez dans "Mon Profil" dans le menu, puis cliquez sur "Modifier". Vous pourrez mettre à jour vos informations personnelles et académiques.',
+      question: tx("screens.student.support.page.commentModifierMesInformationsPersonnelles"),
+      answer: tx("screens.student.support.page.allezDansMonProfilDansLe"),
       category: 'account',
     },
   ];
@@ -189,10 +190,10 @@ export default function StudentSupportPage() {
               </div>
               <div>
                 <h1 className="font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-                  Support & Aide
+                  {tx("screens.student.support.page.supportAide")}
                 </h1>
                 <p className="text-gray-600 whitespace-nowrap text-sm md:text-base">
-                  Trouvez des réponses à vos questions ou contactez notre équipe
+                  {tx("screens.student.support.page.trouvezDesReponsesAVosQuestions")}
                 </p>
               </div>
             </div>
@@ -213,7 +214,7 @@ export default function StudentSupportPage() {
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                       <Input
-                        placeholder="Rechercher dans la FAQ..."
+                        placeholder={tx("screens.student.support.page.rechercherDansLaFaq")}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="pl-10"
@@ -226,11 +227,11 @@ export default function StudentSupportPage() {
                       onChange={(e) => setSelectedCategory(e.target.value)}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
-                      <option value="all">Toutes les catégories</option>
-                      <option value="general">Général</option>
-                      <option value="technical">Technique</option>
-                      <option value="academic">Académique</option>
-                      <option value="account">Compte</option>
+                      <option value="all">{tx("screens.common.toutesLesCategories")}</option>
+                      <option value="general">{tx("screens.student.support.page.general")}</option>
+                      <option value="technical">{tx("screens.student.support.page.technique")}</option>
+                      <option value="academic">{tx("screens.common.academique")}</option>
+                      <option value="account">{tx("screens.common.compte")}</option>
                     </AntSelect>
                   </div>
                 </div>
@@ -242,10 +243,10 @@ export default function StudentSupportPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5" />
-                  Questions Fréquemment Posées
+                  {tx("screens.student.support.page.questionsFrequemmentPosees")}
                 </CardTitle>
                 <CardDescription>
-                  {filteredFAQs.length} question(s) trouvée(s)
+                  {txn("screens.student.support.page.questionSTrouveeS", { filteredFAQsLength: filteredFAQs.length })}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -280,7 +281,7 @@ export default function StudentSupportPage() {
                     <div className="text-center py-8">
                       <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                       <p className="text-gray-600">
-                        Aucune question trouvée. Essayez de modifier vos critères de recherche.
+                        {tx("screens.student.support.page.aucuneQuestionTrouveeEssayezDeModifier")}
                       </p>
                     </div>
                   )}
@@ -291,9 +292,9 @@ export default function StudentSupportPage() {
             {/* Quick Links */}
             <Card>
               <CardHeader>
-                <CardTitle>Ressources Utiles</CardTitle>
+                <CardTitle>{tx("screens.student.support.page.ressourcesUtiles")}</CardTitle>
                 <CardDescription>
-                  Accès rapide aux sections importantes
+                  {tx("screens.student.support.page.accesRapideAuxSectionsImportantes")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -308,8 +309,8 @@ export default function StudentSupportPage() {
                         <MessageSquare className="w-5 h-5 text-blue-600" />
                       </div>
                       <div className="text-left">
-                        <div className="font-medium">Tuteur IA</div>
-                        <div className="text-xs text-gray-500">Obtenez de l'aide instantanée</div>
+                        <div className="font-medium">{tx("screens.common.tuteurIa")}</div>
+                        <div className="text-xs text-gray-500">{tx("screens.student.support.page.obtenezDeLAideInstantanee")}</div>
                       </div>
                     </div>
                   </Button>
@@ -323,8 +324,8 @@ export default function StudentSupportPage() {
                         <FileText className="w-5 h-5 text-emerald-600" />
                       </div>
                       <div className="text-left">
-                        <div className="font-medium">Mes Devoirs</div>
-                        <div className="text-xs text-gray-500">Voir tous vos devoirs</div>
+                        <div className="font-medium">{tx("screens.student.support.page.mesDevoirs")}</div>
+                        <div className="text-xs text-gray-500">{tx("screens.student.support.page.voirTousVosDevoirs")}</div>
                       </div>
                     </div>
                   </Button>
@@ -338,8 +339,8 @@ export default function StudentSupportPage() {
                         <MessageSquare className="w-5 h-5 text-purple-600" />
                       </div>
                       <div className="text-left">
-                        <div className="font-medium">Messages</div>
-                        <div className="text-xs text-gray-500">Contacter vos professeurs</div>
+                        <div className="font-medium">{tx("screens.common.messages")}</div>
+                        <div className="text-xs text-gray-500">{tx("screens.student.support.page.contacterVosProfesseurs")}</div>
                       </div>
                     </div>
                   </Button>
@@ -353,8 +354,8 @@ export default function StudentSupportPage() {
                         <FileText className="w-5 h-5 text-orange-600" />
                       </div>
                       <div className="text-left">
-                        <div className="font-medium">Mon Profil</div>
-                        <div className="text-xs text-gray-500">Gérer vos informations</div>
+                        <div className="font-medium">{tx("screens.common.monProfil")}</div>
+                        <div className="text-xs text-gray-500">{tx("screens.student.support.page.gererVosInformations")}</div>
                       </div>
                     </div>
                   </Button>
@@ -368,9 +369,9 @@ export default function StudentSupportPage() {
             {/* Contact Form */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Nous Contacter</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.student.support.page.nousContacter")}</CardTitle>
                 <CardDescription>
-                  Envoyez-nous un message si vous ne trouvez pas de réponse
+                  {tx("screens.student.support.page.envoyezNousUnMessageSiVous")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -378,16 +379,16 @@ export default function StudentSupportPage() {
                   <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
                     <div className="flex items-center gap-2 text-green-800">
                       <CheckCircle className="w-5 h-5" />
-                      <span className="font-medium">Message envoyé avec succès !</span>
+                      <span className="font-medium">{tx("screens.student.support.page.messageEnvoyeAvecSucces")}</span>
                     </div>
                     <p className="text-sm text-green-700 mt-2">
-                      Nous vous répondrons dans les plus brefs délais.
+                      {tx("screens.student.support.page.nousVousRepondronsDansLesPlus")}
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleContactSubmit} className="space-y-4">
                     <div>
-                      <Label htmlFor="category">Catégorie</Label>
+                      <Label htmlFor="category">{tx("screens.common.categorie")}</Label>
                       <AntSelect
                         id="category"
                         value={contactForm.category}
@@ -395,30 +396,30 @@ export default function StudentSupportPage() {
                         className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         required
                       >
-                        <option value="general">Général</option>
-                        <option value="technical">Problème technique</option>
-                        <option value="academic">Question académique</option>
-                        <option value="account">Problème de compte</option>
+                        <option value="general">{tx("screens.student.support.page.general")}</option>
+                        <option value="technical">{tx("screens.student.support.page.problemeTechnique")}</option>
+                        <option value="academic">{tx("screens.student.support.page.questionAcademique")}</option>
+                        <option value="account">{tx("screens.student.support.page.problemeDeCompte")}</option>
                       </AntSelect>
                     </div>
                     <div>
-                      <Label htmlFor="subject">Sujet</Label>
+                      <Label htmlFor="subject">{tx("screens.common.sujet2")}</Label>
                       <Input
                         id="subject"
                         value={contactForm.subject}
                         onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
-                        placeholder="Résumé de votre question"
+                        placeholder={tx("screens.student.support.page.resumeDeVotreQuestion")}
                         required
                         className="mt-1"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="message">Message</Label>
+                      <Label htmlFor="message">{tx("screens.common.message")}</Label>
                       <textarea
                         id="message"
                         value={contactForm.message}
                         onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                        placeholder="Décrivez votre problème ou votre question en détail..."
+                        placeholder={tx("screens.student.support.page.decrivezVotreProblemeOuVotreQuestion")}
                         required
                         rows={5}
                         className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
@@ -432,12 +433,12 @@ export default function StudentSupportPage() {
                       {isSubmitting ? (
                         <>
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                          Envoi en cours...
+                          {tx("screens.common.envoiEnCours")}
                         </>
                       ) : (
                         <>
                           <Mail className="w-4 h-4 mr-2" />
-                          Envoyer le message
+                          {tx("screens.student.support.page.envoyerLeMessage")}
                         </>
                       )}
                     </Button>
@@ -449,7 +450,7 @@ export default function StudentSupportPage() {
             {/* Contact Information */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Informations de Contact</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.common.informationsDeContact")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -467,7 +468,7 @@ export default function StudentSupportPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-emerald-600 mt-0.5" />
                   <div>
-                    <div className="font-medium text-gray-900">Téléphone</div>
+                    <div className="font-medium text-gray-900">{tx("screens.common.telephone")}</div>
                     <a
                       href="tel:+33123456789"
                       className="text-sm text-emerald-600 hover:underline"
@@ -479,11 +480,11 @@ export default function StudentSupportPage() {
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-emerald-600 mt-0.5" />
                   <div>
-                    <div className="font-medium text-gray-900">Heures d'ouverture</div>
+                    <div className="font-medium text-gray-900">{tx("screens.student.support.page.heuresDOuverture")}</div>
                     <div className="text-sm text-gray-600">
-                      Lundi - Vendredi: 9h00 - 18h00
+                      {tx("screens.student.support.page.lundiVendredi9h0018h00")}
                       <br />
-                      Samedi: 9h00 - 13h00
+                      {tx("screens.student.support.page.samedi9h0013h00")}
                     </div>
                   </div>
                 </div>
@@ -493,21 +494,21 @@ export default function StudentSupportPage() {
             {/* Help Tips */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Conseils</CardTitle>
+                <CardTitle className="text-lg">{tx("screens.student.support.page.conseils")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3 text-sm text-gray-600">
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                    <span>Vérifiez d'abord la FAQ avant de contacter le support</span>
+                    <span>{tx("screens.student.support.page.verifiezDAbordLaFaqAvant")}</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                    <span>Utilisez le Tuteur IA pour des questions rapides</span>
+                    <span>{tx("screens.student.support.page.utilisezLeTuteurIaPourDes")}</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                    <span>Contactez vos professeurs via Messages pour les questions de cours</span>
+                    <span>{tx("screens.student.support.page.contactezVosProfesseursViaMessagesPour")}</span>
                   </div>
                 </div>
               </CardContent>

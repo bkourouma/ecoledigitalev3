@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Plus, Trash2, Wallet, Building2, Pencil, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -55,15 +56,15 @@ import type { OwnerCharge } from "@ecoledigitale/contracts";
  */
 
 const NIVEAU_LABEL: Record<OwnerCharge["niveau"], string> = {
-  cohorte: "Cohorte",
-  classe: "Classe",
-  etablissement: "Établissement",
+  get cohorte() { return tx("screens.common.cohorte"); },
+  get classe() { return tx("screens.common.classe"); },
+  get etablissement() { return tx("screens.common.etablissement"); },
 };
 
 const NIVEAU_AIDE: Record<OwnerCharge["niveau"], string> = {
-  cohorte: "Imputée à cette promotion seule",
-  classe: "Imputée à toutes les promotions de la classe",
-  etablissement: "Jamais répartie entre les classes",
+  get cohorte() { return tx("screens.owner.economie.saisieCharges.imputeeACettePromotionSeule"); },
+  get classe() { return tx("screens.owner.economie.saisieCharges.imputeeAToutesLesPromotionsDe"); },
+  get etablissement() { return tx("screens.owner.economie.saisieCharges.jamaisRepartieEntreLesClasses"); },
 };
 
 /**
@@ -143,9 +144,9 @@ export function SaisieCharges() {
        dupliquer le RESTE des règles : la cohérence cohorte/classe et l'ordre
        des dates restent arbitrés par l'API, qui seule connaît la base.
     */
-    if (!form.libelle.trim()) return setErreur("Le libellé est obligatoire.");
+    if (!form.libelle.trim()) return setErreur(tx("screens.owner.economie.saisieCharges.leLibelleEstObligatoire"));
     if (!Number.isFinite(montant) || montant <= 0)
-      return setErreur("Le montant doit être supérieur à zéro.");
+      return setErreur(tx("screens.owner.economie.saisieCharges.leMontantDoitEtreSuperieurA"));
 
     /*
        LE RATTACHEMENT EST EXCLUSIF, et le corps le reflète.
@@ -162,10 +163,10 @@ export function SaisieCharges() {
     */
     const cohorte = form.rattachement === "cohorte";
     const classe = cohorte || form.rattachement === "classe";
-    if (classe && !form.programmeId) return setErreur("Choisissez une classe.");
-    if (cohorte && !form.classeNomId) return setErreur("Choisissez une cohorte.");
+    if (classe && !form.programmeId) return setErreur(tx("screens.owner.economie.saisieCharges.choisissezUneClasse"));
+    if (cohorte && !form.classeNomId) return setErreur(tx("screens.owner.economie.saisieCharges.choisissezUneCohorte"));
     if (cohorte && !form.anneeCharge)
-      return setErreur("Choisissez l'exercice de la cohorte.");
+      return setErreur(tx("screens.owner.economie.saisieCharges.choisissezLExerciceDeLaCohorte"));
 
     const body = {
       libelle: form.libelle.trim(),
@@ -186,7 +187,7 @@ export function SaisieCharges() {
     } catch (e) {
       // Le message vient du serveur et s'adresse au comptable, pas au
       // développeur : on l'affiche tel quel.
-      setErreur(e instanceof Error ? e.message : "Enregistrement impossible");
+      setErreur(e instanceof Error ? e.message : tx("screens.common.enregistrementImpossible2"));
     }
   }
 
@@ -214,33 +215,33 @@ export function SaisieCharges() {
   return (
     <div className="space-y-8">
       <OwnerPageHeader
-        title="Charges"
-        question="Qu'est-ce que l'école dépense, et sur quel exercice ?"
-        precision="Une charge porte deux dates : celle de son engagement et celle de son décaissement. L'écart entre les deux est la dette fournisseur. Les charges d'établissement ne sont jamais réparties entre les classes."
+        title={tx("screens.common.charges")}
+        question={tx("screens.owner.economie.saisieCharges.quEstCeQueLEcole")}
+        precision={tx("screens.owner.economie.saisieCharges.uneChargePorteDeuxDatesCelle")}
       />
 
       {/* ---- Ce que l'exercice coûte, en engagement et en caisse ---------- */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Total des charges"
+          label={tx("screens.owner.economie.saisieCharges.totalDesCharges")}
           value={t ? formatFcfa(t.montant) : "—"}
-          hint={t ? `${t.nombre} ligne${t.nombre > 1 ? "s" : ""} sur le périmètre` : undefined}
+          hint={t ? tx("screens.owner.economie.saisieCharges.ligneSurLePerimetre", { nombre: t.nombre, value: t.nombre > 1 ? "s" : "" }) : undefined}
           icon={Wallet}
         />
         <StatCard
-          label="Déjà décaissé"
+          label={tx("screens.owner.economie.saisieCharges.dejaDecaisse")}
           value={t ? formatFcfa(t.montantPaye) : "—"}
-          hint="Sorti de la caisse"
+          hint={tx("screens.owner.economie.saisieCharges.sortiDeLaCaisse")}
         />
         <StatCard
-          label="Engagé non payé"
+          label={tx("screens.owner.economie.saisieCharges.engageNonPaye")}
           value={t ? formatFcfa(t.montantEngage) : "—"}
-          hint="Dette fournisseur à ce jour"
+          hint={tx("screens.owner.economie.saisieCharges.detteFournisseurACeJour")}
         />
         <StatCard
-          label="Charges d'établissement"
+          label={tx("screens.owner.economie.saisieCharges.chargesDEtablissement")}
           value={t ? formatFcfa(t.montantEtablissement) : "—"}
-          hint="Jamais réparties entre les classes"
+          hint={tx("screens.owner.economie.saisieCharges.jamaisRepartiesEntreLesClasses")}
           icon={Building2}
         />
       </div>
@@ -249,22 +250,22 @@ export function SaisieCharges() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">
-            {editId ? "Modifier la charge" : "Enregistrer une charge"}
+            {editId ? tx("screens.owner.economie.saisieCharges.modifierLaCharge") : tx("screens.owner.economie.saisieCharges.enregistrerUneCharge")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-1.5 lg:col-span-2">
-              <Label htmlFor="ch-libelle">Libellé</Label>
+              <Label htmlFor="ch-libelle">{tx("screens.common.libelle2")}</Label>
               <Input
                 id="ch-libelle"
                 value={form.libelle}
                 onChange={(e) => setForm({ ...form, libelle: e.target.value })}
-                placeholder="Loyer de septembre, car de sortie…"
+                placeholder={tx("screens.owner.economie.saisieCharges.loyerDeSeptembreCarDeSortie")}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ch-montant">Montant (FCFA)</Label>
+              <Label htmlFor="ch-montant">{tx("screens.common.montantFcfa")}</Label>
               <Input
                 id="ch-montant"
                 type="number"
@@ -274,27 +275,27 @@ export function SaisieCharges() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ch-categorie">Catégorie</Label>
+              <Label htmlFor="ch-categorie">{tx("screens.common.categorie")}</Label>
               <Select
                 value={form.categorieId || "aucune"}
                 onValueChange={(v) => setForm({ ...form, categorieId: v === "aucune" ? "" : v })}
               >
                 <SelectTrigger id="ch-categorie">
-                  <SelectValue placeholder="Sans catégorie" />
+                  <SelectValue placeholder={tx("screens.owner.economie.saisieCharges.sansCategorie")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="aucune">Sans catégorie</SelectItem>
+                  <SelectItem value="aucune">{tx("screens.owner.economie.saisieCharges.sansCategorie")}</SelectItem>
                   {(cats?.categories ?? []).map((c) => (
                     <SelectItem key={c.id} value={c.id}>
                       {c.libelle}
-                      {c.estFixe ? " · fixe" : ""}
+                      {c.estFixe ? (" " + tx("screens.owner.economie.saisieCharges.fixe")) : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ch-engage">Engagée le</Label>
+              <Label htmlFor="ch-engage">{tx("screens.owner.economie.saisieCharges.engageeLe")}</Label>
               <Input
                 id="ch-engage"
                 type="date"
@@ -303,7 +304,7 @@ export function SaisieCharges() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ch-paye">Décaissée le</Label>
+              <Label htmlFor="ch-paye">{tx("screens.owner.economie.saisieCharges.decaisseeLe")}</Label>
               <Input
                 id="ch-paye"
                 type="date"
@@ -311,12 +312,11 @@ export function SaisieCharges() {
                 onChange={(e) => setForm({ ...form, payeLe: e.target.value })}
               />
               <p className="text-xs text-muted-foreground">
-                Laisser vide tant qu&apos;elle n&apos;est pas payée : elle compte alors en
-                dette fournisseur.
+                {tx("screens.owner.economie.saisieCharges.laisserVideTantQuElleN")}
               </p>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ch-fournisseur">Fournisseur</Label>
+              <Label htmlFor="ch-fournisseur">{tx("screens.owner.economie.saisieCharges.fournisseur")}</Label>
               <Input
                 id="ch-fournisseur"
                 value={form.fournisseur}
@@ -334,12 +334,12 @@ export function SaisieCharges() {
           <div className="flex items-center gap-2">
             <Button onClick={soumettre} disabled={enCours}>
               {editId ? <Pencil className="mr-1.5 h-4 w-4" /> : <Plus className="mr-1.5 h-4 w-4" />}
-              {enCours ? "Enregistrement…" : editId ? "Mettre à jour" : "Enregistrer"}
+              {enCours ? tx("screens.common.enregistrement2") : editId ? tx("screens.common.mettreAJour") : tx("screens.common.enregistrer")}
             </Button>
             {editId && (
               <Button variant="ghost" onClick={reinitialiser} disabled={enCours}>
                 <X className="mr-1.5 h-4 w-4" />
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
             )}
           </div>
@@ -348,7 +348,7 @@ export function SaisieCharges() {
           <div className="space-y-4 rounded-lg border bg-muted/30 p-4">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="ch-niveau">Cette charge pèse sur</Label>
+                <Label htmlFor="ch-niveau">{tx("screens.owner.economie.saisieCharges.cetteChargePeseSur")}</Label>
                 <Select
                   value={form.rattachement}
                   onValueChange={(v) =>
@@ -372,17 +372,17 @@ export function SaisieCharges() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="etablissement">
-                      L&apos;établissement — jamais répartie
+                      {tx("screens.owner.economie.saisieCharges.lEtablissementJamaisRepartie")}
                     </SelectItem>
-                    <SelectItem value="classe">Une classe entière</SelectItem>
-                    <SelectItem value="cohorte">Une cohorte précise</SelectItem>
+                    <SelectItem value="classe">{tx("screens.owner.economie.saisieCharges.uneClasseEntiere")}</SelectItem>
+                    <SelectItem value="cohorte">{tx("screens.owner.economie.saisieCharges.uneCohortePrecise")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               {form.rattachement !== "etablissement" && (
                 <div className="space-y-1.5 lg:col-span-2">
-                  <Label>Classe</Label>
+                  <Label>{tx("screens.common.classe")}</Label>
                   {/*
                      Recherchable : l'établissement compte quarante et une
                      classes, on ne les parcourt pas à la souris.
@@ -398,10 +398,10 @@ export function SaisieCharges() {
                         classeNomId: "",
                       })
                     }
-                    placeholder="Choisir une classe…"
-                    searchPlaceholder="Rechercher une classe…"
+                    placeholder={tx("screens.owner.economie.saisieCharges.choisirUneClasse")}
+                    searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
                     options={[
-                      { value: "aucune", label: "Choisir une classe…" },
+                      { value: "aucune", label: tx("screens.owner.economie.saisieCharges.choisirUneClasse") },
                       ...(options?.filieres ?? []).map((f) => ({
                         value: f.id,
                         label: f.name,
@@ -414,7 +414,7 @@ export function SaisieCharges() {
               {form.rattachement === "cohorte" && (
                 <>
                   <div className="space-y-1.5">
-                    <Label htmlFor="ch-cohorte">Cohorte</Label>
+                    <Label htmlFor="ch-cohorte">{tx("screens.common.cohorte")}</Label>
                     <Select
                       value={form.classeNomId || "aucune"}
                       onValueChange={(v) =>
@@ -423,10 +423,10 @@ export function SaisieCharges() {
                       disabled={!form.programmeId || cohortesLoading || cohortes.length === 0}
                     >
                       <SelectTrigger id="ch-cohorte">
-                        <SelectValue placeholder="Choisir une cohorte…" />
+                        <SelectValue placeholder={tx("screens.owner.economie.saisieCharges.choisirUneCohorte")} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="aucune">Choisir une cohorte…</SelectItem>
+                        <SelectItem value="aucune">{tx("screens.owner.economie.saisieCharges.choisirUneCohorte")}</SelectItem>
                         {cohortes.map((c) => (
                           <SelectItem key={c.id} value={c.id}>
                             {c.nom}
@@ -437,7 +437,7 @@ export function SaisieCharges() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="ch-exercice">Exercice de la cohorte</Label>
+                    <Label htmlFor="ch-exercice">{tx("screens.owner.economie.saisieCharges.exerciceDeLaCohorte")}</Label>
                     <Select
                       value={form.anneeCharge || "aucun"}
                       onValueChange={(v) =>
@@ -445,10 +445,10 @@ export function SaisieCharges() {
                       }
                     >
                       <SelectTrigger id="ch-exercice">
-                        <SelectValue placeholder="Choisir un exercice…" />
+                        <SelectValue placeholder={tx("screens.owner.economie.saisieCharges.choisirUnExercice")} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="aucun">Choisir un exercice…</SelectItem>
+                        <SelectItem value="aucun">{tx("screens.owner.economie.saisieCharges.choisirUnExercice")}</SelectItem>
                         {(options?.anneesScolaires ?? []).map((a) => (
                           <SelectItem key={a} value={a}>
                             {a}
@@ -471,18 +471,16 @@ export function SaisieCharges() {
               !cohortesLoading &&
               cohortes.length === 0 && (
                 <p className="text-xs text-amber-600 dark:text-amber-500">
-                  Aucune cohorte n&apos;est déclarée pour cette classe. Choisissez
-                  «&nbsp;Une classe entière&nbsp;» : la charge pèsera sur toutes ses
-                  promotions.
+                  {tx("screens.owner.economie.saisieCharges.aucuneCohorteNEstDeclareePour")}
                 </p>
               )}
 
             <p className="text-xs text-muted-foreground">
               {form.rattachement === "etablissement"
-                ? "Une charge d'établissement n'est imputée à aucune classe et n'est jamais répartie entre elles. Elle est totalisée à part, sous l'onglet Rentabilité."
+                ? tx("screens.owner.economie.saisieCharges.uneChargeDEtablissementNEst")
                 : form.rattachement === "classe"
-                  ? "La charge pèsera sur toutes les promotions de cette classe, quel que soit l'exercice."
-                  : "La charge ne pèsera que sur cette promotion. L'exercice est obligatoire : « Master 2 A » sans millésime désigne toutes les promotions."}
+                  ? tx("screens.owner.economie.saisieCharges.laChargePeseraSurToutesLes")
+                  : tx("screens.owner.economie.saisieCharges.laChargeNePeseraQueSur")}
             </p>
           </div>
         </CardContent>
@@ -491,25 +489,25 @@ export function SaisieCharges() {
       {/* ---- Ce qui est déjà saisi --------------------------------------- */}
       <Card>
         <CardHeader className="flex-row items-center justify-between space-y-0">
-          <CardTitle className="text-base">Charges enregistrées</CardTitle>
+          <CardTitle className="text-base">{tx("screens.owner.economie.saisieCharges.chargesEnregistrees")}</CardTitle>
           <Select value={paye} onValueChange={(v) => setPaye(v as typeof paye)}>
             <SelectTrigger className="w-[210px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="tous">Toutes</SelectItem>
-              <SelectItem value="engage">Engagées non payées</SelectItem>
-              <SelectItem value="paye">Déjà décaissées</SelectItem>
+              <SelectItem value="tous">{tx("screens.common.toutes")}</SelectItem>
+              <SelectItem value="engage">{tx("screens.owner.economie.saisieCharges.engageesNonPayees")}</SelectItem>
+              <SelectItem value="paye">{tx("screens.owner.economie.saisieCharges.dejaDecaissees")}</SelectItem>
             </SelectContent>
           </Select>
         </CardHeader>
         <CardContent>
           {error ? (
             <p className="py-8 text-center text-sm text-destructive">
-              {error instanceof Error ? error.message : "Chargement impossible"}
+              {error instanceof Error ? error.message : tx("screens.common.chargementImpossible2")}
             </p>
           ) : isLoading && !data ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">Chargement…</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{tx("screens.common.chargement")}</p>
           ) : !data || data.rows.length === 0 ? (
             /*
                Un vide VÉRIDIQUE, et qui le dit. Tant qu'aucune charge n'est
@@ -518,24 +516,23 @@ export function SaisieCharges() {
             */
             <div className="py-8 text-center">
               <p className="text-sm text-muted-foreground">
-                Aucune charge enregistrée sur ce périmètre.
+                {tx("screens.owner.economie.saisieCharges.aucuneChargeEnregistreeSurCePerimetre")}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Tant qu&apos;aucune charge n&apos;est saisie, l&apos;onglet Rentabilité
-                affiche un chiffre d&apos;affaires, pas une marge.
+                {tx("screens.owner.economie.saisieCharges.tantQuAucuneChargeNEst")}
               </p>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Libellé</TableHead>
-                  <TableHead>Catégorie</TableHead>
-                  <TableHead>Niveau</TableHead>
-                  <TableHead>Exercice</TableHead>
-                  <TableHead>Engagée</TableHead>
-                  <TableHead>Décaissée</TableHead>
-                  <TableHead className="text-right">Montant</TableHead>
+                  <TableHead>{tx("screens.common.libelle2")}</TableHead>
+                  <TableHead>{tx("screens.common.categorie")}</TableHead>
+                  <TableHead>{tx("screens.common.niveau")}</TableHead>
+                  <TableHead>{tx("screens.owner.economie.saisieCharges.exercice")}</TableHead>
+                  <TableHead>{tx("screens.owner.economie.saisieCharges.engagee")}</TableHead>
+                  <TableHead>{tx("screens.owner.economie.saisieCharges.decaissee")}</TableHead>
+                  <TableHead className="text-right">{tx("screens.common.montant")}</TableHead>
                   <TableHead className="w-[90px]" />
                 </TableRow>
               </TableHeader>
@@ -567,7 +564,7 @@ export function SaisieCharges() {
                       {c.payeLe ?? (
                         // Pas un tiret : l'absence de date est une information
                         // comptable, pas une donnée manquante.
-                        <span className="text-amber-600 dark:text-amber-500">non payée</span>
+                        <span className="text-amber-600 dark:text-amber-500">{tx("screens.owner.economie.saisieCharges.nonPayee")}</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -578,7 +575,7 @@ export function SaisieCharges() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          aria-label={`Modifier ${c.libelle}`}
+                          aria-label={tx("screens.owner.economie.saisieCharges.modifier", { libelle: c.libelle })}
                           onClick={() => editer(c)}
                         >
                           <Pencil className="h-4 w-4" />
@@ -586,7 +583,7 @@ export function SaisieCharges() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          aria-label={`Supprimer ${c.libelle}`}
+                          aria-label={tx("screens.owner.economie.saisieCharges.supprimer", { libelle: c.libelle })}
                           disabled={supprimer.isPending}
                           onClick={() => {
                             if (editId === c.id) reinitialiser();
@@ -611,17 +608,17 @@ export function SaisieCharges() {
             */
             <div className="mt-4 flex flex-wrap justify-end gap-x-8 gap-y-1 border-t pt-3 text-sm">
               <span className="text-muted-foreground">
-                Cohortes <strong className="text-foreground">{formatFcfa(t.montantCohorte)}</strong>
+                {tx("screens.owner.economie.saisieCharges.cohortes")} <strong className="text-foreground">{formatFcfa(t.montantCohorte)}</strong>
               </span>
               <span className="text-muted-foreground">
-                Classes <strong className="text-foreground">{formatFcfa(t.montantClasse)}</strong>
+                {tx("screens.common.classes")} <strong className="text-foreground">{formatFcfa(t.montantClasse)}</strong>
               </span>
               <span className="text-muted-foreground">
-                Établissement{" "}
+                {tx("screens.common.etablissement")}{" "}
                 <strong className="text-foreground">{formatFcfa(t.montantEtablissement)}</strong>
               </span>
               <span className="text-muted-foreground">
-                Total <strong className="text-foreground">{formatFcfa(t.montant)}</strong>
+                {tx("screens.common.total")} <strong className="text-foreground">{formatFcfa(t.montant)}</strong>
               </span>
             </div>
           )}

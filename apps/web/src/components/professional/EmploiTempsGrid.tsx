@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import { Trash2 } from "lucide-react";
@@ -11,12 +12,12 @@ import { Trash2 } from "lucide-react";
  */
 
 const JOURS: Record<number, string> = {
-  1: "Lundi",
-  2: "Mardi",
-  3: "Mercredi",
-  4: "Jeudi",
-  5: "Vendredi",
-  6: "Samedi",
+  get 1() { return tx("screens.common.lundi"); },
+  get 2() { return tx("screens.common.mardi"); },
+  get 3() { return tx("screens.common.mercredi"); },
+  get 4() { return tx("screens.common.jeudi"); },
+  get 5() { return tx("screens.common.vendredi"); },
+  get 6() { return tx("screens.common.samedi"); },
 };
 const DAY_KEYS = [1, 2, 3, 4, 5, 6];
 const HOURS = Array.from({ length: 12 }, (_, i) => i + 8); // 08H → 20H
@@ -100,7 +101,7 @@ export function EmploiTempsGrid({
         <thead>
           <tr>
             <th className="border border-indigo-700 bg-indigo-600 text-white text-left px-3 py-2 w-32">
-              HORAIRES
+              {tx("screens.common.horaires2")}
             </th>
             {DAY_KEYS.map((d) => (
               <th
@@ -144,7 +145,7 @@ export function EmploiTempsGrid({
                                 type="button"
                                 onClick={() => onDelete(s)}
                                 className="absolute top-0 right-0 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                                title="Supprimer"
+                                title={tx("screens.common.supprimer")}
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -166,7 +167,7 @@ export function EmploiTempsGrid({
                                     : "text-gray-500 font-medium"
                                 }
                               >
-                                {teacherName(s) || "Non affecté"}
+                                {teacherName(s) || tx("screens.common.nonAffecte")}
                               </span>
                             )}
                             {(s.classroom_name || s.classroom_code) && (

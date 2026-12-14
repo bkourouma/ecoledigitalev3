@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo, type ReactNode } from "react";
 import { Card, CardContent, Badge } from "@ecoledigitale/ui";
@@ -28,22 +29,22 @@ import { useFiltresScolaires } from "@/components/FiltresScolaires";
 
 const ATT_STATUT: Record<string, { label: string; cls: string; Icon: any }> = {
   present: {
-    label: "Présent",
+    get label() { return tx("screens.common.present"); },
     cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
     Icon: CheckCircle2,
   },
   absent: {
-    label: "Absent",
+    get label() { return tx("screens.common.absent"); },
     cls: "border-red-500/40 bg-red-500/15 text-red-300",
     Icon: XCircle,
   },
   retard: {
-    label: "Retard",
+    get label() { return tx("screens.common.retard"); },
     cls: "border-amber-500/40 bg-amber-500/15 text-amber-300",
     Icon: Timer,
   },
   excuse: {
-    label: "Excusé",
+    get label() { return tx("screens.common.excuse"); },
     cls: "border-sky-500/40 bg-sky-500/15 text-sky-300",
     Icon: ShieldCheck,
   },
@@ -105,7 +106,7 @@ export function PresencesView({
       <Card>
         <CardContent className="flex items-center gap-3 py-8 text-red-300">
           <AlertCircle className="h-5 w-5 shrink-0" />
-          <p className="text-sm">{errorMessage ?? "Impossible de charger les présences."}</p>
+          <p className="text-sm">{errorMessage ?? tx("screens.common.impossibleDeChargerLesPresences")}</p>
         </CardContent>
       </Card>
     );
@@ -118,31 +119,29 @@ export function PresencesView({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <AttStat
           icon={<CheckCircle2 className="h-5 w-5 text-emerald-400" />}
-          label="Présences"
+          label={tx("screens.common.presences")}
           value={stats.present}
         />
         <AttStat
           icon={<XCircle className="h-5 w-5 text-red-400" />}
-          label="Absences"
+          label={tx("screens.common.absences")}
           value={stats.absent}
         />
         <AttStat
           icon={<Timer className="h-5 w-5 text-amber-400" />}
-          label="Retards"
+          label={tx("screens.common.retards")}
           value={stats.retard}
         />
         <AttStat
           icon={<ShieldCheck className="h-5 w-5 text-sky-400" />}
-          label="Excusés"
+          label={tx("screens.common.excuses")}
           value={stats.excuse}
         />
       </div>
 
       {stats.taux != null && (
         <p className="text-sm text-muted-foreground">
-          Taux de présence : <span className="font-semibold text-foreground">{stats.taux}%</span>{" "}
-          sur {stats.pointes} séance{stats.pointes > 1 ? "s" : ""} pointée
-          {stats.pointes > 1 ? "s" : ""}.
+          {tx("screens.common.tauxDePresence2")} <span className="font-semibold text-foreground">{stats.taux}%</span>{" "}{txn("screens.common.surSeancePointee", { pointes: stats.pointes, value: stats.pointes > 1 ? "s" : "" })}
         </p>
       )}
 
@@ -150,10 +149,10 @@ export function PresencesView({
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
             {toutes.length === 0
-              ? "Aucun pointage de présence pour le moment."
+              ? tx("screens.common.aucunPointageDePresencePourLe")
               : records.length === 0
-                ? "Aucune séance pour les filtres sélectionnés."
-                : "Aucun pointage de présence sur cette sélection."}
+                ? tx("screens.common.aucuneSeancePourLesFiltresSelectionnes")
+                : tx("screens.common.aucunPointageDePresenceSurCette")}
           </CardContent>
         </Card>
       ) : (
@@ -163,10 +162,10 @@ export function PresencesView({
               <table className="min-w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">Date</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Matière (ECUE)</th>
-                    <th className="px-3 py-2.5 text-left font-medium">Unité (UE)</th>
-                    <th className="px-3 py-2.5 text-center font-medium">Statut</th>
+                    <th className="px-4 py-2.5 text-left font-medium whitespace-nowrap">{tx("screens.common.date")}</th>
+                    <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.matiereEcue")}</th>
+                    <th className="px-3 py-2.5 text-left font-medium">{tx("screens.common.uniteUe")}</th>
+                    <th className="px-3 py-2.5 text-center font-medium">{tx("screens.common.statut")}</th>
                   </tr>
                 </thead>
                 <tbody>

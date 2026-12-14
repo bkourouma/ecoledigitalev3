@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,7 +58,7 @@ export default function SuperAdminRolesPage() {
   };
 
   useEffect(() => {
-    loadRoles().catch(() => setError("Impossible de charger les roles."));
+    loadRoles().catch(() => setError(tx("screens.superAdmin.roles.page.impossibleDeChargerLesRoles")));
   }, []);
 
   const createRole = async (event: React.FormEvent) => {
@@ -74,7 +75,7 @@ export default function SuperAdminRolesPage() {
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        setError(data.message || "Creation du role impossible.");
+        setError(data.message || tx("screens.superAdmin.roles.page.creationDuRoleImpossible"));
         return;
       }
 
@@ -100,27 +101,27 @@ export default function SuperAdminRolesPage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-bold gradient-text whitespace-nowrap text-2xl leading-tight md:text-3xl">Roles globaux</h1>
+            <h1 className="font-bold gradient-text whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.superAdmin.roles.page.rolesGlobaux")}</h1>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Les roles sont communs, mais leurs affectations restent isolees par tenant.
+              {tx("screens.superAdmin.roles.page.lesRolesSontCommunsMaisLeurs")}
             </p>
           </div>
           <Button variant="outline" asChild>
-            <Link href="/super-admin/tenants">Tenants</Link>
+            <Link href="/super-admin/tenants">{tx("screens.common.tenants")}</Link>
           </Button>
         </div>
 
         <Card variant="glass">
           <CardHeader>
-            <CardTitle>Creer un role</CardTitle>
+            <CardTitle>{tx("screens.superAdmin.roles.page.creerUnRole")}</CardTitle>
             <CardDescription>
-              Un compte technique sera cree immediatement pour ce role dans tous les tenants.
+              {tx("screens.superAdmin.roles.page.unCompteTechniqueSeraCreeImmediatement")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={createRole} className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
               <div>
-                <Label htmlFor="key">Cle</Label>
+                <Label htmlFor="key">{tx("screens.superAdmin.roles.page.cle")}</Label>
                 <Input
                   id="key"
                   value={key}
@@ -130,12 +131,12 @@ export default function SuperAdminRolesPage() {
                 />
               </div>
               <div>
-                <Label htmlFor="name">Libelle</Label>
+                <Label htmlFor="name">{tx("screens.common.libelle")}</Label>
                 <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
               <div className="flex items-end">
                 <Button type="submit" disabled={loading}>
-                  {loading ? "Creation..." : "Creer"}
+                  {loading ? tx("screens.common.creation2") : tx("screens.common.creer2")}
                 </Button>
               </div>
             </form>
@@ -150,10 +151,10 @@ export default function SuperAdminRolesPage() {
                 <div>
                   <div className="font-semibold">{role.name}</div>
                   <div className="text-sm text-muted-foreground">{role.key}</div>
-                  <div className="text-sm">{role.is_active ? "Actif" : "Desactive"}</div>
+                  <div className="text-sm">{role.is_active ? tx("screens.common.actif") : tx("screens.common.desactive")}</div>
                 </div>
                 <Button variant="outline" onClick={() => setActive(role, !role.is_active)}>
-                  {role.is_active ? "Desactiver" : "Activer"}
+                  {role.is_active ? tx("screens.common.desactiver") : tx("screens.common.activer")}
                 </Button>
               </CardContent>
             </Card>

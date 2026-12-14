@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { DocumentVersionDto } from "@ecoledigitale/contracts/v2/documents";
@@ -12,7 +13,7 @@ function readBlobText(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result ?? ""));
-    reader.onerror = () => reject(reader.error ?? new Error("lecture impossible"));
+    reader.onerror = () => reject(reader.error ?? new Error(tx("screens.v2.documents.components.previewPanel.lectureImpossible")));
     reader.readAsText(blob);
   });
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
@@ -62,7 +63,7 @@ export default function EditEnrollmentPage() {
             <div className="bg-gradient-to-br from-cyan-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-cyan-600" />
             </div>
-            <p className="text-gray-600 text-lg">Chargement des informations de l'inscription...</p>
+            <p className="text-gray-600 text-lg">{tx("screens.anneeAcademique.inscription.pId.edit.page.chargementDesInformationsDeLInscription")}</p>
           </div>
         </div>
       </div>
@@ -79,13 +80,13 @@ export default function EditEnrollmentPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Inscription introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.anneeAcademique.inscription.pId.edit.page.inscriptionIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  L'inscription demandée n'existe pas ou vous n'avez pas les permissions pour la modifier.
+                  {tx("screens.anneeAcademique.inscription.pId.edit.page.lInscriptionDemandeeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/annee-academique/inscription")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -102,17 +103,17 @@ export default function EditEnrollmentPage() {
       <div className="container mx-auto px-6 py-8 max-w-4xl">
         <Card className="border-orange-200 bg-orange-50">
           <CardHeader>
-            <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+            <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700 mb-4">
-              Vous devez d'abord créer et activer une année académique.
+              {tx("screens.anneeAcademique.inscription.pId.edit.page.vousDevezDAbordCreerEt")}
             </p>
             <Button
               onClick={() => router.push('/annee-academique/demarrer')}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Démarrer une Année Académique
+              {tx("screens.common.demarrerUneAnneeAcademique")}
             </Button>
           </CardContent>
         </Card>
@@ -130,24 +131,24 @@ export default function EditEnrollmentPage() {
           onClick={() => router.push("/annee-academique/inscription")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'inscription
+            {tx("screens.common.modifierLInscription")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de l'inscription
-            {enrollment.student && ` de ${enrollment.student.firstName} ${enrollment.student.lastName}`}
+            {tx("screens.anneeAcademique.inscription.pId.edit.page.modifiezLesInformationsDeLInscription")}
+            {enrollment.student && (" " + tx("screens.anneeAcademique.inscription.pId.edit.page.de", { firstName: enrollment.student.firstName, lastName: enrollment.student.lastName }))}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations d'inscription</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDInscription")}</CardTitle>
           <CardDescription>
-            Modifiez les informations de l'inscription
+            {tx("screens.anneeAcademique.inscription.pId.edit.page.modifiezLesInformationsDeLInscription")}
           </CardDescription>
         </CardHeader>
         <CardContent>

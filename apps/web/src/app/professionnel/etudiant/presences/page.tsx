@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { CalendarCheck } from "lucide-react";
 import { useMyAttendanceHistory } from "@/lib/hooks/use-professional-student";
 import { PresencesView } from "@/components/PresencesView";
@@ -22,10 +23,10 @@ export default function MesPresencesPage() {
       <div>
         <h1 className="font-bold bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
           <CalendarCheck className="h-7 w-7 text-emerald-500" />
-          Présences &amp; absences
+          {tx("screens.common.presencesAbsences")}
         </h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Votre assiduité séance par séance, telle que pointée par vos enseignants.
+          {tx("screens.professionnel.etudiant.presences.page.votreAssiduiteSeanceParSeanceTelle")}
         </p>
       </div>
 

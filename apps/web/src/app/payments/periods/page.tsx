@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Calendar, Edit, Trash2, CheckCircle, XCircle, Archive, Loader2, AlertCircle } from 'lucide-react';
@@ -17,10 +18,10 @@ const statusColors = {
 };
 
 const statusLabels = {
-  draft: 'Brouillon',
-  active: 'Actif',
-  closed: 'Fermé',
-  archived: 'Archivé',
+  get draft() { return tx("screens.common.brouillon"); },
+  get active() { return tx("screens.common.actif"); },
+  get closed() { return tx("screens.payments.periods.page.ferme"); },
+  get archived() { return tx("screens.common.archive"); },
 };
 
 export default function PaymentPeriodsPage() {
@@ -53,7 +54,7 @@ export default function PaymentPeriodsPage() {
   };
 
   const handleDeletePeriod = async (periodId: string) => {
-    if (!confirm('Êtes-vous sûr de vouloir supprimer cette période ?')) return;
+    if (!confirm(tx("screens.payments.periods.page.etesVousSurDeVouloirSupprimer"))) return;
     
     try {
       await deletePeriodMutation.mutateAsync({ id: periodId, cascade: false });
@@ -61,7 +62,7 @@ export default function PaymentPeriodsPage() {
       console.error("Error deleting period:", error);
       const errorMessage = error instanceof Error 
         ? error.message 
-        : 'Une erreur est survenue lors de la suppression de la période';
+        : tx("screens.payments.periods.page.uneErreurEstSurvenueLorsDe");
       
       // Vérifier si l'erreur contient des informations sur les paiements
       const hasPayments = errorMessage.includes('contient') && 
@@ -72,9 +73,9 @@ export default function PaymentPeriodsPage() {
       if (hasPayments || paymentCount !== undefined) {
         const paymentText = paymentCount 
           ? `${paymentCount} paiement${paymentCount > 1 ? 's' : ''}`
-          : 'des paiements';
+          : tx("screens.payments.periods.page.desPaiements");
         const confirmCascade = confirm(
-          `${errorMessage}\n\nVoulez-vous supprimer cette période ainsi que tous les paiements associés (${paymentText}) ?\n\n⚠️ Cette action est irréversible.`
+          tx("screens.payments.periods.page.voulezVousSupprimerCettePeriodeAinsi", { errorMessage, paymentText })
         );
         
         if (confirmCascade) {
@@ -84,7 +85,7 @@ export default function PaymentPeriodsPage() {
             console.error("Error deleting period with cascade:", cascadeError);
             const cascadeErrorMessage = cascadeError instanceof Error 
               ? cascadeError.message 
-              : 'Une erreur est survenue lors de la suppression en cascade';
+              : tx("screens.payments.periods.page.uneErreurEstSurvenueLorsDe2");
             alert(cascadeErrorMessage);
           }
         }
@@ -95,7 +96,7 @@ export default function PaymentPeriodsPage() {
   };
 
   const handlePurgeDev = async () => {
-    if (!confirm('Voulez-vous PURGER TOUTES les périodes de paiement pour ce tenant ?')) return;
+    if (!confirm(tx("screens.payments.periods.page.voulezVousPurgerToutesLesPeriodes"))) return;
     try {
       const res = await fetch('/api/v1/payment-periods/purge-dev', {
         method: 'POST',
@@ -107,15 +108,15 @@ export default function PaymentPeriodsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        alert(`Purge effectuée: Avant: ${data.data.before.periods}/${data.data.before.payments} - Après: ${data.data.after.periods}/${data.data.after.payments}`);
+        alert(tx("screens.payments.periods.page.purgeEffectueeAvantApres", { periods: data.data.before.periods, payments: data.data.before.payments, periods2: data.data.after.periods, payments2: data.data.after.payments }));
         window.location.reload();
       } else {
         const err = await res.text();
-        alert(`Erreur purge: ${err}`);
+        alert(tx("screens.payments.periods.page.erreurPurge", { err }));
       }
     } catch (e) {
       const msg = (e as any)?.message ?? String(e);
-      alert(`Erreur purge: ${msg}`);
+      alert(tx("screens.payments.periods.page.erreurPurge2", { msg }));
     }
   };
 
@@ -124,9 +125,9 @@ export default function PaymentPeriodsPage() {
       <div className="space-y-6">
         <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
           <div>
-            <h2 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">Périodes de Paiement</h2>
+            <h2 className="font-bold text-foreground whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.payments.periods.page.periodesDePaiement")}</h2>
             <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-              Gérez les périodes de paiement des enseignants
+              {tx("screens.payments.periods.page.gerezLesPeriodesDePaiementDes")}
             </p>
           </div>
         </div>
@@ -138,13 +139,13 @@ export default function PaymentPeriodsPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium text-foreground">Erreur de chargement</h3>
+                <h3 className="text-lg font-medium text-foreground">{tx("screens.common.erreurDeChargement")}</h3>
                 <p className="text-muted-foreground">
-                  Impossible de charger les périodes. Vérifiez votre connexion.
+                  {tx("screens.payments.periods.page.impossibleDeChargerLesPeriodesVerifiez")}
                 </p>
               </div>
               <Button onClick={() => window.location.reload()} className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white">
-                Réessayer
+                {tx("screens.common.reessayer")}
               </Button>
             </div>
           </CardContent>
@@ -160,7 +161,7 @@ export default function PaymentPeriodsPage() {
           <div className="bg-gradient-to-br from-orange-100 to-amber-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
             <Loader2 className="h-8 w-8 animate-spin text-orange-600" />
           </div>
-          <p className="text-muted-foreground text-lg">Chargement des périodes...</p>
+          <p className="text-muted-foreground text-lg">{tx("screens.payments.periods.page.chargementDesPeriodes")}</p>
         </div>
       </div>
     );
@@ -172,10 +173,10 @@ export default function PaymentPeriodsPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            Périodes de Paiement
+            {tx("screens.payments.periods.page.periodesDePaiement")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Gérez les périodes de paiement des enseignants
+            {tx("screens.payments.periods.page.gerezLesPeriodesDePaiementDes")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -185,7 +186,7 @@ export default function PaymentPeriodsPage() {
               onClick={handlePurgeDev}
               className="bg-destructive hover:bg-destructive/90 text-destructive-foreground"
             >
-              Purger toutes les périodes (DEV)
+              {tx("screens.payments.periods.page.purgerToutesLesPeriodesDev")}
             </Button>
           )}
           <Button
@@ -193,7 +194,7 @@ export default function PaymentPeriodsPage() {
             className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle période
+            {tx("screens.common.nouvellePeriode")}
           </Button>
         </div>
       </div>
@@ -205,7 +206,7 @@ export default function PaymentPeriodsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Total périodes
+                  {tx("screens.payments.periods.page.totalPeriodes")}
                 </p>
                 <p className="text-3xl font-bold mt-1">{periods.length}</p>
               </div>
@@ -219,7 +220,7 @@ export default function PaymentPeriodsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Actives
+                  {tx("screens.common.actives")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {periods.filter(p => p.status === 'active').length}
@@ -235,7 +236,7 @@ export default function PaymentPeriodsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Fermées
+                  {tx("screens.payments.periods.page.fermees")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {periods.filter(p => p.status === 'closed').length}
@@ -251,7 +252,7 @@ export default function PaymentPeriodsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-white/80 text-sm font-medium">
-                  Brouillons
+                  {tx("screens.common.brouillons")}
                 </p>
                 <p className="text-3xl font-bold mt-1">
                   {periods.filter(p => p.status === 'draft').length}
@@ -363,9 +364,9 @@ export default function PaymentPeriodsPage() {
                 <Calendar className="h-10 w-10 text-orange-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Aucune période de paiement</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-2">{tx("screens.payments.periods.page.aucunePeriodeDePaiement")}</h3>
                 <p className="text-muted-foreground text-lg">
-                  Commencez par créer votre première période de paiement pour gérer les rémunérations des enseignants.
+                  {tx("screens.payments.periods.page.commencezParCreerVotrePremierePeriode")}
                 </p>
               </div>
               <Button
@@ -373,7 +374,7 @@ export default function PaymentPeriodsPage() {
                 className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer ma première période
+                {tx("screens.payments.periods.page.creerMaPremierePeriode")}
               </Button>
             </div>
           </CardContent>

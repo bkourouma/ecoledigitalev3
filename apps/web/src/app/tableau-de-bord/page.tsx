@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useMemo } from "react";
 import Link from "next/link";
@@ -241,11 +242,10 @@ export default function TableauDeBordPage() {
       {/* En-tête */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 p-8 text-white shadow-xl">
         <div className="relative z-10">
-          <p className="text-sm font-medium text-white/80">Espace administrateur</p>
-          <h1 className="mt-1 text-4xl font-bold">Tableau de bord</h1>
+          <p className="text-sm font-medium text-white/80">{tx("screens.tableauDeBord.page.espaceAdministrateur")}</p>
+          <h1 className="mt-1 text-4xl font-bold">{tx("screens.common.tableauDeBord2")}</h1>
           <p className="mt-3 max-w-2xl text-white/85 whitespace-nowrap text-sm md:text-base">
-            Vue consolidée de l&apos;établissement : structure académique, module professionnel,
-            suivi pédagogique et documents officiels.
+            {tx("screens.tableauDeBord.page.vueConsolideeDeLEtablissementStructure")}
           </p>
         </div>
         <div className="absolute top-0 right-0 h-64 w-64 translate-x-24 -translate-y-24 rounded-full bg-white/10" />
@@ -254,19 +254,19 @@ export default function TableauDeBordPage() {
 
       {/* Indicateurs — personnes */}
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Personnes</h2>
+        <h2 className="text-lg font-semibold">{tx("screens.common.personnes")}</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
-            label="Étudiants"
+            label={tx("screens.common.etudiants")}
             value={nf.format(nbStudents)}
-            hint={`${nf.format(nbInscrits)} inscrits au module pro`}
+            hint={tx("screens.tableauDeBord.page.inscritsAuModulePro", { nbInscrits: nf.format(nbInscrits) })}
             icon={GraduationCap}
             gradient="from-teal-500 via-cyan-500 to-blue-500"
             href="/academic/students"
             loading={studentsQuery.isLoading}
           />
           <StatCard
-            label="Enseignants"
+            label={tx("screens.common.enseignants")}
             value={nf.format(nbTeachers)}
             icon={Users}
             gradient="from-orange-500 via-amber-500 to-yellow-500"
@@ -274,7 +274,7 @@ export default function TableauDeBordPage() {
             loading={teachersQuery.isLoading}
           />
           <StatCard
-            label="Parents"
+            label={tx("screens.common.parents")}
             value={nf.format(nbParents)}
             icon={User}
             gradient="from-rose-500 via-pink-500 to-fuchsia-500"
@@ -282,7 +282,7 @@ export default function TableauDeBordPage() {
             loading={parentsQuery.isLoading}
           />
           <StatCard
-            label="Filières"
+            label={tx("screens.common.filieres")}
             value={nf.format(nbProgrammes)}
             hint={`${nf.format(nbCycles)} cycle${nbCycles > 1 ? "s" : ""}`}
             icon={Layers}
@@ -295,10 +295,10 @@ export default function TableauDeBordPage() {
 
       {/* Indicateurs — module professionnel */}
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Module professionnel</h2>
+        <h2 className="text-lg font-semibold">{tx("screens.common.moduleProfessionnel")}</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
-            label="Unités d'enseignement"
+            label={tx("screens.common.unitesDEnseignement")}
             value={nf.format(nbUe)}
             hint={`${nf.format(nbEcue)} ECUE`}
             icon={BookOpen}
@@ -307,27 +307,27 @@ export default function TableauDeBordPage() {
             loading={ueQuery.isLoading}
           />
           <StatCard
-            label="Cohortes ouvertes"
+            label={tx("screens.tableauDeBord.page.cohortesOuvertes")}
             value={nf.format(sessionsActives)}
-            hint={`sur ${nf.format(sessions.length)} au total`}
+            hint={tx("screens.tableauDeBord.page.surAuTotal", { sessionsLength: nf.format(sessions.length) })}
             icon={Calendar}
             gradient="from-emerald-500 via-teal-500 to-cyan-500"
             href="/professionnel/admin/sessions"
             loading={sessionsQuery.isLoading}
           />
           <StatCard
-            label="Inscriptions actives"
+            label={tx("screens.tableauDeBord.page.inscriptionsActives")}
             value={nf.format(finances.nbActives)}
-            hint={`${nf.format(enAttentePaiement)} en attente de paiement`}
+            hint={tx("screens.tableauDeBord.page.enAttenteDePaiement", { enAttentePaiement: nf.format(enAttentePaiement) })}
             icon={UserPlus}
             gradient="from-blue-500 via-indigo-500 to-purple-500"
             href="/professionnel/admin/inscrits"
             loading={enrollmentsQuery.isLoading}
           />
           <StatCard
-            label="Taux de recouvrement"
+            label={tx("screens.common.tauxDeRecouvrement")}
             value={`${finances.taux} %`}
-            hint={`${fmtMontant(finances.paye)} encaissés`}
+            hint={tx("screens.tableauDeBord.page.encaisses", { paye: fmtMontant(finances.paye) })}
             icon={Wallet}
             gradient="from-amber-500 via-orange-500 to-red-500"
             href="/admin/finances/student-payments"
@@ -346,10 +346,10 @@ export default function TableauDeBordPage() {
                   ) : (
                     <AlertTriangle className="h-5 w-5 text-amber-500" />
                   )}
-                  <span className="font-medium">Recouvrement des inscriptions</span>
+                  <span className="font-medium">{tx("screens.tableauDeBord.page.recouvrementDesInscriptions")}</span>
                 </div>
                 <span className="text-sm text-muted-foreground">
-                  {fmtMontant(finances.paye)} encaissés sur {fmtMontant(finances.du)} dus
+                  {txn("screens.tableauDeBord.page.encaissesSurDus", { paye: fmtMontant(finances.paye), du: fmtMontant(finances.du) })}
                 </span>
               </div>
               <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
@@ -359,7 +359,7 @@ export default function TableauDeBordPage() {
                 />
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
-                Reste à recouvrer :{" "}
+                {tx("screens.tableauDeBord.page.resteARecouvrer")}{" "}
                 <span className="font-semibold text-foreground">{fmtMontant(finances.reste)}</span>
               </p>
             </CardContent>
@@ -371,25 +371,25 @@ export default function TableauDeBordPage() {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <TrendingUp className="h-5 w-5 text-indigo-500" />
-          <h2 className="text-lg font-semibold">Structure académique</h2>
+          <h2 className="text-lg font-semibold">{tx("screens.common.structureAcademique")}</h2>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <MenuGroup
-            title="Cycles & Programmes"
+            title={tx("screens.common.cyclesProgrammes")}
             accent="bg-violet-500"
             entries={[
-              { label: "Cycles", href: "/academic/cycles", icon: GraduationCap, count: nbCycles },
-              { label: "Filières", href: "/academic/programmes", icon: BookOpen },
-              { label: "Classes", href: "/academic/classes", icon: Layers, count: nbProgrammes },
+              { label: tx("screens.common.cycles"), href: "/academic/cycles", icon: GraduationCap, count: nbCycles },
+              { label: tx("screens.common.filieres"), href: "/academic/programmes", icon: BookOpen },
+              { label: tx("screens.common.classes"), href: "/academic/classes", icon: Layers, count: nbProgrammes },
             ]}
           />
           <MenuGroup
-            title="Personnes"
+            title={tx("screens.common.personnes")}
             accent="bg-teal-500"
             entries={[
-              { label: "Enseignants", href: "/academic/teachers", icon: Users, count: nbTeachers },
-              { label: "Étudiants", href: "/academic/students", icon: GraduationCap, count: nbStudents },
-              { label: "Parents", href: "/academic/parents", icon: User, count: nbParents },
+              { label: tx("screens.common.enseignants"), href: "/academic/teachers", icon: Users, count: nbTeachers },
+              { label: tx("screens.common.etudiants"), href: "/academic/students", icon: GraduationCap, count: nbStudents },
+              { label: tx("screens.common.parents"), href: "/academic/parents", icon: User, count: nbParents },
             ]}
           />
         </div>
@@ -398,88 +398,88 @@ export default function TableauDeBordPage() {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <Layers className="h-5 w-5 text-indigo-500" />
-          <h2 className="text-lg font-semibold">Module professionnel</h2>
+          <h2 className="text-lg font-semibold">{tx("screens.common.moduleProfessionnel")}</h2>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <MenuGroup
-            title="Programme"
+            title={tx("screens.common.programme3")}
             accent="bg-indigo-500"
             entries={[
               { label: "UE", href: "/professionnel/admin/ue", icon: Layers, count: nbUe },
               { label: "ECUE", href: "/professionnel/admin/matieres", icon: BookOpen, count: nbEcue },
               {
-                label: "Semestres",
+                label: tx("screens.common.semestres"),
                 href: "/professionnel/admin/semestres",
                 icon: CalendarRange,
               },
             ]}
           />
           <MenuGroup
-            title="Classe & Planning"
+            title={tx("screens.common.classePlanning")}
             accent="bg-emerald-500"
             entries={[
               {
-                label: "Ouvertures de classe",
+                label: tx("screens.common.ouverturesDeClasse"),
                 href: "/professionnel/admin/sessions",
                 icon: Calendar,
                 count: sessions.length,
               },
-              { label: "Salles de classe", href: "/academic/classrooms", icon: DoorOpen },
+              { label: tx("screens.common.sallesDeClasse"), href: "/academic/classrooms", icon: DoorOpen },
               {
-                label: "Planning des cours",
+                label: tx("screens.common.planningDesCours"),
                 href: "/professionnel/admin/planning",
                 icon: CalendarClock,
               },
             ]}
           />
           <MenuGroup
-            title="Étudiants"
+            title={tx("screens.common.etudiants")}
             accent="bg-blue-500"
             entries={[
               {
-                label: "Inscriptions",
+                label: tx("screens.common.inscriptions"),
                 href: "/professionnel/admin/inscriptions",
                 icon: UserPlus,
               },
               {
-                label: "Étudiants inscrits",
+                label: tx("screens.common.etudiantsInscrits"),
                 href: "/professionnel/admin/inscrits",
                 icon: Users,
                 count: nbInscrits,
               },
-              { label: "Scolarité", href: "/admin/finances/scolarite", icon: Calendar },
-              { label: "Paiements", href: "/admin/finances/student-payments", icon: Wallet },
+              { label: tx("screens.common.scolarite"), href: "/admin/finances/scolarite", icon: Calendar },
+              { label: tx("screens.common.paiements"), href: "/admin/finances/student-payments", icon: Wallet },
             ]}
           />
           <MenuGroup
-            title="Suivi & Évaluation"
+            title={tx("screens.common.suiviEvaluation")}
             accent="bg-amber-500"
             entries={[
-              { label: "Présences", href: "/professionnel/admin/presences", icon: ClipboardCheck },
-              { label: "Conduite", href: "/professionnel/admin/conduite", icon: Star },
-              { label: "Notes", href: "/professionnel/admin/notes", icon: ClipboardList },
+              { label: tx("screens.common.presences"), href: "/professionnel/admin/presences", icon: ClipboardCheck },
+              { label: tx("screens.common.conduite"), href: "/professionnel/admin/conduite", icon: Star },
+              { label: tx("screens.common.notes"), href: "/professionnel/admin/notes", icon: ClipboardList },
               {
-                label: "Bulletins",
+                label: tx("screens.common.bulletins"),
                 href: "/professionnel/admin/bulletins",
                 icon: FileSpreadsheet,
               },
             ]}
           />
           <MenuGroup
-            title="Documents officiels"
+            title={tx("screens.common.documentsOfficiels")}
             accent="bg-rose-500"
             entries={[
               {
-                label: "Attestations de réussite",
+                label: tx("screens.common.attestationsDeReussite"),
                 href: "/professionnel/admin/attestations",
                 icon: Award,
               },
               {
-                label: "Diplômes",
+                label: tx("screens.common.diplomes"),
                 href: "/professionnel/admin/diplomes",
                 icon: GraduationCap,
               },
-              { label: "Signataires", href: "/professionnel/admin/signataires", icon: PenLine },
+              { label: tx("screens.common.signataires"), href: "/professionnel/admin/signataires", icon: PenLine },
             ]}
           />
         </div>
@@ -488,7 +488,7 @@ export default function TableauDeBordPage() {
       {chargement && (
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Chargement des indicateurs…
+          {tx("screens.tableauDeBord.page.chargementDesIndicateurs")}
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -87,7 +88,7 @@ export default function SignatairesPage() {
   async function handleSave(cle: SignataireCle) {
     const form = forms[cle];
     if (!form || !form.nom.trim()) {
-      setError("Le nom est requis.");
+      setError(tx("screens.common.leNomEstRequis2"));
       return;
     }
     setError(null);
@@ -104,7 +105,7 @@ export default function SignatairesPage() {
       setSavedCle(cle);
       setDirty((prev) => ({ ...prev, [cle]: false }));
     } catch (e: any) {
-      setError(e?.message ?? "Erreur lors de l'enregistrement du signataire.");
+      setError(e?.message ?? tx("screens.professionnel.admin.signataires.page.erreurLorsDeLEnregistrementDu"));
     }
   }
 
@@ -113,12 +114,10 @@ export default function SignatairesPage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-slate-700 to-slate-500 bg-clip-text text-transparent flex items-center gap-2">
           <PenLine className="h-7 w-7 text-slate-500" />
-          Signataires des documents
+          {tx("screens.common.signatairesDesDocuments")}
         </h1>
         <p className="text-muted-foreground max-w-3xl whitespace-nowrap text-sm md:text-base">
-          Noms et titres imprimés sur l'attestation de réussite, le diplôme et l'attestation
-          d'authenticité. Un seul nom est enregistré par titre : la modification s'applique
-          immédiatement aux prochains documents générés.
+          {tx("screens.professionnel.admin.signataires.page.nomsEtTitresImprimesSurL")}
         </p>
       </div>
 
@@ -149,25 +148,25 @@ export default function SignatairesPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                        Nom <span className="text-red-500">*</span>
+                        {tx("screens.common.nom2")} <span className="text-red-500">*</span>
                       </label>
                       <Input
                         value={form.nom}
                         onFocus={selectOnFocus}
                         onChange={(e) => setField(slot.cle, "nom", e.target.value)}
-                        placeholder="Nom imprimé sur le document"
+                        placeholder={tx("screens.professionnel.admin.signataires.page.nomImprimeSurLeDocument")}
                       />
                     </div>
                     {slot.withQualite && (
                       <div>
                         <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                          Qualité
+                          {tx("screens.professionnel.admin.signataires.page.qualite")}
                         </label>
                         <Input
                           value={form.qualite}
                           onFocus={selectOnFocus}
                           onChange={(e) => setField(slot.cle, "qualite", e.target.value)}
-                          placeholder="Ex. Enseignant Chercheur"
+                          placeholder={tx("screens.professionnel.admin.signataires.page.exEnseignantChercheur")}
                         />
                       </div>
                     )}
@@ -175,9 +174,9 @@ export default function SignatairesPage() {
 
                   <div>
                     <label className="text-xs font-medium text-muted-foreground mb-1.5 block">
-                      Fonction / titre
+                      {tx("screens.professionnel.admin.signataires.page.fonctionTitre")}
                       {slot.fonctionMultiligne && (
-                        <span className="font-normal"> — une ligne par retour à la ligne</span>
+                        <span className="font-normal"> {tx("screens.professionnel.admin.signataires.page.uneLigneParRetourALa")}</span>
                       )}
                     </label>
                     {slot.fonctionMultiligne ? (
@@ -186,14 +185,14 @@ export default function SignatairesPage() {
                         onFocus={selectOnFocus}
                         onChange={(e) => setField(slot.cle, "fonction", e.target.value)}
                         rows={2}
-                        placeholder={"Directeur du Comité Scientifique\nDirecteur de Recherche"}
+                        placeholder={tx("screens.professionnel.admin.signataires.page.directeurDuComiteScientifiqueDirecteurDe")}
                       />
                     ) : (
                       <Input
                         value={form.fonction}
                         onFocus={selectOnFocus}
                         onChange={(e) => setField(slot.cle, "fonction", e.target.value)}
-                        placeholder="Ex. Directeur des Etudes"
+                        placeholder={tx("screens.professionnel.admin.signataires.page.exDirecteurDesEtudes")}
                       />
                     )}
                   </div>
@@ -202,7 +201,7 @@ export default function SignatairesPage() {
                     {saved && (
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-green-700">
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Enregistré
+                        {tx("screens.common.enregistre")}
                       </span>
                     )}
                     <Button size="sm" onClick={() => handleSave(slot.cle)} disabled={busy}>
@@ -211,7 +210,7 @@ export default function SignatairesPage() {
                       ) : (
                         <Save className="h-3.5 w-3.5 mr-1.5" />
                       )}
-                      Enregistrer
+                      {tx("screens.common.enregistrer")}
                     </Button>
                   </div>
                 </CardContent>

@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 /**
  * Utility functions for downloading and viewing files with authentication
  * 
@@ -38,7 +39,7 @@ export async function downloadFileWithAuth(
 
     if (!response.ok) {
       const errorText = await response.text().catch(() => '');
-      let errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      let errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
       
       try {
         const errorData = JSON.parse(errorText);
@@ -51,13 +52,13 @@ export async function downloadFileWithAuth(
 
       // Provide more user-friendly error messages
       if (response.status === 404) {
-        errorMessage = `Fichier introuvable (404). L'URL "${normalizedUrl}" n'existe pas ou le fichier a été supprimé.`;
+        errorMessage = tx("screens.lib.fileDownloadUtils.fichierIntrouvable404LUrlN", { normalizedUrl });
       } else if (response.status === 403) {
-        errorMessage = `Accès refusé (403). Vous n'avez pas l'autorisation d'accéder à ce fichier.`;
+        errorMessage = tx("screens.lib.fileDownloadUtils.accesRefuse403VousNAvez");
       } else if (response.status === 401) {
-        errorMessage = `Non autorisé (401). Vous devez être connecté pour accéder à ce fichier.`;
+        errorMessage = tx("screens.lib.fileDownloadUtils.nonAutorise401VousDevezEtre");
       } else if (response.status === 500) {
-        errorMessage = `Erreur serveur (500). Le serveur a rencontré une erreur lors du traitement de votre demande.`;
+        errorMessage = tx("screens.lib.fileDownloadUtils.erreurServeur500LeServeurA");
       }
 
       throw new Error(errorMessage);
@@ -115,7 +116,7 @@ export async function downloadFileWithAuth(
 
   } catch (error) {
     console.error('❌ Error downloading file:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement du fichier';
+    const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargementDuFichier");
     onError?.(new Error(errorMessage));
     throw error;
   }
@@ -156,7 +157,7 @@ export async function openVideoWithAuth(
     if (fileUrl.startsWith("http") && fileUrl.includes("vimeo.com")) {
       const vimeoWindow = window.open(fileUrl, "_blank");
       if (!vimeoWindow) {
-        throw new Error("Le navigateur a bloqué l'ouverture de la fenêtre vidéo.");
+        throw new Error(tx("screens.lib.fileDownloadUtils.leNavigateurABloqueLOuverture"));
       }
       onSuccess?.();
       return;
@@ -165,7 +166,7 @@ export async function openVideoWithAuth(
     const normalizedUrl = normalizeApiFileUrl(fileUrl);
     const response = await fetch(normalizedUrl, { method: "GET" });
     if (!response.ok) {
-      throw new Error(`Erreur ${response.status}: impossible de charger la vidéo`);
+      throw new Error(tx("screens.lib.fileDownloadUtils.erreurImpossibleDeChargerLaVideo", { status: response.status }));
     }
 
     const sourceBlob = await response.blob();
@@ -179,7 +180,7 @@ export async function openVideoWithAuth(
     const playerWindow = window.open("", "_blank");
     if (!playerWindow) {
       URL.revokeObjectURL(blobUrl);
-      throw new Error("Le navigateur a bloqué l'ouverture de la fenêtre vidéo.");
+      throw new Error(tx("screens.lib.fileDownloadUtils.leNavigateurABloqueLOuverture"));
     }
 
     const safeTitle = (title || "video")
@@ -220,7 +221,7 @@ export async function openVideoWithAuth(
     onSuccess?.();
   } catch (error) {
     const err =
-      error instanceof Error ? error : new Error("Impossible d'ouvrir la vidéo");
+      error instanceof Error ? error : new Error(tx("screens.lib.fileDownloadUtils.impossibleDOuvrirLaVideo"));
     onError?.(err);
     throw err;
   }
@@ -243,7 +244,7 @@ export async function openPdfWithAuth(
     const normalizedUrl = normalizeApiFileUrl(fileUrl);
     const response = await fetch(normalizedUrl, { method: "GET" });
     if (!response.ok) {
-      throw new Error(`Erreur ${response.status}: impossible d'ouvrir le PDF`);
+      throw new Error(tx("screens.lib.fileDownloadUtils.erreurImpossibleDOuvrirLePdf", { status: response.status }));
     }
 
     const sourceBlob = await response.blob();
@@ -259,7 +260,7 @@ export async function openPdfWithAuth(
     const previewWindow = window.open("", "_blank");
     if (!previewWindow) {
       URL.revokeObjectURL(blobUrl);
-      throw new Error("Le navigateur a bloqué l'ouverture de la fenêtre PDF.");
+      throw new Error(tx("screens.lib.fileDownloadUtils.leNavigateurABloqueLOuverture2"));
     }
 
     previewWindow.document.write(`<!doctype html>
@@ -293,7 +294,7 @@ export async function openPdfWithAuth(
     onSuccess?.();
   } catch (error) {
     const err =
-      error instanceof Error ? error : new Error("Impossible d'ouvrir le PDF");
+      error instanceof Error ? error : new Error(tx("screens.lib.fileDownloadUtils.impossibleDOuvrirLePdf"));
     onError?.(err);
     throw err;
   }
@@ -332,7 +333,7 @@ export async function downloadFileAsBlob(
 
     if (!response.ok) {
       const errorText = await response.text().catch(() => '');
-      let errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      let errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
       
       try {
         const errorData = JSON.parse(errorText);
@@ -371,7 +372,7 @@ export async function downloadFileAsBlob(
 
   } catch (error) {
     console.error('❌ Error downloading file:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Erreur lors du téléchargement du fichier';
+    const errorMessage = error instanceof Error ? error.message : tx("screens.common.erreurLorsDuTelechargementDuFichier");
     onError?.(new Error(errorMessage));
     throw error;
   }

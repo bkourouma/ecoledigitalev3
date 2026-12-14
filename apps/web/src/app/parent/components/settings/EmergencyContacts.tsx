@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -80,7 +81,7 @@ export function EmergencyContactsComponent() {
       setDeletingId(null);
     } catch (error: any) {
       console.error('Error deleting emergency contact:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors de la suppression du contact' });
+      setFormErrors({ submit: error.message || tx("screens.common.uneErreurEstSurvenueLorsDe") });
     }
   };
 
@@ -92,19 +93,19 @@ export function EmergencyContactsComponent() {
     const errors: Record<string, string> = {};
 
     if (!formData.contactName || formData.contactName.trim() === '') {
-      errors.contactName = 'Le nom du contact est requis';
+      errors.contactName = tx("screens.common.leNomDuContactEstRequis");
     }
 
     if (!formData.relationship || formData.relationship.trim() === '') {
-      errors.relationship = 'La relation est requise';
+      errors.relationship = tx("screens.common.laRelationEstRequise");
     }
 
     if (!formData.phone || formData.phone.trim() === '') {
-      errors.phone = 'Le numéro de téléphone est requis';
+      errors.phone = tx("screens.common.leNumeroDeTelephoneEstRequis");
     } else {
       const phoneRegex = /^[\d\s\-\+\(\)]+$/;
       if (!phoneRegex.test(formData.phone)) {
-        errors.phone = 'Format de numéro de téléphone invalide';
+        errors.phone = tx("screens.common.formatDeNumeroDeTelephoneInvalide");
       }
     }
 
@@ -159,7 +160,7 @@ export function EmergencyContactsComponent() {
       setFormErrors({});
     } catch (error: any) {
       console.error('Error saving emergency contact:', error);
-      setFormErrors({ submit: error.message || 'Une erreur est survenue lors de l\'enregistrement du contact' });
+      setFormErrors({ submit: error.message || tx("screens.common.uneErreurEstSurvenueLorsDe2") });
     }
   };
 
@@ -175,8 +176,8 @@ export function EmergencyContactsComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Contacts d'urgence</CardTitle>
-          <CardDescription>Gérez vos contacts d'urgence</CardDescription>
+          <CardTitle>{tx("screens.common.contactsDUrgence")}</CardTitle>
+          <CardDescription>{tx("screens.common.gerezVosContactsDUrgence")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Skeleton className="h-4 w-3/4" />
@@ -192,13 +193,13 @@ export function EmergencyContactsComponent() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Contacts d'urgence</CardTitle>
-          <CardDescription>Gérez vos contacts d'urgence</CardDescription>
+          <CardTitle>{tx("screens.common.contactsDUrgence")}</CardTitle>
+          <CardDescription>{tx("screens.common.gerezVosContactsDUrgence")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
-            <p className="text-red-600 font-medium">Erreur lors du chargement</p>
+            <p className="text-red-600 font-medium">{tx("screens.common.erreurLorsDuChargement2")}</p>
             <p className="text-gray-600 text-sm mt-2">{error.message}</p>
           </div>
         </CardContent>
@@ -211,8 +212,8 @@ export function EmergencyContactsComponent() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Contacts d'urgence</CardTitle>
-            <CardDescription>Gérez vos contacts d'urgence</CardDescription>
+            <CardTitle>{tx("screens.common.contactsDUrgence")}</CardTitle>
+            <CardDescription>{tx("screens.common.gerezVosContactsDUrgence")}</CardDescription>
           </div>
           {!isAdding && editingId === null && (
             <Button
@@ -222,7 +223,7 @@ export function EmergencyContactsComponent() {
               className="flex items-center gap-2"
             >
               <Plus className="h-4 w-4" />
-              Ajouter
+              {tx("screens.common.ajouter")}
             </Button>
           )}
         </div>
@@ -240,12 +241,12 @@ export function EmergencyContactsComponent() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <Label htmlFor="contactName">Nom du contact *</Label>
+                <Label htmlFor="contactName">{tx("screens.common.nomDuContact")}</Label>
                 <Input
                   id="contactName"
                   value={formData.contactName}
                   onChange={(e) => handleChange('contactName', e.target.value)}
-                  placeholder="Nom complet"
+                  placeholder={tx("screens.common.nomComplet")}
                   className={formErrors.contactName ? 'border-red-500' : ''}
                 />
                 {formErrors.contactName && (
@@ -254,12 +255,12 @@ export function EmergencyContactsComponent() {
               </div>
 
               <div>
-                <Label htmlFor="relationship">Relation *</Label>
+                <Label htmlFor="relationship">{tx("screens.common.relation")}</Label>
                 <Input
                   id="relationship"
                   value={formData.relationship}
                   onChange={(e) => handleChange('relationship', e.target.value)}
-                  placeholder="Ex: Conjoint, Frère, Ami"
+                  placeholder={tx("screens.common.exConjointFrereAmi")}
                   className={formErrors.relationship ? 'border-red-500' : ''}
                 />
                 {formErrors.relationship && (
@@ -268,7 +269,7 @@ export function EmergencyContactsComponent() {
               </div>
 
               <div>
-                <Label htmlFor="phone">Téléphone *</Label>
+                <Label htmlFor="phone">{tx("screens.common.telephone2")}</Label>
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-gray-400" />
                   <Input
@@ -312,7 +313,7 @@ export function EmergencyContactsComponent() {
                 disabled={addContact.isPending || updateContact.isPending}
               >
                 <X className="h-4 w-4 mr-2" />
-                Annuler
+                {tx("screens.common.annuler")}
               </Button>
               <Button
                 type="submit"
@@ -322,12 +323,12 @@ export function EmergencyContactsComponent() {
                 {(addContact.isPending || updateContact.isPending) ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                    Enregistrement...
+                    {tx("screens.common.enregistrement")}
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    Enregistrer
+                    {tx("screens.common.enregistrer")}
                   </>
                 )}
               </Button>
@@ -339,15 +340,15 @@ export function EmergencyContactsComponent() {
         {contacts.length === 0 && !isAdding && editingId === null ? (
           <div className="text-center py-12">
             <Users className="mx-auto h-16 w-16 text-gray-400 mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Aucun contact d'urgence</h3>
-            <p className="text-gray-600 text-sm mb-4">Ajoutez un contact d'urgence pour commencer.</p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">{tx("screens.common.aucunContactDUrgence")}</h3>
+            <p className="text-gray-600 text-sm mb-4">{tx("screens.common.ajoutezUnContactDUrgencePour")}</p>
             <Button
               variant="outline"
               onClick={handleAdd}
               className="flex items-center gap-2"
             >
               <Plus className="h-4 w-4" />
-              Ajouter un contact
+              {tx("screens.common.ajouterUnContact")}
             </Button>
           </div>
         ) : (
@@ -371,7 +372,7 @@ export function EmergencyContactsComponent() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label htmlFor={`edit-contactName-${contact.id}`}>Nom du contact *</Label>
+                        <Label htmlFor={`edit-contactName-${contact.id}`}>{tx("screens.common.nomDuContact")}</Label>
                         <Input
                           id={`edit-contactName-${contact.id}`}
                           value={formData.contactName}
@@ -384,7 +385,7 @@ export function EmergencyContactsComponent() {
                       </div>
 
                       <div>
-                        <Label htmlFor={`edit-relationship-${contact.id}`}>Relation *</Label>
+                        <Label htmlFor={`edit-relationship-${contact.id}`}>{tx("screens.common.relation")}</Label>
                         <Input
                           id={`edit-relationship-${contact.id}`}
                           value={formData.relationship}
@@ -397,7 +398,7 @@ export function EmergencyContactsComponent() {
                       </div>
 
                       <div>
-                        <Label htmlFor={`edit-phone-${contact.id}`}>Téléphone *</Label>
+                        <Label htmlFor={`edit-phone-${contact.id}`}>{tx("screens.common.telephone2")}</Label>
                         <Input
                           id={`edit-phone-${contact.id}`}
                           type="tel"
@@ -433,7 +434,7 @@ export function EmergencyContactsComponent() {
                         disabled={updateContact.isPending}
                       >
                         <X className="h-4 w-4 mr-2" />
-                        Annuler
+                        {tx("screens.common.annuler")}
                       </Button>
                       <Button
                         type="submit"
@@ -443,12 +444,12 @@ export function EmergencyContactsComponent() {
                         {updateContact.isPending ? (
                           <>
                             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                            Enregistrement...
+                            {tx("screens.common.enregistrement")}
                           </>
                         ) : (
                           <>
                             <Save className="h-4 w-4" />
-                            Enregistrer
+                            {tx("screens.common.enregistrer")}
                           </>
                         )}
                       </Button>
@@ -485,7 +486,7 @@ export function EmergencyContactsComponent() {
                           className="flex items-center gap-2"
                         >
                           <Edit className="h-4 w-4" />
-                          Modifier
+                          {tx("screens.common.modifier")}
                         </Button>
                         <Button
                           variant="outline"
@@ -494,7 +495,7 @@ export function EmergencyContactsComponent() {
                           className="flex items-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
                         >
                           <Trash2 className="h-4 w-4" />
-                          Supprimer
+                          {tx("screens.common.supprimer")}
                         </Button>
                       </div>
                     </div>
@@ -510,9 +511,9 @@ export function EmergencyContactsComponent() {
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
             <Card className="max-w-md w-full">
               <CardHeader>
-                <CardTitle>Confirmer la suppression</CardTitle>
+                <CardTitle>{tx("screens.common.confirmerLaSuppression")}</CardTitle>
                 <CardDescription>
-                  Êtes-vous sûr de vouloir supprimer ce contact d'urgence ? Cette action est irréversible.
+                  {tx("screens.common.etesVousSurDeVouloirSupprimer")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -523,7 +524,7 @@ export function EmergencyContactsComponent() {
                     disabled={removeContact.isPending}
                   >
                     <X className="h-4 w-4 mr-2" />
-                    Annuler
+                    {tx("screens.common.annuler")}
                   </Button>
                   <Button
                     variant="destructive"
@@ -534,12 +535,12 @@ export function EmergencyContactsComponent() {
                     {removeContact.isPending ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                        Suppression...
+                        {tx("screens.common.suppression")}
                       </>
                     ) : (
                       <>
                         <Trash2 className="h-4 w-4" />
-                        Supprimer
+                        {tx("screens.common.supprimer")}
                       </>
                     )}
                   </Button>

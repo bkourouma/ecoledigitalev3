@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { createApiHeaders } from "@/lib/api-utils";
@@ -51,7 +52,7 @@ export function useOwnerPedagogie(params: OwnerPedagogieParams) {
         const err = await res.json().catch(() => ({}));
         throw new Error(
           (err as { message?: string }).message ||
-            "Impossible de charger le pilotage pédagogique"
+            tx("screens.lib.hooks.useOwnerPedagogie.impossibleDeChargerLePilotagePedagogique")
         );
       }
       return res.json();

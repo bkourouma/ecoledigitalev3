@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
@@ -29,7 +30,7 @@ export function useClassCourses(classId: string) {
       });
 
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération des cours de la classe');
+        throw new Error(tx("screens.lib.hooks.useClassCourses.erreurLorsDeLaRecuperationDes"));
       }
 
       return response.json();
@@ -56,9 +57,9 @@ export function useClassCourse(classId: string, courseId: string) {
 
       if (!response.ok) {
         if (response.status === 404) {
-          throw new Error('Relation classe-cours non trouvée. Veuillez d\'abord assigner ce cours à cette classe.');
+          throw new Error(tx("screens.lib.hooks.useClassCourses.relationClasseCoursNonTrouveeVeuillez"));
         }
-        throw new Error('Erreur lors de la récupération de la relation classe-cours');
+        throw new Error(tx("screens.lib.hooks.useClassCourses.erreurLorsDeLaRecuperationDe"));
       }
 
       const data = await response.json();
@@ -119,7 +120,7 @@ export function useGetOrCreateClassCourse() {
         });
 
         if (!createResponse.ok) {
-          throw new Error('Erreur lors de la création de la relation classe-cours');
+          throw new Error(tx("screens.lib.hooks.useClassCourses.erreurLorsDeLaCreationDe"));
         }
 
         const createData = await createResponse.json();
@@ -132,7 +133,7 @@ export function useGetOrCreateClassCourse() {
         };
       }
 
-      throw new Error('Erreur lors de la récupération de la relation classe-cours');
+      throw new Error(tx("screens.lib.hooks.useClassCourses.erreurLorsDeLaRecuperationDe"));
     },
     onSuccess: () => {
       // Invalider les caches liés

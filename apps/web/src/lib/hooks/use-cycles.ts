@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { createApiHeaders, buildQueryString } from '@/lib/api-utils';
 import { getToken, getUserFromToken } from "@/lib/jwt-storage";
@@ -82,7 +83,7 @@ async function createCycle(data: CreateCycle): Promise<Cycle> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de créer le cycle";
+    let errorMessage = tx("screens.lib.hooks.useCycles.impossibleDeCreerLeCycle");
     let backendMessage = "";
     let errorField: string | undefined = undefined;
     
@@ -93,17 +94,17 @@ async function createCycle(data: CreateCycle): Promise<Cycle> {
       // Provide user-friendly messages for specific errors
       if (response.status === 409 || backendMessage.includes("already exists") || backendMessage.includes("existe déjà")) {
         if (backendMessage.includes("code") || backendMessage.toLowerCase().includes("code")) {
-          errorMessage = "Un cycle avec ce code existe déjà. Veuillez utiliser un code différent.";
+          errorMessage = tx("screens.common.unCycleAvecCeCodeExiste");
           errorField = "code";
         } else {
-          errorMessage = backendMessage || "Un cycle similaire existe déjà.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useCycles.unCycleSimilaireExisteDeja");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
       // If response is not JSON, use status text
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
     
     const error = new Error(errorMessage);
@@ -141,7 +142,7 @@ async function deleteCycle(id: string): Promise<void> {
   });
 
   if (!response.ok) {
-    let errorMessage = "Impossible de supprimer le cycle";
+    let errorMessage = tx("screens.lib.hooks.useCycles.impossibleDeSupprimerLeCycle");
     try {
     const error = await response.json();
       const backendMessage = error.message || error.error || "";
@@ -149,16 +150,16 @@ async function deleteCycle(id: string): Promise<void> {
       // Provide user-friendly messages for specific errors
       if (response.status === 409) {
         if (backendMessage.includes("programmes") || backendMessage.includes("programme")) {
-          errorMessage = "Impossible de supprimer le cycle car il contient des programmes associés.\n\nVeuillez d'abord retirer ou supprimer tous les programmes du cycle avant de le supprimer.";
+          errorMessage = tx("screens.lib.hooks.useCycles.impossibleDeSupprimerLeCycleCar");
         } else {
-          errorMessage = backendMessage || "Le cycle ne peut pas être supprimé car il contient des éléments associés.";
+          errorMessage = backendMessage || tx("screens.lib.hooks.useCycles.leCycleNePeutPasEtre");
         }
       } else {
         errorMessage = backendMessage || errorMessage;
       }
     } catch {
       // If response is not JSON, use status text
-      errorMessage = `Erreur ${response.status}: ${response.statusText}`;
+      errorMessage = tx("screens.common.erreur4", { status: response.status, statusText: response.statusText });
     }
     throw new Error(errorMessage);
   }

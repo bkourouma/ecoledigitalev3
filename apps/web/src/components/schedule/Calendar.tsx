@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useEffect, useRef } from "react";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
@@ -176,7 +177,7 @@ export default function Calendar({ events, onMove, onResize, onEventClick, onDat
           .filter(e => e && e.id && e.start && e.end && !isNaN(e.start.getTime()) && !isNaN(e.end.getTime()))
           .map(e => ({
             id: e.id,
-            title: e.title || 'Sans titre',
+            title: e.title || tx("screens.components.schedule.calendar.sansTitre"),
             start: e.start.toISOString(),
             end: e.end.toISOString(),
             extendedProps: {

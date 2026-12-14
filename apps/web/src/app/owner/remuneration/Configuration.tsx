@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import { Loader2, Settings, Clock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -77,7 +78,7 @@ export function Configuration() {
     return (
       <div className="flex items-center justify-center gap-2 py-24 text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" />
-        Chargement de la configuration…
+        {tx("screens.owner.remuneration.configuration.chargementDeLaConfiguration")}
       </div>
     );
   }
@@ -86,7 +87,7 @@ export function Configuration() {
     return (
       <Card className="max-w-lg border-red-200 bg-red-50">
         <CardContent className="p-6 text-sm text-red-700">
-          {error instanceof Error ? error.message : "Impossible de charger les données."}
+          {error instanceof Error ? error.message : tx("screens.common.impossibleDeChargerLesDonnees")}
         </CardContent>
       </Card>
     );
@@ -98,9 +99,9 @@ export function Configuration() {
   return (
     <div className="space-y-6">
       <OwnerPageHeader
-        title="Configuration & validation des séances"
-        question="Pourquoi un enseignant n'est-il pas payé ?"
-        precision="Trois verrous se posent dans cet ordre : une configuration de paie, une séance validée, un tarif en vigueur à la date de la séance."
+        title={tx("screens.owner.remuneration.configuration.configurationValidationDesSeances")}
+        question={tx("screens.owner.remuneration.configuration.pourquoiUnEnseignantNEstIl")}
+        precision={tx("screens.owner.remuneration.configuration.troisVerrousSePosentDansCet")}
         pdf={data ? construireRapport : undefined}
       />
 
@@ -109,7 +110,7 @@ export function Configuration() {
       {s.raisonNonValorisable && (
         <Card style={{ borderColor: VIZ_STATUS.critical }}>
           <CardContent className="p-4 text-sm">
-            <strong>Rien n&apos;est payable en l&apos;état.</strong> {s.raisonNonValorisable}
+            <strong>{tx("screens.owner.remuneration.configuration.rienNEstPayableEnL")}</strong> {s.raisonNonValorisable}
           </CardContent>
         </Card>
       )}
@@ -118,10 +119,8 @@ export function Configuration() {
         <Card style={{ borderColor: VIZ_STATUS.warning }}>
           <CardContent className="p-4 text-sm">
             <strong>
-              {c.sansConfiguration} enseignant(s) sans configuration de paie.
-            </strong>{" "}
-            Leur bulletin ne peut pas être calculé : ni salaire fixe, ni taux horaire par
-            défaut ne leur est attaché.
+              {txn("screens.owner.remuneration.configuration.enseignantSSansConfigurationDePaie", { sansConfiguration: c.sansConfiguration })}
+            </strong>{" "}{tx("screens.owner.remuneration.configuration.leurBulletinNePeutPasEtre")}
           </CardContent>
         </Card>
       )}
@@ -130,7 +129,7 @@ export function Configuration() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Settings className="h-4 w-4" />
-            Configuration des enseignants
+            {tx("screens.owner.remuneration.configuration.configurationDesEnseignants")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -138,12 +137,12 @@ export function Configuration() {
             {(
               [
                 ["Enseignants", c.enseignants, "", false],
-                ["Avec configuration", c.avecConfiguration, "", false],
+                [tx("screens.owner.remuneration.configuration.avecConfiguration"), c.avecConfiguration, "", false],
                 ["Sans configuration", c.sansConfiguration, "bulletin incalculable", true],
                 [
                   "Tarifs d'ECUE",
                   c.tarifsEcue,
-                  `${c.tarifsNominatifs} nominatif(s), ${c.tarifsGeneriques} générique(s)`,
+                  tx("screens.owner.remuneration.configuration.nominatifSGeneriqueS", { tarifsNominatifs: c.tarifsNominatifs, tarifsGeneriques: c.tarifsGeneriques }),
                   false,
                 ],
               ] as Array<[string, number, string, boolean]>
@@ -170,16 +169,12 @@ export function Configuration() {
           */}
           {c.tarifsNominatifs === 0 && c.tarifsGeneriques > 0 && (
             <p className="mt-4 text-sm text-muted-foreground">
-              Les {c.tarifsGeneriques} tarifs sont tous <strong>génériques</strong> : aucun
-              n&apos;est attaché à un enseignant nommé. Cela convient tant que personne ne
-              négocie son taux ; le jour où c&apos;est le cas, le tarif appliqué sera celui de
-              tout le monde.
+              {txn("screens.owner.remuneration.configuration.lesTarifsSontTous", { tarifsGeneriques: c.tarifsGeneriques })} <strong>{tx("screens.owner.remuneration.configuration.generiques")}</strong> {tx("screens.owner.remuneration.configuration.aucunNEstAttacheAUn")}
             </p>
           )}
           {c.tarifsExpires > 0 && (
             <p className="mt-2 text-sm" style={{ color: VIZ_STATUS.warning }}>
-              {c.tarifsExpires} tarif(s) expiré(s) : les séances postérieures à leur date de
-              fin ne seront pas valorisées.
+              {txn("screens.owner.remuneration.configuration.tarifSExpireSLesSeances", { tarifsExpires: c.tarifsExpires })}
             </p>
           )}
         </CardContent>
@@ -189,21 +184,20 @@ export function Configuration() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-base">
             <Clock className="h-4 w-4" />
-            Validation des séances
+            {tx("screens.common.validationDesSeances")}
           </CardTitle>
           <p className="text-xs font-normal text-muted-foreground">
-            Une séance non validée n&apos;est pas due, quel que soit le travail fourni. C&apos;est
-            le premier poste de litige.
+            {tx("screens.owner.remuneration.configuration.uneSeanceNonValideeNEst")}
           </p>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
-                ["Séances", s.total, "enregistrées", false],
-                ["Validées", s.validees, "payables sur le principe", s.validees === 0],
-                ["Horodatées", s.horodatees, "durée calculable", false],
-                ["Valorisables", s.valorisables, "tarif résolu", s.valorisables === 0],
+                [tx("screens.common.seances"), s.total, tx("screens.owner.remuneration.configuration.enregistrees"), false],
+                [tx("screens.common.validees"), s.validees, tx("screens.owner.remuneration.configuration.payablesSurLePrincipe"), s.validees === 0],
+                [tx("screens.owner.remuneration.configuration.horodatees"), s.horodatees, tx("screens.owner.remuneration.configuration.dureeCalculable"), false],
+                [tx("screens.owner.remuneration.configuration.valorisables"), s.valorisables, tx("screens.owner.remuneration.configuration.tarifResolu"), s.valorisables === 0],
               ] as Array<[string, number, string, boolean]>
             ).map(([label, valeur, hint, alerte]) => (
               <div key={label} className="rounded-md border p-3">
@@ -225,20 +219,19 @@ export function Configuration() {
 
           <div className="mt-4 rounded-md border p-3">
             <div className="text-xs uppercase tracking-wide text-muted-foreground">
-              Engagement pris et non décaissé
+              {tx("screens.owner.remuneration.configuration.engagementPrisEtNonDecaisse")}
             </div>
             {/* « non mesuré » et non 0 FCFA : une séance sans tarif résoluble n'a
                 pas un coût nul, elle n'a pas de coût connu. */}
             <div className="mt-1 text-2xl font-semibold tabular-nums">
               {s.engagementNonPaye === null ? (
-                <span className="text-sm italic text-muted-foreground">non mesuré</span>
+                <span className="text-sm italic text-muted-foreground">{tx("screens.common.nonMesure")}</span>
               ) : (
                 formatFcfa(s.engagementNonPaye)
               )}
             </div>
             <div className="mt-0.5 text-xs text-muted-foreground">
-              Séances validées, valorisées au tarif en vigueur à leur date. Ce que
-              l&apos;école doit sans l&apos;avoir encore versé.
+              {tx("screens.owner.remuneration.configuration.seancesValideesValoriseesAuTarifEn")}
             </div>
           </div>
         </CardContent>

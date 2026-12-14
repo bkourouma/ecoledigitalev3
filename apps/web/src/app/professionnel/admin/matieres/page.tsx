@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, Button } from "@ecoledigitale/ui";
@@ -156,7 +157,7 @@ export default function ProfessionalEcueListPage() {
     if (
       typeof window !== "undefined" &&
       !window.confirm(
-        "Supprimer définitivement cette ECUE ?\n\nRefusé si elle est encore rattachée à une UE. Cette action est irréversible."
+        tx("screens.professionnel.admin.matieres.page.supprimerDefinitivementCetteEcueRefuseSi")
       )
     ) {
       return;
@@ -164,7 +165,7 @@ export default function ProfessionalEcueListPage() {
     try {
       await deleteMut.mutateAsync(id);
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaSuppression3"));
     }
   }
 
@@ -174,11 +175,10 @@ export default function ProfessionalEcueListPage() {
       <div className="mb-6 flex max-w-full flex-col items-start gap-2 overflow-x-auto md:gap-3">
         <div>
           <h1 className="font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent whitespace-nowrap text-2xl leading-tight md:text-3xl">
-            ECUE (Éléments Constitutifs d'UE)
+            {tx("screens.professionnel.admin.matieres.page.ecueElementsConstitutifsDUe")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Objets pédagogiques réutilisables — supports, devoirs, séances. Le prix
-            et les UV sont portés par l'UE.
+            {tx("screens.professionnel.admin.matieres.page.objetsPedagogiquesReutilisablesSupportsDevoi")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -193,7 +193,7 @@ export default function ProfessionalEcueListPage() {
             className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Nouvelle ECUE
+            {tx("screens.professionnel.admin.matieres.page.nouvelleEcue")}
           </Button>
         </div>
       </div>
@@ -210,7 +210,7 @@ export default function ProfessionalEcueListPage() {
           <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">Total ECUE</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.professionnel.admin.matieres.page.totalEcue")}</p>
                 <p className="text-3xl font-bold mt-1">{items.length}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -221,7 +221,7 @@ export default function ProfessionalEcueListPage() {
           <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-xl text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-white/80 text-sm font-medium">ECUE actives</p>
+                <p className="text-white/80 text-sm font-medium">{tx("screens.common.ecueActives")}</p>
                 <p className="text-3xl font-bold mt-1">{nbActives}</p>
               </div>
               <div className="bg-white/20 p-3 rounded-lg">
@@ -244,10 +244,10 @@ export default function ProfessionalEcueListPage() {
                   setUeFilter("all");
                 }}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
-                placeholder={filieresQuery.isLoading ? "Chargement…" : "Filtrer par classe"}
-                searchPlaceholder="Rechercher une classe…"
+                placeholder={filieresQuery.isLoading ? tx("screens.common.chargement") : tx("screens.common.filtrerParClasse")}
+                searchPlaceholder={tx("screens.common.rechercherUneClasse2")}
                 options={[
-                  { value: "all", label: "Toutes les classes" },
+                  { value: "all", label: tx("screens.common.toutesLesClasses") },
                   ...filieres.map((f: any) => ({
                     value: f.id,
                     label: `${f.name}${f.code ? ` (${f.code})` : ""}`,
@@ -258,10 +258,10 @@ export default function ProfessionalEcueListPage() {
                 value={ueFilter}
                 onChange={setUeFilter}
                 icon={<Layers className="h-4 w-4 text-gray-400" />}
-                placeholder="Filtrer par UE"
-                searchPlaceholder="Rechercher une UE…"
+                placeholder={tx("screens.professionnel.admin.matieres.page.filtrerParUe")}
+                searchPlaceholder={tx("screens.common.rechercherUneUe")}
                 options={[
-                  { value: "all", label: "Toutes les UE" },
+                  { value: "all", label: tx("screens.professionnel.admin.matieres.page.toutesLesUe") },
                   ...filteredUes.map((u: any) => ({ value: u.id, label: `${u.code} — ${u.libelle}` })),
                 ]}
               />
@@ -269,7 +269,7 @@ export default function ProfessionalEcueListPage() {
             <div className="flex items-center text-sm text-gray-600 whitespace-nowrap">
               <span className="font-medium">{filteredItems.length}</span>
               <span className="ml-1">
-                {filteredItems.length === 1 ? "ECUE affichée" : "ECUE affichées"}
+                {filteredItems.length === 1 ? tx("screens.professionnel.admin.matieres.page.ecueAffichee") : tx("screens.professionnel.admin.matieres.page.ecueAffichees")}
               </span>
             </div>
           </div>
@@ -284,7 +284,7 @@ export default function ProfessionalEcueListPage() {
               <div className="bg-gradient-to-br from-green-100 to-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
                 <Loader2 className="h-8 w-8 animate-spin text-green-600" />
               </div>
-              <p className="text-gray-600 text-lg">Chargement des ECUE…</p>
+              <p className="text-gray-600 text-lg">{tx("screens.common.chargementDesEcue")}</p>
             </div>
           </CardContent>
         </Card>
@@ -299,7 +299,7 @@ export default function ProfessionalEcueListPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <p className="text-muted-foreground">
-                {(ecueQuery.error as Error)?.message ?? "Impossible de charger les ECUE."}
+                {(ecueQuery.error as Error)?.message ?? tx("screens.professionnel.admin.matieres.page.impossibleDeChargerLesEcue")}
               </p>
             </div>
           </CardContent>
@@ -325,7 +325,7 @@ export default function ProfessionalEcueListPage() {
                     <div className="flex items-center gap-2">
                       {s.credits != null && (
                         <span className="bg-white/25 text-xs font-semibold px-2 py-0.5 rounded">
-                          {s.credits} crédit{s.credits > 1 ? "s" : ""}
+                          {txn("screens.professionnel.admin.matieres.page.credit", { credits: s.credits, value: s.credits > 1 ? "s" : "" })}
                         </span>
                       )}
                     </div>
@@ -341,7 +341,7 @@ export default function ProfessionalEcueListPage() {
                     )}
                     {bilanTypeNameOf(s.bilan_type_id) && (
                       <p className="text-white/90 col-span-2">
-                        <span className="font-medium">Type de bilan :</span>{" "}
+                        <span className="font-medium">{tx("screens.professionnel.admin.matieres.page.typeDeBilan")}</span>{" "}
                         {bilanTypeNameOf(s.bilan_type_id)}
                       </p>
                     )}
@@ -357,7 +357,7 @@ export default function ProfessionalEcueListPage() {
                       size="sm"
                       className="bg-white/20 hover:bg-white/30 text-white border-white/20 hover:border-white/30 transition-all duration-200 p-2"
                       onClick={() => router.push(`/professionnel/admin/matieres/${s.id}`)}
-                      title="Voir les détails"
+                      title={tx("screens.common.voirLesDetails")}
                     >
                       <Eye className="w-4 h-4" />
                     </Button>
@@ -366,7 +366,7 @@ export default function ProfessionalEcueListPage() {
                       size="sm"
                       className="bg-white/20 hover:bg-white/30 text-white border-white/20 hover:border-white/30 transition-all duration-200 p-2"
                       onClick={() => router.push(`/professionnel/admin/matieres/${s.id}/edit`)}
-                      title="Modifier"
+                      title={tx("screens.common.modifier")}
                     >
                       <Edit className="w-4 h-4" />
                     </Button>
@@ -376,7 +376,7 @@ export default function ProfessionalEcueListPage() {
                       className="bg-red-50 hover:bg-red-100 text-red-600 border-red-100 transition-all duration-200 p-2"
                       onClick={() => handleDelete(s.id)}
                       disabled={deleteMut.isPending}
-                      title="Supprimer"
+                      title={tx("screens.common.supprimer")}
                     >
                       {deleteMut.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -404,11 +404,11 @@ export default function ProfessionalEcueListPage() {
             disabled={currentPage <= 1}
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
-            Précédent
+            {tx("screens.common.precedent")}
           </Button>
           <span className="text-sm text-gray-600">
-            Page <span className="font-medium">{currentPage}</span> / {pageCount}
-            <span className="ml-2 text-gray-400">({filteredItems.length} ECUE)</span>
+            {tx("screens.common.page3")} <span className="font-medium">{currentPage}</span> / {pageCount}
+            <span className="ml-2 text-gray-400">{txn("screens.professionnel.admin.matieres.page.ecue", { filteredItemsLength: filteredItems.length })}</span>
           </span>
           <Button
             variant="outline"
@@ -416,7 +416,7 @@ export default function ProfessionalEcueListPage() {
             onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
             disabled={currentPage >= pageCount}
           >
-            Suivant
+            {tx("screens.common.suivant")}
             <ChevronRight className="h-4 w-4 ml-1" />
           </Button>
         </div>
@@ -431,9 +431,9 @@ export default function ProfessionalEcueListPage() {
                 <BookOpen className="h-10 w-10 text-green-600" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucune ECUE trouvée</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.professionnel.admin.matieres.page.aucuneEcueTrouvee")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Commencez par créer votre première ECUE, puis composez une UE.
+                  {tx("screens.professionnel.admin.matieres.page.commencezParCreerVotrePremiereEcue")}
                 </p>
               </div>
               <Button
@@ -441,7 +441,7 @@ export default function ProfessionalEcueListPage() {
                 className="bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Créer une ECUE
+                {tx("screens.professionnel.admin.matieres.page.creerUneEcue")}
               </Button>
             </div>
           </CardContent>
@@ -457,9 +457,9 @@ export default function ProfessionalEcueListPage() {
                 <BookOpen className="h-10 w-10 text-gray-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Aucun résultat trouvé</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{tx("screens.common.aucunResultatTrouve")}</h3>
                 <p className="text-gray-600 text-lg">
-                  Aucune ECUE ne correspond aux filtres sélectionnés.
+                  {tx("screens.professionnel.admin.matieres.page.aucuneEcueNeCorrespondAuxFiltres")}
                 </p>
               </div>
               <Button
@@ -470,7 +470,7 @@ export default function ProfessionalEcueListPage() {
                 }}
               >
                 <X className="h-4 w-4 mr-2" />
-                Effacer les filtres
+                {tx("screens.common.effacerLesFiltres")}
               </Button>
             </div>
           </CardContent>

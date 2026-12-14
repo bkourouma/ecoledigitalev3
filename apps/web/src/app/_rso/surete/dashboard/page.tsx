@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@ecoledigitale/ui";
@@ -39,9 +40,9 @@ export default function RSOSureteDashboardPage() {
   return (
     <div className="container mx-auto py-8 space-y-8">
       <div>
-        <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">Dashboard Agent de Sûreté</h1>
+        <h1 className="font-bold whitespace-nowrap text-2xl leading-tight md:text-3xl">{tx("screens.rso.surete.dashboard.page.dashboardAgentDeSurete")}</h1>
         <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-          Tableau de bord agent de sûreté portuaire
+          {tx("screens.rso.surete.dashboard.page.tableauDeBordAgentDeSurete")}
         </p>
       </div>
 

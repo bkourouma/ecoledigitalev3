@@ -1,4 +1,5 @@
 "use client";
+import { tx } from "@/platform/i18n/tx";
 
 /**
  * Gestionnaire d'erreurs de chunk pour Next.js
@@ -33,11 +34,11 @@ function safeLog(level: 'log' | 'error' | 'warn', ...args: any[]): void {
 function normalizeDerivedErrorMessage(raw: string): string {
   const s = String(raw ?? "").trim();
   if (!s || s === "undefined" || s === "null" || s === "[object Object]") {
-    return "Erreur inconnue";
+    return tx("screens.common.erreurInconnue");
   }
   // React / libs génériques — ne pas propager tel quel (confusion avec vraies ChunkLoadError)
   if (s === "Unknown error" || s.startsWith("Unknown error")) {
-    return "Erreur inconnue";
+    return tx("screens.common.erreurInconnue");
   }
   return s;
 }
@@ -206,7 +207,7 @@ function retryResourceLoad(element: HTMLScriptElement | HTMLLinkElement): Promis
       const errorMessage = error instanceof Error 
         ? error.message 
         : (typeof error === 'string' ? error : String(error));
-      reject(error instanceof Error ? error : new Error(`Erreur lors du rechargement de la ressource: ${errorMessage}`));
+      reject(error instanceof Error ? error : new Error(tx("screens.lib.chunkErrorHandler.erreurLorsDuRechargementDeLa", { errorMessage })));
     }
   });
 }
@@ -304,10 +305,10 @@ async function handleChunkError(error: Error | ChunkError, errorEvent?: ErrorEve
 
     } catch (retryError) {
       // Extract detailed error information
-      let errorInfo = 'Erreur inconnue';
+      let errorInfo = tx("screens.common.erreurInconnue");
       try {
         if (retryError instanceof Error) {
-          errorInfo = retryError.message || retryError.name || 'Erreur sans message';
+          errorInfo = retryError.message || retryError.name || tx("screens.lib.chunkErrorHandler.erreurSansMessage");
           if (retryError.stack) {
             safeLog('error', 'Échec de la tentative de récupération:', {
               message: errorInfo,
@@ -452,7 +453,7 @@ export function initChunkErrorHandler(): void {
   window.addEventListener('error', (event) => {
     try {
       // Extract error message with better error handling
-      let errorMessage = "Unknown error";
+      let errorMessage = tx("screens.common.unknownError");
       try {
         const fromEvent = event.message?.trim();
         const fromThrown =

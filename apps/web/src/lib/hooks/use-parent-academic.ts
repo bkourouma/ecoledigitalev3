@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { createApiHeaders } from '@/lib/api-utils';
@@ -68,7 +69,7 @@ export function useEnrolledCourses(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch enrolled courses' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentAcademic.failedToFetchEnrolledCourses") }));
         throw new Error(error.message || 'Failed to fetch enrolled courses');
       }
       
@@ -115,7 +116,7 @@ export function useCourseMaterials(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch course materials' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.common.failedToFetchCourseMaterials") }));
         throw new Error(error.message || 'Failed to fetch course materials');
       }
       
@@ -160,7 +161,7 @@ export function useAcademicCalendar(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch academic calendar events' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentAcademic.failedToFetchAcademicCalendarEvents") }));
         throw new Error(error.message || 'Failed to fetch academic calendar events');
       }
       
@@ -209,7 +210,7 @@ export function useExamSchedules(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch exam schedules' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentAcademic.failedToFetchExamSchedules") }));
         throw new Error(error.message || 'Failed to fetch exam schedules');
       }
       
@@ -250,7 +251,7 @@ export function useAcademicYearInfo(
       });
       
       if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Failed to fetch academic year information' }));
+        const error = await response.json().catch(() => ({ message: tx("screens.lib.hooks.useParentAcademic.failedToFetchAcademicYearInformation") }));
         throw new Error(error.message || 'Failed to fetch academic year information');
       }
       

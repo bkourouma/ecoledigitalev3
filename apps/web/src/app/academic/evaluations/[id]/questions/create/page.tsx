@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ecoledigitale/ui";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -74,25 +75,25 @@ export default function CreateQuestionPage() {
     const newErrors: Record<string, string> = {};
 
     if (!formData.question_text.trim()) {
-      newErrors.question_text = "Le texte de la question est requis";
+      newErrors.question_text = tx("screens.academic.evaluations.pId.questions.create.page.leTexteDeLaQuestionEst");
     }
 
     if (formData.type === 'single_choice' || formData.type === 'multiple_choice') {
       const filledOptions = (formData.options || []).filter(opt => opt.trim());
       if (filledOptions.length < 2) {
-        newErrors.options = "Au moins 2 options sont requises";
+        newErrors.options = tx("screens.academic.evaluations.pId.questions.create.page.auMoins2OptionsSontRequises");
       } else {
         // Validate that a correct answer is selected
         if (formData.type === 'single_choice') {
           const selectedIndex = typeof formData.correct_answer === 'number' ? formData.correct_answer : -1;
           const originalOptions = formData.options || [];
           if (selectedIndex < 0 || selectedIndex >= originalOptions.length || !originalOptions[selectedIndex]?.trim()) {
-            newErrors.correct_answer = "Veuillez sélectionner la bonne réponse";
+            newErrors.correct_answer = tx("screens.academic.evaluations.pId.questions.create.page.veuillezSelectionnerLaBonneReponse");
           }
         } else if (formData.type === 'multiple_choice') {
           const selectedIndices = Array.isArray(formData.correct_answer) ? formData.correct_answer : [];
           if (selectedIndices.length === 0) {
-            newErrors.correct_answer = "Veuillez sélectionner au moins une bonne réponse";
+            newErrors.correct_answer = tx("screens.academic.evaluations.pId.questions.create.page.veuillezSelectionnerAuMoinsUneBonne");
           }
         }
       }
@@ -101,12 +102,12 @@ export default function CreateQuestionPage() {
     } else if (formData.type === 'short_text' || formData.type === 'fill_blank') {
       const answer = typeof formData.correct_answer === 'string' ? formData.correct_answer : String(formData.correct_answer || '');
       if (!answer.trim()) {
-        newErrors.correct_answer = "La réponse attendue est requise";
+        newErrors.correct_answer = tx("screens.academic.evaluations.pId.questions.create.page.laReponseAttendueEstRequise");
       }
     }
 
     if (!formData.points || formData.points <= 0 || isNaN(formData.points)) {
-      newErrors.points = "Le nombre de points doit être supérieur à 0";
+      newErrors.points = tx("screens.academic.evaluations.pId.questions.create.page.leNombreDePointsDoitEtre");
     }
 
     setErrors(newErrors);
@@ -192,7 +193,7 @@ export default function CreateQuestionPage() {
     } catch (error: any) {
       console.error('Error creating question:', error);
       const errorMessage = error?.message || error?.error || String(error);
-      alert('Erreur lors de la création: ' + errorMessage);
+      alert(tx("screens.academic.evaluations.pId.questions.create.page.erreurLorsDeLaCreation", { errorMessage }));
     }
   };
 
@@ -203,7 +204,7 @@ export default function CreateQuestionPage() {
         return (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Options de réponse</Label>
+              <Label>{tx("screens.common.optionsDeReponse")}</Label>
               {(formData.options || []).map((option, index) => (
                 <div key={index} className="flex items-center gap-2">
                   {formData.type === 'single_choice' ? (
@@ -232,7 +233,7 @@ export default function CreateQuestionPage() {
                   <Input
                     value={option}
                     onChange={(e) => handleOptionChange(index, e.target.value)}
-                    placeholder={`Option ${index + 1}`}
+                    placeholder={tx("screens.common.option", { value: index + 1 })}
                     className="flex-1"
                   />
                   {(formData.options || []).length > 2 && (
@@ -257,13 +258,13 @@ export default function CreateQuestionPage() {
                 className="w-full"
               >
                 <Plus className="h-4 w-4 mr-2" />
-                Ajouter une option
+                {tx("screens.common.ajouterUneOption")}
               </Button>
               
               <p className="text-sm text-muted-foreground">
                 {formData.type === 'single_choice' 
-                  ? "Sélectionnez la bonne réponse en cochant le bouton radio correspondant."
-                  : "Cochez toutes les bonnes réponses."
+                  ? tx("screens.academic.evaluations.pId.questions.create.page.selectionnezLaBonneReponseEnCochant")
+                  : tx("screens.academic.evaluations.pId.questions.create.page.cochezToutesLesBonnesReponses")
                 }
               </p>
             </div>
@@ -276,18 +277,18 @@ export default function CreateQuestionPage() {
           : (typeof formData.correct_answer === 'number' && !isNaN(formData.correct_answer) ? formData.correct_answer !== 0 : false);
         return (
           <div className="space-y-2">
-            <Label>Réponse correcte</Label>
+            <Label>{tx("screens.common.reponseCorrecte")}</Label>
             <RadioGroup
               value={String(trueFalseValue)}
               onValueChange={(value) => handleInputChange("correct_answer", value === 'true')}
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="true" id="true" />
-                <Label htmlFor="true">Vrai</Label>
+                <Label htmlFor="true">{tx("screens.common.vrai")}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="false" id="false" />
-                <Label htmlFor="false">Faux</Label>
+                <Label htmlFor="false">{tx("screens.common.faux")}</Label>
               </div>
             </RadioGroup>
           </div>
@@ -300,18 +301,18 @@ export default function CreateQuestionPage() {
           : (typeof formData.correct_answer === 'number' && !isNaN(formData.correct_answer) ? String(formData.correct_answer) : "");
         return (
           <div className="space-y-2">
-            <Label htmlFor="correct_answer">Réponse attendue</Label>
+            <Label htmlFor="correct_answer">{tx("screens.common.reponseAttendue2")}</Label>
             <Input
               id="correct_answer"
               value={answerValue}
               onChange={(e) => handleInputChange("correct_answer", e.target.value)}
-              placeholder="Saisissez la réponse attendue..."
+              placeholder={tx("screens.academic.evaluations.pId.questions.create.page.saisissezLaReponseAttendue")}
             />
             {errors.correct_answer && <p className="text-sm text-red-600">{errors.correct_answer}</p>}
             <p className="text-sm text-muted-foreground">
               {formData.type === 'short_text' 
-                ? "La réponse sera évaluée par l'IA en tenant compte des variations possibles."
-                : "Utilisez des underscores (_) dans la question pour indiquer les espaces à compléter."
+                ? tx("screens.academic.evaluations.pId.questions.create.page.laReponseSeraEvalueeParL")
+                : tx("screens.academic.evaluations.pId.questions.create.page.utilisezDesUnderscoresDansLaQuestion")
               }
             </p>
           </div>
@@ -329,13 +330,13 @@ export default function CreateQuestionPage() {
         <Link href={`/academic/evaluations/${assignmentId}?tab=questions`}>
           <Button variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         </Link>
         <div>
-          <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">Créer une question</h2>
+          <h2 className="whitespace-nowrap font-bold text-2xl leading-tight md:text-3xl">{tx("screens.academic.evaluations.pId.questions.create.page.creerUneQuestion")}</h2>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Ajoutez une nouvelle question à votre évaluation
+            {tx("screens.academic.evaluations.pId.questions.create.page.ajoutezUneNouvelleQuestionAVotre")}
           </p>
         </div>
       </div>
@@ -344,9 +345,9 @@ export default function CreateQuestionPage() {
         {/* Question Type */}
         <Card>
           <CardHeader>
-            <CardTitle>Type de question</CardTitle>
+            <CardTitle>{tx("screens.common.typeDeQuestion")}</CardTitle>
             <CardDescription>
-              Choisissez le type de question que vous souhaitez créer
+              {tx("screens.academic.evaluations.pId.questions.create.page.choisissezLeTypeDeQuestionQue")}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -355,11 +356,11 @@ export default function CreateQuestionPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="single_choice">Choix unique (QCM)</SelectItem>
-                <SelectItem value="multiple_choice">Choix multiples</SelectItem>
-                <SelectItem value="true_false">Vrai/Faux</SelectItem>
-                <SelectItem value="short_text">Réponse courte</SelectItem>
-                <SelectItem value="fill_blank">Texte à trous</SelectItem>
+                <SelectItem value="single_choice">{tx("screens.academic.evaluations.pId.questions.create.page.choixUniqueQcm")}</SelectItem>
+                <SelectItem value="multiple_choice">{tx("screens.common.choixMultiples")}</SelectItem>
+                <SelectItem value="true_false">{tx("screens.common.vraiFaux")}</SelectItem>
+                <SelectItem value="short_text">{tx("screens.common.reponseCourte")}</SelectItem>
+                <SelectItem value="fill_blank">{tx("screens.common.texteATrous")}</SelectItem>
               </SelectContent>
             </Select>
           </CardContent>
@@ -368,17 +369,17 @@ export default function CreateQuestionPage() {
         {/* Question Content */}
         <Card>
           <CardHeader>
-            <CardTitle>Contenu de la question</CardTitle>
+            <CardTitle>{tx("screens.academic.evaluations.pId.questions.create.page.contenuDeLaQuestion")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Question Text */}
             <div className="space-y-2">
-              <Label htmlFor="question_text">Texte de la question *</Label>
+              <Label htmlFor="question_text">{tx("screens.academic.evaluations.pId.questions.create.page.texteDeLaQuestion")}</Label>
               <Textarea
                 id="question_text"
                 value={formData.question_text}
                 onChange={(e) => handleInputChange("question_text", e.target.value)}
-                placeholder="Saisissez votre question..."
+                placeholder={tx("screens.common.saisissezVotreQuestion")}
                 rows={3}
               />
               {errors.question_text && <p className="text-sm text-red-600">{errors.question_text}</p>}
@@ -389,7 +390,7 @@ export default function CreateQuestionPage() {
 
             {/* Points */}
             <div className="space-y-2">
-              <Label htmlFor="points">Points attribués</Label>
+              <Label htmlFor="points">{tx("screens.academic.evaluations.pId.questions.create.page.pointsAttribues")}</Label>
               <Input
                 id="points"
                 type="number"
@@ -417,19 +418,19 @@ export default function CreateQuestionPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4" />
-              Aperçu
+              {tx("screens.common.apercu")}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="bg-muted p-4 rounded-md">
-              <p className="font-medium mb-2">{formData.question_text || "Votre question apparaîtra ici..."}</p>
+              <p className="font-medium mb-2">{formData.question_text || tx("screens.academic.evaluations.pId.questions.create.page.votreQuestionApparaitraIci")}</p>
               
               {formData.type === 'single_choice' && formData.options && (
                 <div className="space-y-1">
                   {formData.options.map((option, index) => (
                     <div key={index} className="flex items-center gap-2">
                       <input type="radio" disabled />
-                      <span className="text-sm">{option || `Option ${index + 1}`}</span>
+                      <span className="text-sm">{option || tx("screens.common.option", { value: index + 1 })}</span>
                     </div>
                   ))}
                 </div>
@@ -440,7 +441,7 @@ export default function CreateQuestionPage() {
                   {formData.options.map((option, index) => (
                     <div key={index} className="flex items-center gap-2">
                       <input type="checkbox" disabled />
-                      <span className="text-sm">{option || `Option ${index + 1}`}</span>
+                      <span className="text-sm">{option || tx("screens.common.option", { value: index + 1 })}</span>
                     </div>
                   ))}
                 </div>
@@ -450,11 +451,11 @@ export default function CreateQuestionPage() {
                 <div className="flex gap-4">
                   <div className="flex items-center gap-2">
                     <input type="radio" disabled />
-                    <span className="text-sm">Vrai</span>
+                    <span className="text-sm">{tx("screens.common.vrai")}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <input type="radio" disabled />
-                    <span className="text-sm">Faux</span>
+                    <span className="text-sm">{tx("screens.common.faux")}</span>
                   </div>
                 </div>
               )}
@@ -462,7 +463,7 @@ export default function CreateQuestionPage() {
               {(formData.type === 'short_text' || formData.type === 'fill_blank') && (
                 <input 
                   type="text" 
-                  placeholder="Réponse de l'étudiant..." 
+                  placeholder={tx("screens.academic.evaluations.pId.questions.create.page.reponseDeLEtudiant")} 
                   className="w-full p-2 border rounded" 
                   disabled 
                 />
@@ -474,15 +475,15 @@ export default function CreateQuestionPage() {
         {/* Actions */}
         <div className="flex justify-end gap-4">
           <Link href={`/academic/evaluations/${assignmentId}?tab=questions`}>
-            <Button variant="outline">Annuler</Button>
+            <Button variant="outline">{tx("screens.common.annuler")}</Button>
           </Link>
           <Button type="submit" disabled={createQuestionMutation.isPending}>
             {createQuestionMutation.isPending ? (
-              <>Création en cours...</>
+              <>{tx("screens.common.creationEnCours")}</>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Créer la question
+                {tx("screens.common.creerLaQuestion")}
               </>
             )}
           </Button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ATTENDANCE_JUSTIFICATION_STATUSES, type attendanceJustificationDtoSchema } from "@ecoledigitale/contracts/v2/attendance";
@@ -137,7 +138,7 @@ export function JustificationDetail({ id, onClose, onDone }: { id: string; onClo
     try {
       const signed = await fetchAttachmentUrl(id, attachmentId);
       // Seul un lien http(s) est ouvert (jamais `javascript:` ni `data:`), dans un nouvel onglet isolé.
-      if (!/^https?:\/\//i.test(signed.url)) throw new Error("URL de pièce invalide.");
+      if (!/^https?:\/\//i.test(signed.url)) throw new Error(tx("screens.v2.attendance.components.justificationsScreen.urlDePieceInvalide"));
       window.open(signed.url, "_blank", "noopener,noreferrer");
     } catch (e) {
       setFileError(e instanceof ApiError ? e.message : t("fileError"));
@@ -210,7 +211,7 @@ export function JustificationDetail({ id, onClose, onDone }: { id: string; onClo
                   {j.attachments.map((a) => (
                     <li key={a.id} className="flex items-center justify-between gap-3 px-3 py-2">
                       <span className="min-w-0 truncate">
-                        {a.fileName} <span className="text-muted-foreground">({Math.max(1, Math.round(a.sizeBytes / 1024))} Ko)</span>
+                        {a.fileName} <span className="text-muted-foreground">{txn("screens.v2.attendance.components.justificationsScreen.ko", { max: Math.max(1, Math.round(a.sizeBytes / 1024)) })}</span>
                       </span>
                       <button type="button" className={buttonClass.ghost} onClick={() => void openAttachment(a.id)}>
                         {t("openFile")}

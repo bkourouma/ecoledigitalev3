@@ -1,5 +1,6 @@
 'use client';
 
+import { tx } from "@/platform/i18n/tx";
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -85,10 +86,10 @@ export function GradeTrends({
   // Loading state with skeleton
   if (isLoading) {
     return (
-      <Card aria-label="Chargement de l'évolution des notes">
+      <Card aria-label={tx("screens.parent.components.grades.gradeTrends.chargementDeLEvolutionDesNotes")}>
         <CardHeader>
-          <CardTitle>Évolution des notes</CardTitle>
-          <CardDescription>Chargement des tendances...</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradeTrends.evolutionDesNotes")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.grades.gradeTrends.chargementDesTendances")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
@@ -131,20 +132,20 @@ export function GradeTrends({
     return (
       <Card role="alert" aria-live="polite">
         <CardHeader>
-          <CardTitle>Évolution des notes</CardTitle>
-          <CardDescription>Erreur lors du chargement des tendances</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradeTrends.evolutionDesNotes")}</CardTitle>
+          <CardDescription>{tx("screens.parent.components.grades.gradeTrends.erreurLorsDuChargementDesTendances")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="text-center py-8">
             <AlertCircle className="mx-auto mb-4 h-12 w-12 text-destructive" aria-hidden="true" />
-            <p className="mb-2 text-lg font-semibold text-destructive">Erreur lors du chargement des tendances</p>
-            <p className="mb-4 text-sm text-muted-foreground">{error.message || 'Une erreur est survenue lors du chargement des tendances.'}</p>
+            <p className="mb-2 text-lg font-semibold text-destructive">{tx("screens.parent.components.grades.gradeTrends.erreurLorsDuChargementDesTendances")}</p>
+            <p className="mb-4 text-sm text-muted-foreground">{error.message || tx("screens.parent.components.grades.gradeTrends.uneErreurEstSurvenueLorsDu")}</p>
             <Button
               onClick={() => window.location.reload()}
               variant="outline"
-              aria-label="Réessayer de charger les tendances"
+              aria-label={tx("screens.parent.components.grades.gradeTrends.reessayerDeChargerLesTendances")}
             >
-              Réessayer
+              {tx("screens.common.reessayer")}
             </Button>
           </div>
         </CardContent>
@@ -157,13 +158,13 @@ export function GradeTrends({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Évolution des notes</CardTitle>
-          <CardDescription>Aucune donnée disponible</CardDescription>
+          <CardTitle>{tx("screens.parent.components.grades.gradeTrends.evolutionDesNotes")}</CardTitle>
+          <CardDescription>{tx("screens.common.aucuneDonneeDisponible")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="py-8 text-center text-muted-foreground">
             <TrendingUp className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-            <p>Il n'y a pas assez de données pour afficher les tendances.</p>
+            <p>{tx("screens.parent.components.grades.gradeTrends.ilNYAPasAssez")}</p>
           </div>
         </CardContent>
       </Card>
@@ -173,31 +174,31 @@ export function GradeTrends({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Évolution des notes</CardTitle>
-        <CardDescription>Visualisation de la progression des notes dans le temps</CardDescription>
+        <CardTitle>{tx("screens.parent.components.grades.gradeTrends.evolutionDesNotes")}</CardTitle>
+        <CardDescription>{tx("screens.parent.components.grades.gradeTrends.visualisationDeLaProgressionDesNotes")}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* Filters */}
         <div className="mb-6 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <Filter className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-sm font-semibold text-foreground">Filtres</h3>
+            <h3 className="text-sm font-semibold text-foreground">{tx("screens.common.filtres")}</h3>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {/* Child Filter */}
             {children && children.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="child-filter">Enfant</Label>
+                <Label htmlFor="child-filter">{tx("screens.common.enfant2")}</Label>
                 <Select
                   value={selectedChildId || 'all'}
                   onValueChange={handleChildChange}
                 >
                   <SelectTrigger id="child-filter">
-                    <SelectValue placeholder="Tous les enfants" />
+                    <SelectValue placeholder={tx("screens.common.tousLesEnfants")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les enfants</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesEnfants")}</SelectItem>
                     {children.map((child, index) => (
                       <SelectItem key={`grade-trends-child-${index}`} value={child.id}>
                         {child.name}
@@ -211,16 +212,16 @@ export function GradeTrends({
             {/* Course Filter */}
             {courses && courses.length > 0 && (
               <div className="space-y-2">
-                <Label htmlFor="course-filter">Cours</Label>
+                <Label htmlFor="course-filter">{tx("screens.common.cours")}</Label>
                 <Select
                   value={selectedCourseId || 'all'}
                   onValueChange={handleCourseChange}
                 >
                   <SelectTrigger id="course-filter">
-                    <SelectValue placeholder="Tous les cours" />
+                    <SelectValue placeholder={tx("screens.common.tousLesCours")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tous les cours</SelectItem>
+                    <SelectItem value="all">{tx("screens.common.tousLesCours")}</SelectItem>
                     {courses.map((course, index) => (
                       <SelectItem key={`grade-trends-course-${index}`} value={course.id}>
                         {course.name}
@@ -233,25 +234,25 @@ export function GradeTrends({
 
             {/* Period Filter */}
             <div className="space-y-2">
-              <Label htmlFor="period-filter">Période</Label>
+              <Label htmlFor="period-filter">{tx("screens.common.periode")}</Label>
               <Select
                 value={selectedPeriod || 'month'}
                 onValueChange={handlePeriodChange}
               >
                 <SelectTrigger id="period-filter">
-                  <SelectValue placeholder="Mois" />
+                  <SelectValue placeholder={tx("screens.common.mois")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="week">Semaine</SelectItem>
-                  <SelectItem value="month">Mois</SelectItem>
-                  <SelectItem value="semester">Semestre</SelectItem>
+                  <SelectItem value="week">{tx("screens.common.semaine")}</SelectItem>
+                  <SelectItem value="month">{tx("screens.common.mois")}</SelectItem>
+                  <SelectItem value="semester">{tx("screens.common.semestre")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Start Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="start-date">Date de début</Label>
+              <Label htmlFor="start-date">{tx("screens.common.dateDeDebut2")}</Label>
               <Input
                 id="start-date"
                 type="date"
@@ -270,7 +271,7 @@ export function GradeTrends({
 
             {/* End Date Filter */}
             <div className="space-y-2">
-              <Label htmlFor="end-date">Date de fin</Label>
+              <Label htmlFor="end-date">{tx("screens.common.dateDeFin")}</Label>
               <Input
                 id="end-date"
                 type="date"
@@ -304,13 +305,13 @@ export function GradeTrends({
               />
               <YAxis
                 domain={[0, 20]}
-                label={{ value: 'Note (sur 20)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--muted-foreground))' }}
+                label={{ value: tx("screens.parent.components.grades.gradeTrends.noteSur20"), angle: -90, position: 'insideLeft', fill: 'hsl(var(--muted-foreground))' }}
                 tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground) / 0.9)' }}
                 stroke="hsl(var(--border))"
               />
               <Tooltip
                 formatter={(value: number) => [`${value.toFixed(2)} / 20`, 'Moyenne']}
-                labelFormatter={(label) => `Période: ${label}`}
+                labelFormatter={(label) => tx("screens.parent.components.grades.gradeTrends.periode", { label })}
                 contentStyle={{
                   backgroundColor: 'hsl(var(--popover))',
                   border: '1px solid hsl(var(--border))',
@@ -336,17 +337,17 @@ export function GradeTrends({
         {trends.length > 0 && (
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-lg border border-border bg-sky-500/10 p-4">
-              <div className="mb-1 text-sm text-muted-foreground">Périodes analysées</div>
+              <div className="mb-1 text-sm text-muted-foreground">{tx("screens.parent.components.grades.gradeTrends.periodesAnalysees")}</div>
               <div className="text-2xl font-bold text-sky-400">{trends.length}</div>
             </div>
             <div className="rounded-lg border border-border bg-emerald-500/10 p-4">
-              <div className="mb-1 text-sm text-muted-foreground">Moyenne actuelle</div>
+              <div className="mb-1 text-sm text-muted-foreground">{tx("screens.parent.components.grades.gradeTrends.moyenneActuelle")}</div>
               <div className="text-2xl font-bold text-emerald-400">
                 {trends[trends.length - 1]?.averageGrade.toFixed(2) || '0.00'} / 20
               </div>
             </div>
             <div className="rounded-lg border border-border bg-violet-500/10 p-4">
-              <div className="mb-1 text-sm text-muted-foreground">Total de notes</div>
+              <div className="mb-1 text-sm text-muted-foreground">{tx("screens.parent.components.grades.gradeTrends.totalDeNotes")}</div>
               <div className="text-2xl font-bold text-violet-400">
                 {trends.reduce((sum, trend) => sum + trend.gradeCount, 0)}
               </div>

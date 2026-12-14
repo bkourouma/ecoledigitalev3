@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useRouter, useParams } from "next/navigation";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -214,7 +215,7 @@ export default function AttendanceSessionPage() {
 
     if (validationErrors.length > 0) {
       alert(
-        `Veuillez fournir une raison d'excuse pour les étudiants suivants marqués comme excusés ou en congé médical:\n\n${validationErrors.join('\n')}`
+        tx("screens.gDashboard.attendance.pId.page.veuillezFournirUneRaisonDExcuse", { validationErrors: validationErrors.join('\n') })
       );
       return;
     }
@@ -234,7 +235,7 @@ export default function AttendanceSessionPage() {
 
         // If status requires excuse reason, set excuseReason from notes
         if (status === 'excused' || status === 'medical_leave') {
-          record.excuseReason = studentNotes || 'Non spécifié';
+          record.excuseReason = studentNotes || tx("screens.common.nonSpecifie");
         }
 
         return record;
@@ -299,7 +300,7 @@ export default function AttendanceSessionPage() {
       await new Promise(resolve => setTimeout(resolve, 500));
 
       // Show success message before redirecting
-      alert(`Présences enregistrées avec succès (${attendanceRecords.length} étudiant(s))`);
+      alert(tx("screens.gDashboard.attendance.pId.page.presencesEnregistreesAvecSuccesEtudiantS", { attendanceRecordsLength: attendanceRecords.length }));
 
       // Redirect back to attendance list
       router.push("/attendance");
@@ -309,9 +310,9 @@ export default function AttendanceSessionPage() {
       
       // Provide more specific error messages
       if (errorMessage.includes('excuse_reason_required') || errorMessage.includes('excuse_reason')) {
-        alert('Erreur: Une raison d\'excuse est requise pour les étudiants marqués comme excusés ou en congé médical.');
+        alert(tx("screens.gDashboard.attendance.pId.page.erreurUneRaisonDExcuseEst"));
       } else {
-        alert(`Erreur lors de l'enregistrement des présences: ${errorMessage}`);
+        alert(tx("screens.gDashboard.attendance.pId.page.erreurLorsDeLEnregistrementDes", { errorMessage }));
       }
     } finally {
       setSaving(false);
@@ -331,11 +332,11 @@ export default function AttendanceSessionPage() {
 
   const getStatusLabel = (status: string) => {
     const statuses: Record<string, string> = {
-      present: 'Présent',
-      absent: 'Absent',
-      late: 'En retard',
-      excused: 'Excusé',
-      medical_leave: 'Congé médical',
+      present: tx("screens.common.present"),
+      absent: tx("screens.common.absent"),
+      late: tx("screens.common.enRetard2"),
+      excused: tx("screens.common.excuse"),
+      medical_leave: tx("screens.common.congeMedical"),
     };
     return statuses[status] || status;
   };
@@ -348,7 +349,7 @@ export default function AttendanceSessionPage() {
             <div className="bg-gradient-to-br from-emerald-100 to-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
               <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
             </div>
-            <p className="text-foreground/80 text-base sm:text-lg px-4">Chargement des informations de la session...</p>
+            <p className="text-foreground/80 text-base sm:text-lg px-4">{tx("screens.gDashboard.attendance.pId.page.chargementDesInformationsDeLaSession")}</p>
           </div>
         </div>
       </div>
@@ -365,21 +366,21 @@ export default function AttendanceSessionPage() {
                 <AlertCircle className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Session introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.gDashboard.attendance.pId.page.sessionIntrouvable")}</h3>
                 <p className="text-sm sm:text-base text-muted-foreground mt-2">
-                  La session demandée n'existe pas ou vous n'avez pas les permissions pour la consulter.
+                  {tx("screens.gDashboard.attendance.pId.page.laSessionDemandeeNExistePas")}
                 </p>
                 {sessionError && (
                   <p className="text-sm text-red-600 mt-2 break-words">
-                    Erreur: {sessionError instanceof Error ? sessionError.message : String(sessionError)}
+                    {tx("screens.common.erreur3")} {sessionError instanceof Error ? sessionError.message : String(sessionError)}
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground mt-2 break-all">
-                  ID de session: {sessionId}
+                  {txn("screens.gDashboard.attendance.pId.page.idDeSession", { sessionId })}
                 </p>
               </div>
               <Button onClick={() => router.push("/attendance")} className="w-full sm:w-auto">
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -399,14 +400,14 @@ export default function AttendanceSessionPage() {
           className="w-fit"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div className="flex-1 min-w-0">
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Session de Présence
+            {tx("screens.gDashboard.attendance.pId.page.sessionDePresence")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            {session.className} - {session.courseName || 'Cours non défini'}
+            {session.className} - {session.courseName || tx("screens.common.coursNonDefini")}
           </p>
         </div>
       </div>
@@ -416,7 +417,7 @@ export default function AttendanceSessionPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
-            Informations de la session
+            {tx("screens.common.informationsDeLaSession")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -424,21 +425,21 @@ export default function AttendanceSessionPage() {
             <div className="flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Classe</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.common.classe")}</p>
                 <p className="font-medium break-words">{session.className}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <User className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Enseignant</p>
-                <p className="font-medium break-words">{session.teacherName || 'Non défini'}</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.common.enseignant")}</p>
+                <p className="font-medium break-words">{session.teacherName || tx("screens.common.nonDefini")}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Date</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.common.date")}</p>
                 <p className="font-medium break-words">
                   {new Date(session.sessionDate).toLocaleDateString(formatLocale())}
                 </p>
@@ -447,22 +448,22 @@ export default function AttendanceSessionPage() {
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Heure</p>
-                <p className="font-medium break-words">{session.sessionTime || 'Non définie'}</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.gDashboard.attendance.pId.page.heure")}</p>
+                <p className="font-medium break-words">{session.sessionTime || tx("screens.common.nonDefinie")}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <Timer className="h-4 w-4 text-muted-foreground flex-shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-muted-foreground">Durée</p>
-                <p className="font-medium break-words">{session.durationMinutes || 0} minutes</p>
+                <p className="text-sm text-muted-foreground">{tx("screens.common.duree")}</p>
+                <p className="font-medium break-words">{txn("screens.gDashboard.attendance.pId.page.minutes", { value: session.durationMinutes || 0 })}</p>
               </div>
             </div>
             {session.classroom && (
               <div className="flex items-center gap-2">
                 <Building2 className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-muted-foreground">Salle</p>
+                  <p className="text-sm text-muted-foreground">{tx("screens.common.salle")}</p>
                   <p className="font-medium break-words">{session.classroom}</p>
                 </div>
               </div>
@@ -470,7 +471,7 @@ export default function AttendanceSessionPage() {
           </div>
           {session.notes && (
             <div className="mt-4 pt-4 border-t">
-              <p className="text-sm text-muted-foreground mb-1">Notes</p>
+              <p className="text-sm text-muted-foreground mb-1">{tx("screens.common.notes")}</p>
               <p className="text-sm">{session.notes}</p>
             </div>
           )}
@@ -484,10 +485,10 @@ export default function AttendanceSessionPage() {
             <div className="flex-1 min-w-0">
               <CardTitle className="flex items-center gap-2 text-lg sm:text-xl whitespace-nowrap text-2xl leading-tight md:text-3xl">
                 <Users className="h-5 w-5 text-emerald-600 flex-shrink-0" />
-                <span className="truncate">Liste des étudiants ({students.length})</span>
+                <span className="truncate">{txn("screens.gDashboard.attendance.pId.page.listeDesEtudiants", { studentsLength: students.length })}</span>
               </CardTitle>
               <CardDescription className="mt-1">
-                Marquez la présence de chaque étudiant pour cette session
+                {tx("screens.gDashboard.attendance.pId.page.marquezLaPresenceDeChaqueEtudiant")}
               </CardDescription>
             </div>
             <Button
@@ -498,12 +499,12 @@ export default function AttendanceSessionPage() {
               {saving || batchMarkAttendanceMutation.isPending ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Enregistrement...
+                  {tx("screens.common.enregistrement")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4 mr-2" />
-                  Enregistrer
+                  {tx("screens.common.enregistrer")}
                 </>
               )}
             </Button>
@@ -513,7 +514,7 @@ export default function AttendanceSessionPage() {
           {students.length === 0 ? (
             <div className="text-center py-12">
               <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">Aucun étudiant inscrit dans cette classe</p>
+              <p className="text-muted-foreground">{tx("screens.gDashboard.attendance.pId.page.aucunEtudiantInscritDansCetteClasse")}</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -545,7 +546,7 @@ export default function AttendanceSessionPage() {
                           </p>
                           {student.studentNumber && (
                             <p className="text-sm text-muted-foreground truncate">
-                              Matricule: {student.studentNumber}
+                              {txn("screens.common.matricule", { studentNumber: student.studentNumber })}
                             </p>
                           )}
                         </div>
@@ -562,11 +563,11 @@ export default function AttendanceSessionPage() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent side="bottom" sideOffset={4} position="item-aligned">
-                            <SelectItem value="present">Présent</SelectItem>
-                            <SelectItem value="absent">Absent</SelectItem>
-                            <SelectItem value="late">En retard</SelectItem>
-                            <SelectItem value="excused">Excusé</SelectItem>
-                            <SelectItem value="medical_leave">Congé médical</SelectItem>
+                            <SelectItem value="present">{tx("screens.common.present")}</SelectItem>
+                            <SelectItem value="absent">{tx("screens.common.absent")}</SelectItem>
+                            <SelectItem value="late">{tx("screens.common.enRetard2")}</SelectItem>
+                            <SelectItem value="excused">{tx("screens.common.excuse")}</SelectItem>
+                            <SelectItem value="medical_leave">{tx("screens.common.congeMedical")}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -574,8 +575,8 @@ export default function AttendanceSessionPage() {
                         <Input
                           placeholder={
                             currentStatus === 'excused' || currentStatus === 'medical_leave'
-                              ? "Raison d'excuse (requis)"
-                              : "Notes (optionnel)"
+                              ? tx("screens.gDashboard.attendance.pId.page.raisonDExcuseRequis")
+                              : tx("screens.gDashboard.attendance.pId.page.notesOptionnel")
                           }
                           value={currentNotes}
                           onChange={(e) => handleNotesChange(student.id, e.target.value)}
@@ -587,7 +588,7 @@ export default function AttendanceSessionPage() {
                           required={currentStatus === 'excused' || currentStatus === 'medical_leave'}
                         />
                         {(currentStatus === 'excused' || currentStatus === 'medical_leave') && !currentNotes.trim() && (
-                          <p className="text-xs text-red-600 mt-1">Une raison d'excuse est requise</p>
+                          <p className="text-xs text-red-600 mt-1">{tx("screens.gDashboard.attendance.pId.page.uneRaisonDExcuseEstRequise")}</p>
                         )}
                       </div>
                       <div className="w-full sm:w-auto">

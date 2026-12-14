@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@ecoledigitale/ui";
 import { ArrowLeft } from "lucide-react";
@@ -15,7 +16,7 @@ export default function NewClassPage() {
 
   const handleSubmit = async (data: any) => {
     if (!activeYearData?.data) {
-      alert("Aucune année académique active trouvée");
+      alert(tx("screens.common.aucuneAnneeAcademiqueActiveTrouvee"));
       return;
     }
 
@@ -42,17 +43,17 @@ export default function NewClassPage() {
       <div className="container mx-auto px-6 py-8 max-w-4xl">
         <Card className="border-orange-200 bg-orange-50">
           <CardHeader>
-            <CardTitle className="text-orange-800">Aucune Année Académique Active</CardTitle>
+            <CardTitle className="text-orange-800">{tx("screens.common.aucuneAnneeAcademiqueActive2")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-orange-700 mb-4">
-              Vous devez d'abord créer et activer une année académique avant de pouvoir ajouter des classes.
+              {tx("screens.common.vousDevezDAbordCreerEt")}
             </p>
             <Button
               onClick={() => router.push('/annee-academique/demarrer')}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Démarrer une Année Académique
+              {tx("screens.common.demarrerUneAnneeAcademique")}
             </Button>
           </CardContent>
         </Card>
@@ -70,23 +71,23 @@ export default function NewClassPage() {
           onClick={() => router.push("/annee-academique/ajouter-classe")}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Nouvelle classe
+            {tx("screens.common.nouvelleClasse")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Créez une nouvelle classe pour l'année académique {activeYear.name}
+            {txn("screens.anneeAcademique.ajouterClasse.new.page.creezUneNouvelleClassePourL", { activeYearName: activeYear.name })}
           </p>
         </div>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Informations de la classe</CardTitle>
+          <CardTitle>{tx("screens.common.informationsDeLaClasse")}</CardTitle>
           <CardDescription>
-            Remplissez les informations pour créer une nouvelle classe
+            {tx("screens.anneeAcademique.ajouterClasse.new.page.remplissezLesInformationsPourCreerUne")}
           </CardDescription>
         </CardHeader>
         <CardContent>

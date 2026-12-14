@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -52,7 +53,7 @@ const TOUS = "__tous__";
 
 function studentLabel(s: any): string {
   return (
-    `${s.user?.firstName ?? ""} ${s.user?.lastName ?? ""}`.trim() || s.user?.email || "Étudiant"
+    `${s.user?.firstName ?? ""} ${s.user?.lastName ?? ""}`.trim() || s.user?.email || tx("screens.common.etudiant")
   );
 }
 
@@ -89,7 +90,7 @@ export default function ProvenancesPage() {
   );
 
   const commercialOptions = [
-    { value: TOUS, label: "Tous les commerciaux" },
+    { value: TOUS, label: tx("screens.common.tousLesCommerciaux") },
     ...commerciaux.map((c) => ({ value: c.id, label: c.nom })),
   ];
 
@@ -117,16 +118,16 @@ export default function ProvenancesPage() {
       });
       setEdition(null);
     } catch (error: any) {
-      setErreur(error?.message ?? "Enregistrement impossible.");
+      setErreur(error?.message ?? tx("screens.common.enregistrementImpossible"));
     }
   }
 
   async function retirer(row: ProvenanceRowDto) {
-    if (!window.confirm(`Retirer la provenance de ${row.student_nom} ?`)) return;
+    if (!window.confirm(tx("screens.professionnel.admin.prospection.provenances.page.retirerLaProvenanceDe", { student_nom: row.student_nom }))) return;
     try {
       await deleteProvenance.mutateAsync(row.student_id);
     } catch (error: any) {
-      window.alert(error?.message ?? "Suppression impossible.");
+      window.alert(error?.message ?? tx("screens.common.suppressionImpossible2"));
     }
   }
 
@@ -136,7 +137,7 @@ export default function ProvenancesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent flex items-center gap-2 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Compass className="h-7 w-7 text-indigo-500" />
-            Étudiants amenés par un commercial
+            {tx("screens.professionnel.admin.prospection.provenances.page.etudiantsAmenesParUnCommercial")}
           </h1>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -172,7 +173,7 @@ export default function ProvenancesPage() {
         <Card>
           <CardContent className="py-4">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              Étudiants amenés
+              {tx("screens.professionnel.admin.prospection.provenances.page.etudiantsAmenes")}
             </p>
             <p className="text-2xl font-bold">{stats.total}</p>
           </CardContent>
@@ -180,7 +181,7 @@ export default function ProvenancesPage() {
         <Card>
           <CardContent className="py-4">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              Scolarité encaissée
+              {tx("screens.common.scolariteEncaissee")}
             </p>
             <p className="text-2xl font-bold">
               {formatAmountFCFA(Math.round(stats.scolarite))}
@@ -190,7 +191,7 @@ export default function ProvenancesPage() {
         <Card>
           <CardContent className="py-4">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              Commission acquise
+              {tx("screens.common.commissionAcquise")}
             </p>
             <p className="text-2xl font-bold text-indigo-600">
               {formatAmountFCFA(Math.round(stats.commission))}
@@ -203,7 +204,7 @@ export default function ProvenancesPage() {
         <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <CardTitle className="text-base flex items-center gap-2">
             <Users className="h-4 w-4" />
-            Liste
+            {tx("screens.common.liste")}
           </CardTitle>
           <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
             <div className="relative">
@@ -211,7 +212,7 @@ export default function ProvenancesPage() {
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Nom ou matricule…"
+                placeholder={tx("screens.common.nomOuMatricule")}
                 className="pl-9 sm:w-64"
               />
             </div>
@@ -220,8 +221,8 @@ export default function ProvenancesPage() {
                 value={commercialId}
                 onChange={setCommercialId}
                 options={commercialOptions}
-                placeholder="Commercial"
-                searchPlaceholder="Rechercher un commercial…"
+                placeholder={tx("screens.common.commercial")}
+                searchPlaceholder={tx("screens.common.rechercherUnCommercial")}
               />
             </div>
           </div>
@@ -230,29 +231,28 @@ export default function ProvenancesPage() {
           {provenancesQuery.isLoading ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin inline mr-2" />
-              Chargement…
+              {tx("screens.common.chargement")}
             </p>
           ) : provenancesQuery.isError ? (
             <p className="py-8 text-center text-sm text-red-600">
               <AlertTriangle className="h-4 w-4 inline mr-2" />
-              {(provenancesQuery.error as Error)?.message ?? "Chargement impossible."}
+              {(provenancesQuery.error as Error)?.message ?? tx("screens.common.chargementImpossible")}
             </p>
           ) : rows.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
               {commercialId === TOUS && search.trim() === "" ? (
                 <>
-                  Aucun étudiant n&apos;a encore été amené par un commercial. Le commercial se
-                  désigne au moment d&apos;inscrire, depuis la page{" "}
+                  {tx("screens.professionnel.admin.prospection.provenances.page.aucunEtudiantNAEncoreEte")}{" "}
                   <Link
                     href="/professionnel/admin/inscriptions"
                     className="text-indigo-600 hover:underline"
                   >
-                    Inscriptions
+                    {tx("screens.common.inscriptions")}
                   </Link>
                   .
                 </>
               ) : (
-                "Aucun étudiant ne correspond à ces filtres."
+                tx("screens.common.aucunEtudiantNeCorrespondACes")
               )}
             </p>
           ) : (
@@ -260,12 +260,12 @@ export default function ProvenancesPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <th className="py-2 pr-3">Étudiant</th>
-                    <th className="py-2 pr-3">Matricule</th>
-                    <th className="py-2 pr-3">Commercial</th>
-                    <th className="py-2 pr-3 text-right">Taux</th>
-                    <th className="py-2 pr-3 text-right">Scolarité encaissée</th>
-                    <th className="py-2 pr-3 text-right">Commission</th>
+                    <th className="py-2 pr-3">{tx("screens.common.etudiant")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.matricule2")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.commercial")}</th>
+                    <th className="py-2 pr-3 text-right">{tx("screens.common.taux")}</th>
+                    <th className="py-2 pr-3 text-right">{tx("screens.common.scolariteEncaissee")}</th>
+                    <th className="py-2 pr-3 text-right">{tx("screens.common.commission")}</th>
                     <th className="py-2" />
                   </tr>
                 </thead>
@@ -291,7 +291,7 @@ export default function ProvenancesPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => ouvrirEdition(row)}
-                          title="Modifier la provenance"
+                          title={tx("screens.professionnel.admin.prospection.provenances.page.modifierLaProvenance")}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -299,7 +299,7 @@ export default function ProvenancesPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => void retirer(row)}
-                          title="Retirer la provenance"
+                          title={tx("screens.professionnel.admin.prospection.provenances.page.retirerLaProvenance")}
                         >
                           <Trash2 className="h-4 w-4 text-red-500" />
                         </Button>
@@ -316,7 +316,7 @@ export default function ProvenancesPage() {
       <Dialog open={edition !== null} onOpenChange={(open) => !open && setEdition(null)}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Provenance — {edition?.student_nom}</DialogTitle>
+            <DialogTitle>{txn("screens.professionnel.admin.prospection.provenances.page.provenance", { student_nom: edition?.student_nom })}</DialogTitle>
           </DialogHeader>
           {erreur && (
             <div className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -335,11 +335,11 @@ export default function ProvenancesPage() {
           />
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setEdition(null)}>
-              Annuler
+              {tx("screens.common.annuler")}
             </Button>
             <Button onClick={() => void enregistrer()} disabled={setProvenance.isPending}>
               {setProvenance.isPending && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              Enregistrer
+              {tx("screens.common.enregistrer")}
             </Button>
           </div>
         </DialogContent>

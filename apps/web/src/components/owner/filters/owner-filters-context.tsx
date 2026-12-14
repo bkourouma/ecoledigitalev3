@@ -298,6 +298,7 @@ export function OwnerFiltersProvider({ children }: { children: ReactNode }) {
 
 export function useOwnerFilters(): OwnerFiltersContextValue {
   const ctx = useContext(OwnerFiltersContext);
+  // i18n-ignore — erreur de programmation, destinée au développeur.
   if (!ctx) {
     throw new Error("useOwnerFilters doit être utilisé sous <OwnerFiltersProvider>");
   }

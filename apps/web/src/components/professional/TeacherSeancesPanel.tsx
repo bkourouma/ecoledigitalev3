@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -44,10 +45,10 @@ const PAGE_SIZES = [10, 20, 50];
 
 const ATTENDANCE = ["present", "absent", "retard", "excuse"];
 const ATTENDANCE_LABEL: Record<string, string> = {
-  present: "Présent",
-  absent: "Absent",
-  retard: "Retard",
-  excuse: "Excusé",
+  get present() { return tx("screens.common.present"); },
+  get absent() { return tx("screens.common.absent"); },
+  get retard() { return tx("screens.common.retard"); },
+  get excuse() { return tx("screens.common.excuse"); },
 };
 
 function fmtDate(value?: string | null): string {
@@ -83,7 +84,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
     const n = form.ecue_id
       ? seances.filter((s) => s.ecue_id === form.ecue_id).length
       : seances.length;
-    return `Séance ${n + 1}`;
+    return tx("screens.components.professional.teacherSeancesPanel.seance", { value: n + 1 });
   }, [seances, form.ecue_id]);
 
   // Pagination des séances déjà planifiées.
@@ -135,19 +136,19 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
       setPage(1); // la nouvelle séance arrive en tête : on la rend visible
       seancesQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la création de la séance.");
+      setError(err?.message ?? tx("screens.common.erreurLorsDeLaCreationDe"));
     }
   }
 
   async function remove(seanceId: string) {
-    if (!window.confirm("Supprimer cette séance et ses présences ?")) return;
+    if (!window.confirm(tx("screens.components.professional.teacherSeancesPanel.supprimerCetteSeanceEtSesPresences"))) return;
     setError(null);
     try {
       await deleteMut.mutateAsync({ seanceId, sessionId });
       if (selectedSeance === seanceId) setSelectedSeance(null);
       seancesQuery.refetch();
     } catch (err: any) {
-      setError(err?.message ?? "Erreur lors de la suppression de la séance.");
+      setError(err?.message ?? tx("screens.components.professional.teacherSeancesPanel.erreurLorsDeLaSuppressionDe"));
     }
   }
 
@@ -170,16 +171,16 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
       )}
       <Card>
         <CardHeader>
-          <CardTitle>Séances planifiées</CardTitle>
+          <CardTitle>{tx("screens.common.seancesPlanifiees")}</CardTitle>
           <CardDescription>
-            Créez vos séances par ECUE, puis cliquez « Appel » pour saisir la présence de chacune.
+            {tx("screens.components.professional.teacherSeancesPanel.creezVosSeancesParEcuePuis")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Formulaire de création de séance */}
           {ecues.length === 0 ? (
             <p className="text-xs text-muted-foreground">
-              Aucun ECUE rattaché à l'UE de cette session : impossible de créer une séance.
+              {tx("screens.components.professional.teacherSeancesPanel.aucunEcueRattacheALUe")}
             </p>
           ) : (
             <form
@@ -190,7 +191,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                 <label className="text-sm font-medium">ECUE</label>
                 <Select value={form.ecue_id} onValueChange={(v) => setForm({ ...form, ecue_id: v })}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Choisir un ECUE" />
+                    <SelectValue placeholder={tx("screens.components.professional.teacherSeancesPanel.choisirUnEcue")} />
                   </SelectTrigger>
                   <SelectContent>
                     {ecues.map((e) => (
@@ -202,7 +203,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Date</label>
+                <label className="text-sm font-medium">{tx("screens.common.date")}</label>
                 <Input
                   type="date"
                   required
@@ -211,7 +212,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Début</label>
+                <label className="text-sm font-medium">{tx("screens.common.debut")}</label>
                 <Input
                   type="time"
                   value={form.heure_debut}
@@ -219,7 +220,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">Fin</label>
+                <label className="text-sm font-medium">{tx("screens.common.fin2")}</label>
                 <Input
                   type="time"
                   value={form.heure_fin}
@@ -227,7 +228,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                 />
               </div>
               <div className="md:col-span-4 space-y-1.5">
-                <label className="text-sm font-medium">Libellé</label>
+                <label className="text-sm font-medium">{tx("screens.common.libelle2")}</label>
                 <Input
                   value={form.libelle}
                   onChange={(e) => {
@@ -245,27 +246,27 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                   ) : (
                     <Plus className="h-4 w-4 mr-2" />
                   )}
-                  Planifier
+                  {tx("screens.components.professional.teacherSeancesPanel.planifier")}
                 </Button>
               </div>
             </form>
           )}
 
-          <div className="pt-1 text-sm font-medium">Séances déjà planifiées</div>
+          <div className="pt-1 text-sm font-medium">{tx("screens.components.professional.teacherSeancesPanel.seancesDejaPlanifiees")}</div>
           {seances.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Aucune séance planifiée. Ajoutez-en une ci-dessus.
+              {tx("screens.components.professional.teacherSeancesPanel.aucuneSeancePlanifieeAjoutezEnUne")}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="text-left text-muted-foreground border-b">
                   <tr>
-                    <th className="py-2 pr-3">Date</th>
-                    <th className="py-2 pr-3">Horaire</th>
+                    <th className="py-2 pr-3">{tx("screens.common.date")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.horaire")}</th>
                     <th className="py-2 pr-3">ECUE</th>
-                    <th className="py-2 pr-3">Libellé</th>
-                    <th className="py-2 pr-3">Appel</th>
+                    <th className="py-2 pr-3">{tx("screens.common.libelle2")}</th>
+                    <th className="py-2 pr-3">{tx("screens.common.appel")}</th>
                     <th className="py-2"></th>
                   </tr>
                 </thead>
@@ -284,7 +285,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                         {s.nb_marques > 0 ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
                             <CheckCircle2 className="h-3.5 w-3.5" />
-                            Effectué
+                            {tx("screens.components.professional.teacherSeancesPanel.effectue")}
                             <span className="font-normal">
                               (
                               {[
@@ -303,7 +304,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                           </span>
                         ) : (
                           <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
-                            À faire
+                            {tx("screens.common.aFaire")}
                           </span>
                         )}
                       </td>
@@ -312,10 +313,10 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                           {s.nb_marques > 0 ? (
                             <>
                               <Pencil className="h-3.5 w-3.5 mr-1.5" />
-                              Modifier
+                              {tx("screens.common.modifier")}
                             </>
                           ) : (
-                            "Faire l'appel"
+                            tx("screens.components.professional.teacherSeancesPanel.faireLAppel")
                           )}
                         </Button>
                         <Button
@@ -324,7 +325,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                           className="text-red-600"
                           disabled={deleteMut.isPending}
                           onClick={() => remove(s.id)}
-                          title="Supprimer la séance"
+                          title={tx("screens.components.professional.teacherSeancesPanel.supprimerLaSeance")}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -339,7 +340,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
           {seances.length > 0 && (
             <div className="flex flex-col gap-3 border-t pt-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>Lignes par page</span>
+                <span>{tx("screens.common.lignesParPage")}</span>
                 <Select value={String(pageSize)} onValueChange={changePageSize}>
                   <SelectTrigger className="h-8 w-[4.5rem]">
                     <SelectValue />
@@ -353,7 +354,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                   </SelectContent>
                 </Select>
                 <span>
-                  {firstIndex + 1}–{firstIndex + pagedSeances.length} sur {seances.length}
+                  {txn("screens.components.professional.teacherSeancesPanel.sur", { value: firstIndex + 1, value2: firstIndex + pagedSeances.length, seancesLength: seances.length })}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -365,10 +366,10 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                   onClick={() => setPage(currentPage - 1)}
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />
-                  Précédent
+                  {tx("screens.common.precedent")}
                 </Button>
                 <span className="text-sm text-muted-foreground whitespace-nowrap">
-                  Page {currentPage} / {totalPages}
+                  {txn("screens.common.page2", { currentPage, totalPages })}
                 </span>
                 <Button
                   variant="outline"
@@ -377,7 +378,7 @@ export function TeacherSeancesPanel({ sessionId }: { sessionId: string }) {
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage(currentPage + 1)}
                 >
-                  Suivant
+                  {tx("screens.common.suivant")}
                   <ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
@@ -434,14 +435,14 @@ export function SeanceAttendanceSheet({
   return (
     <Card className="border-blue-300">
       <CardHeader>
-        <CardTitle className="text-lg">Feuille de présence</CardTitle>
-        <CardDescription>{subtitle ?? "Inscrits confirmés de la session."}</CardDescription>
+        <CardTitle className="text-lg">{tx("screens.components.professional.teacherSeancesPanel.feuilleDePresence")}</CardTitle>
+        <CardDescription>{subtitle ?? tx("screens.components.professional.teacherSeancesPanel.inscritsConfirmesDeLaSession")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {query.isLoading ? (
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         ) : items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun étudiant inscrit confirmé. Si la classe compte pourtant des inscrits, c'est que leurs frais d'inscription ne sont pas soldés : une inscription reste « en attente de paiement » tant qu'ils ne le sont pas, et la scolarité ne la voit pas. Le solde se vérifie dans Paiements étudiants.</p>
+          <p className="text-sm text-muted-foreground">{tx("screens.common.aucunEtudiantInscritConfirmeSiLa")}</p>
         ) : (
           <div className="space-y-2">
             {items.map((it) => (
@@ -470,11 +471,11 @@ export function SeanceAttendanceSheet({
         )}
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="outline" onClick={onClose}>
-            Fermer
+            {tx("screens.common.fermer")}
           </Button>
           <Button onClick={save} disabled={markMut.isPending || items.length === 0}>
             <CheckCircle2 className="h-4 w-4 mr-2" />
-            Enregistrer l'appel
+            {tx("screens.common.enregistrerLAppel")}
           </Button>
         </div>
       </CardContent>

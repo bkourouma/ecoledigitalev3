@@ -1,3 +1,4 @@
+import { tx } from "@/platform/i18n/tx";
 import { formatLocale } from "@/platform/i18n/format-locale";
 /**
  * Palette des graphiques de l'espace owner.
@@ -91,6 +92,6 @@ export function formatFcfaCompact(n: number): string {
  * un zéro ferait passer une absence de dénominateur pour un recouvrement nul.
  */
 export function formatPct(n: number | null | undefined): string {
-  if (n === null || n === undefined) return "Non mesuré";
+  if (n === null || n === undefined) return tx("screens.common.nonMesure2");
   return `${n.toFixed(1)} %`;
 }

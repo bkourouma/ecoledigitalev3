@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useMemo, useState, type ReactNode } from "react";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
@@ -52,23 +53,23 @@ const ALL = "__all__";
 /** Statut d'un ECUE → badge coloré (thème sombre), comme la grille enseignant. */
 const ECUE_STATUT: Record<string, { label: string; cls: string }> = {
   valide: {
-    label: "Validé",
+    get label() { return tx("screens.common.valide"); },
     cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
   },
   compense: {
-    label: "Compensé",
+    get label() { return tx("screens.common.compense"); },
     cls: "border-sky-500/40 bg-sky-500/15 text-sky-300",
   },
   insuffisant: {
-    label: "Insuffisant",
+    get label() { return tx("screens.common.insuffisant"); },
     cls: "border-amber-500/40 bg-amber-500/15 text-amber-300",
   },
   eliminatoire: {
-    label: "Éliminatoire",
+    get label() { return tx("screens.common.eliminatoire"); },
     cls: "border-red-500/40 bg-red-500/15 text-red-300",
   },
   en_cours: {
-    label: "En attente",
+    get label() { return tx("screens.common.enAttente2"); },
     cls: "border-slate-500/40 bg-slate-500/15 text-slate-300",
   },
 };
@@ -198,12 +199,10 @@ export default function StudentGradesPage() {
         <div>
           <h1 className="font-bold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent flex items-center gap-3 whitespace-nowrap text-2xl leading-tight md:text-3xl">
             <Award className="h-8 w-8 text-purple-400 shrink-0" />
-            Mes notes
+            {tx("screens.common.mesNotes")}
           </h1>
           <p className="text-muted-foreground whitespace-nowrap text-sm md:text-base">
-            Le détail de vos notes par classe et par semestre — unités
-            d'enseignement et matières (Devoirs, Examen, Note), tel que saisi par
-            vos enseignants.
+            {tx("screens.student.grades.page.leDetailDeVosNotesPar")}
           </p>
         </div>
         <Link href="/student/documents">
@@ -212,7 +211,7 @@ export default function StudentGradesPage() {
             className="border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10"
           >
             <FileSpreadsheet className="h-4 w-4 mr-2" />
-            Mes bulletins officiels
+            {tx("screens.student.grades.page.mesBulletinsOfficiels")}
           </Button>
         </Link>
       </div>
@@ -223,19 +222,19 @@ export default function StudentGradesPage() {
           <StatCard
             icon={<Layers className="h-6 w-6 text-indigo-400" />}
             iconBg="bg-indigo-500/15"
-            label="Classes"
+            label={tx("screens.common.classes")}
             value={classeOptions.length}
           />
           <StatCard
             icon={<CalendarRange className="h-6 w-6 text-purple-400" />}
             iconBg="bg-purple-500/15"
-            label="Semestres"
+            label={tx("screens.common.semestres")}
             value={semestres.length}
           />
           <StatCard
             icon={<GraduationCap className="h-6 w-6 text-emerald-400" />}
             iconBg="bg-emerald-500/15"
-            label="Relevés disponibles"
+            label={tx("screens.student.grades.page.relevesDisponibles")}
             value={semestres.length}
           />
         </div>
@@ -256,10 +255,10 @@ export default function StudentGradesPage() {
                 setSemestreFilter(ALL);
               }}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-              placeholder="Année scolaire"
-              searchPlaceholder="Rechercher une année…"
+              placeholder={tx("screens.common.anneeScolaire")}
+              searchPlaceholder={tx("screens.common.rechercherUneAnnee")}
               options={[
-                { value: ALL, label: "Toutes les années" },
+                { value: ALL, label: tx("screens.common.toutesLesAnnees") },
                 ...anneeOptions,
               ]}
             />
@@ -270,10 +269,10 @@ export default function StudentGradesPage() {
                 setSemestreFilter(ALL);
               }}
               icon={<Layers className="h-4 w-4 text-gray-400" />}
-              placeholder="Nom de classe"
-              searchPlaceholder="Rechercher un nom de classe…"
+              placeholder={tx("screens.common.nomDeClasse")}
+              searchPlaceholder={tx("screens.common.rechercherUnNomDeClasse")}
               options={[
-                { value: ALL, label: "Tous les noms de classe" },
+                { value: ALL, label: tx("screens.common.tousLesNomsDeClasse") },
                 ...classeOptions,
               ]}
             />
@@ -281,10 +280,10 @@ export default function StudentGradesPage() {
               value={semestreFilter}
               onChange={setSemestreFilter}
               icon={<CalendarRange className="h-4 w-4 text-gray-400" />}
-              placeholder="Semestre"
-              searchPlaceholder="Rechercher un semestre…"
+              placeholder={tx("screens.common.semestre")}
+              searchPlaceholder={tx("screens.common.rechercherUnSemestre")}
               options={[
-                { value: ALL, label: "Tous les semestres" },
+                { value: ALL, label: tx("screens.common.tousLesSemestres") },
                 ...semestreOptions,
               ]}
             />
@@ -297,7 +296,7 @@ export default function StudentGradesPage() {
         <div className="flex items-center justify-center py-16">
           <Loader2 className="h-8 w-8 animate-spin text-purple-400" />
           <span className="ml-2 text-lg text-muted-foreground">
-            Chargement de vos notes…
+            {tx("screens.student.grades.page.chargementDeVosNotes")}
           </span>
         </div>
       )}
@@ -307,12 +306,12 @@ export default function StudentGradesPage() {
         <Card>
           <CardContent className="p-6 text-center">
             <AlertCircle className="h-12 w-12 text-red-400 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">Erreur</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">{tx("screens.common.erreur")}</h3>
             <p className="text-muted-foreground mb-4">
               {(semestresQuery.error as Error)?.message ??
-                "Impossible de charger vos notes."}
+                tx("screens.student.grades.page.impossibleDeChargerVosNotes")}
             </p>
-            <Button onClick={() => semestresQuery.refetch()}>Réessayer</Button>
+            <Button onClick={() => semestresQuery.refetch()}>{tx("screens.common.reessayer")}</Button>
           </CardContent>
         </Card>
       )}
@@ -326,17 +325,16 @@ export default function StudentGradesPage() {
             </div>
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Aucune note pour le moment
+                {tx("screens.student.grades.page.aucuneNotePourLeMoment")}
               </h3>
               <p className="text-muted-foreground">
-                Vos notes apparaîtront ici dès que vous serez inscrit à une unité
-                d'enseignement et que vos enseignants auront saisi les résultats.
+                {tx("screens.student.grades.page.vosNotesApparaitrontIciDesQue")}
               </p>
             </div>
             <Link href="/student/courses">
               <Button className="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white">
                 <BookOpen className="h-4 w-4 mr-2" />
-                Voir mes cours
+                {tx("screens.student.grades.page.voirMesCours")}
               </Button>
             </Link>
           </CardContent>
@@ -347,7 +345,7 @@ export default function StudentGradesPage() {
       {hasData && groups.length === 0 && (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
-            Aucun semestre ne correspond aux filtres sélectionnés.
+            {tx("screens.student.grades.page.aucunSemestreNeCorrespondAuxFiltres")}
           </CardContent>
         </Card>
       )}
@@ -379,12 +377,8 @@ export default function StudentGradesPage() {
       {/* Légende */}
       {hasData && groups.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          Chaque matière (ECUE) : <span className="font-medium">Devoirs</span>{" "}
-          (une pastille par devoir — gris : saisi par l'enseignant, bleu : issu
-          d'une évaluation) · <span className="font-medium">Examen</span> ·{" "}
-          <span className="font-medium">Note</span> = moyenne des devoirs × 0,4 +
-          examen × 0,6. La couleur de la Note indique le statut (validé /
-          insuffisant / éliminatoire).
+          {tx("screens.common.chaqueMatiereEcue")} <span className="font-medium">{tx("screens.common.devoirs")}</span>{" "}{tx("screens.student.grades.page.unePastilleParDevoirGrisSaisi")} <span className="font-medium">{tx("screens.common.examen")}</span> ·{" "}
+          <span className="font-medium">{tx("screens.common.note3")}</span> {tx("screens.student.grades.page.moyenneDesDevoirs04Examen")}
         </p>
       )}
     </div>
@@ -476,8 +470,8 @@ function SemesterGrades({ semestre }: { semestre: any }) {
               {semestreLabelShort(semestre.libelle)}
             </p>
             <p className="text-xs text-muted-foreground">
-              {bulletin?.annee_academique ? `Année ${bulletin.annee_academique} · ` : ""}
-              {ues.length} UE · {nbEcues} matière{nbEcues > 1 ? "s" : ""}
+              {bulletin?.annee_academique ? (tx("screens.student.grades.page.annee", { annee_academique: bulletin.annee_academique }) + " ") : ""}
+              {txn("screens.student.grades.page.ueMatiere", { uesLength: ues.length, nbEcues, value: nbEcues > 1 ? "s" : "" })}
             </p>
           </div>
         </div>
@@ -488,13 +482,13 @@ function SemesterGrades({ semestre }: { semestre: any }) {
               className="border-purple-500/40 bg-purple-500/15 text-purple-200"
             >
               <TrendingUp className="h-3.5 w-3.5 mr-1" />
-              Moyenne {fmtNote(bulletin.moyenne_session)}
+              {txn("screens.common.moyenne2", { moyenne_session: fmtNote(bulletin.moyenne_session) })}
             </Badge>
             <Badge
               variant="outline"
               className="border-sky-500/40 bg-sky-500/15 text-sky-200"
             >
-              {bulletin.credits_valides ?? 0}/{bulletin.credits_total ?? 0} crédits
+              {txn("screens.common.credits3", { value: bulletin.credits_valides ?? 0, value2: bulletin.credits_total ?? 0 })}
             </Badge>
             <DecisionBadge decision={bulletin.decision} />
           </div>
@@ -511,12 +505,12 @@ function SemesterGrades({ semestre }: { semestre: any }) {
             <AlertCircle className="h-5 w-5 shrink-0" />
             <p className="text-sm">
               {(query.error as Error)?.message ??
-                "Impossible de charger ce semestre."}
+                tx("screens.student.grades.page.impossibleDeChargerCeSemestre")}
             </p>
           </div>
         ) : ues.length === 0 ? (
           <div className="px-4 py-10 text-center text-muted-foreground text-sm">
-            Aucune note disponible pour ce semestre pour l'instant.
+            {tx("screens.common.aucuneNoteDisponiblePourCeSemestre")}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -524,22 +518,22 @@ function SemesterGrades({ semestre }: { semestre: any }) {
               <thead>
                 <tr className="border-b border-border bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
                   <th className="px-4 py-2.5 text-left font-medium">
-                    Unité d'enseignement / Matière
+                    {tx("screens.common.uniteDEnseignementMatiere")}
                   </th>
                   <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">
-                    Devoirs&nbsp;/20
+                    {tx("screens.student.grades.page.devoirs20")}
                   </th>
                   <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">
-                    Examen&nbsp;/20
+                    {tx("screens.student.grades.page.examen20")}
                   </th>
                   <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">
-                    Note&nbsp;/20
+                    {tx("screens.student.grades.page.note20")}
                   </th>
                   <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">
-                    Crédits
+                    {tx("screens.common.credits2")}
                   </th>
                   <th className="px-3 py-2.5 text-center font-medium whitespace-nowrap">
-                    Statut
+                    {tx("screens.common.statut")}
                   </th>
                 </tr>
               </thead>
@@ -561,14 +555,14 @@ function SemesterGrades({ semestre }: { semestre: any }) {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border bg-muted/20 px-4 py-3 text-sm">
             <span className="flex items-center gap-1.5 text-muted-foreground">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              UE validées :{" "}
+              {tx("screens.common.ueValidees")}{" "}
               <span className="font-semibold text-foreground">
                 {bulletin.nb_ue_validees ?? 0}/{bulletin.nb_ue_total ?? 0}
               </span>
             </span>
             <span className="flex items-center gap-1.5 text-muted-foreground">
               <Star className="h-4 w-4 text-amber-400" />
-              Moyenne :{" "}
+              {tx("screens.common.moyenne3")}{" "}
               <span className={`font-semibold ${noteColor(bulletin.moyenne_session)}`}>
                 {fmtNote(bulletin.moyenne_session)}
               </span>
@@ -622,8 +616,8 @@ function DevoirsCell({
               ? "bg-sky-500/15 text-sky-200"
               : "bg-slate-500/15 text-slate-200"
           }`}
-          title={`${d.label ?? (d.kind === "eval" ? "Évaluation" : "Devoir")}${
-            d.note_max && Number(d.note_max) !== 20 ? ` — noté sur ${d.note_max}` : ""
+          title={`${d.label ?? (d.kind === "eval" ? tx("screens.common.evaluation") : tx("screens.common.devoir"))}${
+            d.note_max && Number(d.note_max) !== 20 ? (" " + tx("screens.student.grades.page.noteSur", { note_max: d.note_max })) : ""
           }`}
         >
           {fmtNote(d.note)}

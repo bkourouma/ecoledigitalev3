@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/platform/i18n/tx";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -30,20 +31,20 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <AuthShell title="Mot de passe oublié" description="Saisissez votre adresse e-mail : si un compte existe, un lien de réinitialisation valable 30 minutes vous sera envoyé.">
+    <AuthShell title={tx("screens.platform.auth.ui.passwordPages.motDePasseOublie")} description={tx("screens.platform.auth.ui.passwordPages.saisissezVotreAdresseEMailSi")}>
       {sent ? (
-        <FormAlert kind="success">Si un compte existe pour cette adresse, un e-mail vient d&apos;être envoyé. Pensez à vérifier vos courriers indésirables.</FormAlert>
+        <FormAlert kind="success">{tx("screens.platform.auth.ui.passwordPages.siUnCompteExistePourCette")}</FormAlert>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
-          <TextField label="Adresse e-mail" type="email" autoComplete="username" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <TextField label={tx("screens.common.adresseEMail")} type="email" autoComplete="username" autoCapitalize="off" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
           {error ? <FormAlert>{error}</FormAlert> : null}
           <Button type="submit" className="h-11 w-full" disabled={busy || !email}>
-            {busy ? "Envoi…" : "Envoyer le lien"}
+            {busy ? tx("screens.common.envoi") : tx("screens.platform.auth.ui.passwordPages.envoyerLeLien")}
           </Button>
         </form>
       )}
       <Link href="/login" className="inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline">
-        Retour à la connexion
+        {tx("screens.common.retourALaConnexion")}
       </Link>
     </AuthShell>
   );
@@ -86,34 +87,34 @@ export function SetPasswordPage({ mode }: { mode: "reset" | "invitation" }) {
     }
   };
 
-  const title = mode === "invitation" ? "Activer votre compte" : "Nouveau mot de passe";
+  const title = mode === "invitation" ? tx("screens.platform.auth.ui.passwordPages.activerVotreCompte") : tx("screens.common.nouveauMotDePasse");
   if (!token && !done) {
     return (
       <AuthShell title={title}>
-        <FormAlert>Ce lien est incomplet ou n&apos;est plus valable.</FormAlert>
+        <FormAlert>{tx("screens.platform.auth.ui.passwordPages.ceLienEstIncompletOuN")}</FormAlert>
         <Link href="/v2/forgot-password" className="inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline">
-          Demander un nouveau lien
+          {tx("screens.platform.auth.ui.passwordPages.demanderUnNouveauLien")}
         </Link>
       </AuthShell>
     );
   }
 
   return (
-    <AuthShell title={title} description={mode === "invitation" ? "Choisissez le mot de passe de votre compte." : "Choisissez un nouveau mot de passe. Vos autres appareils seront déconnectés."}>
+    <AuthShell title={title} description={mode === "invitation" ? tx("screens.platform.auth.ui.passwordPages.choisissezLeMotDePasseDe") : tx("screens.platform.auth.ui.passwordPages.choisissezUnNouveauMotDePasse")}>
       {done ? (
         <>
-          <FormAlert kind="success">Mot de passe enregistré. Vous pouvez vous connecter.</FormAlert>
+          <FormAlert kind="success">{tx("screens.platform.auth.ui.passwordPages.motDePasseEnregistreVousPouvez")}</FormAlert>
           <Link href="/login" className="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90">
-            Se connecter
+            {tx("screens.common.seConnecter")}
           </Link>
         </>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
-          <TextField label="Nouveau mot de passe" type="password" autoComplete="new-password" hint="12 caractères minimum. Une phrase de passe est idéale." value={password} onChange={(e) => setPassword(e.target.value)} required />
-          <TextField label="Confirmer le mot de passe" type="password" autoComplete="new-password" error={mismatch ? "Les mots de passe ne correspondent pas." : null} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+          <TextField label={tx("screens.common.nouveauMotDePasse")} type="password" autoComplete="new-password" hint={tx("screens.platform.auth.ui.passwordPages.n12CaracteresMinimumUnePhraseDe")} value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <TextField label={tx("screens.platform.auth.ui.passwordPages.confirmerLeMotDePasse")} type="password" autoComplete="new-password" error={mismatch ? tx("screens.common.lesMotsDePasseNeCorrespondent") : null} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
           {error ? <FormAlert>{error}</FormAlert> : null}
           <Button type="submit" className="h-11 w-full" disabled={busy || password.length === 0 || password !== confirm}>
-            {busy ? "Enregistrement…" : "Enregistrer"}
+            {busy ? tx("screens.common.enregistrement2") : tx("screens.common.enregistrer")}
           </Button>
         </form>
       )}

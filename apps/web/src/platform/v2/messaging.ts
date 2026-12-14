@@ -6,6 +6,7 @@
  * quotas sont décidés par l'API ; l'écran affiche ce qui revient (`/me/audience`, `/recipients`, `canReply`).
  */
 
+import { tx } from "@/platform/i18n/tx";
 import { z } from "zod";
 import { platformApi, platformHooks as hooks } from "@/platform/api/default-client";
 import {
@@ -199,7 +200,7 @@ export function useRecipients(query: { q?: string; classroomId?: string; kind?: 
 export function fileToBase64(file: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(reader.error ?? new Error("Lecture du fichier impossible."));
+    reader.onerror = () => reject(reader.error ?? new Error(tx("screens.common.lectureDuFichierImpossible")));
     reader.onload = () => {
       const result = String(reader.result ?? "");
       resolve(result.slice(result.indexOf(",") + 1));

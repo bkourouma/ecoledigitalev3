@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, txn } from "@/platform/i18n/tx";
 import { useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -28,16 +29,16 @@ import { useStudent, useUpdateStudent } from "@/lib/hooks/use-students";
 
 // Form schema for updating student
 const studentUpdateFormSchema = z.object({
-  firstName: z.string().min(1, "Le prénom est requis").max(100, "Le prénom ne peut pas dépasser 100 caractères"),
-  lastName: z.string().min(1, "Le nom est requis").max(100, "Le nom ne peut pas dépasser 100 caractères"),
+  firstName: z.string().min(1, tx("screens.common.lePrenomEstRequis")).max(100, tx("screens.common.lePrenomNePeutPasDepasser")),
+  lastName: z.string().min(1, tx("screens.common.leNomEstRequis")).max(100, tx("screens.common.leNomNePeutPasDepasser")),
   email: z.string().email("Email invalide").optional().or(z.literal("")),
-  phone: z.string().max(20, "Le numéro de téléphone ne peut pas dépasser 20 caractères").optional().or(z.literal("")),
-  studentNumber: z.string().min(1, "Le numéro étudiant est requis").max(50, "Le numéro étudiant ne peut pas dépasser 50 caractères"),
+  phone: z.string().max(20, tx("screens.common.leNumeroDeTelephoneNePeut")).optional().or(z.literal("")),
+  studentNumber: z.string().min(1, tx("screens.academic.students.pId.edit.page.leNumeroEtudiantEstRequis")).max(50, tx("screens.academic.students.pId.edit.page.leNumeroEtudiantNePeutPas")),
   // Matricule saisi par la scolarité, distinct du numéro séquentiel ci-dessus.
   studentMatricule: z
     .string()
-    .min(1, "Le matricule est requis")
-    .max(50, "Le matricule ne peut pas dépasser 50 caractères")
+    .min(1, tx("screens.common.leMatriculeEstRequis"))
+    .max(50, tx("screens.common.leMatriculeNePeutPasDepasser"))
     .transform((val) => val.trim()),
   status: z.enum(["active", "graduated", "suspended", "dropped", "transfer"] as const),
   dateOfBirth: z.string().optional().or(z.literal("")),
@@ -49,7 +50,7 @@ const studentUpdateFormSchema = z.object({
   // absente ET la valeur vide (`""`), qui produisait sinon le message brut de Zod
   // « Invalid enum value. Expected 'masculin' | 'feminin', received '' ».
   gender: z.enum(["masculin", "feminin"], {
-    errorMap: () => ({ message: "Le sexe est requis" }),
+    errorMap: () => ({ message: tx("screens.common.leSexeEstRequis") }),
   }),
 });
 
@@ -145,7 +146,7 @@ export default function EditStudentPage() {
     } catch (error) {
       console.error("Error updating student:", error);
       // Sans cela, un conflit de matricule ou d'email échouait silencieusement.
-      alert(error instanceof Error ? error.message : "Erreur lors de la mise à jour de l'étudiant.");
+      alert(error instanceof Error ? error.message : tx("screens.academic.students.pId.edit.page.erreurLorsDeLaMiseA"));
     }
   };
 
@@ -159,13 +160,13 @@ export default function EditStudentPage() {
                 <X className="h-8 w-8 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-medium">Étudiant introuvable</h3>
+                <h3 className="text-lg font-medium">{tx("screens.academic.students.pId.edit.page.etudiantIntrouvable")}</h3>
                 <p className="text-muted-foreground">
-                  L'étudiant demandé n'existe pas ou vous n'avez pas les permissions pour le modifier.
+                  {tx("screens.academic.students.pId.edit.page.lEtudiantDemandeNExistePas")}
                 </p>
               </div>
               <Button onClick={() => router.push("/academic/students")}>
-                Retour à la liste
+                {tx("screens.common.retourALaListe")}
               </Button>
             </div>
           </CardContent>
@@ -194,14 +195,14 @@ export default function EditStudentPage() {
           onClick={() => router.back()}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Retour
+          {tx("screens.common.retour")}
         </Button>
         <div>
           <h1 className="whitespace-nowrap font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent text-2xl leading-tight md:text-3xl">
-            Modifier l'étudiant
+            {tx("screens.academic.students.pId.edit.page.modifierLEtudiant")}
           </h1>
           <p className="whitespace-nowrap text-muted-foreground text-sm md:text-base">
-            Modifiez les informations de {student?.user?.firstName} {student?.user?.lastName}
+            {txn("screens.common.modifiezLesInformationsDe", { firstName: student?.user?.firstName, lastName: student?.user?.lastName })}
           </p>
         </div>
       </div>
@@ -210,30 +211,30 @@ export default function EditStudentPage() {
         {/* Personal Information */}
         <Card>
           <CardHeader>
-            <CardTitle>Informations personnelles</CardTitle>
+            <CardTitle>{tx("screens.common.informationsPersonnelles")}</CardTitle>
             <CardDescription>
-              Informations de base sur l'étudiant
+              {tx("screens.common.informationsDeBaseSurLEtudiant")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="firstName">Prénom *</Label>
+                <Label htmlFor="firstName">{tx("screens.common.prenom")}</Label>
                 <Input
                   id="firstName"
                   {...register("firstName")}
-                  placeholder="Prénom de l'étudiant"
+                  placeholder={tx("screens.common.prenomDeLEtudiant")}
                 />
                 {errors.firstName && (
                   <p className="text-sm text-red-600">{errors.firstName.message}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lastName">Nom *</Label>
+                <Label htmlFor="lastName">{tx("screens.common.nom")}</Label>
                 <Input
                   id="lastName"
                   {...register("lastName")}
-                  placeholder="Nom de famille"
+                  placeholder={tx("screens.common.nomDeFamille")}
                 />
                 {errors.lastName && (
                   <p className="text-sm text-red-600">{errors.lastName.message}</p>
@@ -255,7 +256,7 @@ export default function EditStudentPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="phone">Téléphone</Label>
+                <Label htmlFor="phone">{tx("screens.common.telephone")}</Label>
                 <Input
                   id="phone"
                   {...register("phone")}
@@ -268,15 +269,14 @@ export default function EditStudentPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="studentMatricule">Matricule *</Label>
+              <Label htmlFor="studentMatricule">{tx("screens.academic.students.pId.edit.page.matricule")}</Label>
               <Input
                 id="studentMatricule"
                 {...register("studentMatricule")}
-                placeholder="Ex. ED-2026-001"
+                placeholder={tx("screens.academic.students.pId.edit.page.exEd2026001")}
               />
               <p className="text-xs text-muted-foreground">
-                Matricule propre à l&apos;établissement, saisi librement. Indépendant du numéro
-                d&apos;établissement séquentiel ci-dessous.
+                {tx("screens.academic.students.pId.edit.page.matriculePropreALEtablissementSaisi")}
               </p>
               {errors.studentMatricule && (
                 <p className="text-sm text-red-600">{errors.studentMatricule.message}</p>
@@ -285,34 +285,34 @@ export default function EditStudentPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="studentNumber">N° d&apos;établissement *</Label>
+                <Label htmlFor="studentNumber">{tx("screens.academic.students.pId.edit.page.nDEtablissement")}</Label>
                 <Input
                   id="studentNumber"
                   {...register("studentNumber")}
                   placeholder="10001"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Numérique sur 5 chiffres, attribué automatiquement.
+                  {tx("screens.academic.students.pId.edit.page.numeriqueSur5ChiffresAttribueAutomatiquement")}
                 </p>
                 {errors.studentNumber && (
                   <p className="text-sm text-red-600">{errors.studentNumber.message}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="status">Statut *</Label>
+                <Label htmlFor="status">{tx("screens.common.statut3")}</Label>
                 <Select
                   value={watch("status")}
                   onValueChange={(value: StudentStatus) => setValue("status", value)}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Sélectionner un statut" />
+                    <SelectValue placeholder={tx("screens.common.selectionnerUnStatut")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="active">Actif</SelectItem>
-                    <SelectItem value="graduated">Diplômé</SelectItem>
-                    <SelectItem value="suspended">Suspendu</SelectItem>
-                    <SelectItem value="dropped">Abandonné</SelectItem>
-                    <SelectItem value="transfer">Transféré</SelectItem>
+                    <SelectItem value="active">{tx("screens.common.actif")}</SelectItem>
+                    <SelectItem value="graduated">{tx("screens.common.diplome")}</SelectItem>
+                    <SelectItem value="suspended">{tx("screens.common.suspendu")}</SelectItem>
+                    <SelectItem value="dropped">{tx("screens.common.abandonne")}</SelectItem>
+                    <SelectItem value="transfer">{tx("screens.common.transfere")}</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.status && (
@@ -322,7 +322,7 @@ export default function EditStudentPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="gender">Sexe *</Label>
+              <Label htmlFor="gender">{tx("screens.common.sexe")}</Label>
               <Select
                 onValueChange={(value) => {
                   // Garde-fou : on n'écrit jamais une valeur hors des deux
@@ -333,16 +333,16 @@ export default function EditStudentPage() {
                 value={normalizeGender(watch("gender")) ?? ""}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Sélectionner le sexe" />
+                  <SelectValue placeholder={tx("screens.common.selectionnerLeSexe")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="masculin">Masculin</SelectItem>
-                  <SelectItem value="feminin">Féminin</SelectItem>
+                  <SelectItem value="masculin">{tx("screens.common.masculin")}</SelectItem>
+                  <SelectItem value="feminin">{tx("screens.common.feminin")}</SelectItem>
                 </SelectContent>
               </Select>
               {!normalizeGender(watch("gender")) && !errors.gender && (
                 <p className="text-xs text-muted-foreground">
-                  Le sexe n&apos;est pas renseigné sur cette fiche : sélectionnez-le pour pouvoir enregistrer.
+                  {tx("screens.academic.students.pId.edit.page.leSexeNEstPasRenseigne")}
                 </p>
               )}
               {errors.gender && (
@@ -355,15 +355,15 @@ export default function EditStudentPage() {
         {/* Personal Details */}
         <Card>
           <CardHeader>
-            <CardTitle>Détails personnels</CardTitle>
+            <CardTitle>{tx("screens.academic.students.pId.edit.page.detailsPersonnels")}</CardTitle>
             <CardDescription>
-              Informations détaillées sur l'étudiant
+              {tx("screens.academic.students.pId.edit.page.informationsDetailleesSurLEtudiant")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="dateOfBirth">Date de naissance</Label>
+                <Label htmlFor="dateOfBirth">{tx("screens.common.dateDeNaissance")}</Label>
                 <DatePickerFr
                   id="dateOfBirth"
                   value={watch("dateOfBirth")}
@@ -374,22 +374,22 @@ export default function EditStudentPage() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="placeOfBirth">Lieu de naissance</Label>
+                <Label htmlFor="placeOfBirth">{tx("screens.common.lieuDeNaissance")}</Label>
                 <Input
                   id="placeOfBirth"
                   {...register("placeOfBirth")}
-                  placeholder="Paris, France"
+                  placeholder={tx("screens.academic.students.pId.edit.page.parisFrance")}
                 />
                 {errors.placeOfBirth && (
                   <p className="text-sm text-red-600">{errors.placeOfBirth.message}</p>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="nationality">Nationalité</Label>
+                <Label htmlFor="nationality">{tx("screens.common.nationalite")}</Label>
                 <Input
                   id="nationality"
                   {...register("nationality")}
-                  placeholder="Française"
+                  placeholder={tx("screens.academic.students.pId.edit.page.francaise")}
                 />
                 {errors.nationality && (
                   <p className="text-sm text-red-600">{errors.nationality.message}</p>
@@ -398,11 +398,11 @@ export default function EditStudentPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="address">Adresse</Label>
+              <Label htmlFor="address">{tx("screens.common.adresse")}</Label>
               <Textarea
                 id="address"
                 {...register("address")}
-                placeholder="Adresse complète de l'étudiant..."
+                placeholder={tx("screens.academic.students.pId.edit.page.adresseCompleteDeLEtudiant")}
                 rows={3}
               />
               {errors.address && (
@@ -415,14 +415,14 @@ export default function EditStudentPage() {
         {/* Emergency Contact */}
         <Card>
           <CardHeader>
-            <CardTitle>Contact d'urgence</CardTitle>
+            <CardTitle>{tx("screens.common.contactDUrgence")}</CardTitle>
             <CardDescription>
-              Numéro de téléphone d'urgence
+              {tx("screens.academic.students.pId.edit.page.numeroDeTelephoneDUrgence")}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="emergencyPhone">Téléphone d'urgence</Label>
+              <Label htmlFor="emergencyPhone">{tx("screens.academic.students.pId.edit.page.telephoneDUrgence")}</Label>
               <Input
                 id="emergencyPhone"
                 {...register("emergencyPhone")}
@@ -443,7 +443,7 @@ export default function EditStudentPage() {
             onClick={() => router.back()}
             disabled={isSubmitting}
           >
-            Annuler
+            {tx("screens.common.annuler")}
           </Button>
           <Button
             type="submit"
@@ -453,12 +453,12 @@ export default function EditStudentPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Mise à jour...
+                {tx("screens.common.miseAJour")}
               </>
             ) : (
               <>
                 <Save className="h-4 w-4 mr-2" />
-                Sauvegarder
+                {tx("screens.common.sauvegarder")}
               </>
             )}
           </Button>
